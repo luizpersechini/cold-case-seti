@@ -19,7 +19,7 @@ is tested where it matters.
 Nothing is downloaded and the ledger is not touched. The outcome of every
 test signal goes to cases/fast_drift_rules.json.
 
-usage: python tools/fast_drift_rules.py [--min-drift 0.5] [--max-drift X] [--every N] [--out PATH]
+usage: python tools/fast_drift_rules.py [--min-drift 0.5] [--max-drift X] [--every N] [--out PATH] [--fresh]
 
 With --max-drift 0.5 --min-drift 0 the same test runs beside the slow cases,
 where the running test signals were placed at random frequencies instead.
@@ -57,7 +57,8 @@ def bundle_of(probe, scans, cuts, half):
 
 
 def one(job):
-    case, path = job
+    case, path = job[:2]
+    offsets, salt = (job[2], job[3]) if len(job) > 2 else (OFFSETS_HZ, "")
     try:
         b = json.loads(Path(path).read_text())
         got = investigate._cached_cuts(case, b)
@@ -74,10 +75,10 @@ def one(job):
         smear = abs(d0) * tsamp / abs(cuts[on[0]]["foff"] * 1e6) + 1
         f_real_t0 = case["freq_mhz"] - data_drift * (case["mjd"] - t0) * 86400.0 * 1e-6
         rng = np.random.default_rng(
-            int(hashlib.sha1(case["id"].encode()).hexdigest()[:8], 16)
+            int(hashlib.sha1((salt + case["id"]).encode()).hexdigest()[:8], 16)
         )
         out = []
-        for n, (off_hz, kind) in enumerate(zip(OFFSETS_HZ, KINDS)):
+        for n, (off_hz, kind) in enumerate(zip(offsets, KINDS)):
             f0 = f_real_t0 + off_hz * 1e-6
             if kind == "leak":
                 snr = float(np.exp(rng.uniform(np.log(25), np.log(80))))
@@ -206,8 +207,12 @@ def main():
         float(args[args.index("--max-drift") + 1]) if "--max-drift" in args else 1e9
     )
     every = int(args[args.index("--every") + 1]) if "--every" in args else 1
+    # --fresh: other places (3 and 3.5 kHz from the case) and other draws, for
+    # a test with the rules frozen after the second review
+    offsets = (-3500.0, -3000.0, 3000.0, 3500.0) if "--fresh" in args else OFFSETS_HZ
+    salt = "fresh-2026-11-29:" if "--fresh" in args else ""
     jobs = [
-        (case, str(path))
+        (case, str(path), offsets, salt)
         for case, path in backfill.cases()
         if path.exists()
         and "inject" not in case

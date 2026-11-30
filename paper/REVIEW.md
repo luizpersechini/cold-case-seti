@@ -136,3 +136,16 @@ Decision taken by the author on 27 November 2026: HIP100064 at 1595.878 MHz
 number of events probed (11, `probe_perm.events_probed()`); f027 goes to
 0.19, f024 (0.0046) and f007 (0.037) stay closed. Follow-up list: 28 closed,
 6 open.
+
+Follow-up, 29 November 2026, with the rules frozen at commit 608f733:
+
+- Fresh test signals beside every case (`tools/fast_drift_rules.py --min-drift 0
+  --fresh`, places 3 and 3.5 kHz from the case, new draws): 41 of 1395
+  sky-only signals found and unmasked were closed (2.9%, 2.2-4.0%; 6 of 309
+  slow, 35 of 1086 fast; 38 by D1, 3 by D4); 1439 of 1457 leaks caught. This
+  answers point 2's request for a frozen-rule campaign for D1 to D4.
+- D9 null (`tools/d9_null.py`): 440 pretend events at random frequencies in
+  the cached other-star spectra of the 11 probed events; 14 (3.2%) below
+  corrected P 0.05, none closed by D9 after the factor of 11.
+- Still not done: injections for D5 and D7; seed recovery on known steady
+  tones; the 66 D4 closures seeded at the listed sign.

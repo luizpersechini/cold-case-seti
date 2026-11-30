@@ -911,7 +911,16 @@ trigger.
   (`--max-drift 0.5`) wrongly closed 10 of 314 sky-only signals (3.2%) and
   caught 316 of 329 leaks. So the higher rate comes from where the signals
   sit, beside real cases, not from their drift: about 3% is the rate that
-  applies to the queue. At places where nothing is catalogued
+  applies to the queue.
+- After the second review the rules were frozen and a fresh set of test
+  signals was made beside every case (`--fresh`: new places 3 and 3.5 kHz
+  from the case, new random draws). 41 of 1,395 sky-only signals were
+  wrongly closed (2.9%; 6 of 309 slow, 35 of 1,086 fast) and 1,439 of 1,457
+  leaks were caught. That is the out-of-sample rate.
+- Rule D9 was tested on 440 pretend events at random frequencies in the
+  cached spectra of the 11 probed events (`tools/d9_null.py`): 14 had a
+  corrected chance below 0.05 before the factor for 11 events, and none was
+  closed. Rules D5 and D7 have no such test yet. At places where nothing is catalogued
   the seed search still returns a seed 14% of the time, mostly from bursts.
 - Some open events cannot be told from their surroundings: in every on-star
   scan a few of the comparison windows hold a line as strong. They are
