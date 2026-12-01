@@ -362,6 +362,19 @@ Four more checks were made on it on 25 November (`tools/hip36357_checks.py`):
 
 The Green Bank Observatory was asked through the NRAO helpdesk (ticket 42714) whether a transmitter near 2051.6 MHz, or an uplink paired with
 2228.0 MHz, was active that night.
+The helpdesk pointed to the observatory's public RFI monitoring
+([DRIFT](https://drift.nrao.edu)). The S-band monitoring scans nearest the night are
+from 11 January and 3 April 2017, with channels about 46 kHz wide. Neither
+shows anything at 2051.6 MHz. Both show a steady emitter at 2228.46 to
+2228.55 MHz, about 8 dB above its surroundings: 0.5 MHz above the predicted
+downlink, outside our 120 kHz search. A search of ±200 kHz around
+2228.5 MHz in the six scans of the night (`tools/hip36357_checks.py downlink
+q00671 2228.5 200`) finds two lines, at 2228.412 MHz (drift −0.22 to
+−0.25 Hz/s) and 2228.516 MHz (−0.89 to −0.95 Hz/s), in all six scans, OFF as
+strongly as ON. The 2051.6 MHz line is in the first two ON scans only, so the
+two do not switch together, and neither drift is the event's scaled by
+240/221 (−0.08 Hz/s). The monitored emitter is local and unrelated; the event
+stays open.
 
 **Other days.** Before the re-measurement, the star of 22 open events had
 been observed again in the same band, and the signal was absent every time,

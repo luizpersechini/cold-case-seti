@@ -13,7 +13,7 @@ review of the paper asked for.
                the event's frequency, the downlink a transponder would pair
                with it. Downloads one chunk per scan (about 360 MB).
 
-usage: python tools/hip36357_checks.py lightcurve|scaled|downlink [CASE_ID]
+usage: python tools/hip36357_checks.py lightcurve|scaled|downlink [CASE_ID] [CENTER_MHZ HALF_KHZ]
 CASE_ID defaults to q00671; lightcurve and scaled work for any queue case.
 Writes cases/evidence/<id>/lightcurve.json and downlink_2228.json.
 """
@@ -143,8 +143,10 @@ def scaled():
 def downlink():
     b = json.load(open(EV + "evidence.json"))
     F_UP = b["seed"]["freq_mhz"]
-    F_DN = F_UP * 240 / 221
-    HALF = 120.0  # kHz either side
+    # optional: another centre (MHz) and half-width (kHz), e.g. the emitter at
+    # 2228.5 MHz that the GBT's RFI monitoring shows in 2017
+    F_DN = float(sys.argv[3]) if len(sys.argv) > 3 else F_UP * 240 / 221
+    HALF = float(sys.argv[4]) if len(sys.argv) > 4 else 120.0  # kHz either side
     out = {"uplink_mhz": F_UP, "predicted_downlink_mhz": round(F_DN, 6), "half_khz": HALF, "scans": []}
     mb = 0.0
     for s in b["scans"]:
@@ -161,7 +163,8 @@ def downlink():
         print(s["pos"], s["role"], s["source"], len(rows), rows[:6])
         remote.clear_chunks()
     out["net_mb"] = round(mb, 1)
-    json.dump(out, open(EV + "downlink_2228.json", "w"), indent=1)
+    name = "downlink_2228.json" if len(sys.argv) <= 3 else f"line_{F_DN:.3f}.json"
+    json.dump(out, open(EV + name, "w"), indent=1)
     print("MB", round(mb, 1), "predicted", F_DN)
 
 

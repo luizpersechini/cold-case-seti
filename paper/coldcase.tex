@@ -1030,8 +1030,22 @@ same search finds 0 to 21 such lines, so its absence is informative only
 where the band is quiet, and lines below the catalogue's threshold are not
 covered. Third, we asked the Green Bank Observatory, through the NRAO
 helpdesk, whether a transmitter near 2051.6\,MHz or an uplink paired with
-2228.0\,MHz was active that night; no answer had been received when this
-paper was submitted.
+2228.0\,MHz was active that night. The helpdesk pointed us to the
+observatory's public RFI monitoring (the DRIFT tool). The S-band monitoring
+scans nearest the night were taken on 2017 January 11 and April 3, 43 days
+before and 39 days after, with channels about 46\,kHz wide. Neither shows
+anything at 2051.6\,MHz above the local median. Both show a steady emitter
+at 2228.46 to 2228.55\,MHz, about 8\,dB above its surroundings and also in
+the tool's median over all scans, 0.5\,MHz above the predicted downlink and
+outside our first search. We therefore searched $\pm200$\,kHz around
+2228.5\,MHz in the six scans of the cadence. Two narrow lines are there that
+night, at 2228.412\,MHz (drift $-0.22$ to $-0.25$\,Hz\,s$^{-1}$, S/N 31 to 78)
+and 2228.516\,MHz ($-0.89$ to $-0.95$\,Hz\,s$^{-1}$, S/N 36 to 274), and
+both are in all six scans, OFF as strongly as ON. The 2051.6\,MHz line is in
+the first two ON scans only. The two emitters do not switch together, and
+neither drift is the event's drift scaled by $240/221$ ($-0.08$\,Hz\,s$^{-1}$),
+so the monitored emitter is a local source unrelated to the event. Whether
+anything was transmitting at 2051.6\,MHz that night stays open.
 
 We consider a transmitter on the ground or in space the most likely origin,
 on the allocation, the on-off behaviour and the transponder coincidence.
