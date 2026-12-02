@@ -61,8 +61,11 @@ def nearest(F, x):
     return i, np.abs(F[i] - x)
 
 
-def classify(cad, hits):
-    """hits: {file_id: (freq_MHz sorted, drift, snr)}. Returns rows of tracks."""
+def classify(cad, hits, sign=1.0):
+    """hits: {file_id: (freq_MHz sorted, drift, snr)}. Returns rows of tracks.
+    sign=-1 follows each hit against its catalogue drift: the survey's hit
+    tables give the drift with the opposite sign to the data
+    (tools/drift_sign.py)."""
     t = [(s["mjd"] - cad[0]["mjd"]) * 86400.0 for s in cad]
     on, off = (0, 2, 4), (1, 3, 5)
     H = [hits.get(s["file_id"], (np.empty(0), np.empty(0), np.empty(0))) for s in cad]
@@ -79,7 +82,7 @@ def classify(cad, hits):
             if j <= s:
                 continue
             dt = t[j] - t[s]
-            fp = f + d * dt * 1e-6
+            fp = f + sign * d * dt * 1e-6
             idx, dist = nearest(H[j][0], fp)
             if len(H[j][0]) == 0:
                 continue
@@ -92,7 +95,7 @@ def classify(cad, hits):
         off_crude = np.zeros(len(f), bool)
         for j in off:
             dt = t[j] - t[s]
-            fp = f + d * dt * 1e-6
+            fp = f + sign * d * dt * 1e-6
             tt = tol_track(dt, d) * 1e-6
             off_track |= any_in(H[j][0], fp - tt, fp + tt)
             off_crude |= any_in(H[j][0], f - KILL_HZ * 1e-6, f + KILL_HZ * 1e-6)
@@ -108,23 +111,30 @@ def classify(cad, hits):
 
 
 def main():
-    pq_dir, work = sys.argv[1], sys.argv[2]
+    # --sign-fix: follow tracks against the catalogue drift sign, reading the
+    # database already built (nothing in it is rewritten) and writing the
+    # tracks to a second file beside the first
+    fix = "--sign-fix" in sys.argv[1:]
+    args = [a for a in sys.argv[1:] if a != "--sign-fix"]
+    pq_dir, work = args[0], args[1]
     os.makedirs(work, exist_ok=True)
     t0 = time.time()
-    con = duckdb.connect(os.path.join(work, "hits.duckdb"))
-    con.execute(
-        f"create or replace table hits as select * from '{pq_dir}/hits_*.parquet' "
-        "order by file_id, freq"
-    )
-    con.execute(f"""create or replace table scans as
-        select s.*, h.fmed, case when h.fmed < 1950 then 'L' else 'S' end as band
-        from '{pq_dir}/scans.parquet' s
-        left join (select file_id, median(freq) fmed from hits group by 1) h using (file_id)""")
+    con = duckdb.connect(os.path.join(work, "hits.duckdb"), read_only=fix)
+    if not fix:
+        con.execute(
+            f"create or replace table hits as select * from '{pq_dir}/hits_*.parquet' "
+            "order by file_id, freq"
+        )
+        con.execute(f"""create or replace table scans as
+            select s.*, h.fmed, case when h.fmed < 1950 then 'L' else 'S' end as band
+            from '{pq_dir}/scans.parquet' s
+            left join (select file_id, median(freq) fmed from hits group by 1) h using (file_id)""")
     n_hits = con.execute("select count(*) from hits").fetchone()[0]
     scans = con.execute("select file_id from scans").fetchall()
     uniq = db.unique_scans(con)
     cads = db.find_cadences(uniq)
-    db.write_cadences(con, uniq, cads)
+    if not fix:
+        db.write_cadences(con, uniq, cads)
     in_cad = {s["file_id"] for c in cads for s in c}
     print(
         f"hits={n_hits} scans={len(scans)} unique_scans={len(uniq)} "
@@ -170,7 +180,7 @@ def main():
                 r["drift"][m].astype(np.float64),
                 r["snr"][m].astype(np.float64),
             )
-        res = classify(cad, hits)
+        res = classify(cad, hits, -1.0 if fix else 1.0)
         if res is None:
             continue
         seed, f, d, snr, n_on, cls = res
@@ -218,7 +228,14 @@ def main():
         }
     )
     pq.write_table(
-        tbl, os.path.join(work, "tracks_nonrfi_drifting.parquet"), compression="zstd"
+        tbl,
+        os.path.join(
+            work,
+            "tracks_nonrfi_drifting_signfix.parquet"
+            if fix
+            else "tracks_nonrfi_drifting.parquet",
+        ),
+        compression="zstd",
     )
 
     print("\ntracks by class (non-zero drift only), SNR bins 10-25 / 25-100 / 100+")

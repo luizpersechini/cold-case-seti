@@ -1,0 +1,316 @@
+"""Pilot: signals seen in all three on-star scans that the survey's filter
+discarded for an off-star hit nearby but not on the track.
+
+The queue of 771 holds signals seen in one or two of the three on-star
+scans. This class (S2 of tools/strata.py) is the other kind of near miss:
+a hit in all three on-star scans, and an off-star hit within 1.2 kHz of the
+seed frequency that does not lie on the track. Fifty are drawn at random
+from the track table built with the corrected drift sign (in band, under
+3.9 Hz/s, S/N 25 or more; half at 0.5 Hz/s or slower; at most two per
+star) and run through the first pass as it stands: seed, six scans,
+off-star stack, rules D1 to D4 and the comb-tooth test, with three hidden
+test signals per download. The later checks (other days, same half hour,
+satellites) and the AI readers are not run.
+
+Results go to their own tables (s3_pilot, s3_pilot_controls) and to
+cases/s3_pilot.json; the queue and its counts are untouched.
+
+usage: python tools/s3_pilot.py plan
+       python tools/s3_pilot.py run [--max-gb 20]
+       python tools/s3_pilot.py report
+"""
+
+import json
+import sys
+import time
+
+import duckdb
+import numpy as np
+
+from coldcase import db, followup, investigate, ledger, remote, repeat, spurs, triage
+
+TRACKS = remote.DATA / "derived" / "work" / "tracks_nonrfi_drifting_signfix.parquet"
+OUT = remote.ROOT / "cases" / "s3_pilot.json"
+N, PER_STAR, SEED = 50, 2, 20261202
+POOL = """cls = 'S2' and abs(drift) < 3.9 and snr >= 25 and (
+    (band = 'L' and freq between 1100 and 1900 and not freq between 1200 and 1340) or
+    (band = 'S' and freq between 1800 and 2800 and not freq between 2300 and 2360))"""
+
+
+def pool_counts():
+    con = duckdb.connect()
+    q = f"select count(*) from '{TRACKS}' where "
+    return {
+        "all three on-star scans, off-star hit nearby (in band, under 3.9 Hz/s)": con.execute(
+            q + POOL.replace("and snr >= 25", "")
+        ).fetchone()[0],
+        "of those, S/N 25 or more": con.execute(q + POOL).fetchone()[0],
+    }
+
+
+def sample():
+    """The 50 cases, in the order they are run."""
+    rows = (
+        duckdb.connect()
+        .execute(
+            f"select cadence, target, band, seed_scan, freq, drift, snr from '{TRACKS}' "
+            f"where {POOL} order by cadence, freq"
+        )
+        .fetchall()
+    )
+    hits = db.connect()
+    mjd_of = {
+        (c, p): m
+        for c, p, m in hits.execute(
+            "select c.cadence_id, c.pos, s.mjd from cadences c join scans s using (file_id)"
+        ).fetchall()
+    }
+    g = np.random.default_rng(SEED)
+    order = g.permutation(len(rows))
+    per_star, picked = {}, {"slow": [], "fast": []}
+    for i in order:
+        cad, tgt, band, seed, f, d, snr = rows[i]
+        kind = "slow" if abs(d) <= 0.5 else "fast"
+        if len(picked[kind]) >= N // 2 or per_star.get(tgt.upper(), 0) >= PER_STAR:
+            continue
+        per_star[tgt.upper()] = per_star.get(tgt.upper(), 0) + 1
+        picked[kind].append((cad, tgt, band, seed, f, d, snr))
+        if all(len(v) >= N // 2 for v in picked.values()):
+            break
+    both = [x for pair in zip(picked["slow"], picked["fast"]) for x in pair]
+    out = []
+    for cad, tgt, band, seed, f, d, snr in both:
+        out.append(
+            {
+                "id": f"s3p{len(out) + 1:03d}",
+                "origin": "pilot: all three on-star scans, off-star hit within "
+                "1.2 kHz but not on the track",
+                "target": tgt,
+                "site": "GBT",
+                "freq_mhz": float(f),
+                "drift": float(d),
+                "mjd": float(mjd_of[(int(cad), int(seed))]),
+                "freq_exact": True,
+                "band": band,
+                "snr": float(snr),
+            }
+        )
+    return out
+
+
+def table(con):
+    con.execute("""create table if not exists s3_pilot(
+        case_id text primary key, target text, band text, freq_mhz real, drift real,
+        mjd real, snr real, grp text, status text, verdict text, why text,
+        recovered int, on_above text, off_above text, net_mb real, seconds real,
+        updated text)""")
+    con.execute("""create table if not exists s3_pilot_controls(
+        case_id text primary key, event text, kind text, recovered int,
+        status text, verdict text, why text)""")
+    con.commit()
+
+
+def one(led, hits, case, say=print):
+    t0 = time.time()
+    row = {
+        "case_id": case["id"],
+        "target": case["target"],
+        "band": case["band"],
+        "freq_mhz": case["freq_mhz"],
+        "drift": case["drift"],
+        "mjd": case["mjd"],
+        "snr": case["snr"],
+        "grp": None,
+        "status": "",
+        "verdict": "",
+        "why": "",
+        "recovered": None,
+        "on_above": None,
+        "off_above": None,
+        "net_mb": 0.0,
+        "seconds": 0.0,
+        "updated": followup._now(),
+    }
+    cad = db.cadence_for(hits, case["target"], case["mjd"])
+    if cad is None:
+        row.update(status="no_data", verdict="no_data", why="no six-scan cadence")
+        return row
+    grp = row["grp"] = followup._grp(hits, cad, case)
+    c = {
+        k: case[k]
+        for k in (
+            "id",
+            "origin",
+            "target",
+            "site",
+            "freq_mhz",
+            "drift",
+            "mjd",
+            "freq_exact",
+        )
+    }
+    try:
+        b = investigate.run(c, verbose=False)
+    except investigate.NoData as e:
+        row.update(status="no_data", verdict="no_data", why=str(e))
+        return row
+    row["net_mb"] = sum(s.get("net_mb", 0) for s in b["scans"] if "error" not in s)
+    if any("error" in s for s in b["scans"]):
+        row.update(status="retry", why="a scan could not be read")
+        row["seconds"] = round(time.time() - t0, 1)
+        return row
+    dec = triage.decide(b)
+    why, status, verdict = list(dec["direct_evidence"]), dec["status"], dec["verdict"]
+    if status == "open":
+        t = spurs.test(hits, b)
+        if t and t["tooth"]:
+            status, verdict = "closed", "rfi_identified"
+            why.append(spurs.text_for(t))
+
+    def above(role):
+        return "".join(
+            "1" if s.get("track_exceeds_all_controls") else "0"
+            for s in b["scans"]
+            if s["role"] == role
+        )
+
+    row.update(
+        status=status,
+        verdict=verdict,
+        why=json.dumps(why),
+        recovered=int(bool(b["seed"].get("recovered"))),
+        on_above=above("ON"),
+        off_above=above("OFF"),
+    )
+    if grp:
+        followup._controls(led, c, grp, say, table="s3_pilot_controls")
+    row["seconds"] = round(time.time() - t0, 1)
+    return row
+
+
+COLS = (
+    "case_id target band freq_mhz drift mjd snr grp status verdict why "
+    "recovered on_above off_above net_mb seconds updated"
+).split()
+
+
+def run(max_gb=20.0, say=print):
+    led, hits = ledger.connect(), db.connect()
+    table(led)
+    done = {
+        r[0]
+        for r in led.execute("select case_id from s3_pilot where status != 'retry'")
+    }
+    total = sum(r[0] or 0 for r in led.execute("select net_mb from s3_pilot")) / 1000
+    with repeat._turn():
+        for case in sample():
+            if case["id"] in done:
+                continue
+            if total > max_gb:
+                say(f"stopping: {total:.1f} GB downloaded, the cap is {max_gb:g}")
+                break
+            say(
+                f"{case['id']} {case['target']} {case['freq_mhz']:.6f} MHz "
+                f"drift {case['drift']:+.3f} S/N {case['snr']:.0f} ..."
+            )
+            try:
+                row = one(led, hits, case, say)
+            except Exception as e:
+                if type(e).__name__ == "BrokenProcessPool":
+                    raise
+                say(f"  failed: {type(e).__name__}: {e}"[:200])
+                continue
+            finally:
+                remote.clear_chunks()
+            led.execute(
+                f"insert or replace into s3_pilot values ({','.join('?' * len(COLS))})",
+                [row[k] for k in COLS],
+            )
+            led.commit()
+            total += (row["net_mb"] or 0) / 1000
+            say(
+                f"  {row['status']} ({row['verdict']}) on {row['on_above']} off "
+                f"{row['off_above']}  {row['why'][:160]}  "
+                f"[{total:.2f} GB, {row['seconds']:.0f} s]"
+            )
+    report(say)
+
+
+def report(say=print):
+    led = ledger.connect()
+    table(led)
+    rows = [
+        dict(zip(COLS, r))
+        for r in led.execute(f"select {', '.join(COLS)} from s3_pilot order by case_id")
+    ]
+    ok = [r for r in rows if r["status"] in ("open", "closed")]
+    by = {}
+    for r in ok:
+        why = json.loads(r["why"]) if r["why"].startswith("[") else []
+        rule = why[0].split(":")[0] if why else "none"
+        key = "open" if r["status"] == "open" else f"closed, {r['verdict']} ({rule})"
+        by[key] = by.get(key, 0) + 1
+    opens = [r for r in ok if r["status"] == "open"]
+    ctl = led.execute(
+        "select kind, count(*), sum(recovered), sum(recovered and status='open'), "
+        "sum(recovered and status='closed') from ("
+        "  select c.kind, c.recovered, c.status from s3_pilot_controls c "
+        "  join s3_pilot f on f.case_id = c.event group by f.grp, c.kind"
+        ") group by kind"
+    ).fetchall()
+    gb = sum(r["net_mb"] or 0 for r in rows) / 1000
+    mins = sum(r["seconds"] or 0 for r in rows) / 60
+    summary = {
+        "pool": pool_counts() if TRACKS.exists() else None,
+        "drawn": N,
+        "done": len(rows),
+        "measured": len(ok),
+        "other": {
+            s: sum(r["status"] == s for r in rows)
+            for s in ("no_data", "retry")
+            if any(r["status"] == s for r in rows)
+        },
+        "found_again": sum(r["recovered"] or 0 for r in ok),
+        "outcomes": dict(sorted(by.items(), key=lambda kv: -kv[1])),
+        "open_on_star_scans_above_controls": {
+            str(k): sum(r["on_above"].count("1") == k for r in opens) for k in range(4)
+        },
+        "test_signals": [
+            {"kind": k, "n": n, "found": rec, "left_open": op, "closed": cl}
+            for k, n, rec, op, cl in ctl
+        ],
+        "gb": round(gb, 2),
+        "gb_per_case": round(gb / len(rows), 3) if rows else None,
+        "minutes": round(mins, 1),
+        "minutes_per_case": round(mins / len(rows), 2) if rows else None,
+    }
+    OUT.write_text(json.dumps({"summary": summary, "cases": rows}, indent=1))
+    say(json.dumps(summary, indent=1))
+
+
+def main():
+    args = sys.argv[1:]
+    cmd = args[0] if args else "plan"
+    if cmd == "plan":
+        for k, v in pool_counts().items():
+            print(f"{v:>8}  {k}")
+        cases = sample()
+        for c in cases:
+            print(
+                f"{c['id']} {c['band']} {c['target']:<10} {c['freq_mhz']:.6f} MHz "
+                f"drift {c['drift']:+.4f} S/N {c['snr']:.1f}"
+            )
+        print(
+            f"{len(cases)} cases, {len({c['target'].upper() for c in cases})} stars, "
+            f"{sum(abs(c['drift']) <= 0.5 for c in cases)} at 0.5 Hz/s or slower"
+        )
+    elif cmd == "run":
+        run(float(args[args.index("--max-gb") + 1]) if "--max-gb" in args else 20.0)
+    elif cmd == "report":
+        report()
+    else:
+        raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

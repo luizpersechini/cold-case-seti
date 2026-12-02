@@ -105,8 +105,9 @@ def _now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _controls(led, case, grp, say):
-    """Three hidden test signals in this event's downloads, scored apart."""
+def _controls(led, case, grp, say, table="followup_controls"):
+    """Three hidden test signals in this event's downloads, scored apart
+    (in `table`, which has the columns of followup_controls)."""
     try:
         made = controls.make(grp, [case["freq_mhz"]], 3)
     except Exception as e:
@@ -125,7 +126,7 @@ def _controls(led, case, grp, say):
             continue
         dec = triage.decide(b)
         led.execute(
-            "insert or replace into followup_controls values (?,?,?,?,?,?,?)",
+            f"insert or replace into {table} values (?,?,?,?,?,?,?)",
             (
                 cc["id"],
                 case["id"],
