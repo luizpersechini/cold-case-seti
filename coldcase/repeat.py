@@ -196,12 +196,14 @@ def _best(rows, role=None):
 
 
 def _inject(scans, cuts, f0_mhz, drift, off_fraction, snr=30.0):
-    """Tests only: a synthetic tone in the day's cutouts, in memory."""
+    """Tests only: a synthetic tone in the day's cutouts, in memory. snr is
+    along the track: apply_injection's is before smearing, so it is raised
+    by the channels a tone of this drift crosses in one time sample."""
     n_on = sum(s["role"] == "ON" for s in scans)
     spec = {
         "f0_mhz": f0_mhz,
         "drift": drift,
-        "snr": snr,
+        "snr": snr * investigate.smear(cuts, drift),
         "present_on": [1] * n_on,
         "scint": [1.0] * n_on,
         "off_fraction": off_fraction,

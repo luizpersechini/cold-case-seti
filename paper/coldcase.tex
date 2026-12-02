@@ -279,7 +279,7 @@ D7 & The same half hour & The line is within 300\,Hz in two or more scans of oth
 D8 & An explained companion & A line that rises and falls with the event in the same scans is itself closed by D1, D4, D5 or D7 \\
 D9 & The days around & The line is at the event's topocentric frequency toward other stars over days, more consistently than at other frequencies of the same spectra (Section~\ref{sec:probe}) \\
 \enddata
-\tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 run afterwards on what is still open. D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
+\tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 run afterwards on what is still open and were tested separately on pretend events (Section~\ref{sec:probe}). D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
 \end{deluxetable*}
 
 Rule D5 has a counterpart that is never decided by code: a line that
@@ -398,6 +398,25 @@ that null, each of the eleven was moved to 40 pretend frequencies 10 to
 show nothing toward other stars. Of the 440, 14 (3.2\%) have a corrected
 $P$ below 0.05, under the nominal 5\%, and none is closed by D9 (95\% upper
 limit 0.7\%).
+
+Rules D5 and D7 were tested the same way (\texttt{tools/d57\_test.py}). Each of 26
+open events (13 with another usable day, 13 with only scans of other stars)
+was moved to four pretend telescope frequencies 8 to 15\,kHz away, at its own
+drift, and measured in the same other-day and other-star scans as the real
+event. With nothing added, a sky-only signal is absent there, and neither
+rule closed any: D5 none of 52 (13 events), D7 none of 92 (23 events); the
+95\% upper limits are 6\% and 3\% per pretend event, or 21\% and 12\% if
+the events, not the frequencies, are counted. With a tone of along-track
+S/N 30 added at the pretend frequency, on one other day in every scan for
+D5 and in the first two counting other-star scans for D7, D5 closed 24 of
+32 and D7 78 of 92. The D5 misses are tones back on one day only: one
+matching day was not rare enough where two days were counted or where
+lines at the same drift are common (chance per day 0.12). Of the 14 D7
+misses, four lie beside a line of S/N about $5\times10^4$ that sits in the
+control windows, nine matched in one scan of two, and one in neither.
+The tones are added to cutouts in memory and nothing is written to the
+ledger; the test downloaded 15\,GB and stopped at its cap after 26 of 30
+events.
 
 \subsection{Use of language models} \label{sec:ai}
 
@@ -610,10 +629,14 @@ test signals.
 
 \emph{Not reproduced: 113.} In 33 cases no line was found at the catalogue
 position. In 80 more no line was found and the cutout holds a strong
-single-sample burst, which is the likely origin of the catalogued hit. We
-have not measured how often the seed search recovers an ordinary catalogued
-hit of this strength at these drifts, so a failure to reproduce is not
-evidence that the hit was spurious.
+single-sample burst, which is the likely origin of the catalogued hit. To
+learn how often the seed search finds an ordinary catalogued hit, we gave it
+447 other hits of the survey's tables, from the same scans and inside the
+same cutouts (1 to 15\,kHz from a queue hit), exactly as a queue hit is
+given. Weighted to the queue's distribution of S/N and drift, it found 74\%
+of them (95\% interval 68\% to 80\%, resampling events), against 85\% (656
+of 769) of the queue hits. Failure to reproduce is common among ordinary
+catalogued hits, so it is not evidence that a hit was spurious.
 
 \emph{Open: 163 hits in 125 events.} By the criterion of
 Section~\ref{sec:method}, 94 events are present in one ON scan, 2 in two,
@@ -1135,10 +1158,13 @@ same controls that score them; a fresh set beside the cases, made after
 the rules were frozen, gives the same rate of about 3\%. The
 running test signals stop at 0.5\,\hzs\ and sit at random frequencies; the
 tests beside real cases were made from cached data. Rule D9 was tested on
-440 pretend events at random frequencies and closed none; rules D5 and D7
-were never run on test signals. Of the 771 real hits 15\% were not
-reproduced against 2.5\% of the injections, and we have not measured seed
-recovery on known steady catalogued tones at matched strength and drift. The burst rule removes one time sample, so a signal that is
+440 pretend events at random frequencies and closed none; D5 and D7 closed
+none of 144 pretend events but were tested on only 26 events, and they
+miss a local tone that is back on one day only or in one scan only. Of the 771 real hits 15\% were not
+reproduced against 2.5\% of the injections, and the seed search missed
+26\% of other catalogued hits in the same cutouts at matched strength and
+drift (Section~\ref{sec:queue}); why a catalogued hit is not found again is
+not known case by case. The burst rule removes one time sample, so a signal that is
 on for two or three samples escapes it. The off-source test
 missed two signals of \citet{Ma2023} that another pipeline finds off the
 source. The statistic of Section~\ref{sec:probe} was designed after the

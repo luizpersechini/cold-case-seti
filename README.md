@@ -123,6 +123,12 @@ the order it happened and still carry the counts of their day.
 A burst is not shown to be local: a source in the sky could pulse. What it
 shows is that the search reported a flash of 18 seconds as a drifting tone.
 
+Not reproduced is common for ordinary catalogued hits too. Given 447 other
+hits of the survey's tables from the same scans and cutouts, exactly as a
+queue hit is given, the seed search found 74% of them (95% interval 68% to
+80%, weighted to the queue's S/N and drift), against 85% of the queue hits
+(`tools/seed_recovery.py`, no downloads).
+
 How far to trust it: of 952 hidden sky-only test signals, 914 were left
 open and 5 were wrongly closed by a rule; of 476 hidden leaks, 340 were
 caught. The known answers come out as they should. Two errors were found
@@ -933,7 +939,12 @@ trigger.
 - Rule D9 was tested on 440 pretend events at random frequencies in the
   cached spectra of the 11 probed events (`tools/d9_null.py`): 14 had a
   corrected chance below 0.05 before the factor for 11 events, and none was
-  closed. Rules D5 and D7 have no such test yet. At places where nothing is catalogued
+  closed. Rules D5 and D7 were tested on 26 open events moved to four pretend
+  frequencies each (`tools/d57_test.py`): with nothing added, D5 closed none
+  of 52 and D7 none of 92. With an S/N 30 tone added at the pretend
+  frequency, D5 closed 24 of 32 (one other day) and D7 78 of 92 (two
+  other-star scans). The misses are tones back on one day or one scan
+  only, and four beside a very strong line. At places where nothing is catalogued
   the seed search still returns a seed 14% of the time, mostly from bursts.
 - Some open events cannot be told from their surroundings: in every on-star
   scan a few of the comparison windows hold a line as strong. They are

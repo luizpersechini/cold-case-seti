@@ -24,7 +24,7 @@ from math import acos, cos, degrees, radians, sin
 
 import numpy as np
 
-from . import db, ledger, remote, repeat, triage
+from . import db, investigate, ledger, remote, repeat, triage
 from . import dedoppler as dd
 
 WINDOW_MIN, MAX_SCANS = 30.0, 8
@@ -165,12 +165,47 @@ def _close(case_id, bundle, out, say):
     say(f"  closed by D7: {', '.join(ids)}")
 
 
-def run(case_id, save=True, close=True, verbose=True, bundle=None, cached_only=False):
+def _inject(scans, cuts, f_e, d_e, b, n, snr=30.0):
+    """Tests only: a tone at the event's telescope frequency and drift, from
+    the start of each of the first n scans that D7 would count (read, a
+    degree or more from the event). Returns the positions injected."""
+    ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
+    done = []
+    for s, cu in zip(scans, cuts):
+        if len(done) == n:
+            break
+        if "error" in cu or cu.get("ra_hours") is None:
+            continue
+        if _sep_deg(ra, dec, cu["ra_hours"], cu["dec_deg"]) < MIN_SEP_DEG:
+            continue
+        # snr along the track (see repeat._inject)
+        spec = {
+            "f0_mhz": f_e,
+            "drift": d_e,
+            "snr": snr * investigate.smear([cu], d_e),
+            "off_fraction": 1.0,
+        }
+        investigate.apply_injection({"inject": spec}, [s], [cu])
+        done.append(s["pos"])
+    return done
+
+
+def run(
+    case_id,
+    save=True,
+    close=True,
+    verbose=True,
+    bundle=None,
+    cached_only=False,
+    inject=0,
+):
     """Measure one case in the scans of other stars around it. Returns the
     record (also written to session.json) with the megabytes downloaded.
     With `bundle` the measurement is made for that evidence instead of the
     stored one. With cached_only a neighbouring scan is used only if a cutout
-    of it is already in the cache, so nothing is downloaded."""
+    of it is already in the cache, so nothing is downloaded. inject=N (tests
+    only, with save=False) adds a tone at the event's telescope frequency to
+    the first N scans that count."""
     say = print if verbose else (lambda *a, **k: None)
     folder = remote.ROOT / "cases" / "evidence" / case_id
     b = bundle or json.loads((folder / "evidence.json").read_text())
@@ -248,6 +283,9 @@ def run(case_id, save=True, close=True, verbose=True, bundle=None, cached_only=F
     out["net_mb"] = round(
         sum(0 if c.get("cached") else c.get("net_bytes", 0) for c in good) / 1e6, 1
     )
+    if inject:
+        assert not save, "injection is for tests only"
+        out["injected"] = _inject(scans, cuts, f_e, d_e, b, inject)
     rows = repeat._measure(scans, cuts, [f_e] * len(scans), [d_e] * len(scans), dtol)
     ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
     for s, cu, r in zip(scans, cuts, rows):

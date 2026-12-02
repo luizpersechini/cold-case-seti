@@ -1146,6 +1146,16 @@ def code_for(case_id):
     return "case-" + hashlib.sha1(("coldcase:" + case_id).encode()).hexdigest()[:6]
 
 
+def smear(cuts, drift):
+    """Channels a tone of this drift crosses in one time sample, plus one:
+    the factor by which apply_injection's S/N (before smearing) exceeds the
+    S/N along the track (as in tools/fast_drift_rules.py)."""
+    c = next((c for c in cuts if "error" not in c), None)
+    if c is None:
+        return 1.0
+    return abs(drift) * c["tsamp"] / abs(c["foff"] * 1e6) + 1
+
+
 def apply_injection(case, scans, cuts):
     """Tests only: add a synthetic narrowband drifting tone to the cutouts in
     memory. spec: f0_mhz (at the first scan's start), drift, snr (target
