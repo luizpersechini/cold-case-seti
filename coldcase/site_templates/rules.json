@@ -1,0 +1,68 @@
+[
+ {
+  "id": "D1",
+  "name": "Seen off the star",
+  "plain": "The line is also there when the telescope points away from the star.",
+  "closed": 102,
+  "tested": "with D2-D4: 41 of 1,395 sky-only test signals wrongly closed (2.9%); 1,439 of 1,457 leaks caught"
+ },
+ {
+  "id": "D2",
+  "name": "A comb at a round rate",
+  "plain": "Companion lines spaced by a round number of hertz: a clock.",
+  "closed": 23,
+  "closed_note": "with D6",
+  "tested": "as D1"
+ },
+ {
+  "id": "D3",
+  "name": "Other stars, hit tables",
+  "plain": "The same frequency and drift toward two or more other stars.",
+  "closed": 0,
+  "tested": "as D1"
+ },
+ {
+  "id": "D4",
+  "name": "A burst, not a tone",
+  "plain": "Nothing is left of the line without its strongest 18 seconds.",
+  "closed": 361,
+  "tested": "as D1"
+ },
+ {
+  "id": "D5",
+  "name": "Another day",
+  "plain": "The line is back at the same telescope frequency on another day.",
+  "closed": 0,
+  "tested": "0 of 52 pretend events wrongly closed; 24 of 32 added tones caught"
+ },
+ {
+  "id": "D6",
+  "name": "Harmonics of one clock",
+  "plain": "Lines at whole multiples of one clock rate, all off by the same fraction.",
+  "closed": null,
+  "closed_note": "counted with D2",
+  "tested": "null test on shuffled frequencies"
+ },
+ {
+  "id": "D7",
+  "name": "The same half hour",
+  "plain": "The line is there toward other stars within 30 minutes.",
+  "closed": 1,
+  "tested": "0 of 92 pretend events wrongly closed; 78 of 92 added tones caught"
+ },
+ {
+  "id": "D8",
+  "name": "An explained companion",
+  "plain": "A line that rises and falls with the event is itself explained.",
+  "closed": 6,
+  "tested": "inherits the companion's rule"
+ },
+ {
+  "id": "D9",
+  "name": "The days around",
+  "plain": "The line sits at this telescope frequency toward other stars over days.",
+  "closed": 0,
+  "closed_note": "2 on the survey's own follow-up list",
+  "tested": "0 of 440 pretend events wrongly closed"
+ }
+]

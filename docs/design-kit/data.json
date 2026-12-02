@@ -1,0 +1,1260 @@
+{
+ "_note": "Real values from the ledger on 2 December 2026, except the blocks marked illustrative.",
+ "totals": {
+  "hits_examined": 771,
+  "closed": 606,
+  "no_public_data": 2,
+  "open_hits": 163,
+  "open_events": 125,
+  "closed_breakdown": {
+   "shown_local": 127,
+   "burst_not_tone": 366,
+   "not_reproduced": 113
+  },
+  "false_closure_rate_beside_real_cases": "about 3%",
+  "hits_in_survey_tables": 47331828,
+  "stars_in_survey": 1327,
+  "candidates_found": 0
+ },
+ "open_events": [
+  {
+   "id": "q00671",
+   "star": "HIP 36357",
+   "status": "open",
+   "frequency_mhz": 2051.616734,
+   "drift_hz_s": -0.1244,
+   "mjd": 57807.069,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP36357",
+     "snr": 75.1,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP35198",
+     "snr": 2.5,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP36357",
+     "snr": 134.2,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP35252",
+     "snr": 2.6,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP36357",
+     "snr": 3.2,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP35346",
+     "snr": 3.1,
+     "above_controls": false
+    }
+   ],
+   "other_days": "absent in 1 other observation (1 with on-star scans only)",
+   "same_half_hour": "absent toward other stars in 1 scans within 30 minutes",
+   "satellites": "closest payload ORBCOMM FM05 at 3.962 deg, -39 s from the peak; a pass this close in 49% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.85,
+     "text": "I re-checked D1-D4 against the brief and none qualifies. D1: scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -1.7, -2.2 and -1.3, so none exceeds its controls, track_exceeds_all_controls is false in all three, and each OFF strongest_in_cutout is empty. off_scans_stacked.margin_over_control_max is -2.4, below the 1.0 threshold. D2: clock_probes.done is false, so the comb tes"
+    },
+    "investigator": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "D1 does not apply. All three OFF scans have track values (2.5, 2.6, 3.1) well inside their control distributions: scans[1], scans[3] and scans[5].track_vs_controls.margin_over_control_max are -1.7, -2.2 and -1.3, none exceeds all controls, and their strongest_in_cutout lists are empty. off_scans_stacked.margin_over_control_max is -2.4, below the 1.0 threshold. D2 does not apply: clock_probes was n"
+    }
+   }
+  },
+  {
+   "id": "q00177",
+   "star": "HIP 21421",
+   "status": "open",
+   "frequency_mhz": 2038.438076,
+   "drift_hz_s": -0.0096,
+   "mjd": 57792.054,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP21421",
+     "snr": 2144.4,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP20369",
+     "snr": 3.0,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP21421",
+     "snr": 2.7,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP20482",
+     "snr": 2.8,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP21421",
+     "snr": 2.9,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP20563",
+     "snr": 2.7,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "no other star observed within 30 minutes",
+   "satellites": "closest payload DSCS 3-1 at 6.209 deg, +39 s from the peak; a pass this close in 87% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "I checked D1-D4 against the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -1.7 (not above 1.0), and the OFF scans' track_vs_controls.margin_over_control_max values are -0.9, -1.7 and -0.5 (all below 1.5), with track_exceeds_all_controls false in all three, so there is no off-target detection of the candidate. D2: clock_probes.done is false, so n_matching_one_oscillator"
+    },
+    "investigator": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "The signal is recovered (seed.recovered true) and the track in ON scan 0 greatly exceeds its controls (track_vs_controls.margin_over_control_max 205.6, track_exceeds_all_controls true), so it is not a non-detection. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.7 and every OFF scan has a negative margin (-0.9, -1.7, -0.5), with none exceeding all controls. D2 cannot be tested "
+    }
+   }
+  },
+  {
+   "id": "q00435",
+   "star": "HIP 45688",
+   "status": "open",
+   "frequency_mhz": 1646.527422,
+   "drift_hz_s": -0.3922,
+   "mjd": 57642.736,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "Hip45688",
+     "snr": 102.7,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "Hip44605",
+     "snr": 2.9,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip45688",
+     "snr": 2.8,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip44646",
+     "snr": 3.3,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip45688",
+     "snr": 3.7,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip44707",
+     "snr": 3.6,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "the same line toward other stars in 1 of 5 scans within 30 minutes (D7)",
+   "satellites": "closest payload COSMOS 1229 at 4.189 deg, +21 s from the peak; a pass this close in 52% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "I applied D1-D4 number by number and none qualifies, so closing the case would be an error. D1: the OFF scans have track margins of -1.6, -1.2 and -0.7 (scans[1,3,5].track_vs_controls.margin_over_control_max), none has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -2.1. The only OFF strongest_in_cutout entry (scans[1]) is at +3800 Hz with drift +3.03 Hz/s, nowhe"
+    },
+    "investigator": {
+     "verdict": "unresolved",
+     "confidence": 0.7,
+     "text": "None of D1-D4 is met, so the case stays open. D1: scans[1], scans[3] and scans[5] (OFF) have track margins of -1.6, -1.2 and -0.7 (track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -2.1. The one OFF strongest_in_cutout entry (scans[1], 3.8 kHz from the prediction, drift +3.03 Hz/s) does not match the candid"
+    }
+   }
+  },
+  {
+   "id": "q00436",
+   "star": "HIP 49127",
+   "status": "open",
+   "frequency_mhz": 1342.888861,
+   "drift_hz_s": 0.0,
+   "mjd": 57464.182,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP49127",
+     "snr": 66.4,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP49127_OFF",
+     "snr": 2.4,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP49127",
+     "snr": 2.8,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP49127_OFF",
+     "snr": 2.4,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP49127",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP49127_OFF",
+     "snr": 3.5,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "no other star observed within 30 minutes",
+   "satellites": "closest payload COSMOS 1011 at 2.755 deg, -39 s from the peak; a pass this close in 39% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "D4 needs scans[0].track_time_profile.largest_single_sample_share of 0.5 or more; the brief gives 0.34, so D4 is not met, and the first verdict says as much itself. The first verdict closed the case on its own judgement that the plot looks like a broadband burst, which the rules do not allow. D1 does not apply: off_scans_stacked.margin_over_control_max is -1.9, and the OFF scans (pos 1, 3, 5) have "
+    },
+    "investigator": {
+     "verdict": "not_a_tone",
+     "confidence": 0.5,
+     "text": "The candidate is recovered in the seed scan (seed.recovered true, snr 66.4), but it appears only in the ON scan at pos 0. In the plot, the first panel shows bright emission only in the first 70 s or so, across the whole cutout, and then nothing. The later ON scans (pos 2 and 4) show no visible signal, and their track margins over controls are -1.4 and -0.2. The OFF scans are also clean: off_scans_"
+    }
+   }
+  },
+  {
+   "id": "q00174",
+   "star": "HIP 14862",
+   "status": "open",
+   "frequency_mhz": 2489.248292,
+   "drift_hz_s": -0.067,
+   "mjd": 57681.352,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP14862",
+     "snr": 1417.6,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP14506",
+     "snr": 2.4,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP14862",
+     "snr": 3.4,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP14633",
+     "snr": 3.0,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP14862",
+     "snr": 2.9,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP14712",
+     "snr": 2.8,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "absent toward other stars in 4 scans within 30 minutes",
+   "satellites": "not checked: no element sets picked for this event (run index)",
+   "readers": {
+    "challenger": {
+     "verdict": "not_a_tone",
+     "confidence": 0.85,
+     "text": "The seed scan's track_time_profile.largest_single_sample_share is 0.77, above the 0.5 threshold, and brightest_sample_in_cutout (3960 noise units at 182.5 s, 11 Hz from the prediction) lines up with the track's peak sample. D4 is therefore met on its first clause alone. The second D4 clause is not met: track_without_strongest_sample has full_snr 1417.58 above full_control_max_snr 61.39, but snr 42"
+    },
+    "investigator": {
+     "verdict": "not_a_tone",
+     "confidence": 0.8,
+     "text": "The seed scan has `largest_single_sample_share` of 0.77 against an even share of 0.06, with the brightest sample at 182.5 s (`brightest_sample_in_cutout` 3960 noise units, 11 Hz from the prediction). That meets D4: most of the power comes from one brief burst. Without that sample, `track_without_strongest_sample.share_of_full_snr` is 0.3, well under the 0.74 that steady test signals kept, although"
+    }
+   }
+  },
+  {
+   "id": "q00127",
+   "star": "HIP 117779",
+   "status": "open",
+   "frequency_mhz": 1646.699287,
+   "drift_hz_s": 1.9611,
+   "mjd": 58452.829,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP117779",
+     "snr": 4.2,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP117059",
+     "snr": 3.9,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP117779",
+     "snr": 3.2,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP117150",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP117779",
+     "snr": 938.1,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP117175",
+     "snr": 3.4,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "absent toward other stars in 2 scans within 30 minutes",
+   "satellites": "not checked: no element sets picked for this event (run index)",
+   "readers": {
+    "challenger": {
+     "verdict": "not_a_tone",
+     "confidence": 0.85,
+     "text": "The seed scan (scans[4]) has track_time_profile.largest_single_sample_share of 1.0, far above the 0.5 threshold, so the first D4 clause holds on its own. The brightest sample in the cutout (3889.9 noise units at 273.8 s, brightest_sample_in_cutout) is at the same time as the track's peak, which supports a single burst. Without that sample the track falls to snr 4.04, against control_max_snr 3.92 a"
+    },
+    "investigator": {
+     "verdict": "not_a_tone",
+     "confidence": 0.8,
+     "text": "The seed scan (scans[4], ON) has a track SNR of 938 with a catalogue drift of -2.0 Hz/s, but the measured drift has the opposite sign (+1.96) and the blind search found no matching-drift hit (seed.method), so the drift is poorly defined. The track's power sits entirely in one time sample (track_time_profile.largest_single_sample_share = 1.0 at 273.8 s, versus an even share of 0.06). Removing that "
+    }
+   }
+  },
+  {
+   "id": "q00083",
+   "star": "HIP 46733",
+   "status": "open",
+   "frequency_mhz": 1644.838471,
+   "drift_hz_s": -0.0861,
+   "mjd": 57605.8,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "Hip46733",
+     "snr": 95.2,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "Hip45616",
+     "snr": 2.7,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip46733",
+     "snr": 4.4,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip45794",
+     "snr": 2.7,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip46733",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip46066",
+     "snr": 3.0,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "absent toward other stars in 5 scans within 30 minutes",
+   "satellites": "closest payload MOLNIYA 1-71 at 3.295 deg, -39 s from the peak; a pass this close in 64% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "I applied D1-D4 to the numbers myself. D1: OFF margins are -1.7, -2.5 and -1.3 (scans[1,3,5].track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -3.5, and every OFF strongest_in_cutout is empty. D1 does not apply. D2: clock_probes.done is false, so n_matching_one_oscillator does not exist; no comb evidence. D3: l"
+    },
+    "investigator": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "The seed is recovered (seed.recovered true) with snr 95.2 in the first ON scan, 50.1 above the control maximum (scans[0].track_vs_controls.margin_over_control_max). D1 does not apply: the OFF scans give margins of -1.7, -2.5 and -1.3 (scans[1,3,5].track_vs_controls), the stacked OFF margin is -3.5 (off_scans_stacked.margin_over_control_max), and every OFF strongest_in_cutout list is empty. D2 does"
+    }
+   }
+  },
+  {
+   "id": "q00513",
+   "star": "HIP 55718",
+   "status": "open",
+   "frequency_mhz": 1350.091908,
+   "drift_hz_s": -0.1339,
+   "mjd": 57626.741,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "Hip55718",
+     "snr": 287.6,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "Hip54614",
+     "snr": 2.6,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip55718",
+     "snr": 3.1,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip54658",
+     "snr": 3.2,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip55718",
+     "snr": 4.1,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip54663",
+     "snr": 3.5,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "absent toward other stars in 4 scans within 30 minutes",
+   "satellites": "closest payload MOLNIYA 1-87 at 7.122 deg, +39 s from the peak; a pass this close in 74% of other times that night",
+   "flag_bend": true,
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.9,
+     "text": "I checked D1-D4 against the numbers in the brief and none qualifies. D1: the OFF scans' track_vs_controls.margin_over_control_max are -1.4, -1.2 and -0.7, all below the 1.5 threshold, and none has track_exceeds_all_controls true. off_scans_stacked.margin_over_control_max is -1.7, below 1.0. All OFF scans have empty strongest_in_cutout lists, so the near-prediction-entry branch of D1 does not apply"
+    },
+    "investigator": {
+     "verdict": "unresolved",
+     "confidence": 0.85,
+     "text": "The signal is recovered in the first ON scan (seed.snr 287.6, scans[0].track_vs_controls.margin_over_control_max 284.2) and is absent from the later ON scans (scans[2] and scans[4] margins are -1.3 and -0.7). D1 does not apply: all three OFF scans have negative margins (-1.4, -1.2, -0.7), no OFF scan lists any strongest_in_cutout entry, and off_scans_stacked.margin_over_control_max is -1.7. D2 can"
+    }
+   }
+  },
+  {
+   "id": "q00634",
+   "star": "HIP 109388",
+   "status": "open",
+   "frequency_mhz": 1530.513173,
+   "drift_hz_s": -0.0096,
+   "mjd": 57580.39,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "Hip109388",
+     "snr": 71.3,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "Hip108459",
+     "snr": 12.7,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip109388",
+     "snr": 45.6,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "Hip108460",
+     "snr": 22.2,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "Hip109388",
+     "snr": 13.5,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "Hip108550",
+     "snr": 10.1,
+     "above_controls": false
+    }
+   ],
+   "other_days": "absent in 1 other observation",
+   "same_half_hour": "absent toward other stars in 5 scans within 30 minutes",
+   "satellites": "closest payload SECOR 5 (EGRS 5) at 1.526 deg, +37 s from the peak; a pass this close in 49% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "unresolved",
+     "confidence": 0.8,
+     "text": "I checked D1-D4 number by number. D1: the OFF track margins are -11.0, -43.6 and -16.1 (scans[1,3,5].track_vs_controls.margin_over_control_max), all below 1.5. No OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -38.2, below 1.0. The OFF strongest_in_cutout lists show no entry within 300 Hz of the prediction. The nearest are at -469 to +534 Hz (scans[1"
+    },
+    "investigator": {
+     "verdict": "unresolved",
+     "confidence": 0.6,
+     "text": "D1 does not apply. The OFF scans' track margins are -11.0, -43.6 and -16.1 (scans[1,3,5].track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -38.2. No OFF strongest_in_cutout entry lies within 300 Hz of the prediction with a drift near zero. The nearest ones are at about +433 and +534 Hz, which are outside th"
+    }
+   }
+  },
+  {
+   "id": "q00684",
+   "star": "HIP 32851",
+   "status": "open",
+   "frequency_mhz": 1989.829515,
+   "drift_hz_s": 0.0287,
+   "mjd": 57722.387,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP32851",
+     "snr": 19.7,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP31669",
+     "snr": 56.8,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP32851",
+     "snr": 64.9,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP31677",
+     "snr": 47.1,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP32851",
+     "snr": 24.1,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP31698",
+     "snr": 12.4,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "absent toward other stars in 3 scans within 30 minutes",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.347 deg, +39 s from the peak; a pass this close in 64% of other times that night",
+   "readers": {
+    "challenger": {
+     "verdict": "not_recovered",
+     "confidence": 0.8,
+     "text": "The first verdict is internally inconsistent: the verdict field says rfi_probable, but its own rationale says none of D1-D4 applies and the proper verdict is unresolved. I checked D1-D4 myself. D1: off_scans_stacked.margin_over_control_max is -102.9, below the 1.0 threshold. No OFF scan has track_vs_controls.margin_over_control_max near 1.5 (values -56.6, -54.6, -50.2). No OFF scan has track_excee"
+    },
+    "investigator": {
+     "verdict": "rfi_probable",
+     "confidence": 0.3,
+     "text": "On careful application of D1-D4 none is met, so the correct verdict is unresolved, not rfi_probable. Please treat the 'rfi_probable' verdict string above as superseded by this rationale: the proper verdict is `unresolved`. The seed track in ON scan 2 has SNR 11.3 against a control maximum of 51.3 (scans[2].track_vs_controls.margin_over_control_max = -40.0). In every scan the track value sits far b"
+    }
+   }
+  }
+ ],
+ "closed_cases": [
+  {
+   "id": "q00707",
+   "star": "HIP 15919",
+   "status": "closed",
+   "frequency_mhz": 2258.417228,
+   "drift_hz_s": 0.0861,
+   "mjd": 57661.463,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP15919",
+     "snr": 4.2,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP14878",
+     "snr": 3.2,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP15919",
+     "snr": 116.4,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP14921",
+     "snr": 4.1,
+     "above_controls": true
+    },
+    {
+     "role": "ON",
+     "source": "HIP15919",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP15247",
+     "snr": 3.1,
+     "above_controls": false
+    }
+   ],
+   "other_days": "no other observation in this band",
+   "same_half_hour": "absent toward other stars in 5 scans within 30 minutes",
+   "satellites": "closest payload GALAXY 23 (G-23) at 0.923 deg, +39 s from the peak; a pass this close in 82% of other times that night",
+   "closed_as": "rfi_identified",
+   "rule_evidence": "D2: a tooth of a comb of stronger lines: 3 lines at least 10 times stronger, of the same drift, sit at whole multiples of 2.048031 MHz (2.048 MHz (2^11 kHz)) from it in its scan (strongest S/N 55742), and are there off the star too"
+  },
+  {
+   "id": "q00012",
+   "star": "HIP 17420",
+   "status": "closed",
+   "frequency_mhz": 2283.089832,
+   "drift_hz_s": 0.0861,
+   "mjd": 57699.259,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP17420",
+     "snr": 3.0,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP16259",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP17420",
+     "snr": 3.3,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP16331",
+     "snr": 2.7,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP17420",
+     "snr": 363.2,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP16384",
+     "snr": 2.3,
+     "above_controls": false
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "flag_bend": true,
+   "closed_as": "rfi_identified",
+   "rule_evidence": "D2: 7 of 8 lines of this event are spaced by multiples of 131.069 kHz (2^17 Hz), a human clock rate"
+  },
+  {
+   "id": "q00001",
+   "star": "HIP 112190",
+   "status": "closed",
+   "frequency_mhz": 2262.01286,
+   "drift_hz_s": 0.0096,
+   "mjd": 57731.95,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP112190",
+     "snr": 109.5,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP111373",
+     "snr": 8.9,
+     "above_controls": true
+    },
+    {
+     "role": "ON",
+     "source": "HIP112190",
+     "snr": 48.1,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP111446",
+     "snr": 10.4,
+     "above_controls": true
+    },
+    {
+     "role": "ON",
+     "source": "HIP112190",
+     "snr": 6.5,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP111454",
+     "snr": 3.9,
+     "above_controls": true
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "closed_as": "rfi_probable",
+   "rule_evidence": "D1: stacked OFF 23.2 above control maximum 10.7; D1: OFF scan margin over controls scan 1: +5.3, scan 3: +6.0; D1: two or more OFF scans above their controls; D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 3: S/N 10.4 at +10 Hz); chance of an unrelated line 0.000; D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N"
+  },
+  {
+   "id": "q00438",
+   "star": "HIP 19719",
+   "status": "closed",
+   "frequency_mhz": 1489.358183,
+   "drift_hz_s": 1.005,
+   "mjd": 57454.931,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP19719",
+     "snr": 1396.6,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP19719_OFF",
+     "snr": 10.9,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP19719",
+     "snr": 2.9,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP19719_OFF",
+     "snr": 3.8,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP19719",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP19719_OFF",
+     "snr": 3.8,
+     "above_controls": false
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "closed_as": "rfi_probable",
+   "rule_evidence": "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 10.9 at -15.2 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.034"
+  },
+  {
+   "id": "q00261",
+   "star": "HIP 69526",
+   "status": "closed",
+   "frequency_mhz": 1640.804881,
+   "drift_hz_s": -2.8986,
+   "mjd": 57955.124,
+   "band": "L",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP69526",
+     "snr": 4.2,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP69047",
+     "snr": 4.2,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP69526",
+     "snr": 107.3,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP69102",
+     "snr": 4.0,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP69526",
+     "snr": 85.7,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP69283",
+     "snr": 4.4,
+     "above_controls": false
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "closed_as": "not_a_tone",
+   "rule_evidence": "D4: 100% of the track's power is in one time sample"
+  },
+  {
+   "id": "q00171",
+   "star": "HIP 103256",
+   "status": "closed",
+   "frequency_mhz": 2495.826393,
+   "drift_hz_s": 2.3629,
+   "mjd": 57697.008,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP103256",
+     "snr": 4.0,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP102273",
+     "snr": 4.3,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP103256",
+     "snr": 3.9,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP102281",
+     "snr": 4.7,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP103256",
+     "snr": 91.7,
+     "above_controls": true
+    },
+    {
+     "role": "OFF",
+     "source": "HIP102490",
+     "snr": 2.9,
+     "above_controls": false
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "closed_as": "not_a_tone",
+   "rule_evidence": "D4: 53% of the track's power is in one time sample"
+  },
+  {
+   "id": "q00281",
+   "star": "HIP 82817",
+   "status": "closed",
+   "frequency_mhz": 2209.46641,
+   "drift_hz_s": 3.4917690753936768,
+   "mjd": 58019.002,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP82817",
+     "snr": 2.3,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP82183",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP82817",
+     "snr": 4.2,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP82854",
+     "snr": 4.0,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP82817",
+     "snr": 4.3,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP83145",
+     "snr": 4.3,
+     "above_controls": false
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "closed_as": "not_recovered",
+   "rule_evidence": "no direct evidence"
+  },
+  {
+   "id": "q00493",
+   "star": "HIP 108782",
+   "status": "closed",
+   "frequency_mhz": 2213.243845,
+   "drift_hz_s": 0.526157021522522,
+   "mjd": 58223.691,
+   "band": "S",
+   "scans": [
+    {
+     "role": "ON",
+     "source": "HIP108782",
+     "snr": 2.9,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP108103",
+     "snr": 3.5,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP108782",
+     "snr": 3.1,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP108342",
+     "snr": 3.6,
+     "above_controls": false
+    },
+    {
+     "role": "ON",
+     "source": "HIP108782",
+     "snr": 4.5,
+     "above_controls": false
+    },
+    {
+     "role": "OFF",
+     "source": "HIP108389",
+     "snr": 3.2,
+     "above_controls": false
+    }
+   ],
+   "other_days": "not checked",
+   "same_half_hour": "not checked",
+   "satellites": "not checked",
+   "closed_as": "not_recovered",
+   "rule_evidence": "no direct evidence"
+  }
+ ],
+ "rules": [
+  {
+   "id": "D1",
+   "name": "Seen off the star",
+   "plain": "The line is also there when the telescope points away from the star.",
+   "closed": 102,
+   "tested": "with D2-D4: 41 of 1,395 sky-only test signals wrongly closed (2.9%); 1,439 of 1,457 leaks caught"
+  },
+  {
+   "id": "D2",
+   "name": "A comb at a round rate",
+   "plain": "Companion lines spaced by a round number of hertz: a clock.",
+   "closed": 23,
+   "closed_note": "with D6",
+   "tested": "as D1"
+  },
+  {
+   "id": "D3",
+   "name": "Other stars, hit tables",
+   "plain": "The same frequency and drift toward two or more other stars.",
+   "closed": 0,
+   "tested": "as D1"
+  },
+  {
+   "id": "D4",
+   "name": "A burst, not a tone",
+   "plain": "Nothing is left of the line without its strongest 18 seconds.",
+   "closed": 361,
+   "tested": "as D1"
+  },
+  {
+   "id": "D5",
+   "name": "Another day",
+   "plain": "The line is back at the same telescope frequency on another day.",
+   "closed": 0,
+   "tested": "0 of 52 pretend events wrongly closed; 24 of 32 added tones caught"
+  },
+  {
+   "id": "D6",
+   "name": "Harmonics of one clock",
+   "plain": "Lines at whole multiples of one clock rate, all off by the same fraction.",
+   "closed": null,
+   "closed_note": "counted with D2",
+   "tested": "null test on shuffled frequencies"
+  },
+  {
+   "id": "D7",
+   "name": "The same half hour",
+   "plain": "The line is there toward other stars within 30 minutes.",
+   "closed": 1,
+   "tested": "0 of 92 pretend events wrongly closed; 78 of 92 added tones caught"
+  },
+  {
+   "id": "D8",
+   "name": "An explained companion",
+   "plain": "A line that rises and falls with the event is itself explained.",
+   "closed": 6,
+   "tested": "inherits the companion's rule"
+  },
+  {
+   "id": "D9",
+   "name": "The days around",
+   "plain": "The line sits at this telescope frequency toward other stars over days.",
+   "closed": 0,
+   "closed_note": "2 on the survey's own follow-up list",
+   "tested": "0 of 440 pretend events wrongly closed"
+  }
+ ],
+ "illustrative": {
+  "_note": "Invented examples of things that do not exist yet. Shapes are real, values are not.",
+  "desk_units": [
+   {
+    "id": "A-1420-07",
+    "kind": "atlas",
+    "title": "Hits between 1420 and 1421 MHz, March 2016",
+    "needs": "no download",
+    "points": 4,
+    "state": "open"
+   },
+   {
+    "id": "E-q00671-03",
+    "kind": "explain",
+    "title": "HIP 36357 at 2051.617 MHz: spacecraft link",
+    "needs": "mirrored cutouts, 12 MB",
+    "points": 40,
+    "state": "leased",
+    "lease_minutes_left": 14
+   },
+   {
+    "id": "R-q00438",
+    "kind": "refute",
+    "title": "HIP 19719 at 1489.358 MHz, closed by D1",
+    "needs": "mirrored cutouts, 9 MB",
+    "points": 25,
+    "state": "open"
+   },
+   {
+    "id": "S-q00177",
+    "kind": "scout",
+    "title": "HIP 21421 at 2038.438 MHz: other telescopes, transmitters",
+    "needs": "web",
+    "points": 6,
+    "state": "open"
+   },
+   {
+    "id": "K-0412",
+    "kind": "read",
+    "title": "Rate twelve open events",
+    "needs": "dossier pages",
+    "points": 8,
+    "state": "open"
+   }
+  ],
+  "hand_ins": [
+   {
+    "unit": "E-q00495-02",
+    "by": "mwanza",
+    "model": "claude-opus-5-5",
+    "verdict": "ACCEPTED",
+    "text": "Tooth 4 of a comb at 131,072 Hz with three stronger lines",
+    "state": "closed, in challenge",
+    "challenge_days_left": 9
+   },
+   {
+    "unit": "E-q00671-02",
+    "by": "okafor-lab",
+    "model": "other-lab-model-2",
+    "verdict": "REJECTED",
+    "text": "No line within 120 Hz of the claimed tooth"
+   },
+   {
+    "unit": "A-1575-02",
+    "by": "tanaka",
+    "model": "other-lab-model-1",
+    "verdict": "ACCEPTED",
+    "text": "Emitter card: 24 MHz clock harmonics, 28 Feb to 7 Mar 2016"
+   },
+   {
+    "unit": "R-q00212",
+    "by": "mwanza",
+    "model": "claude-opus-5-5",
+    "verdict": "ACCEPTED",
+    "text": "Closure by D4 does not hold on re-measurement; case reopened"
+   },
+   {
+    "unit": "E-q00083-05",
+    "by": "lindqvist",
+    "model": "claude-sonnet-5-5",
+    "verdict": "FAULT",
+    "text": "Checker ran out of time; queued again"
+   }
+  ],
+  "event_trials": {
+   "q00671": {
+    "claims_tried": 14,
+    "held": 0,
+    "by_type": {
+     "comb": 5,
+     "satellite": 3,
+     "spacecraft link": 2,
+     "other star": 3,
+     "mixing product": 1
+    }
+   }
+  },
+  "feed": [
+   "q00212 reopened: refute accepted",
+   "Rule D7 paused: 3 of 60 standing test signals closed, bound is 2",
+   "Emitter card 24 MHz clock accepted; 15 open events tested against it, 0 joined",
+   "q00495 closed by D2, in challenge for 14 days"
+  ],
+  "contributors": [
+   {
+    "handle": "mwanza",
+    "accepted": 41,
+    "reopened": 3,
+    "models": [
+     "claude-opus-5-5"
+    ]
+   },
+   {
+    "handle": "tanaka",
+    "accepted": 28,
+    "reopened": 0,
+    "models": [
+     "other-lab-model-1"
+    ]
+   },
+   {
+    "handle": "okafor-lab",
+    "accepted": 17,
+    "reopened": 1,
+    "models": [
+     "other-lab-model-2",
+     "claude-sonnet-5-5"
+    ]
+   }
+  ]
+ }
+}
