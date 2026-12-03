@@ -202,7 +202,7 @@ smaller (about 2.5 million tracks move to "interference").
 
 | Pool | Tracks | Why it matters |
 | --- | --- | --- |
-| **Seen in all three on-star scans, discarded for a neighbour off the star** (a hit within 1.2 kHz in an off-star scan, but not on the track) | 7,217; 4,410 at S/N 25 or more | The pattern a source at the star would show. None of our 125 open events is in all three scans, because our selection excluded this class. |
+| **Seen in all three on-star scans, discarded for a neighbour off the star** (a hit within 1.2 kHz in an off-star scan, but not on the track) | 15,517 with the drift sign corrected; 8,632 at S/N 25 or more (7,217 and 4,410 before the correction) | The pattern a source at the star would show. None of our 125 open events is in all three scans, because our selection excluded this class. |
 | **The survey's own clean events** (all three on-star scans, no off-star hit) | 5,314 | What the survey looked at itself. An audit of its dismissals. |
 | **Ours, weaker**: same cuts, S/N 10 or more | 3,934 | Five times today's set at the same quality of scan. |
 | **Ours, any scan**: S/N 25 or more, bad scans included | 15,560 | Twenty times. Mostly bursts from a few bad scans, which the tables can close without downloads. |
@@ -220,6 +220,37 @@ first row (about 12 GB) to learn its closure rates; then decide the size.
 Beyond this survey: the UCLA and 2017 tables add mass for the atlas only,
 since their raw data are not public or not new; other bands need a search
 to be run first.
+
+
+**Measured in the pilot (2 December 2026).** Fifty of that first row were
+run. A case cost 0.36 GB of reads and 9.3 minutes on this Mac, not 0.23 GB.
+At that rate the 8,632 signals at S/N 25 or more are about 3.1 TB and 56
+days of one machine, so per-case work cannot be how the pool is cleared.
+Three things the pilot showed about the pool itself:
+
+- 42 of the 50 sat in four satellite bands (GLONASS near 1602 MHz: 23,
+  satellite phone downlinks 1525 to 1559 MHz: 9, GPS at 1575 MHz: 8, GPS at
+  1381 MHz: 2). A draw now takes at most 5 cases in any 10 MHz, and these
+  bands should get atlas cards before per-case work is spent on them.
+- The catalogue says all 50 were in three on-star scans. Measured again, 12
+  were; 16 were in two, 17 in one and 5 in none. The class has to be ranked
+  on the measurement, not on the catalogue's linking.
+- 34 closed as seen off the star and 16 stayed open, of which 5 stood above
+  their controls in no on-star scan and one in all three.
+
+The off-star rule closed 4 of 70 planted sky signals there, against 3 of
+855 in the first set. Two faults were found and fixed in `coldcase/triage.py`
+(a track riding on a stronger neighbour of another drift; a followed line
+allowed to change drift). Replayed on every stored test signal with
+`tools/d1_replay.py`, wrong closures go from 7 to 3 of 985 and leaks caught
+from 331 to 326 of 485. A second draw of 50, which the fix had not seen and
+with at most 5 cases in any 10 MHz, was the test: the old rule closes 5 of
+its 73 planted sky signals, the fixed rule 1; leaks caught go from 19 to 17
+of 41. Of its 50 cases 42 closed and 8 stayed open, 4 of them above their
+controls in no on-star scan. It took 77 minutes, so the 9.3 minutes a case
+of the first draw was this Mac being busy, and the true figure lies between
+1.5 and 9 minutes. Applied to the 771, the fixed rule would reopen 5 of the 127
+closed as local; that has not been applied.
 
 ## 7. The site
 
@@ -309,7 +340,7 @@ no machine of yours being on.
 | Line | Monthly ceiling | What it buys | Price behind it |
 | --- | --- | --- | --- |
 | Domain | $1 | The only fixed cost. | About $10 to $15 a year. |
-| Mirror storage | $15 | About 1 TB of cutouts on Cloudflare R2: room for the whole 50,000-signal pool at about 15 MB a case (to be measured in the pilot). | $0.015 per GB a month, first 10 GB free, no charge for downloads (R2 pricing page, checked 2 Dec 2026). |
+| Mirror storage | $15 | About 1 TB of cutouts on Cloudflare R2: room for the whole 50,000-signal pool at about 15 MB a case (still an estimate: the pilot measured the reads, 0.36 GB a case, not the size of the stored cutouts). | $0.015 per GB a month, first 10 GB free, no charge for downloads (R2 pricing page, checked 2 Dec 2026). |
 | Fetch machine | $10 | A small server, only if GitHub's free machines cannot keep up with fetching from Berkeley. | GitHub's standard machines are free and unlimited for a public repository, with 14 GB of disk (GitHub docs, checked 2 Dec 2026); a job is limited to about six hours (not rechecked). |
 | House AI readings | $50 | Up to 10 million tokens a month for our two readers: about 370 open events, both readers. | Claude Sonnet 5.5 at $2 in and $10 out per million tokens, half that through the batch interface (Anthropic pricing page, checked 2 Dec 2026). At our measured 27,000 tokens a case that is about $20 a month in batches and about $40 without. |
 | Reserve | $24 | Unallocated. | |

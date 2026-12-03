@@ -60,6 +60,32 @@ STACK_MARGIN = 1.0
 # ten times SAME_HZ: below this shift the two readings cannot be told apart
 REPEAT_MIN_SHIFT_HZ = 3000.0
 CHANCE_MAX = 0.05
+# D1 in crowded bands (2026-12-02). The pilot of 50 new cases, 42 of them in
+# satellite bands, had D1 close 8 of 81 planted sky signals, against 3 of 918
+# before. Two things were wrong there. An off-star excess of one or two S/N
+# units means little when the strongest control window is itself at 100 or
+# more, so the excess must also reach REL_MARGIN of that control. And D1 has
+# D1_TRIALS parts that each quote a chance; with all of them tried, each
+# chance is multiplied by that number before it is compared with CHANCE_MAX.
+# tools/d1_replay.py replays D1 on the 985 stored sky test signals whose
+# planted line was the one found, and on 485 leaks. Neither knob earned its
+# place, so both stay off. The relative margin at 0.1 removed no wrong closure
+# and lost ten leaks. Counting the three parts that quote a chance (wide,
+# followed, crowded) removed 2 wrong closures of 985 and would reopen 11 of
+# the 112 real cases D1 closes.
+REL_MARGIN = 0.0
+D1_TRIALS = 1
+# Two more faults the same pilot showed, each a wrong reading and not a loose
+# threshold. An off-star track can ride on a stronger line of another drift
+# beside it (NEIGHBOUR_VETO, see ambiguous()). And the line followed from scan
+# to scan was allowed to end on an off-star line of any drift (FOLLOW_SAME_DRIFT).
+# Replayed: wrong closures of planted sky signals go from 7 to 3 of 985 (in the
+# pilot's crowded bands from 4 of 70 to 0, which is where they were found, so
+# that figure is not a test), leaks caught from 331 to 326 of 485. Of the 127
+# real cases closed as local, 5 would reopen; the ledger is not changed by this.
+NEIGHBOUR_VETO = True
+NEAR_HZ, SKIRT = 30.0, 5.0
+FOLLOW_SAME_DRIFT = True
 # set 2026-11-17: with one star, D3 closed 8 of 888 recovered sky-only controls
 # and was the only reason for 1 of 126 real tones, which is the chance rate
 D3_MIN_STARS = 2
@@ -112,6 +138,50 @@ def flash(row):
     )
 
 
+def on_above(b):
+    """On-star scans in which the track stands above every control window."""
+    return sum(
+        1
+        for s in b["scans"]
+        if s["role"] == "ON"
+        and "error" not in s
+        and s.get("track_exceeds_all_controls")
+    )
+
+
+def drift_tol(d):
+    """How far two drifts may differ and still be one line."""
+    return 0.05 + 0.25 * abs(d)
+
+
+def ambiguous(s, d):
+    """D1 in crowded bands: can the power at the predicted place of this scan
+    be told from a neighbour's? Not when the blind detections hold a line of
+    another drift within SAME_HZ that is at least as strong as the track and
+    sits somewhere else (more than NEAR_HZ from where the track was found),
+    or that is SKIRT times stronger wherever it sits: the track then rides on
+    that line's skirt or on its crossing. A blind detection at the track's
+    own place and of about its strength is the same power under another
+    drift estimate, and does not count. Such a scan is left out of the parts
+    of D1 that read the forced track."""
+    tr = s.get("track") or {}
+    if tr.get("snr") is None:
+        return False
+    at = tr.get("offset_from_prediction_hz") or 0.0
+    for h in s.get("strongest_in_cutout") or []:
+        if (
+            abs(h["drift"] - d) <= drift_tol(d)
+            or abs(h["offset_from_prediction_hz"]) > SAME_HZ
+        ):
+            continue
+        # a drifting line crosses |d| x 150 Hz in half a five-minute scan, so
+        # two readings of one fast line can sit that far apart
+        apart = abs(h["offset_from_prediction_hz"] - at) > NEAR_HZ + 150.0 * abs(d)
+        if (apart and h["snr"] >= tr["snr"]) or h["snr"] >= SKIRT * tr["snr"]:
+            return True
+    return False
+
+
 def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
     """D1, wide part: is the candidate among the blind detections of an OFF
     scan? The forced track only looks within tens of Hz of the predicted
@@ -159,7 +229,7 @@ def off_wide(b, floor=WIDE_SNR_MIN, window_hz=SAME_HZ):
         "chance_per_scan": round(p, 3),
         "chance_of_this_many": round(tail, 4),
     }
-    if not k or tail >= CHANCE_MAX:
+    if not k or tail * D1_TRIALS >= CHANCE_MAX:
         return None, stats
     pos, h = max(near, key=lambda x: x[1]["snr"])
     return (
@@ -191,6 +261,8 @@ def off_crowded(b, floor=WIDE_SNR_MIN):
             continue
         n += 1
         tr = s["track"]
+        if NEIGHBOUR_VETO and ambiguous(s, b["seed"]["drift"]):
+            continue
         if tr.get("snr") is None or tr["snr"] < floor:
             continue
         close_hz = 2 * abs(tr["offset_from_prediction_hz"]) + s["chan_hz"]
@@ -210,7 +282,7 @@ def off_crowded(b, floor=WIDE_SNR_MIN):
         f"Hz, where {cw['at_least_track']} of {cw['n']} control windows hold one as "
         f"strong); chance of an unrelated line that close {chance:.3f}"
     )
-    if chance >= CHANCE_MAX:
+    if chance * D1_TRIALS >= CHANCE_MAX:
         return None, stats
     return "D1: " + stats["text"], stats
 
@@ -452,27 +524,52 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
     direct = []
     offs = [s for s in b["scans"] if s["role"] == "OFF" and "error" not in s]
     st = b.get("off_scans_stacked") or {}
-    if st.get("exceeds_all_controls") and (
-        st["sum_track_snr"] - st["control_sum_max"] > STACK_MARGIN
+    murky = (
+        {s["pos"] for s in offs if ambiguous(s, seed["drift"])}
+        if NEIGHBOUR_VETO
+        else set()
+    )
+    if murky:
+        flags_d1 = [
+            "off-star scan(s) "
+            + ", ".join(str(p) for p in sorted(murky))
+            + " hold a stronger line of another drift beside the predicted place, "
+            "so their tracks are not counted"
+        ]
+    else:
+        flags_d1 = []
+    if (
+        not murky
+        and st.get("exceeds_all_controls")
+        and (
+            st["sum_track_snr"] - st["control_sum_max"]
+            > max(STACK_MARGIN, REL_MARGIN * st["control_sum_max"])
+        )
     ):
         direct.append(
             f"D1: stacked OFF {st['sum_track_snr']} above control maximum "
             f"{st['control_sum_max']}"
         )
     margins = [
-        (s["pos"], round(s["track"]["snr"] - s["control_windows"]["max_snr"], 1))
+        (
+            s["pos"],
+            round(s["track"]["snr"] - s["control_windows"]["max_snr"], 1),
+            REL_MARGIN * s["control_windows"]["max_snr"],
+        )
         for s in offs
-        if s.get("control_windows") and s["track"].get("snr") is not None
+        if s.get("control_windows")
+        and s["track"].get("snr") is not None
+        and s["pos"] not in murky
     ]
-    big = [m for m in margins if m[1] >= OFF_MARGIN]
+    big = [m for m in margins if m[1] >= max(OFF_MARGIN, m[2])]
     if big:
         direct.append(
             "D1: OFF scan margin over controls "
-            + ", ".join(f"scan {p}: +{m}" for p, m in big)
+            + ", ".join(f"scan {p}: +{m}" for p, m, _ in big)
         )
-    if sum(1 for _, m in margins if m > 0) >= 2:
+    if sum(1 for _, m, need in margins if m > need) >= 2:
         direct.append("D1: two or more OFF scans above their controls")
-    flags = []
+    flags = list(flags_d1)
     text, ws = off_wide(b)
     if not text:
         # a line whose frequency jumps between scans lands farther from the
@@ -491,15 +588,22 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
             f"the chance of an unrelated line at {ws['chance_of_this_many']:.2f}"
         )
     fl = b.get("followed_line") or {}
-    if fl.get("chance") is not None and fl["chance"] < CHANCE_MAX:
+    if fl.get("chance") is not None and fl["chance"] * D1_TRIALS < CHANCE_MAX:
         off = min(
             (x for x in fl["chain"] if x["role"] == "OFF"), key=lambda x: x["chance"]
         )
-        direct.append(
-            f"D1: the line followed from scan to scan reaches off-star scan {off['pos']} "
-            f"(S/N {off['snr']}, drift {off['drift']:+.3f} Hz/s, {off['offset_from_place_hz']:+.0f} Hz "
-            f"from where it was heading); chance of an unrelated line that close {fl['chance']:.3f}"
-        )
+        same = abs(off["drift"] - seed["drift"]) <= drift_tol(seed["drift"])
+        if FOLLOW_SAME_DRIFT and not same:
+            flags.append(
+                f"the line followed from scan to scan reaches off-star scan {off['pos']} "
+                f"only on a line of another drift ({off['drift']:+.3f} Hz/s)"
+            )
+        else:
+            direct.append(
+                f"D1: the line followed from scan to scan reaches off-star scan {off['pos']} "
+                f"(S/N {off['snr']}, drift {off['drift']:+.3f} Hz/s, {off['offset_from_place_hz']:+.0f} Hz "
+                f"from where it was heading); chance of an unrelated line that close {fl['chance']:.3f}"
+            )
     text, cs = off_crowded(b)
     if text:
         direct.append(text)
@@ -588,11 +692,16 @@ def decide(b, repeat=None, session=None, satellites=None, companions=None, bend=
         nd = not_distinct(b)
         if nd:
             flags.append(nd[4:])
+        # An open case whose line stands above its controls in no on-star
+        # scan was not found again in any useful sense. It keeps the status
+        # open here; `on_scans_above_controls` lets a caller list it apart
+        # (0 means "not found above controls").
         return {
             "status": "open",
             "verdict": "unresolved",
             "direct_evidence": [],
             "flags": flags,
+            "on_scans_above_controls": on_above(b),
         }
     kinds = {x[:2] for x in direct}
     # D8 that rests only on a companion's burst says what D4 says

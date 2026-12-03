@@ -32,6 +32,18 @@ from coldcase import db, followup, investigate, ledger, remote, repeat, spurs, t
 TRACKS = remote.DATA / "derived" / "work" / "tracks_nonrfi_drifting_signfix.parquet"
 OUT = remote.ROOT / "cases" / "s3_pilot.json"
 N, PER_STAR, SEED = 50, 2, 20261202
+# Round 2 (2026-12-02) is the test of the changes round 1 led to: a new draw,
+# none of round 1's signals, and at most CAP cases in any 10 MHz, because 42
+# of round 1's 50 fell in four satellite bands.
+ROUNDS = {
+    1: {"seed": SEED, "prefix": "s3p", "cap": None, "out": OUT},
+    2: {
+        "seed": 20261203,
+        "prefix": "s3q",
+        "cap": 5,
+        "out": OUT.with_name("s3_pilot_round2.json"),
+    },
+}
 POOL = """cls = 'S2' and abs(drift) < 3.9 and snr >= 25 and (
     (band = 'L' and freq between 1100 and 1900 and not freq between 1200 and 1340) or
     (band = 'S' and freq between 1800 and 2800 and not freq between 2300 and 2360))"""
@@ -48,8 +60,18 @@ def pool_counts():
     }
 
 
-def sample():
-    """The 50 cases, in the order they are run."""
+def sample(rnd=1):
+    """The 50 cases of a round, in the order they are run."""
+    cfg = ROUNDS[rnd]
+    taken = (
+        {
+            (c["target"].upper(), round(c["freq_mhz"], 6))
+            for r in range(1, rnd)
+            for c in sample(r)
+        }
+        if rnd > 1
+        else set()
+    )
     rows = (
         duckdb.connect()
         .execute(
@@ -65,14 +87,19 @@ def sample():
             "select c.cadence_id, c.pos, s.mjd from cadences c join scans s using (file_id)"
         ).fetchall()
     }
-    g = np.random.default_rng(SEED)
+    g = np.random.default_rng(cfg["seed"])
     order = g.permutation(len(rows))
-    per_star, picked = {}, {"slow": [], "fast": []}
+    per_star, per_bin, picked = {}, {}, {"slow": [], "fast": []}
     for i in order:
         cad, tgt, band, seed, f, d, snr = rows[i]
         kind = "slow" if abs(d) <= 0.5 else "fast"
         if len(picked[kind]) >= N // 2 or per_star.get(tgt.upper(), 0) >= PER_STAR:
             continue
+        if (tgt.upper(), round(float(f), 6)) in taken:
+            continue
+        if cfg["cap"] and per_bin.get(int(f // 10), 0) >= cfg["cap"]:
+            continue
+        per_bin[int(f // 10)] = per_bin.get(int(f // 10), 0) + 1
         per_star[tgt.upper()] = per_star.get(tgt.upper(), 0) + 1
         picked[kind].append((cad, tgt, band, seed, f, d, snr))
         if all(len(v) >= N // 2 for v in picked.values()):
@@ -82,7 +109,7 @@ def sample():
     for cad, tgt, band, seed, f, d, snr in both:
         out.append(
             {
-                "id": f"s3p{len(out) + 1:03d}",
+                "id": f"{cfg['prefix']}{len(out) + 1:03d}",
                 "origin": "pilot: all three on-star scans, off-star hit within "
                 "1.2 kHz but not on the track",
                 "target": tgt,
@@ -194,16 +221,25 @@ COLS = (
 ).split()
 
 
-def run(max_gb=20.0, say=print):
+def run(max_gb=20.0, say=print, rnd=1):
     led, hits = ledger.connect(), db.connect()
     table(led)
     done = {
         r[0]
         for r in led.execute("select case_id from s3_pilot where status != 'retry'")
     }
-    total = sum(r[0] or 0 for r in led.execute("select net_mb from s3_pilot")) / 1000
+    like = ROUNDS[rnd]["prefix"] + "%"
+    total = (
+        sum(
+            r[0] or 0
+            for r in led.execute(
+                "select net_mb from s3_pilot where case_id like ?", (like,)
+            )
+        )
+        / 1000
+    )
     with repeat._turn():
-        for case in sample():
+        for case in sample(rnd):
             if case["id"] in done:
                 continue
             if total > max_gb:
@@ -233,15 +269,41 @@ def run(max_gb=20.0, say=print):
                 f"{row['off_above']}  {row['why'][:160]}  "
                 f"[{total:.2f} GB, {row['seconds']:.0f} s]"
             )
-    report(say)
+    report(say, rnd)
 
 
-def report(say=print):
+def test_signals(led, like):
+    """Hidden test signals of a round, counted only when the planted line
+    was the one found (tools/d1_replay.py says how that is told)."""
+    import d1_replay
+
+    out = {}
+    for cid, kind, status in led.execute(
+        "select case_id, kind, status from s3_pilot_controls where event like ?",
+        (like,),
+    ):
+        p = remote.ROOT / "cases" / "evidence" / cid / "evidence.json"
+        k = out.setdefault(
+            "leak" if kind == "leak" else "sky",
+            {"n": 0, "planted_line_found": 0, "closed": 0},
+        )
+        k["n"] += 1
+        if p.exists() and d1_replay.planted(json.loads(p.read_text())):
+            k["planted_line_found"] += 1
+            k["closed"] += status == "closed"
+    return out
+
+
+def report(say=print, rnd=1):
     led = ledger.connect()
     table(led)
+    like = ROUNDS[rnd]["prefix"] + "%"
     rows = [
         dict(zip(COLS, r))
-        for r in led.execute(f"select {', '.join(COLS)} from s3_pilot order by case_id")
+        for r in led.execute(
+            f"select {', '.join(COLS)} from s3_pilot where case_id like ? order by case_id",
+            (like,),
+        )
     ]
     ok = [r for r in rows if r["status"] in ("open", "closed")]
     by = {}
@@ -251,13 +313,11 @@ def report(say=print):
         key = "open" if r["status"] == "open" else f"closed, {r['verdict']} ({rule})"
         by[key] = by.get(key, 0) + 1
     opens = [r for r in ok if r["status"] == "open"]
-    ctl = led.execute(
-        "select kind, count(*), sum(recovered), sum(recovered and status='open'), "
-        "sum(recovered and status='closed') from ("
-        "  select c.kind, c.recovered, c.status from s3_pilot_controls c "
-        "  join s3_pilot f on f.case_id = c.event group by f.grp, c.kind"
-        ") group by kind"
-    ).fetchall()
+    bins = {}
+    for r in ok:
+        bins[int(r["freq_mhz"] // 10) * 10] = (
+            bins.get(int(r["freq_mhz"] // 10) * 10, 0) + 1
+        )
     gb = sum(r["net_mb"] or 0 for r in rows) / 1000
     mins = sum(r["seconds"] or 0 for r in rows) / 60
     summary = {
@@ -272,29 +332,37 @@ def report(say=print):
         },
         "found_again": sum(r["recovered"] or 0 for r in ok),
         "outcomes": dict(sorted(by.items(), key=lambda kv: -kv[1])),
+        "round": rnd,
+        "most_cases_in_one_10_mhz": max(bins.values(), default=0),
+        "all_cases_on_star_scans_above_controls": {
+            str(k): sum(r["on_above"].count("1") == k for r in ok) for k in range(4)
+        },
         "open_on_star_scans_above_controls": {
             str(k): sum(r["on_above"].count("1") == k for r in opens) for k in range(4)
         },
-        "test_signals": [
-            {"kind": k, "n": n, "found": rec, "left_open": op, "closed": cl}
-            for k, n, rec, op, cl in ctl
-        ],
+        "open_but_not_above_controls_in_any_on_star_scan": sum(
+            r["on_above"].count("1") == 0 for r in opens
+        ),
+        "test_signals": test_signals(led, like),
         "gb": round(gb, 2),
         "gb_per_case": round(gb / len(rows), 3) if rows else None,
         "minutes": round(mins, 1),
         "minutes_per_case": round(mins / len(rows), 2) if rows else None,
     }
-    OUT.write_text(json.dumps({"summary": summary, "cases": rows}, indent=1))
+    ROUNDS[rnd]["out"].write_text(
+        json.dumps({"summary": summary, "cases": rows}, indent=1)
+    )
     say(json.dumps(summary, indent=1))
 
 
 def main():
     args = sys.argv[1:]
     cmd = args[0] if args else "plan"
+    rnd = int(args[args.index("--round") + 1]) if "--round" in args else 1
     if cmd == "plan":
         for k, v in pool_counts().items():
             print(f"{v:>8}  {k}")
-        cases = sample()
+        cases = sample(rnd)
         for c in cases:
             print(
                 f"{c['id']} {c['band']} {c['target']:<10} {c['freq_mhz']:.6f} MHz "
@@ -305,9 +373,12 @@ def main():
             f"{sum(abs(c['drift']) <= 0.5 for c in cases)} at 0.5 Hz/s or slower"
         )
     elif cmd == "run":
-        run(float(args[args.index("--max-gb") + 1]) if "--max-gb" in args else 20.0)
+        run(
+            float(args[args.index("--max-gb") + 1]) if "--max-gb" in args else 20.0,
+            rnd=rnd,
+        )
     elif cmd == "report":
-        report()
+        report(rnd=rnd)
     else:
         raise SystemExit(__doc__)
 
