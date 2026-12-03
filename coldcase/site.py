@@ -1060,25 +1060,27 @@ def build():
         have = {p.stem for p in plots.glob("*.webp")}
     write("data/ledger.json", json.dumps(d, ensure_ascii=False))
 
-    # the static pages state these numbers in their copy
-    assert (t["examined"], t["closed"], t["open_events"], t["open_signals"]) == (
-        771,
-        606,
-        125,
-        163,
-    ), f"the ledger changed ({t}): update the copy in coldcase/site_templates/"
-
     sd, (n_bg, n_ex, n_op) = disc(stars, by, labels=(("HIP21421", "Aldebaran", "r"),))
-    assert (len(stars), n_op, n_ex, n_bg) == (1112, 99, 197, 816), (
-        len(stars),
-        n_op,
-        n_ex,
-        n_bg,
+    # the numbers the static pages state in their copy
+    nums = dict(
+        t,
+        n_stars=f"{len(stars):,}",
+        n_op=n_op,
+        n_ex=n_ex,
+        n_bg=n_bg,
+        d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
     )
+
+    def fill(text):
+        for k, v in nums.items():
+            text = text.replace("{{" + k + "}}", str(v))
+        assert "{{" not in text, text[text.index("{{") : text.index("{{") + 40]
+        return text
+
     full = strip(cases) + strip_legend(t)
     home = (TPL / "home.html").read_text()
     assert "<!--STRIP-->" in home and "<!--SKYDISC-->" in home
-    home = home.replace("<!--STRIP-->", full).replace("<!--SKYDISC-->", sd)
+    home = fill(home).replace("<!--STRIP-->", full).replace("<!--SKYDISC-->", sd)
     write("index.html", page("Cold Case: a second look at discarded signals", "", home))
     for name, title in (
         ("rules", "What closes a case"),
@@ -1086,7 +1088,7 @@ def build():
         ("errors", "Errors found and fixed"),
         ("about", "About"),
     ):
-        body = (TPL / f"{name}.html").read_text().replace("<!--STRIP-->", full)
+        body = fill((TPL / f"{name}.html").read_text()).replace("<!--STRIP-->", full)
         write(f"{name}/index.html", page(f"{title} · Cold Case", name, body))
     build_open(d, by)
     build_closed(d, by)

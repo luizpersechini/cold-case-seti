@@ -90,7 +90,7 @@
         color: #0f6e6a;
       "
     >
-      606
+      {{closed}}
     </div>
     <div style="font-weight: 600">explained</div>
     <div
@@ -100,7 +100,7 @@
         color: #5a5f6b;
       "
     >
-      606 of 771, each by a named rule
+      {{closed}} of {{examined}}, each by a named rule
     </div>
   </div>
   <div
@@ -121,7 +121,7 @@
         color: #8f5200;
       "
     >
-      125
+      {{open_events}}
     </div>
     <div style="font-weight: 600">events still open</div>
     <div
@@ -131,7 +131,7 @@
         color: #5a5f6b;
       "
     >
-      163 signals of the 771
+      {{open_signals}} signals of the {{examined}}
     </div>
   </div>
   <div
@@ -210,22 +210,22 @@
       Where the telescope was pointing
     </h2>
     <div style="font-size: 15px; color: #5a5f6b; max-width: 440px">
-      Each mark is one of the 1,112 stars in the survey tables, placed
+      Each mark is one of the {{n_stars}} stars in the survey tables, placed
       where it sits in the sky. A mark is where the telescope pointed,
       not where a signal came from.
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
       <div style="display: flex; align-items: center; gap: 12px">
         <span style="flex: none; width: 22px; height: 22px; background: #1D1933; border-radius: 50%; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 10px; height: 10px; border-radius: 50%; background: #F2B93B"></span></span>
-        <span><strong style="font-weight: 600">99 stars</strong> with an event still open</span>
+        <span><strong style="font-weight: 600">{{n_op}} stars</strong> with an event still open</span>
       </div>
       <div style="display: flex; align-items: center; gap: 12px">
         <span style="flex: none; width: 22px; height: 22px; background: #1D1933; border-radius: 50%; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 6px; height: 6px; border-radius: 50%; background: #6CCFC0"></span></span>
-        <span><strong style="font-weight: 600">197 stars</strong> where every examined signal is closed</span>
+        <span><strong style="font-weight: 600">{{n_ex}} stars</strong> where every examined signal is closed</span>
       </div>
       <div style="display: flex; align-items: center; gap: 12px">
         <span style="flex: none; width: 22px; height: 22px; background: #1D1933; border-radius: 50%; display: flex; align-items: center; justify-content: center"><span style="display: block; width: 3px; height: 3px; border-radius: 50%; background: #ECEDE8; opacity: 0.7"></span></span>
-        <span><strong style="font-weight: 600">816 stars</strong> with no signal examined yet</span>
+        <span><strong style="font-weight: 600">{{n_bg}} stars</strong> with no signal examined yet</span>
       </div>
     </div>
     <a href="/sky/" style="align-self: flex-start; padding: 10px 0; font-weight: 600">Open the sky map and pick a star</a>
@@ -438,6 +438,31 @@
     >
   </div>
   <div style="display: flex; flex-direction: column">
+    <div
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 32px;
+        padding: 14px 0;
+        border-top: 1px solid #c6cac7;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+          color: #5a5f6b;
+          flex: none;
+          width: 110px;
+        "
+      >
+        3 Dec 2026
+      </div>
+      <div style="flex: 1 1 320px; min-width: 0">
+        The off-star rule misread crowded bands. It is fixed, and 4 closed
+        signals reopened.
+      </div>
+    </div>
     <div
       style="
         display: flex;
