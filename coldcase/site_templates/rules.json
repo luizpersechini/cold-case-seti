@@ -4,7 +4,7 @@
   "name": "Seen off the star",
   "plain": "The line is also there when the telescope points away from the star.",
   "closed": 102,
-  "tested": "with D2-D4: 41 of 1,395 sky-only test signals wrongly closed (2.9%); 1,439 of 1,457 leaks caught"
+  "tested": "with D2-D4: 38 of 1,395 sky-only test signals wrongly closed (2.7%); 1,438 of 1,457 leaks caught"
  },
  {
   "id": "D2",

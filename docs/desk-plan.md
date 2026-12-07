@@ -233,8 +233,12 @@ Three things the pilot showed about the pool itself:
   1381 MHz: 2). A draw now takes at most 5 cases in any 10 MHz, and these
   bands should get atlas cards before per-case work is spent on them.
 - The catalogue says all 50 were in three on-star scans. Measured again, 12
-  were; 16 were in two, 17 in one and 5 in none. The class has to be ranked
-  on the measurement, not on the catalogue's linking.
+  stood above every control window in all three; 16 in two, 17 in one and 5
+  in none. That is crowding, not a fault in the catalogue's linking: over
+  both draws the line is there at S/N 10 or more in all three on-star scans
+  for 90 of 100 hits, but the strongest of the 46 control windows is itself
+  a line (median S/N 72 where the track fails, against 63 for the track).
+  In these bands "above every control" asks much more than "present".
 - 34 closed as seen off the star and 16 stayed open, of which 5 stood above
   their controls in no on-star scan and one in all three.
 

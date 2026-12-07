@@ -763,9 +763,20 @@ q00688) and one moved from local to burst. Neither draw holds a candidate:
 76 of the 100 closed and 24 are open, two of them above their controls in
 all three on-star scans, both in satellite bands. A first count of 13 of
 100 wrongly closed was itself wrong: in 30 of those 100 the search had found
-a real line of the band in place of the planted one. The rates measured
-beside the real cases (about 3%) are from before the fix and have not been
-measured again.
+a real line of the band in place of the planted one. The fresh test beside the
+real cases was run again on 7 December with the fix: 38 of 1,395 sky-only
+signals wrongly closed (2.7%) where it was 41 (2.9%), and 1,438 of 1,457
+leaks caught where it was 1,439.
+
+The four reopened events then had the other-day, half-hour and satellite
+checks (6 December, 0.3 GB) and were read by the two AI readers. None has
+another observing day. The line was absent toward other stars in the same
+half hour for two, one had no other star, and for one a single scan
+matches, which is a flag. The satellite check flags one: a catalogued payload
+(COSMOS 2202, whether it was working is not known) passed within 0.1 degree of the line of sight 31 seconds from
+the peak of q00576, closer than at any other time that night. That is a
+flag, not a closure. All 129 open events now have all three checks and a
+reading.
 
 ### AI readers
 
@@ -938,8 +949,6 @@ trigger.
   assumes unrelated lines are spread evenly over those windows. Four of the
   eight events it closed rest on one off-star scan, two of them at a chance
   above 3%.
-- The four hits opened again on 3 December have had no other-day,
-  half-hour or satellite check and no AI reading.
 - Most of the 129 open events have no AI reading of their present
   measurements, and the 93 hits opened again on 25 November have not had
   the other-day, half-hour or satellite checks at their new status. The two events added last have had none of the three
@@ -961,7 +970,9 @@ trigger.
   signals was made beside every case (`--fresh`: new places 3 and 3.5 kHz
   from the case, new random draws). 41 of 1,395 sky-only signals were
   wrongly closed (2.9%; 6 of 309 slow, 35 of 1,086 fast) and 1,439 of 1,457
-  leaks were caught. That is the out-of-sample rate.
+  leaks were caught. Run again on 7 December with the off-star rule fixed:
+  38 of 1,395 (2.7%; 6 slow, 32 fast) and 1,438 of 1,457 leaks. That is the
+  out-of-sample rate.
 - Rule D9 was tested on 440 pretend events at random frequencies in the
   cached spectra of the 11 probed events (`tools/d9_null.py`): 14 had a
   corrected chance below 0.05 before the factor for 11 events, and none was

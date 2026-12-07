@@ -311,6 +311,11 @@ def star(k):
     return re.sub(r"^(HIP|GJ|LHS|SO)", r"\1 ", k.upper())
 
 
+def on_above(c):
+    """On-star scans in which the line stands above every control window."""
+    return sum(1 for s in c["scans"] if s["role"] == "ON" and s.get("above"))
+
+
 def href(c):
     return f"/{'c' if c['status'] == 'closed' else 'e'}/{c['id']}/"
 
@@ -331,6 +336,7 @@ def page(title, active, body, desc="", head=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {head}</head>
 <body>
 <div class="wrap">
@@ -693,6 +699,20 @@ def rule(rid):
     return dict(r, tested=tested)
 
 
+def _notes():
+    """Hand-written notes for single cases: site_templates/notes/<id>.html,
+    first line `# Title`, the rest HTML. They are the only text on a case
+    page that the rules' code did not write."""
+    out = {}
+    for p in sorted((TPL / "notes").glob("*.html")):
+        head, _, body = p.read_text().partition("\n")
+        out[p.stem] = (head.lstrip("# ").strip(), body.strip())
+    return out
+
+
+NOTES = _notes()
+
+
 def _facts(c):
     items = [
         ("Frequency", f"{c['freq']:.6f} MHz"),
@@ -826,9 +846,16 @@ def case_page(c, by, cases, has_plot):
             "<span>Not explained by these checks</span></div>"
         )
         extra = ""
+        if c["scans"] and k_on == 0:
+            extra = (
+                '<p class="note"><span class="pill amberpill">Not above its controls</span> '
+                "The line does not stand above its strongest control window in any "
+                "on-star scan. No rule closes it, so it stays open, but there is "
+                "little here to explain.</p>"
+            )
         if c["status"] == "member":
             p = by.get(c["parent"])
-            extra = (
+            extra += (
                 f'<p class="note">One line of a group. The event is filed under '
                 f'<a href="{href(p)}">{p["id"]}</a>, its strongest line.</p>'
                 if p
@@ -906,6 +933,12 @@ def case_page(c, by, cases, has_plot):
             f'<section class="two"><h2>{"Checks done" if is_open else "Other checks"}'
             f"</h2>{_checks(c)}</section>"
         )
+    note = NOTES.get(c["id"])
+    if note:
+        h.append(
+            f'<section class="two"><h2>{esc(note[0])}</h2><div class="handnote">{note[1]}'
+            '<p class="sub small">Written by hand, not by the rules.</p></div></section>'
+        )
     if c.get("flags"):
         h.append(
             '<section class="two"><h2>Flagged, not closed</h2><div class="rows text flag">'
@@ -960,6 +993,7 @@ def _filters(label, options, total):
 
 def build_open(d, by):
     evs = [by[i] for i in d["open_order"]]
+    unseen = sum(1 for c in evs if not on_above(c))
     t = d["totals"]
     rows = []
     for c in evs:
@@ -983,7 +1017,7 @@ def build_open(d, by):
     body = f"""
 <section class="hero">
 <h1>Open events</h1>
-<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. One observation cannot show more.</p>
+<p>{t["open_events"]} events, {t["open_signals"]} signals. Each was measured again, and none of the nine rules found direct evidence that it is local. That is all “open” means. {unseen} of the events do not stand above their control windows in any on-star scan. One observation cannot show more.</p>
 </section>
 <section class="pad">{strip(d["cases"])}{strip_legend(t)}</section>
 {_filters("Band", (("all", "All"), ("L", "L, 1.10 to 1.90 GHz"), ("S", "S, 1.80 to 2.80 GHz")), len(evs))}
@@ -1055,6 +1089,7 @@ def build():
     OUT.mkdir()
     (OUT / ".nojekyll").write_text("")
     shutil.copy(TPL / "site.css", OUT / "site.css")
+    shutil.copy(TPL / "favicon.svg", OUT / "favicon.svg")
     plots = DATA / "plots"
     have = set()
     if plots.exists():
@@ -1071,6 +1106,7 @@ def build():
         n_ex=n_ex,
         n_bg=n_bg,
         d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
+        open_unseen=sum(1 for c in cases if c["status"] == "open" and not on_above(c)),
     )
 
     def fill(text):

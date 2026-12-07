@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-07",
  "totals": {
   "examined": 771,
   "open_events": 129,
@@ -21,6 +21,7 @@
   "q00766",
   "q00034",
   "q00606",
+  "q00576",
   "q00416",
   "q00495",
   "q00435",
@@ -65,11 +66,13 @@
   "q00249",
   "q00436",
   "q00532",
+  "q00688",
   "q00134",
   "q00465",
   "q00627",
   "q00060",
   "q00174",
+  "q00438",
   "q00445",
   "q00127",
   "q00184",
@@ -78,6 +81,7 @@
   "q00472",
   "q00466",
   "q00477",
+  "q00449",
   "q00447",
   "q00524",
   "q00192",
@@ -135,11 +139,7 @@
   "q00273",
   "q00341",
   "q00009",
-  "q00302",
-  "q00438",
-  "q00449",
-  "q00576",
-  "q00688"
+  "q00302"
  ],
  "cases": [
   {
@@ -33666,9 +33666,9 @@
    "others_1khz": 0,
    "others_10khz": 1,
    "status": "open",
-   "repeat": "not checked",
-   "session": "not checked",
-   "satellites": "not checked",
+   "repeat": "no other observation in this band",
+   "session": "no other star observed within 30 minutes",
+   "satellites": "closest payload GORIZONT 16 at 1.283 deg, +39 s from the peak; a pass this close in 38% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -33677,7 +33677,20 @@
     "the track keeps 27% of its S/N without its strongest time sample (S/N 1396.58 on the whole scan, 370.45 without it); steady test signals kept 74% or more"
    ],
    "members": [],
-   "readers": []
+   "readers": [
+    {
+     "label": "Reader 1",
+     "says": "a burst",
+     "open": false,
+     "text": "In the seed scan (scans[0]) 80% of the track's power sits in one time sample at 269.8 s (track_time_profile.largest_single_sample_share = 0.8, against an even share of 0.06). That sample is also the brightest in the cutout, at 4742 noise units (brightest_sample_in_cutout). With that sample removed, the track falls from 1396.6 to 370.45 (share 0.27), which is below the control maximum of 161.28 only in the sense that it no longer clears the whole-scan standard (snr is not above control_max_snr after removal, because the control set was also re-measured). The result is a burst, not a steady narrowband tone, so D4 applies. The plot supports this: in the ON panel the very bright region is a staircase with the strongest feature as a smear at the last time rows. The area to the left of 0 kHz is also visibly saturated and dark-purple. The plot also shows that the ON scan has a drifting staircase of the opposite sign to the brief's measured drift. In scans[0] the measured drift is +1.005 Hz/s while the catalogue drift is -1.054 Hz/s (seed.drift_sign_differs_from_catalogue). The OFF scan at pos 1 (labelled OFF pointing 1) also shows a strong bright drifting feature, with 952.9 SNR in strongest_in_cutout at drift -2.7 Hz/s. This is consistent with a broad, drifting interference environment, but it is at a different drift from the candidate, so I am not using it as D1. The same-drift twins list shows 58 ON-scan lines, 12 of them also in OFF, so this is a crowded band. This is context only. Later ON scans (pos 2 and 4) show nothing above controls (margins -2.1 and -0.9). The allocation (1435-1525 MHz aeronautical mobile telemetry) fits a bursty human-made source but is context only. The case closes on D4 alone."
+    },
+    {
+     "label": "Reader 2, checking the first",
+     "says": "a burst",
+     "open": false,
+     "text": "D4 is met by two independent items. scans[0].track_time_profile.largest_single_sample_share is 0.8, well above the 0.5 threshold. scans[0].track_without_strongest_sample shows full_snr 1396.58 above full_control_max_snr 140.04, but snr 370.45 is not above control_max_snr 161.28, and share_of_full_snr is 0.27, under 0.70. All three conditions of the second D4 test hold. The first verdict's phrase 'below the control maximum ... only in the sense that...' is muddled, but the numbers are right: 370.45 < 161.28 is false as written, see errors below. The plot agrees: the ON panel has a saturated staircase and a bright smear in the last time rows. D1 is not met: off_scans_stacked.margin_over_control_max is -135.9, no OFF scan has a track margin of 1.5 or more (pos 1 is -135.5, pos 3 is -0.8, pos 5 is -1.1), and no OFF scan has track_exceeds_all_controls true. The strongest_in_cutout entry in OFF pos 1 is at -227.9 Hz with drift -2.74 Hz/s, far from the candidate's +1.005 Hz/s drift, so it does not qualify. D2 is not applicable (clock_probes not done). D3 is not met (lookalikes_1khz has no entries). The case closes on D4 only."
+    }
+   ]
   },
   {
    "id": "q00439",
@@ -34565,9 +34578,9 @@
    "others_1khz": 1,
    "others_10khz": 4,
    "status": "open",
-   "repeat": "not checked",
-   "session": "not checked",
-   "satellites": "not checked",
+   "repeat": "no other observation in this band",
+   "session": "absent toward other stars in 5 scans within 30 minutes",
+   "satellites": "closest payload COSMOS 1547 at 4.922 deg, -39 s from the peak; a pass this close in 83% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -34577,7 +34590,20 @@
     "the track keeps 52% of its S/N without its strongest time sample (S/N 408.68 on the whole scan, 213.51 without it); steady test signals kept 74% or more"
    ],
    "members": [],
-   "readers": []
+   "readers": [
+    {
+     "label": "Reader 1",
+     "says": "interference",
+     "open": false,
+     "text": "The candidate is recovered in the seed ON scan (scans[0].track.snr 408.7, controls max 83.8). D1 is met three ways: the stacked OFF-scan track sum exceeds all controls by 4.2 (off_scans_stacked.margin_over_control_max), OFF pointing 1 exceeds its controls by 4.6 (scans[1].track_vs_controls.margin_over_control_max, above the 1.5 chance threshold), and followed_line shows a line near the prediction in OFF pointing 1 (offset -29 Hz, drift 0.99). The seed-scan time profile gives largest_single_sample_share 0.5, exactly at the D4 threshold, and removing that sample leaves only 52% of the SNR (below the 0.70 steady-signal level). The plot agrees: the ON scan shows broadband horizontal stripes at 180-220 s and 255-275 s, so the energy is mostly wideband bursts and not a clean drifting tone. The measured drift is +0.68 Hz/s whereas the catalogue says -0.69 (drift_sign_differs_from_catalogue true), and the expected barycentric drift is only -0.07, which are more signs of a poorly defined track. Context: the band is a radionavigation satellite downlink allocation (1559-1610 MHz, GLONASS L1 nearby), and same_drift_twins lists many strong lines at the same drift. I did not use D2 or D3; clock_probes were not done and only one other target is within range, with a different drift. The mechanism is not established, so the verdict is rfi_probable."
+    },
+    {
+     "label": "Reader 2, checking the first",
+     "says": "a burst",
+     "open": false,
+     "text": "Re-reading the first verdict shows its D1 claims fail. scans[1].track_vs_controls.margin_over_control_max is 4.6, but the OFF-1 track snr is 9.2 against a control max of only 4.6, so the margin equals the control max by coincidence of the numbers; the margin is 4.6 and does clear the 1.5 bar on paper. However that OFF-1 track has largest_single_sample_share 0.6 at t=18.3 s, one burst, and the plot shows only a short patch near 30-40 s. A single burst does not show the candidate (a tone at the seed frequency and drift) is present off-target. Its strongest_in_cutout entries have drifts of 0.99, 1.05 and 1.30 against the candidate's 0.68, and the first verdict's own cutout-matching rule (within 0.05 + 0.17 = 0.22 Hz/s) rejects all three. Only one OFF scan has margin >= 1.5; the other two OFF scans are below their controls (-0.7, -0.9). off_scans_stacked.margin_over_control_max is 4.2, but the stacked sum is dominated by the OFF-1 burst (9.2 of 16.6), so it carries no independent information. Under a strict reading, D1 is therefore doubtful (stacked margin > 1.0 is nominally met, but it is a single burst). D2 not available, D3 not met (one other target, HIP74995, at drift -0.0, not matching 0.68). The strongest case is D4 on the first criterion: the seed-scan share is exactly 0.5, and the waterfall shows horizontal stripes spanning the whole panel at 180-220 s and 255-275 s, a broadband burst and not a drifting line; the brightest sample is 137 Hz from the prediction. The second D4 criterion fails (snr 213.5 > 85.1), so the D4 test as written needs both criteria, and the 'share >= 0.5' item alone qualifies as a burst per the brief. I judge the burst reading the best-supported, with the caveat that the 0.5 sits exactly at the threshold. Drift sign disagrees with the catalogue (seed.drift_sign_differs_from_catalogue), and the many strong same_drift_twins (snr_on > 1000 at -618 kHz, one also at snr_off 1147) point to a very noisy band."
+    }
+   ]
   },
   {
    "id": "q00450",
@@ -44636,7 +44662,20 @@
     "the payload COSMOS 2202 (catalogue number 22039) passed 0.0 deg from the line of sight +31 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
    ],
    "members": [],
-   "readers": []
+   "readers": [
+    {
+     "label": "Reader 1",
+     "says": "low",
+     "open": true,
+     "text": "The seed is recovered: scans[0] is an ON scan with track.snr 144.1 against control max 36.9, a margin of 107.2. D4 does not apply, because track_time_profile.largest_single_sample_share is 0.27, and with the strongest sample removed track_without_strongest_sample.snr is 106.4 against control_max_snr 37.13 (share 0.74). D1 is not met by the stated rules. scans[1] (OFF) has track_vs_controls.margin_over_control_max of -20.8 and scans[5] only 0.2. off_scans_stacked.margin_over_control_max is -19.8. The strong lines listed in scans[1].strongest_in_cutout lie within 300 Hz of the prediction but have drift about -3.9 Hz/s against the candidate's -1.49, far outside the 0.05 + quarter-drift tolerance, so I do not count them as the candidate itself. D2 cannot be tested because clock_probes.done is false. D3 does not apply because lookalikes_1khz.strongest_other is empty. Context is very suspicious. In the plot the ON line in panel 1 ends near -0.42 kHz and the strong OFF line in panel 2 starts near -0.5 kHz. That OFF line ends near -1.55 kHz, where the ON line in panel 3 picks up near -1.7 kHz at a drift of about -1.43 (scans[2].strongest_in_cutout). followed_line gives chance 0.03. This looks like one continuous chirp passing through an OFF scan, but because the drift is not constant I cannot close the case on D1. The band is the Inmarsat mobile satellite uplink (allocation). The seed drift sign differs from the catalogue's, and same_drift_twins shows a crowded band with 34 of 58 twins also seen in OFF (stale measurement, context only). The signal is also gone in ON scans 4 and above."
+    },
+    {
+     "label": "Reader 2, checking the first",
+     "says": "low",
+     "open": true,
+     "text": "I rechecked D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -19.8, below the 1.0 threshold. OFF-scan track margins are -20.8 (scans[1]), -0.8 (scans[3]) and 0.2 (scans[5]), none reaching 1.5. Only scans[5] has track_exceeds_all_controls true, so the 'two or more OFF scans' clause fails. The strongest_in_cutout entries in scans[1] are within 300 Hz of the prediction, but their drifts of -3.98, -3.90 and -3.97 Hz/s differ from the candidate's -1.4878 by about 2.4 Hz/s, against a tolerance of 0.05 + 0.25*1.4878, about 0.42 Hz/s. They fail the drift test, so the first reader was right not to count them. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other is empty. D4: seed-scan largest_single_sample_share is 0.27, below 0.5. Without the strongest sample, track_without_strongest_sample.snr is 106.4 against control_max_snr 37.13, so the track survives and share_of_full_snr is 0.74, which is not below 0.70. No D1-D4 item qualifies, and the seed clearly exceeds its controls in scans[0] (margin 107.2), so 'unresolved' is the correct verdict under the rules. The context is extremely suspicious. The Inmarsat uplink allocation fits, and the plot shows one continuous curved chirp. The ON line ends near -0.42 kHz, the OFF line in panel 2 starts near -0.5 kHz and runs to about -1.55 kHz, and the ON line in panel 3 resumes near -1.7 kHz at drift -1.43 (scans[2].strongest_in_cutout). The gaps between scans fit an extrapolation at -1.4 to -1.5 Hz/s. followed_line.chance of 0.03 is consistent with this. A thin line in the ON panel 3 at the seed's drift is therefore likely the same emitter, but the drift in the OFF scan is not within the D1 tolerance, so the rules cannot be stretched to close the case. I give priority low because the signal is gone in the later ON scans and the context points to interference."
+    }
+   ]
   },
   {
    "id": "q00577",
@@ -53551,7 +53590,20 @@
     "the line's drift changes by +1.5e-02 +- 3e-03 Hz/s^2 within a scan, 9174 times what the Earth's motion gives a source on the sky (-1.7e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case"
    ],
    "members": [],
-   "readers": []
+   "readers": [
+    {
+     "label": "Reader 1",
+     "says": "interference",
+     "open": false,
+     "text": "Strictly, the numbers give no clean D1-D4: off_scans_stacked.margin_over_control_max is -41.0, no OFF scan has track margin >= 1.5, there is one catalogue look-alike toward another target (lookalikes_1khz.strongest_other, OFF pointing 3 at 2173.234637 MHz, drift 0.37, which fails the drift match), clock_probes was not done, and the seed's largest_single_sample_share is 0.17 with track_without_strongest_sample share 0.86, so it is not a burst. By the rules this should be unresolved. However, the waterfall shows the seed scan (panel 5, ON) as a wide wandering yellow band, with the same wandering broadband morphology in the OFF panels and the preceding ON panel, i.e. a strong wide-bandwidth, non-narrowband emitter present in all scans (the strongest_in_cutout entries in every OFF scan are strong lines at 4-5 kHz offsets with drifts near -3 to -4 Hz/s, and same_drift_twins lists thousands-SNR lines in ON). The seed drift (+2.8125) also has the opposite sign to the catalogue drift (-2.688), and the seed track exceeds controls by only 2.6 while the control max is 44.0, meaning controls are themselves saturated by this strong signal. The measurement is therefore unreliable rather than evidence of a real narrowband signal; but unreliability is not one of D1-D4, so I keep the case technically at the boundary. The band 2110-2200 MHz is terrestrial mobile broadband, which raises context suspicion substantially. I flag this as a rule-boundary case: strict reading gives unresolved at low priority."
+    },
+    {
+     "label": "Reader 2, checking the first",
+     "says": "low",
+     "open": true,
+     "text": "I applied D1-D4 number by number. D1: off_scans_stacked.margin_over_control_max is -41.0, no OFF scan has track_vs_controls.margin_over_control_max of 1.5 or more (the best is -18.6 in scans[5]), and no OFF scan has track_exceeds_all_controls true. The scans[5] strongest_in_cutout entry at 2173.234888 MHz (offset -8.6 Hz, snr 44.5) has drift -3.6066, versus +2.8125 for the seed. The allowed tolerance is 0.05 + 2.8125/4 = 0.753, and the drift difference is 6.4, so it fails the drift test and is only context. Even if that entry counted, OFF scans 1 and 2 list many lines at 2-5 kHz offsets with drifts of -3 to -4 Hz/s. That makes the band crowded, and one OFF scan with a near entry is not enough. D2: clock_probes.done is false, so there is no evidence. D3: lookalikes_1khz has one other target, and its drift of 0.3731 does not match. D4: the seed scan's largest_single_sample_share is 0.17, below 0.5. In track_without_strongest_sample, snr 40.28 does not exceed control_max_snr 36.94, but share_of_full_snr is 0.86, above 0.70, so nothing is closed there. The seed is recovered and exceeds all of its controls in the seed ON scan (margin +2.6). Strictly, none of D1-D4 qualifies, so the first verdict's rfi_probable is not supported by direct evidence. It admitted this itself and still closed the case. Context suspicion is high: the band 2110-2200 MHz is terrestrial mobile broadband (allocation), the seed drift sign differs from the catalogue (seed.drift_sign_differs_from_catalogue), and the control maximum of 44.0 is nearly equal to the track snr of 46.6. That suggests a strong contaminating population of lines near -3 Hz/s, as the same_drift_twins list also shows. The signal appears in only one ON scan (seed.on_scans_with_a_hit = 1), which lowers follow-up priority."
+    }
+   ]
   },
   {
    "id": "q00689",

@@ -37,7 +37,7 @@ of them as measurable off the source; the survey's authors had already
 rejected at least three of the 34 by cross-reference to other stars, and our
 measurements agree for two of them. Placed beside the real cases, where the rules are
 applied, the rules wrongly closed 3.2\% of 314 slowly drifting sky-only
-injections and 3.0\% of 1087 at 0.5 to 3.9\,\hzs, and 2.9\% of 1395 in a
+injections and 3.0\% of 1087 at 0.5 to 3.9\,\hzs, and 2.7\% of 1395 in a
 fresh set made after the rules were frozen; at random frequencies,
 carried on 476 of the 485 downloads, they closed 4 of 918 (0.4\%) and caught
 72\% of weak off-source leaks. We describe a frequency-permutation statistic for
@@ -508,12 +508,12 @@ Queue, running & 914 of 952 & 4\tablenotemark{a} & 338 of 469 \\
 Flagged events & 59 of 60 & 0 & 14 of 30 \\
 Slow drifts, beside real cases & 304 of 380 & 10\tablenotemark{c} & 316 of 329 \\
 Fast drifts, beside real cases & 1054 of 1158 & 33\tablenotemark{b} & 1114 of 1126 \\
-Fresh, beside real cases, rules frozen & 1354 of 1538 & 41\tablenotemark{d} & 1439 of 1457 \\
+Fresh, beside real cases, rules frozen & 1357 of 1538 & 38\tablenotemark{d} & 1438 of 1457 \\
 \enddata
 \tablenotetext{a}{Of 918 recovered and unmasked. A further 24 were not recovered (one of them closed as a burst) and 10 were masked (5 of them closed). Seven of the 476 leaks were masked.}
 \tablenotetext{b}{Of 1087 found and unmasked (Section~\ref{sec:fast}). Of the leaks, 1126 were found and unmasked.}
 \tablenotetext{c}{Of 314 found and unmasked; 49 were masked. Of the leaks, 329 were found and unmasked.}
-\tablenotetext{d}{Of 1395 found and unmasked (6 of 309 slow, 35 of 1086 fast); 98 were masked. Of the leaks, 1457 were found and unmasked.}
+\tablenotetext{d}{Of 1395 found and unmasked (6 of 309 slow, 32 of 1086 fast); 98 were masked. Of the leaks, 1457 were found and unmasked. With D1 as it was before the correction of Section~\ref{sec:errors}: 41 closed (35 of 1086 fast) and 1439 leaks caught.}
 \end{deluxetable}
 
 \begin{figure*}
@@ -569,7 +569,11 @@ draws. Of the 1395 sky-only signals found and unmasked, 41 were closed:
 2.9\% (2.2\% to 4.0\%), 6 of 309 at drifts below 0.5\,\hzs\ (1.9\%) and
 35 of 1086 above (3.2\%), 38 of them as seen off the source and 3 as
 bursts; 1439 of the
-1457 leaks were caught. This is the out-of-sample rate for rules D1 to D4. Real fast-drifting signals are also weaker along their track
+1457 leaks were caught. Run again after the correction of D1
+(Section~\ref{sec:errors}), the same set closes 38: 2.7\% (2.0\% to
+3.7\%), 6 of 309 slow and 32 of 1086 fast, 35 as seen off the source and 3
+as bursts; 1438 of the 1457 leaks are caught. This is the out-of-sample
+rate for rules D1 to D4. Real fast-drifting signals are also weaker along their track
 than these, by the smearing, so the 99\% is an upper bound on how often a
 real leak of the same nominal strength would be caught.
 
@@ -628,8 +632,10 @@ any 10\,MHz, is the test the correction had not seen: the earlier rule
 closes 5 of its 73 sky-only signals and the corrected rule 1, and they
 catch 19 and 17 of its 41 leaks. Applied to the queue, the correction
 reopened four hits, and the counts of Section~\ref{sec:queue} include them.
-The rates of Section~\ref{sec:fast}, measured beside the real cases, were
-measured before the correction and have not been measured again. Neither
+The fresh set of Section~\ref{sec:fast}, run again with the corrected
+rule, closes 38 of its 1395 sky-only signals where it closed 41, and
+catches 1438 of 1457 leaks where it caught 1439; the two earlier sets
+beside the cases were not run again. Neither
 draw holds a candidate: of the 100 hits, 76 were closed and 24 are open,
 two of them above their controls in all three ON scans, both in satellite
 bands (1527.9 and 1575.0\,MHz).
@@ -689,21 +695,28 @@ which is evidence of modulation and not of a local origin (the Voyager~1
 signal has sidebands). None of the hidden test signals changed outcome
 under the new rules, so the rates of Section~\ref{sec:validation} stand.
 
-Three further checks were run on the 125 events that were open before the
-correction of 3 December (Section~\ref{sec:errors}); the four events it
-reopened have not had them. For 37 of the 125, the
+Three further checks were run on the open events. For 37 of the 129, the
 star was observed again in the same band, on 60 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
-frequency; the other 88 have no such day. A comparison of each
+frequency; the other 92 have no such day. A comparison of each
 line of sight with the orbits of catalogued satellites, made for all
-125, flags a close pass in five, about as many as chance
+129, flags a close pass in six, about as many as chance
 predicts, and closes nothing. The half-hour and other-day checks had been
 run on 57 and 53 of the events before the reopening and were then run on
 the other 68 and 72, most of them reopened after review (14.9\,GB
 downloaded); neither closed anything. Another star was observed in the same
 band within 30 minutes for 60 of those 68, and the line was absent toward it
-in 58; in two a single scan matches, which is now a flag. All 125
-have had all three checks.
+in 58; in two a single scan matches, which is now a flag. The four events reopened on 3 December
+(Section~\ref{sec:errors}) had the same checks afterwards (0.3\,GB
+downloaded). None has another day in its band. Another star was observed
+within 30 minutes for three of them: the line was absent toward it for two,
+and for one a single scan matches, a flag. The satellite comparison flags
+one of the four: a catalogued payload (COSMOS\,2202) passed within
+0.1\,degree of the line of sight 31\,s from the peak of the line toward
+HIP\,86620 at 1640.962\,MHz, closer than at any other time that night.
+That is the most direct sign of a satellite among the open events, and by
+our rules it is still only a flag. All 129 open events have now had all
+three checks.
 
 The bend of the line (Section~\ref{sec:rules}) could be measured in 41 of
 the 167 open hits, in 25 events; in the others the line is too weak in
@@ -717,11 +730,12 @@ toward GJ\,876 near 2262.5\,MHz, and four toward HIP\,17496 near
 seen off the source (D1). A strong bend is common in interference known to be local and
 absent in the test signals; it closes nothing.
 
-The two language-model readers have read 78 of the 129 open events: 12
-before the reopening, and 66 in one run with a budget of two million
-tokens, slowest drift first. In the run, both readers called 39 events
-bursts and rated 23 low; both rated two events of medium interest besides
-HIP\,36357, one reader a third. The two are a line toward HIP\,55718 at
+The two language-model readers have now read all 129 open events: 78 by
+25 November (12 before the reopening, and 66 in one run with a budget of
+two million tokens, slowest drift first), and the other 51, the fastest
+drifters and the four reopened events, in the first days of December.
+Both readers called 67 events bursts and rated 48 low; both rated two
+events of medium interest besides HIP\,36357, one reader a third. The two are a line toward HIP\,55718 at
 1350.092\,MHz, at \sn\ 288 in one ON scan and keeping 90\% of it without
 its strongest sample, and a line toward HIP\,116819 at 2271.215\,MHz, at
 \sn\ 307 in one ON scan and drifting at $-0.57$\,\hzs\ in a band used for
@@ -740,8 +754,7 @@ far less than is seen. An aircraft would fit only at a range of order
 line toward HIP\,55718 bends by $(5.3\pm0.8)\times10^{-4}$\,Hz\,s$^{-2}$,
 530 times the sky's. We take both to be local transmitters with a changing
 frequency, without being able to say which kind. The readers rank; their
-opinion closes and opens nothing, and the 47 fastest-drifting events remain
-unread.
+opinion closes and opens nothing.
 
 \begin{deluxetable}{lr}
 \tablecaption{Outcome for the 771 near-miss hits \label{tab:queue}}
@@ -1243,7 +1256,7 @@ records could decide it.
 \end{enumerate}
 
 Beside the real cases the rules wrongly closed about 3\% of sky-only test
-signals at every drift (3.2\% slow, 3.0\% fast, and 2.9\% in a fresh set
+signals at every drift (3.2\% slow, 3.0\% fast, and 2.7\% in a fresh set
 with the rules frozen), against 0.4\% to 1.0\% at random frequencies, and caught 72\% of weak slow leaks at random
 frequencies. The code, the rules, the scripts
 that produce every number and figure of this paper, the definitions of the

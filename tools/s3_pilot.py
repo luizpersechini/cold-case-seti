@@ -138,6 +138,10 @@ def table(con):
 
 
 def one(led, hits, case, say=print):
+    return one_into(led, hits, case, "s3_pilot_controls", say)
+
+
+def one_into(led, hits, case, controls_table, say=print):
     t0 = time.time()
     row = {
         "case_id": case["id"],
@@ -210,7 +214,7 @@ def one(led, hits, case, say=print):
         off_above=above("OFF"),
     )
     if grp:
-        followup._controls(led, c, grp, say, table="s3_pilot_controls")
+        followup._controls(led, c, grp, say, table=controls_table)
     row["seconds"] = round(time.time() - t0, 1)
     return row
 
