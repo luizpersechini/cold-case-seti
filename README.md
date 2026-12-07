@@ -95,30 +95,32 @@ far" below).
 
 ### In short
 
-No candidate. Of 771 discarded hits audited, 606 are explained, 2 have no
-data, and 163 hits in 125 events are not explained by these checks. One of
+No candidate. Of 771 discarded hits audited, 602 are explained, 2 have no
+data, and 167 hits in 129 events are not explained by these checks. One of
 those, toward HIP36357 at 2051.617 MHz, is the hardest to explain.
 
-The numbers below are those of 25 November, after a review of the paper
-draft (`paper/REVIEW.md`) led to 93 weak closures being opened again (see
-"Weak closures opened again"). The sections further down tell the story in
+The numbers below are those of 3 December, after a fault in the off-star
+rule was fixed and four hits were opened again (see "Errors found and
+fixed"). On 25 November a review of the paper draft (`paper/REVIEW.md`) had
+led to 93 weak closures being opened again (see "Weak closures opened
+again"). The sections further down tell the story in
 the order it happened and still carry the counts of their day.
 
 | Outcome                                              | Hits |
 | ---------------------------------------------------- | ---- |
-| **Shown to be local**                                | 127  |
-| Seen off the star                                    | 102  |
+| **Shown to be local**                                | 122  |
+| Seen off the star                                    | 97   |
 | Lines of human clocks                                | 23   |
 | Toward other stars within half an hour, in two scans | 1    |
 | Moves with a companion that is seen off the star     | 1    |
-| **A burst, not a steady tone**                       | 366  |
-| Nothing left of it without its strongest 18 seconds  | 361  |
+| **A burst, not a steady tone**                       | 367  |
+| Nothing left of it without its strongest 18 seconds  | 362  |
 | Moves with a companion that is a burst               | 5    |
 | **Not reproduced**                                   | 113  |
 | No line; a strong burst in the same data             | 80   |
 | No line at the catalogue position                    | 33   |
 | **No public data**                                   | 2    |
-| **Not explained by these checks**                    | 163  |
+| **Not explained by these checks**                    | 167  |
 
 A burst is not shown to be local: a source in the sky could pulse. What it
 shows is that the search reported a flash of 18 seconds as a drifting tone.
@@ -150,7 +152,7 @@ and fixed along the way, and every case was measured again after each.
 | -------------------------------------------------- | -------------------------- | ------------------------ | ----------------- |
 | Pilot, 31 injections                               | 20 of 21                   | 0                        | 9 of 10           |
 | Holdout, 30 fresh injections at random frequencies | 18 of 20                   | 0                        | 4 of 10           |
-| Running controls, 1,428 over the whole queue       | 914 of 952                 | 5                        | 340 of 476        |
+| Running controls, 1,428 over the whole queue       | 914 of 952                 | 5                        | 338 of 476        |
 
 In the first two tests, every sky-only signal that was not left open was too
 weak to recover at all. Over the whole queue, 38 were not left open: 23 too
@@ -623,10 +625,10 @@ AI readers read 66 more open events on 25 November, within a budget of two
 million tokens, slowest drift first; besides HIP36357 both rated two of
 medium interest: a line toward HIP55718 at 1350.092 MHz (S/N 288 in one
 on-star scan, q00513) and one toward HIP116819 at 2271.215 MHz (S/N 307,
-q00491). They rank and close nothing; the 47 fastest drifters are unread. The queue stands at 606 closed, 2
-without data and 163 hits open in 125 events. Of those events, 94 stand
+q00491). They rank and close nothing; the 47 fastest drifters are unread. The queue then stood at 606 closed, 2
+without data and 163 hits open in 125 events. Of those events, 94 stood
 above their control windows in one on-star scan, 2 in two and 29 in none,
-and 77 drift faster than 1 Hz/s.
+and 77 drifted faster than 1 Hz/s.
 
 ### How much the line bends
 
@@ -742,6 +744,28 @@ asked the seed to beat the same search at other places of the six scans. It
 lost 16 injected signals in crowded fields, and empty places still gave a
 seed 26% of the time: a scan with a burst in it has too few places of its
 own to compare with.
+
+**The off-star rule in crowded bands (3 December).** To see how the rules
+behave beyond the 771, 50 hits were drawn from a class the selection had
+left out (catalogued in all three on-star scans, with an off-star hit within
+1.2 kHz but not on the track), each with three hidden test signals
+(`tools/s3_pilot.py`). 42 of the 50 lay in four satellite bands. There the
+off-star rule closed 4 of 70 planted sky signals, against 3 of 855 before.
+It had made two wrong readings: it counted an off-star measurement that sat
+beside a stronger line of another drift, and it let the line followed from
+scan to scan end on a line of another drift. Both are fixed in
+`coldcase/triage.py`. `tools/d1_replay.py` replays the rule on every stored
+test signal with no download: wrong closures go from 7 to 3 of 985, leaks
+caught from 331 to 326 of 485. A second draw of 50 that the fix had not
+seen: the old rule closes 5 of 73 planted sky signals, the fixed rule 1.
+Applied to the queue, four hits were opened again (q00438, q00449, q00576,
+q00688) and one moved from local to burst. Neither draw holds a candidate:
+76 of the 100 closed and 24 are open, two of them above their controls in
+all three on-star scans, both in satellite bands. A first count of 13 of
+100 wrongly closed was itself wrong: in 30 of those 100 the search had found
+a real line of the band in place of the planted one. The rates measured
+beside the real cases (about 3%) are from before the fix and have not been
+measured again.
 
 ### AI readers
 
@@ -914,7 +938,9 @@ trigger.
   assumes unrelated lines are spread evenly over those windows. Four of the
   eight events it closed rest on one off-star scan, two of them at a chance
   above 3%.
-- Most of the 125 open events have no AI reading of their present
+- The four hits opened again on 3 December have had no other-day,
+  half-hour or satellite check and no AI reading.
+- Most of the 129 open events have no AI reading of their present
   measurements, and the 93 hits opened again on 25 November have not had
   the other-day, half-hour or satellite checks at their new status. The two events added last have had none of the three
   follow-up checks yet.

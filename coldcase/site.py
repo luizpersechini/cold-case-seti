@@ -5,6 +5,8 @@ Two steps, so that the pages can be rebuilt without the working folders:
   python -m coldcase.site export   ledger, evidence and hit tables -> site_data/
   python -m coldcase.site build    site_data/ -> site/
   python -m coldcase.site all      both
+  python -m coldcase.site mirror /coldcase   site/ -> site_mirror/, for an
+                                   address under a path (a second copy)
 
 `export` needs cases/ and data/ (this machine). `build` needs only site_data/
 and coldcase/site_templates/. Nothing is sent anywhere; publishing is a
@@ -1111,11 +1113,53 @@ def build():
     print(f"{n} pages, {len(have)} plots, {size:.0f} MB in {OUT}")
 
 
+def mirror(base, main="https://coldcaseseti.org"):
+    """A copy of site/ that works under a path, for an address such as
+    <user>.github.io/<repo>/. The pages are written with links from the
+    root of their domain; here every such link gets `base` in front. Each
+    page also names the main address as the one to index. Written to
+    site_mirror/."""
+    base = "/" + base.strip("/")
+    dst = ROOT / "site_mirror"
+    if dst.exists():
+        shutil.rmtree(dst)
+    shutil.copytree(OUT, dst)
+    n = 0
+    for p in dst.rglob("*.html"):
+        t = p.read_text()
+        t = re.sub(r'((?:href|src)=")/(?!/)', rf"\1{base}/", t)
+        t = re.sub(
+            r'(<script type="application/json" id="stars">)(.*?)(</script>)',
+            lambda m: (
+                m.group(1)
+                + m.group(2)
+                .replace('"/e/', f'"{base}/e/')
+                .replace('"/c/', f'"{base}/c/')
+                + m.group(3)
+            ),
+            t,
+            flags=re.DOTALL,
+        )
+        rel = p.relative_to(dst).as_posix()
+        path = "/" + (rel.removesuffix("index.html"))
+        t = t.replace(
+            "</head>",
+            f'<link rel="canonical" href="{main}{path}">\n'
+            '<meta name="robots" content="noindex">\n</head>',
+            1,
+        )
+        p.write_text(t)
+        n += 1
+    print(f"{n} pages under {base}/ in {dst}")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd in ("export", "all"):
         export()
     if cmd in ("build", "all"):
         build()
-    if cmd not in ("export", "build", "all"):
+    if cmd == "mirror":
+        mirror(sys.argv[2])
+    if cmd not in ("export", "build", "all", "mirror"):
         print(__doc__)

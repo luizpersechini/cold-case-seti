@@ -30,9 +30,9 @@ six-scan cadence against about 46 control windows and is closed by coded
 rules that need direct evidence; the frequency band of a signal never closes
 a case. We find no candidate, by which we mean a line that stands above its
 control windows in all three ON scans and that no rule closes. Of the 771
-hits, 127 are shown to be local, 366 are single-sample bursts and not steady
-tones, 113 could not be reproduced, 2 have no public data, and 163 hits in
-125 events are not explained. Of the 34 flagged events, 28 are closed, 19
+hits, 122 are shown to be local, 367 are single-sample bursts and not steady
+tones, 113 could not be reproduced, 2 have no public data, and 167 hits in
+129 events are not explained. Of the 34 flagged events, 28 are closed, 19
 of them as measurable off the source; the survey's authors had already
 rejected at least three of the 34 by cross-reference to other stars, and our
 measurements agree for two of them. Placed beside the real cases, where the rules are
@@ -328,7 +328,7 @@ The test signals have limits that matter for every rate quoted below. They
 are injected with the pipeline's own conventions, so they cannot reveal a
 misreading of the catalogue (Section~\ref{sec:errors}). They exercise rules
 D1 to D4 only. And none drifts faster than 0.5\,\hzs, while three quarters of
-the queue and 86 of the 125 open events do; a separate test, made afterwards,
+the queue and 90 of the 129 open events do; a separate test, made afterwards,
 covers those drifts, and a second covers the slow cases at their own places (Section~\ref{sec:fast}).
 
 \subsection{Other stars in the days around} \label{sec:probe}
@@ -469,7 +469,7 @@ is 9 of 928, or 1.0\% (0.5\% to 1.8\%). Counted unconditionally, 33 of 952
 sky-only signals (3.5\%) did not stay open, most of them because they were
 too weak to recover.
 
-Of the 469 unmasked leaks, 340 were caught (72\%; 68\% to 76\%). That
+Of the 469 unmasked leaks, 338 were caught (72\%; 68\% to 76\%). That
 figure describes the chosen mix of injections more than the rules. The
 catch rate rises with the nominal off-source \sn\ from 8\% below 4, through
 34\% (4 to 6) and 64\% (6 to 8), to 92\% (8 to 12) and 99\% above 12; and
@@ -504,7 +504,7 @@ being weak off the source or in crowded spectra.
 \startdata
 Pilot & 20 of 21 & 0 & 9 of 10 \\
 Holdout, random frequencies & 18 of 20 & 0 & 4 of 10 \\
-Queue, running & 914 of 952 & 4\tablenotemark{a} & 340 of 469 \\
+Queue, running & 914 of 952 & 4\tablenotemark{a} & 338 of 469 \\
 Flagged events & 59 of 60 & 0 & 14 of 30 \\
 Slow drifts, beside real cases & 304 of 380 & 10\tablenotemark{c} & 316 of 329 \\
 Fast drifts, beside real cases & 1054 of 1158 & 33\tablenotemark{b} & 1114 of 1126 \\
@@ -588,10 +588,11 @@ flagged (0.3\%), both at drifts above 2.5\,\hzs; their pulls have a scaled
 median absolute deviation of 1.2, so at those drifts the errors are about
 20\% too small.
 
-\subsection{Two errors of our own} \label{sec:errors}
+\subsection{Three errors of our own} \label{sec:errors}
 
 Two errors were found by hand, not by the controls, and every stored case
-was measured again from cached data after each.
+was measured again from cached data after each. A third was found by a
+test on new cases.
 
 Until the drift sign of Section~\ref{sec:sign} was noticed, the pipeline
 followed every drifting case in the wrong direction. A wrong-way track
@@ -607,19 +608,45 @@ returned a seed 43\% of the time. Restricted to 50\,Hz plus the drift over
 one time sample, it returns one 14\% of the time, mostly from bursts, and
 recovers injected fast tones slightly more often.
 
+The third error was found on 3 December 2026, after the rest of this paper
+was written. To learn how the rules behave beyond the queue, we drew 50 hits
+from a class the selection had left out (catalogued in all three ON scans,
+with an OFF hit within 1.2\,kHz but not on the track) and ran each with
+three hidden test signals. Forty-two of the 50 lay in four satellite bands.
+There D1 closed 4 of the 70 sky-only signals whose planted line was the one
+the seed search found, against 3 of 855 among the queue's running controls
+scored the same way. It had made two wrong readings. It counted an OFF track
+that sat beside a stronger line of another drift, on that line's skirt or
+at its crossing; and the line followed from scan to scan was allowed to
+end, in an OFF scan, on a line of another drift. Both were corrected: such
+an OFF scan is left out of the parts of D1 that read the forced track, and
+the followed line must keep its drift. Replayed on every stored test
+signal, the corrected rule closes 3 of 985 sky-only signals where it had
+closed 7, and catches 326 of 485 leaks where it had caught 331. A second
+draw of 50 hits, made after the correction and holding at most five hits in
+any 10\,MHz, is the test the correction had not seen: the earlier rule
+closes 5 of its 73 sky-only signals and the corrected rule 1, and they
+catch 19 and 17 of its 41 leaks. Applied to the queue, the correction
+reopened four hits, and the counts of Section~\ref{sec:queue} include them.
+The rates of Section~\ref{sec:fast}, measured beside the real cases, were
+measured before the correction and have not been measured again. Neither
+draw holds a candidate: of the 100 hits, 76 were closed and 24 are open,
+two of them above their controls in all three ON scans, both in satellite
+bands (1527.9 and 1575.0\,MHz).
+
 \section{Results} \label{sec:results}
 
 \subsection{The 771 near-miss hits} \label{sec:queue}
 
 Table~\ref{tab:queue} gives the outcome by class. None is a candidate.
 
-\emph{Shown to be local: 127.} In 102 cases the line is measurable in the
+\emph{Shown to be local: 122.} In 97 cases the line is measurable in the
 OFF scans once the predicted track is measured there directly. Twenty-three
 are lines of clocks (Section~\ref{sec:emitters}). One was found toward
 other stars in two scans of the same half hour, and one moves with a
 companion that is seen off the source.
 
-\emph{Not a steady tone: 366.} In 243 cases the track stood above its
+\emph{Not a steady tone: 367.} In 244 cases the track stood above its
 controls over the whole scan and does not without its strongest 18\,s
 sample. In 118 more, half or more of the power is in one sample and the
 track does not stand above its controls without it. Five move with a
@@ -638,11 +665,11 @@ of them (95\% interval 68\% to 80\%, resampling events), against 85\% (656
 of 769) of the queue hits. Failure to reproduce is common among ordinary
 catalogued hits, so it is not evidence that a hit was spurious.
 
-\emph{Open: 163 hits in 125 events.} By the criterion of
-Section~\ref{sec:method}, 94 events are present in one ON scan, 2 in two,
+\emph{Open: 167 hits in 129 events.} By the criterion of
+Section~\ref{sec:method}, 98 events are present in one ON scan, 2 in two,
 none in all three, and 29 in none: in those 29 the line was found by the
 seed search but does not exceed its strongest control window by 1.5 in any
-scan. Seventy-seven of the 125 drift faster than 1\,\hzs.
+scan. Eighty of the 129 drift faster than 1\,\hzs.
 
 Ninety-three of the open hits had been closed by the first version of the
 rules and were reopened after the review of this manuscript, when three
@@ -662,33 +689,35 @@ which is evidence of modulation and not of a local origin (the Voyager~1
 signal has sidebands). None of the hidden test signals changed outcome
 under the new rules, so the rates of Section~\ref{sec:validation} stand.
 
-Three further checks were run on the open events. For 37 of the 125, the
+Three further checks were run on the 125 events that were open before the
+correction of 3 December (Section~\ref{sec:errors}); the four events it
+reopened have not had them. For 37 of the 125, the
 star was observed again in the same band, on 60 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
 frequency; the other 88 have no such day. A comparison of each
-line of sight with the orbits of catalogued satellites, now made for all
-125 open events, flags a close pass in five, about as many as chance
+line of sight with the orbits of catalogued satellites, made for all
+125, flags a close pass in five, about as many as chance
 predicts, and closes nothing. The half-hour and other-day checks had been
 run on 57 and 53 of the events before the reopening and were then run on
 the other 68 and 72, most of them reopened after review (14.9\,GB
 downloaded); neither closed anything. Another star was observed in the same
 band within 30 minutes for 60 of those 68, and the line was absent toward it
-in 58; in two a single scan matches, which is now a flag. All 125 open
-events have now had all three checks.
+in 58; in two a single scan matches, which is now a flag. All 125
+have had all three checks.
 
-The bend of the line (Section~\ref{sec:rules}) could be measured in 40 of
-the 163 open hits, in 24 events; in the others the line is too weak in
-single samples. Twelve hits in eight events are flagged, with bends from
+The bend of the line (Section~\ref{sec:rules}) could be measured in 41 of
+the 167 open hits, in 25 events; in the others the line is too weak in
+single samples. Thirteen hits in nine events are flagged, with bends from
 $4.7\times10^{-4}$ to $4.5\times10^{-2}$\,Hz\,s$^{-2}$, 90 to 15{,}000 times
 what the Earth's motion gives. Lines of one event bend alike: three lines
 toward GJ\,876 near 2262.5\,MHz, and four toward HIP\,17496 near
-1144--1147\,MHz in two events of the same cadence. For comparison, 21 of the
-94 measurable closed hits are flagged: 9 of the 10 lines closed as clocks
-(D2), all nine on one comb at $2^{17}$\,Hz spacing, and 12 of the 83 lines
+1144--1147\,MHz in two events of the same cadence. For comparison, 20 of the
+93 measurable closed hits are flagged: 9 of the 10 lines closed as clocks
+(D2), all nine on one comb at $2^{17}$\,Hz spacing, and 11 of the 82 lines
 seen off the source (D1). A strong bend is common in interference known to be local and
 absent in the test signals; it closes nothing.
 
-The two language-model readers have read 78 of the 125 open events: 12
+The two language-model readers have read 78 of the 129 open events: 12
 before the reopening, and 66 in one run with a budget of two million
 tokens, slowest drift first. In the run, both readers called 39 events
 bursts and rated 23 low; both rated two events of medium interest besides
@@ -719,12 +748,12 @@ unread.
 \tablehead{\colhead{Outcome} & \colhead{Hits}}
 \startdata
 \multicolumn{2}{l}{\emph{Shown to be local}} \\
-\quad Seen off the source (D1) & 102 \\
+\quad Seen off the source (D1) & 97 \\
 \quad Lines of human clocks (D2, D6) & 23 \\
 \quad Toward other stars within half an hour (D7) & 1 \\
 \quad Companion seen off the source (D8) & 1 \\
 \multicolumn{2}{l}{\emph{Not a steady narrowband tone}} \\
-\quad Stands on the whole scan, not without its strongest sample (D4) & 243 \\
+\quad Stands on the whole scan, not without its strongest sample (D4) & 244 \\
 \quad Half the power in one sample, nothing without it (D4) & 118 \\
 \quad Companion is a burst (D8) & 5 \\
 \multicolumn{2}{l}{\emph{Not reproduced}} \\
@@ -732,7 +761,7 @@ unread.
 \quad No line at the catalogue position & 33 \\
 \multicolumn{2}{l}{\emph{Other}} \\
 \quad No public data & 2 \\
-\quad Not explained by these checks & 163 \\
+\quad Not explained by these checks & 167 \\
 \enddata
 \end{deluxetable}
 
@@ -1108,7 +1137,7 @@ test signals; and when a line's
 drift wanders between scans. Four of the six open flagged events have a
 line of their drift toward other stars near their frequency and stay open
 because that cannot be told from chance in those bands. Twenty-nine of the
-125 open events of the queue do not exceed their control windows in any
+129 open events of the queue do not exceed their control windows in any
 scan, and 93 open hits are there because a condition that once closed them
 was judged too weak. A
 reader interested in candidates should discount the open list accordingly;
@@ -1133,7 +1162,7 @@ of the 34 flagged events are measurably present off the source.
 OFF scans pass their filter, and visual inspection is step 2 of the
 framework of \citet{Sheikh2021}. Second, time samples within a scan carry
 information that a scan-integrated search discards
-\citep[see also][]{Brzycki2023}: 366 of 771 near-miss hits, and 3 of the 34
+\citep[see also][]{Brzycki2023}: 367 of 771 near-miss hits, and 3 of the 34
 flagged events, are single 18\,s bursts with no line left without that
 sample. Third, scans of
 other targets hours or days away are a free control for local emitters, as
@@ -1184,9 +1213,9 @@ from the Breakthrough Listen 1327-star survey and the 34 events flagged for
 follow-up in its inspection table, and found no candidate.
 
 \begin{enumerate}
-\item Of the 771 hits, 127 are shown to be local, 366 are single 18\,s
-bursts and not steady tones, 113 could not be reproduced, and 163 hits in
-125 events are not explained. Most of the unexplained events lie where the
+\item Of the 771 hits, 122 are shown to be local, 367 are single 18\,s
+bursts and not steady tones, 113 could not be reproduced, and 167 hits in
+129 events are not explained. Most of the unexplained events lie where the
 method has little power, and 93 of the hits are unexplained because the
 review of this work found the evidence that had closed them too weak.
 \item Of the 34 flagged events, 28 are closed, 19 as measurable off the
