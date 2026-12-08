@@ -516,7 +516,11 @@ it is not a test fixed in advance.
 Nine events were probed: the eight follow-up events the other rules had left
 open, and q00671. Two more (q00491, q00513) were probed later, making 11, and
 five of the signals named by another search (below) on 7 to 8 December,
-making 16. The chance in the table is per event; D9 needs it below 0.05
+making 16. Three more open events of the queue (q00688, q00540, q00677)
+were probed on 8 December, after the factor was fixed, because the hit
+tables list a line near their frequency toward other stars within seven
+days: their chances are 0.051, 0.10 and 1, and none is closed. That makes
+19. The chance in the table is per event; D9 needs it below 0.05
 after multiplying by a family factor of 32, fixed on 8 December for up to 32
 events (`probe_perm.D9_K`); a 33rd event is refused.
 
