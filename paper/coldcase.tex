@@ -1212,6 +1212,30 @@ recurrence spans four months. A rule written now to
 close these two would be fitted to them, so we leave them open and report
 them here with the evidence against them.
 
+We did try the general form of such a rule, on events other than these two
+(\texttt{coldcase/recur.py}, \texttt{tools/d10\_null.py}). It counts the
+other stars with a catalogued line within a fixed width of the event's
+topocentric frequency anywhere in the survey, at any drift, and compares the
+count with the same count at 20,000 frequencies drawn within 1\,MHz. It
+would close an event with at least five such stars on at least two days
+whose count is matched by so few draws that the chance, times a fixed factor
+of 200, is below 0.05. Before running it on any open event we read it on a
+development set with everything within 10\,kHz of 1412.484\,MHz left out:
+the 144 events the other rules had closed as local, and the 1411 injected
+controls, whose frequencies were drawn and so should never be closed. At
+widths of 0.3, 1 and 3\,kHz it closes 0, 1 and 2 of the 144, and 1, 1 and 3
+of the controls; one control landed within 0.3\,kHz of a line catalogued
+toward 887 stars. The chance itself is sound (it is below 0.05 for 2.6 to
+3.4\% of the controls), but the local signals found so far do not recur at
+one frequency across the survey more than their neighbours do: at 0.3\,kHz
+the chance is below 0.05 for 10 of the 144, where 7 are expected. A rule
+that closes almost nothing known to be local, and a control at every width,
+is not worth having. We did not adopt it, and it was not run on any open
+event or on the six signals of this section. From the count above the two
+signals at 1412.484\,MHz would be far from meeting it (0.4\%, where it asks
+for 0.025\%), so the recurrence stays what it was: evidence we describe, not
+a rule.
+
 D9 was run on five of the six (the sixth was closed first) and meets none
 of them once the family factor is applied.
 

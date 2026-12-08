@@ -512,3 +512,29 @@ def test_d9_factor_does_not_move_when_events_are_added(tmp_path, monkeypatch):
         (ev / f"x{i:02d}" / probe_perm.NAME).write_text("{}")
     with pytest.raises(SystemExit):
         probe_perm.run("new_event")
+
+
+def test_d10_recurrence_reading():
+    """A frequency listed toward many stars on several days, in a band where
+    drawn frequencies rarely are, meets D10; a frequency like the rest of
+    the band does not; the factor does not depend on how many were read."""
+    from coldcase import recur
+
+    rng = np.random.default_rng(3)
+    f_e, n_bg = 1500.0, 4000
+    freq = list(rng.uniform(f_e - 1.0, f_e + 1.0, n_bg))
+    star = [f"HIP{int(i)}" for i in rng.integers(0, 300, n_bg)]
+    mjd = list(rng.uniform(57400, 57500, n_bg))
+    quiet = recur.read(freq, np.array(star, dtype=object), mjd, f_e + 0.3, seed=1)
+    for w in quiet["widths"]:
+        assert not recur.meets(w)
+    for i in range(20):  # the same line toward 20 stars over 40 days
+        freq.append(f_e + rng.uniform(-1e-4, 1e-4))
+        star.append(f"HIP9{i:03d}")
+        mjd.append(57400 + 2 * i)
+    out = recur.read(freq, np.array(star, dtype=object), mjd, f_e, seed=1)
+    w = out["widths"][0]
+    assert w["stars"] >= 20 and w["days"] >= 2
+    assert w["P"] == 1 / (1 + out["draws"]) and recur.meets(w)
+    assert not recur.meets(dict(w, stars=4)) and not recur.meets(dict(w, days=1))
+    assert recur.star_of("hip42333_off") == "HIP42333"

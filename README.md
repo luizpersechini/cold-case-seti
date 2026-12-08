@@ -631,6 +631,33 @@ within 10 kHz; D7 finds none within half an hour; D9 looks within seven
 days, and the recurrence spans four months. A rule
 written now to close them would be fitted to them, so they stay open.
 
+The general form of such a rule was tried on 8 December, on other events,
+and dropped (`coldcase/recur.py`, `tools/d10_null.py dev`). It counts the
+other stars with a catalogued line within a fixed width of the event's
+telescope frequency anywhere in the survey, at any drift, and compares that
+with the same count at 20,000 frequencies drawn within 1 MHz. It would close
+an event with five or more such stars on two or more days when so few draws
+match that the chance, times a fixed factor of 200, is below 0.05. It was
+read first on a development set, with everything within 10 kHz of
+1412.484 MHz left out: the 144 events other rules had closed as local, and
+the 1,411 injected controls, which should never be closed.
+
+| Width   | Closes, of 144 known local | Closes, of 1,411 controls | Chance below 0.05, controls |
+| ------- | -------------------------- | ------------------------- | --------------------------- |
+| 0.3 kHz | 0                          | 1                         | 37 (2.6%)                   |
+| 1 kHz   | 1                          | 1                         | 46 (3.3%)                   |
+| 3 kHz   | 2                          | 3                         | 48 (3.4%)                   |
+
+The plan asked for no control closed; one control sits within 0.3 kHz of a
+line catalogued toward 887 stars and closes at every width. The chance is
+sound, but the local signals found so far do not recur at one frequency
+across the survey more than their neighbours do (at 0.3 kHz the chance is
+below 0.05 for 10 of the 144, where 7 are expected). The rule was not
+adopted and was never run on an open event or on the six signals above;
+`recur.run` refuses to. By the count above xp02 and xp03 would be far from
+meeting it (0.4%, where it asks for 0.025%). The recurrence stays evidence
+that is described, not a rule.
+
 ### Weak closures opened again
 
 The same review looked at what each kind of closure rests on, and three
