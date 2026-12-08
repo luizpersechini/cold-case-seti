@@ -149,3 +149,88 @@ Follow-up, 29 November 2026, with the rules frozen at commit 608f733:
   corrected P 0.05, none closed by D9 after the factor of 11.
 - Still not done: injections for D5 and D7; seed recovery on known steady
   tones; the 66 D4 closures seeded at the listed sign.
+
+## Between the reviews, 1 to 8 December 2026
+
+- 1 December: rules D5 and D7 tested on 26 open events moved to pretend
+  frequencies (`tools/d57_test.py`): D5 closed none of 52 (13 events) and D7
+  none of 92 (23 events); with a tone added, 24 of 32 and 78 of 92 caught.
+  This was the injection test for D5 and D7 listed above as not done.
+- 3 December: a third error of our own. The off-star rule D1 made two wrong
+  readings in crowded bands; fixed, four hits reopened, and the fresh set
+  run again on 7 December (38 of 1395 closed, 2.7%).
+- 7 to 8 December: six signals named by Painter et al. (2025) run through
+  the rules (`tools/external_cases.py`): three closed, one open with two ON
+  scans above its controls, two open that meet the definition of a candidate
+  (1412.484 MHz).
+- 8 December: probing five of them raised D9's running factor from 11 to
+  16, which reopened HIP100064 at 1560.945 MHz (f007; 0.037 to 0.054). The factor was then fixed at 32
+  (`probe_perm.D9_K`). Three more open events were probed; none closed. The
+  D9 null test was run again on all 19 probed events: 1 of 760 pretend
+  events closed.
+- 8 December: a recurrence rule was specified, read on a development set
+  and not adopted (`coldcase/recur.py`, `tools/d10_null.py`).
+
+## Third review, 8 December 2026
+
+Two more model referees (the fourth and fifth reports) read the manuscript
+blind to the earlier reports and to the author's notes. One read only the
+manuscript, for method and statistics; the other checked every repeated
+number against the README, the case table and the site data. Both asked for
+major revision. Commit bad4049 calls this the fourth review; it is the third
+round. Each point was checked against the stored data before
+acting on it.
+
+Points that changed what the paper claims:
+
+1. "No candidate" contradicted the paper's own definition. Checked: at the
+   margin of 1.5 the paper uses for presence, five of the seven open flagged
+   events (f003, f007, f018, f019, f027) are above their controls in all
+   three ON scans and closed by no rule, as are two of the 100 further hits
+   (s3p021, s3q049) and the two outside signals at 1412.484 MHz. None of the
+   771 is, which the selection largely fixes. The abstract, introduction,
+   Section 4.2 and the conclusions now say so and name the nine.
+2. The satellite comparison was said to cover all 129 open events. Checked:
+   for 68 the orbits had been picked but the comparison was never run. It
+   was run on 8 December: 7 of 129 flagged, 6.5 expected, nothing closed.
+3. The paragraph on the recurrence rule gave a wrong reason. Checked: 122 of
+   its 144 "known local" cases are queue hits, selected for having no
+   catalogued hit toward another target within about 1 kHz; the 10 with a
+   chance below 0.05 are all among the 22 flagged events. Rewritten; the
+   comparison "0.4% where it asks for 0.025%" removed.
+4. The count behind the two 1412.484 MHz signals ("18 stars", 8 of 1984) was
+   of star-days and included HIP100064 itself. Recounted: 17 other stars on
+   11 days, 68 of 19,868 draws (0.3%). The
+   prohibited band is no longer given as a reason.
+5. The headline rates beside real cases left out masked test signals, about
+   half of which are closed. Counting every signal the search returned:
+   35 of 377 (9.3%), 58 of 1135 (5.1%), 83 of 1507 (5.5%). Stated in the
+   abstract, Section 3.4 and the conclusions.
+
+Points of method, now stated in the text:
+
+6. With the factors of 3 and 32, D9 needs 1920 windows; only the 50 Hz
+   width has them, so a line that wanders more than 50 Hz cannot be closed.
+7. The D9 null test checks the implementation and the size of the test, not
+   exchangeability; by event, 1 of 19 has a closure.
+8. The corrected P of the five outside signals probed is now given; "about
+   3% at every drift" became 1.1% to 3.9% by drift; the D5 tone could be
+   placed for 32 of 52 trials, and the text says why.
+
+Numbers found stale and corrected: the lines saying the spectra confirm
+Price et al. for 1595.878 MHz (it is open); "the four" open events between
+1538 and 1561 MHz (five, toward four stars); the clock comb toward HIP17420
+(ten hits, S band, 131.07 kHz); leaks by half 179 of 239 and 159 of 230;
+the drift scaled by 240/221 (-0.13 Hz/s); burst closures above 0.5 Hz/s
+(85%); 62 other days; "ten times" the Earth's bend (fifteen); the figure
+caption (35 stars observed, 28 with the line); rules.json on the site
+(D1 97, D4 362).
+
+Referee points that did not hold: "33 of 952" sky-only signals not left
+open is right (5 masked signals stayed open); 93 measurable closed hits is
+right (one is a D8 closure).
+
+Not done: the leak-catching rates with masked signals counted; the 985, 485
+and 331 of the D1 replay cannot be derived from Table 2 and are not
+reconciled there; the 66 D4 closures seeded at the listed sign. The abstract
+was cut to 250 words afterwards.
