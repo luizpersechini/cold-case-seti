@@ -23,4 +23,8 @@ git init -q -b gh-pages
 git add -A
 git -c user.name="$name" -c user.email="$email" commit -q -m "Site built $(date -u +%Y-%m-%d)" ${SITE_TRAILER:+-m "$SITE_TRAILER"}
 git push -f "$remote" gh-pages
+# a push can report "Everything up-to-date" without sending anything: check
+# that the remote branch is now this commit
+there=$(git ls-remote "$remote" refs/heads/gh-pages | cut -f1)
+[ "$there" = "$(git rev-parse HEAD)" ] || { echo "push did not land: remote gh-pages is $there" >&2; exit 1; }
 echo "published $(git rev-parse --short HEAD) to gh-pages"
