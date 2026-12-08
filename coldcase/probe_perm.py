@@ -220,6 +220,8 @@ def run(case_id, say=print):
             f"{case_id}  corrected P {out['P_corrected']:.2g} at +-{k['half_hz']:g} Hz, "
             f"{k['scans_standing_out']} scans standing out"
         )
+    # written first so that events_probed() counts this event too
+    (folder / NAME).write_text(json.dumps(out, indent=1))
     out["text"] = closure(out) or describe(out)
     (folder / NAME).write_text(json.dumps(out, indent=1))
     return out

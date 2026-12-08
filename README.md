@@ -453,11 +453,11 @@ apart, so the queue numbers above do not include them.
 | No signal at the catalogue position        | 2      |
 | Seen toward other stars in the half hour   | 1      |
 | Moves with a companion that is explained   | 1      |
-| Seen toward other stars in the days around | 2      |
-| Not explained by these checks              | 6      |
+| Seen toward other stars in the days around | 1      |
+| Not explained by these checks              | 7      |
 
 The two with no signal sit near 1420.4 MHz, at drifts of about -1.2 Hz/s.
-Four of the six left open lie between 1538 and 1561 MHz and drift by
+Five of the seven left open lie between 1538 and 1561 MHz and drift by
 0.02 Hz/s or less. The companion search found partners for one event only:
 f004 (1691.081 MHz toward HIP17420) has three lines 45 to 172 kHz below it
 that switch on and off with it (r 0.97 to 0.99), each at S/N above 400 and
@@ -514,14 +514,16 @@ hand, to cases named. The reading was designed after the data were seen, so
 it is not a test fixed in advance.
 
 Nine events were probed: the eight follow-up events the other rules had left
-open, and q00671. Two more (q00491, q00513) were probed later, making 11. The chance
-in the table is per event; D9 now needs it below 0.05 after multiplying by 11.
+open, and q00671. Two more (q00491, q00513) were probed later, making 11, and
+five of the signals named by another search (below) on 7 to 8 December,
+making 16. The chance in the table is per event; D9 now needs it below 0.05
+after multiplying by 16.
 
 | Event  | Star, MHz           | Scans | Scans where it stands out | Chance | Outcome |
 | ------ | ------------------- | ----- | ------------------------- | ------ | ------- |
 | f027   | HIP100064, 1595.878 | 54    | 43                        | 0.017  | Open    |
 | f024   | HIP54677, 1435.943  | 30    | 11                        | 0.0004 | Closed  |
-| f007   | HIP100064, 1560.945 | 108   | 10                        | 0.003  | Closed  |
+| f007   | HIP100064, 1560.945 | 108   | 10                        | 0.0034 | Open    |
 | f003   | HIP109427, 1559.671 | 30    | 7                         | 0.08   | Open    |
 | f002   | HIP109427, 1560.003 | 30    | 2                         | 0.16   | Open    |
 | f018   | HIP29432, 1556.346  | 47    | 0                         | 0.96   | Open    |
@@ -532,14 +534,15 @@ in the table is per event; D9 now needs it below 0.05 after multiplying by 11.
 - f027: the line is there toward 28 other stars over the next 27 hours,
   sliding across a 2 kHz window within each night like a drifting
   oscillator. None of the 174 other windows scores as high; 0.017 is the
-  smallest chance that many windows can give. Over the 11 events probed
-  that is 0.19, so since 27 November D9 leaves it open.
+  smallest chance that many windows can give. Over the 16 events probed
+  that is 0.27, so since 27 November D9 leaves it open.
 - f024: the line is within 40 Hz toward 7 other stars, mostly 10 to 11 hours
   before the event. None of 7,150 other windows scores as high.
 - f007: the line is within 51 Hz in seven scans of four stars 27 to 28.5
   hours after the event, at S/N up to 21. Seven of 7,150 other windows score
   as high. The first reading could give it no chance at all, for lack of
-  clean frequencies.
+  clean frequencies. Over the 16 events probed its chance is 0.054, just
+  above 0.05, so since 8 December it is open.
 - f003 was closed by the first reading and is open again. A line of its
   drift is within 17 Hz in eleven scans of other stars in the hour and a
   half before, at S/N 67 to 448, but 2.7% of the other windows of those
@@ -564,10 +567,11 @@ allow, and that the 2 kHz window was chosen after its offsets were seen.
 Rule D9 now also multiplies each event's chance by the number of events
 probed (11), because a sky signal risks a chance closure once for every
 event tested. That makes f027's chance 0.19, so it is open again, even
-though its line is plain toward 28 other stars. f024 (0.0046) and f007
-(0.037) stay closed.
+though its line is plain toward 28 other stars. On 8 December five outside
+signals were probed, the count became 16, and f007 went from 0.037 to
+0.054 and opened again. f024 (0.0067) stays closed.
 
-With these, 28 of the survey's 34 follow-up events are closed and 6 open.
+With these, 27 of the survey's 34 follow-up events are closed and 7 open.
 
 The follow-up list is not spread over the survey. Of its 22 L-band stars,
 19 were pointed within 13 degrees of the geostationary belt (median 7
@@ -586,6 +590,37 @@ closer than the closed events of that band, so the belt does not single
 them out. f002 and f003 share a pointing with f001 (HIP109427), which is
 explained as local. None of this closes a case. The numbers come from
 `paper/paper_numbers.py`.
+
+### Signals named by another search
+
+Painter et al. (2025, AJ 169:222) searched the same archive another way and
+named six signals they examined most closely; they judged all six to be
+interference. None was among the 771. `tools/external_cases.py` runs them
+through the same measurement, rules and checks, unchanged, except that the
+seed search is allowed 1 kHz, since the published frequencies lie 0.4 to
+0.9 kHz from the nearest catalogued hit. Results in `cases/external.json`
+and `cases/evidence/xp0*/`.
+
+| Case | Target    | MHz      | ON, OFF above | Outcome                                          |
+| ---- | --------- | -------- | ------------- | ------------------------------------------------ |
+| xp01 | GJ412B    | 1151.941 | 3, 1          | Local: two other stars within 30 min (D7, 0.0003) |
+| xp04 | HIP21556  | 1359.944 | 3, 0          | Local: other stars within 30 min (D7, 0.001)      |
+| xp06 | HIP116215 | 1814.546 | 3, 2          | Local: two OFF scans (D1)                         |
+| xp05 | HIP99572  | 1498.445 | 2, 1          | Open                                              |
+| xp02 | HIP100064 | 1412.484 | 3, 0          | Open; meets the definition of a candidate         |
+| xp03 | HIP54677  | 1412.484 | 3, 0          | Open; meets the definition of a candidate         |
+
+xp02 and xp03 are above their controls in all three ON scans, absent in the
+OFF scans, and no rule closes them. We judge them local: the same frequency
+toward two stars twelve days apart; a line within 1.5 kHz of 1412.484 MHz
+in the hit tables toward 18 stars between MJD 57433 and 57552, which 8 of
+1,984 random nearby frequencies (0.4%) match; and a band, 1400 to 1427 MHz,
+where transmission is prohibited. Both lie in the cadences of the flagged
+events f007 (open at 0.054) and f024 (closed by D9). D3 finds lines toward other stars within 300 Hz but
+sets them aside, since 19 to 63 other targets have a similar-drift line
+within 10 kHz; D7 finds none within half an hour; D9 looks within seven
+days, and the recurrence spans four months. A rule
+written now to close them would be fitted to them, so they stay open.
 
 ### Weak closures opened again
 
@@ -975,8 +1010,8 @@ trigger.
   out-of-sample rate.
 - Rule D9 was tested on 440 pretend events at random frequencies in the
   cached spectra of the 11 probed events (`tools/d9_null.py`): 14 had a
-  corrected chance below 0.05 before the factor for 11 events, and none was
-  closed. Rules D5 and D7 were tested on 26 open events moved to four pretend
+  corrected chance below 0.05 before the factor for the 11 events probed
+  then, and none was closed. Rules D5 and D7 were tested on 26 open events moved to four pretend
   frequencies each (`tools/d57_test.py`): with nothing added, D5 closed none
   of 52 and D7 none of 92. With an S/N 30 tone added at the pretend
   frequency, D5 closed 24 of 32 (one other day) and D7 78 of 92 (two

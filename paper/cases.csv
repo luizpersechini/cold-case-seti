@@ -776,7 +776,7 @@ flagged,f003,HIP109427,1559.670947,-0.0096,57580.41418,22.2,not explained,,
 flagged,f004,HIP17420,1691.080688,0.0000,57585.60308,91.3,shown to be local,D8,"D8: its companion at 1691.036311 MHz, which rises and falls with it, is itself closed: D1: a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans (scan 5: S/N 62.1 at -285 Hz); chance of an unrelated line 0.045; D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 9.4 at -2.8 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.041"
 flagged,f005,HIP3998,1559.502410,0.0191,57585.55220,21.6,shown to be local,D1,"D1: the line followed from scan to scan reaches off-star scan 1 (S/N 13.6, drift +0.019 Hz/s, -1 Hz from where it was heading); chance of an unrelated line that close 0.035"
 flagged,f006,HIP100064,1562.507159,0.0099,57529.38579,36.9,shown to be local,D1,D1: stacked OFF 15.3 above control maximum 10.2
-flagged,f007,HIP100064,1560.944652,0.0099,57529.38579,11.3,shown to be local,D9,D9: the line at the event's telescope frequency stands out in 10 of 108 scans of other stars within 62 h of the event (window +-50 Hz); 7 of 7150 other windows of the same spectra do as well; chance 0.037 over the 11 events probed
+flagged,f007,HIP100064,1560.944652,0.0099,57529.38579,11.3,not explained,,
 flagged,f008,HIP113409,1684.933736,-0.0296,57530.53902,57.6,shown to be local,D1,D1: stacked OFF 17.5 above control maximum 13.5
 flagged,f009,HIP113409,1693.935685,-0.0197,57530.53902,66.3,shown to be local,D1,D1: stacked OFF 17.9 above control maximum 10.5
 flagged,f010,HIP113409,1694.072479,-0.0197,57530.53902,61.9,shown to be local,D1,D1: stacked OFF 19.7 above control maximum 10.0
@@ -793,7 +793,7 @@ flagged,f020,HIP69414,1555.180985,0.0096,57955.09222,67.0,shown to be local,D1,D
 flagged,f021,HIP44722,1533.333781,-0.0099,57515.97242,23.1,shown to be local,D1,D1: stacked OFF 81.5 above control maximum 14.7
 flagged,f022,HIP54677,1439.067720,-0.0394,57517.10172,24.0,shown to be local,D1,D1: stacked OFF 12.4 above control maximum 11.2
 flagged,f023,HIP99572,1449.986370,0.0099,57514.47037,20.9,shown to be local,D1,D1: stacked OFF 18.6 above control maximum 11.2
-flagged,f024,HIP54677,1435.942708,-0.0394,57517.10172,18.8,shown to be local,D9,D9: the line at the event's telescope frequency stands out in 11 of 30 scans of other stars within 11 h of the event (window +-50 Hz); 0 of 7150 other windows of the same spectra do as well; chance 0.0046 over the 11 events probed
+flagged,f024,HIP54677,1435.942708,-0.0394,57517.10172,18.8,shown to be local,D9,D9: the line at the event's telescope frequency stands out in 11 of 30 scans of other stars within 11 h of the event (window +-50 Hz); 0 of 7150 other windows of the same spectra do as well; chance 0.0067 over the 16 events probed
 flagged,f025,HIP56802,1595.883387,-0.1872,57522.15274,10.9,shown to be local,D1,D1: stacked OFF 41.1 above control maximum 16.7
 flagged,f026,HIP116758,1573.371767,-0.3744,57516.65424,10.1,shown to be local,D1,D1: stacked OFF 12.5 above control maximum 11.3
 flagged,f027,HIP100064,1595.877668,-0.4237,57529.38579,10.2,not explained,,
