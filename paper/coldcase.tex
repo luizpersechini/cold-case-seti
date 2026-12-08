@@ -44,7 +44,8 @@ transmitter. Placed beside the real cases, where the rules are
 applied, the rules wrongly closed 3.2\% of 314 slowly drifting sky-only
 injections and 3.0\% of 1087 at 0.5 to 3.9\,\hzs, and 2.7\% of 1395 in a
 fresh set made after the rules were frozen (2.9\% before one rule was
-corrected); at random frequencies,
+corrected), or 5 to 9\% when signals hidden under a stronger real line are
+counted; at random frequencies,
 carried on 476 of the 485 downloads, they closed 4 of 918 (0.4\%) and caught
 72\% of weak off-source leaks. We describe a frequency-permutation statistic for
 the test of whether an event's line is seen toward other stars over days,
@@ -89,7 +90,10 @@ approach themselves, and its consequences for completeness have been
 measured by injection and recovery: \citet{Margot2023} find that a process
 imitating the BL pipeline recovers about 6\% of injected signals
 \citep[see also][]{Margot2021}, and \citet{Pinchuk2019} discuss how much of
-the band such blanking removes. The
+the band such blanking removes. In ten years of a related search with the
+same telescope, \citet{Margot2026} reports that all of some 100 million
+candidate signals were found to be anthropogenic, 99.5\% of them
+automatically and 0.5\% by eye. The
 same pipeline, with variations, underlies later BL searches
 \citep[e.g.,][]{Gajjar2021,Choza2024}. Other work has re-searched the same
 archive with different detection algorithms
@@ -452,7 +456,10 @@ rule closed any: D5 none of 52 (13 events), D7 none of 92 (23 events); the
 the events, not the frequencies, are counted. With a tone of along-track
 S/N 30 added at the pretend frequency, on one other day in every scan for
 D5 and in the first two counting other-star scans for D7, D5 closed 24 of
-32 and D7 78 of 92. The D5 misses are tones back on one day only: one
+32 and D7 78 of 92. The tone could be placed for only 32 of the 52 (8 of
+the 13 events): the code adds it only on a day with OFF scans, read without
+error, on which the Earth's motion shifts a sky signal far enough to be
+told from a topocentric one. The D5 misses are tones back on one day only: one
 matching day was not rare enough where two days were counted or where
 lines at the same drift are common (chance per day 0.12). Of the 14 D7
 misses, four lie beside a line of S/N about $5\times10^4$ that sits in the
@@ -617,7 +624,18 @@ bursts; 1439 of the
 (Section~\ref{sec:errors}), the same set closes 38: 2.7\% (2.0\% to
 3.7\%), 6 of 309 slow and 32 of 1086 fast, 35 as seen off the source and 3
 as bursts; 1438 of the 1457 leaks are caught. This is the out-of-sample
-rate for rules D1 to D4. Real fast-drifting signals are also weaker along their track
+rate for rules D1 to D4.
+
+These rates leave out the masked signals, and in real data one cannot know
+that a signal is masked. About half of the masked signals are closed (24 of
+49 beside the slow cases, 23 of 45 beside the fast ones, 42 of 98 in the
+fresh set): the line measured there is a stronger real one, and a sky
+signal beneath it shares its fate. Counting every signal the seed search
+returned, masked or not, the rules closed 35 of 377 beside the slow cases
+(9.3\%), 58 of 1135 beside the fast ones (5.1\%) and 83 of 1507 in the
+fresh set (5.5\%). A sky signal beside a real case is thus closed 3\% of
+the time when it is the strongest line at its place and 5 to 9\% of the
+time over all. Real fast-drifting signals are also weaker along their track
 than these, by the smearing, so the 99\% is an upper bound on how often a
 real leak of the same nominal strength would be caught.
 
@@ -745,7 +763,7 @@ signal has sidebands). None of the hidden test signals changed outcome
 under the new rules, so the rates of Section~\ref{sec:validation} stand.
 
 Three further checks were run on the open events. For 37 of the 129, the
-star was observed again in the same band, on 60 other days in all, and the
+star was observed again in the same band, on 62 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
 frequency; the other 92 have no such day. A comparison of each
 line of sight with the orbits of catalogued satellites, made for all
@@ -1421,7 +1439,8 @@ closes them, and we report them open.
 
 Beside the real cases the rules wrongly closed about 3\% of sky-only test
 signals (3.2\% slow, 3.0\% fast, from 1.1\% to 3.9\% by drift, and 2.7\%
-in a fresh set), against 0.4\% to 1.0\% at random frequencies, and caught 72\% of weak slow leaks at random
+in a fresh set; 5 to 9\% when signals hidden under a stronger real line
+are counted), against 0.4\% to 1.0\% at random frequencies, and caught 72\% of weak slow leaks at random
 frequencies. The code, the rules, the scripts
 that produce every number and figure of this paper, the definitions of the
 known-answer cases and the review reports are public at
@@ -1446,8 +1465,9 @@ manuscript were written with a large-language-model coding assistant
 Instances of Claude Sonnet served as the readers of Section~\ref{sec:ai},
 and further instances reviewed the manuscript against the code and the
 literature. Statements about prior work were checked against the cited
-sources. The author directed the work, approved every closure made by hand,
-and is responsible for the content.
+sources. The author directed the work, approved every closure made outside
+the automatic pass (the rules are code, but D9 is run on cases named by
+hand), and is responsible for the content.
 \end{acknowledgments}
 
 \facility{GBT}

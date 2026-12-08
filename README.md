@@ -863,7 +863,11 @@ bands, which is context and closes nothing. A first count of 13 of
 a real line of the band in place of the planted one. The fresh test beside the
 real cases was run again on 7 December with the fix: 38 of 1,395 sky-only
 signals wrongly closed (2.7%) where it was 41 (2.9%), and 1,438 of 1,457
-leaks caught where it was 1,439.
+leaks caught where it was 1,439. These rates leave out the masked signals,
+those under a stronger real line, and about half of those are closed (24 of
+49 beside the slow cases, 23 of 45 beside the fast ones, 42 of 98 in the
+fresh set). Counting every signal the search returned, masked or not, the
+rules closed 35 of 377 (9.3%), 58 of 1,135 (5.1%) and 83 of 1,507 (5.5%).
 
 The four reopened events then had the other-day, half-hour and satellite
 checks (6 December, 0.3 GB) and were read by the two AI readers. None has
