@@ -1044,10 +1044,13 @@ trigger.
   leaks were caught. Run again on 7 December with the off-star rule fixed:
   38 of 1,395 (2.7%; 6 slow, 32 fast) and 1,438 of 1,457 leaks. That is the
   out-of-sample rate.
-- Rule D9 was tested on 440 pretend events at random frequencies in the
-  cached spectra of the 11 probed events (`tools/d9_null.py`): 14 had a
-  corrected chance below 0.05 before the factor for the 11 events probed
-  then, and none was closed. Rules D5 and D7 were tested on 26 open events moved to four pretend
+- Rule D9 was tested on 760 pretend events at random frequencies in the
+  cached spectra of the 19 probed events (`tools/d9_null.py`, run again on
+  8 December with the factor of 32): 27 (3.6%) had a corrected chance below
+  0.05 before the factor, and one was closed (0.13%, at most 0.6%; the
+  factor allows 0.16% for each event). It fell on an unrelated line that
+  stands out in 54 scans of other stars, 70 kHz from xp01. The first run,
+  on the 11 events probed then, closed none of 440. Rules D5 and D7 were tested on 26 open events moved to four pretend
   frequencies each (`tools/d57_test.py`): with nothing added, D5 closed none
   of 52 and D7 none of 92. With an S/N 30 tone added at the pretend
   frequency, D5 closed 24 of 32 (one other day) and D7 78 of 92 (two

@@ -413,11 +413,15 @@ at 0.11 with $K=32$. The last three were probed after the factor was fixed,
 chosen because the hit tables list a line near their frequency toward other
 stars within seven days; their corrected $P$ is 0.051, 0.10 and 1, and none
 is closed. As a check of
-that null, each of the first eleven was moved to 40 pretend frequencies 10 to
+that null, each of the nineteen was moved to 40 pretend frequencies 10 to
 250\,kHz away in the same cached spectra, where a sky-only signal would
-show nothing toward other stars. Of the 440, 14 (3.2\%) have a corrected
-$P$ below 0.05, under the nominal 5\%, and none is closed by D9 (95\% upper
-limit 0.7\%).
+show nothing toward other stars. Of the 760, 27 (3.6\%) have a corrected
+$P$ below 0.05, under the nominal 5\%, and one is closed by D9 (0.13\%;
+95\% upper limit 0.6\%), where the factor allows 0.16\% for each event.
+That one fell on an unrelated line that stands out in 54 scans of other
+stars, 70\,kHz from one of the signals of Section~\ref{sec:external}: the
+chance closure the factor is there to keep rare. An earlier run on the
+first eleven events, with the factor then in use, closed none of 440.
 
 Rules D5 and D7 were tested the same way (\texttt{tools/d57\_test.py}). Each of 26
 open events (13 with another usable day, 13 with only scans of other stars)
@@ -1302,7 +1306,7 @@ same controls that score them; a fresh set beside the cases, made after
 the rules were frozen, gives the same rate of about 3\%. The
 running test signals stop at 0.5\,\hzs\ and sit at random frequencies; the
 tests beside real cases were made from cached data. Rule D9 was tested on
-440 pretend events at random frequencies and closed none; D5 and D7 closed
+760 pretend events at random frequencies and closed one; D5 and D7 closed
 none of 144 pretend events but were tested on only 26 events, and they
 miss a local tone that is back on one day only or in one scan only. Of the 771 real hits 15\% were not
 reproduced against 2.5\% of the injections, and the seed search missed
