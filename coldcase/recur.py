@@ -20,7 +20,10 @@ It was prompted by two signals named by another search (xp02 and xp03,
 before any open event was read. On that development set (tools/d10_null.py
 dev, 2026-12-08: 144 events other rules had closed as local, 1,411 injected
 controls, nothing within 10 kHz of 1412.484 MHz) it closed 0, 1 and 2 of the
-144 at 0.3, 1 and 3 kHz and 1, 1 and 3 of the controls. The plan asked for
+144 at 0.3, 1 and 3 kHz and 1, 1 and 3 of the controls. The 144 are 122 queue
+hits, which were selected for having no catalogued hit toward another target
+within about 1 kHz and so can hardly be closed by it, and 22 flagged events,
+where the chance was below 0.05 for 10, 5 and 7. The plan asked for
 no control closed, so no width was kept: W_HZ stays None, run() refuses, and
 the rule was never read on an open event or an outside signal. The code is
 kept so the result can be repeated.

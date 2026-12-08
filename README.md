@@ -37,7 +37,7 @@ survey of 1,327 nearby stars with the Green Bank Telescope.
    about 60 MB per scan.
 3. **Measure, don't threshold.** For each of the six scans it measures the
    signal along the track predicted from the candidate's frequency and drift,
-   and repeats the same measurement at about 45 control positions to know the
+   and repeats the same measurement at about 46 control positions to know the
    noise floor. Off-star scans get the same careful look, and are also summed.
 4. **Close only on direct evidence.** Code closes a case when it finds one of:
 
@@ -95,8 +95,15 @@ far" below).
 
 ### In short
 
-No candidate. Of 771 discarded hits audited, 602 are explained, 2 have no
-data, and 167 hits in 129 events are not explained by these checks. One of
+None of the 771 discarded hits is a candidate (a line above its controls in
+all three on-star scans that no rule closes), which their selection largely
+fixes: a hit catalogued in all three could not enter the queue. Nine other
+signals do meet that definition and stay open: five of the survey's own 34
+flagged events (f003, f007, f018, f019, f027), two signals named by another
+search (xp02, xp03) and two of 100 further hits (s3p021, s3q049). None is
+put forward as a sign of a transmitter beyond the Earth. Of the 771, 602
+are explained, 2 have no data, and 167 hits in 129 events are not explained
+by these checks. One of
 those, toward HIP36357 at 2051.617 MHz, is the hardest to explain.
 
 The numbers below are those of 3 December, after a fault in the off-star
@@ -132,8 +139,8 @@ queue hit is given, the seed search found 74% of them (95% interval 68% to
 (`tools/seed_recovery.py`, no downloads).
 
 How far to trust it: of 952 hidden sky-only test signals, 914 were left
-open and 5 were wrongly closed by a rule; of 476 hidden leaks, 340 were
-caught. The known answers come out as they should. Two errors were found
+open and 5 were wrongly closed by a rule; of 469 hidden leaks measured as
+injected, 338 were caught. The known answers come out as they should. Two errors were found
 and fixed along the way, and every case was measured again after each.
 
 ### How the checks were tested
@@ -152,7 +159,7 @@ and fixed along the way, and every case was measured again after each.
 | -------------------------------------------------- | -------------------------- | ------------------------ | ----------------- |
 | Pilot, 31 injections                               | 20 of 21                   | 0                        | 9 of 10           |
 | Holdout, 30 fresh injections at random frequencies | 18 of 20                   | 0                        | 4 of 10           |
-| Running controls, 1,428 over the whole queue       | 914 of 952                 | 5                        | 338 of 476        |
+| Running controls, 1,428 over the whole queue       | 914 of 952                 | 5                        | 338 of 469        |
 
 In the first two tests, every sky-only signal that was not left open was too
 weak to recover at all. Over the whole queue, 38 were not left open: 23 too
@@ -262,7 +269,7 @@ their control windows in one on-star scan, 8 in two, 1 in all three and 5 in
 none.
 
 **Two clocks.** One group of eight "candidates" turned out to be lines spaced
-by exactly 131.072 kHz, which is 2<sup>17</sup> Hz: a digital clock rate.
+by 131.07 kHz, within 4 Hz of 2<sup>17</sup> Hz (131.072 kHz): a digital clock rate.
 Two more lines of the same scan sat 4 and 5 teeth below the eight, in the
 next download, where the comb test could not see them. They had stayed open,
 and one reader had rated their event medium. The test now also looks across
@@ -381,7 +388,7 @@ q00671 2228.5 200`) finds two lines, at 2228.412 MHz (drift −0.22 to
 −0.25 Hz/s) and 2228.516 MHz (−0.89 to −0.95 Hz/s), in all six scans, OFF as
 strongly as ON. The 2051.6 MHz line is in the first two ON scans only, so the
 two do not switch together, and neither drift is the event's scaled by
-240/221 (−0.08 Hz/s). The monitored emitter is local and unrelated; the event
+240/221 (−0.13 Hz/s). The monitored emitter is local and unrelated; the event
 stays open.
 
 **Other days.** Before the re-measurement, the star of 22 open events had
@@ -522,7 +529,12 @@ tables list a line near their frequency toward other stars within seven
 days: their chances are 0.051, 0.10 and 1, and none is closed. That makes
 19. The chance in the table is per event; D9 needs it below 0.05
 after multiplying by a family factor of 32, fixed on 8 December for up to 32
-events (`probe_perm.D9_K`); a 33rd event is refused.
+events (`probe_perm.D9_K`); a 33rd event is refused. With the factors of 3
+and 32 the smallest chance must be below 0.05/96, which needs 1,920
+windows: the cutouts hold 7,000 to 12,000 at 50 Hz but 700 to 1,200 at
+500 Hz and 170 to 290 at 2,000 Hz, so only the narrowest width can close an
+event, and a line that wanders by more than 50 Hz between scans (f027)
+cannot be closed by D9.
 
 | Event  | Star, MHz           | Scans | Scans where it stands out | Chance | Outcome |
 | ------ | ------------------- | ----- | ------------------------- | ------ | ------- |
@@ -593,8 +605,8 @@ of the belt from Green Bank is simply a star at declination -19 to +7, and
 stars observed in the same sessions are not independent. What the data show
 is that the events flagged for follow-up come mostly from low-declination
 stars observed in a few months of 2016, which a satellite near the belt, a
-ground source to the south or a seasonal one would all produce. The four
-open events between 1538 and 1561 MHz sit 6 to 13 degrees from the belt, no
+ground source to the south or a seasonal one would all produce. The five
+open events between 1538 and 1561 MHz, toward four stars, sit 6 to 13 degrees from the belt, no
 closer than the closed events of that band, so the belt does not single
 them out. f002 and f003 share a pointing with f001 (HIP109427), which is
 explained as local. None of this closes a case. The numbers come from
@@ -620,15 +632,20 @@ and `cases/evidence/xp0*/`.
 | xp03 | HIP54677  | 1412.484 | 3, 0          | Open; meets the definition of a candidate         |
 
 xp02 and xp03 are above their controls in all three ON scans, absent in the
-OFF scans, and no rule closes them. We judge them local: the same frequency
-toward two stars twelve days apart; a line within 1.5 kHz of 1412.484 MHz
-in the hit tables toward 18 stars between MJD 57433 and 57552, which 8 of
-1,984 random nearby frequencies (0.4%) match; and a band, 1400 to 1427 MHz,
-where transmission is prohibited. Both lie in the cadences of the flagged
-events f007 (open at 0.11) and f024 (closed by D9). D3 finds lines toward other stars within 300 Hz but
-sets them aside, since 19 to 63 other targets have a similar-drift line
-within 10 kHz; D7 finds none within half an hour; D9 looks within seven
-days, and the recurrence spans four months. A rule
+OFF scans, and no rule closes them. We judge them local because they share
+one frequency toward two stars twelve days apart, which one transmitter at
+either star cannot do; no rule encodes that. In support, the hit tables
+list a line within 1.5 kHz of 1412.4842 MHz toward 17 other stars on 11
+days between MJD 57433 and 57552, which 68 of 19,868 frequencies drawn
+between 1411.1 and 1413.9 MHz (0.3%) match. (An earlier count of "18 stars"
+and 8 of 1,984 was of star-days and included HIP100064 itself.) The width
+and range of that count were chosen after the signals were seen. The band,
+1400 to 1427 MHz, is one where transmission is prohibited; a band is
+context and decides nothing. Both lie in the cadences of the flagged events
+f007 (open at 0.11) and f024 (closed by D9). D3 finds lines toward other
+stars within 300 Hz but sets them aside, since 19 to 63 other targets have
+a similar-drift line within 10 kHz; D7 finds none within half an hour; D9
+looks within seven days, and the recurrence spans four months. A rule
 written now to close them would be fitted to them, so they stay open.
 
 The general form of such a rule was tried on 8 December, on other events,
@@ -639,24 +656,28 @@ with the same count at 20,000 frequencies drawn within 1 MHz. It would close
 an event with five or more such stars on two or more days when so few draws
 match that the chance, times a fixed factor of 200, is below 0.05. It was
 read first on a development set, with everything within 10 kHz of
-1412.484 MHz left out: the 144 events other rules had closed as local, and
-the 1,411 injected controls, which should never be closed.
+1412.484 MHz left out: the 122 queue hits and 22 flagged events other rules
+had closed as local, and the 1,411 injected controls, which should never be
+closed. The plan asked for no control closed.
 
-| Width   | Closes, of 144 known local | Closes, of 1,411 controls | Chance below 0.05, controls |
-| ------- | -------------------------- | ------------------------- | --------------------------- |
-| 0.3 kHz | 0                          | 1                         | 37 (2.6%)                   |
-| 1 kHz   | 1                          | 1                         | 46 (3.3%)                   |
-| 3 kHz   | 2                          | 3                         | 48 (3.4%)                   |
+| Width   | Closes, of 22 flagged | Chance below 0.05, of 22 | Closes, of 122 queue hits | Closes, of 1,411 controls | Chance below 0.05, controls |
+| ------- | --------------------- | ------------------------ | ------------------------- | ------------------------- | --------------------------- |
+| 0.3 kHz | 0                     | 10                       | 0                         | 1                         | 37 (2.6%)                   |
+| 1 kHz   | 1                     | 5                        | 0                         | 1                         | 46 (3.3%)                   |
+| 3 kHz   | 2                     | 7                        | 0                         | 3                         | 48 (3.4%)                   |
 
-The plan asked for no control closed; one control sits within 0.3 kHz of a
-line catalogued toward 887 stars and closes at every width. The chance is
-sound, but the local signals found so far do not recur at one frequency
-across the survey more than their neighbours do (at 0.3 kHz the chance is
-below 0.05 for 10 of the 144, where 7 are expected). The rule was not
+One control sits within 0.3 kHz of a line catalogued toward 887 stars and
+closes at every width; 0.35 closures were expected among the controls. The
+reading does tell local lines apart (10 of 22 flagged events below 0.05 at
+0.3 kHz, against 2.6% of controls), but the factor of 200 leaves it little
+to close, and it cannot act on the queue at all: queue hits were selected
+for having no catalogued hit toward another target within about 1 kHz, so
+at 0.3 kHz 108 of the 122 have no other star to count. The rule was not
 adopted and was never run on an open event or on the six signals above;
-`recur.run` refuses to. By the count above xp02 and xp03 would be far from
-meeting it (0.4%, where it asks for 0.025%). The recurrence stays evidence
-that is described, not a rule.
+`recur.run` refuses to. A first version of this paragraph (8 December) said
+the known local signals do not recur more than their neighbours; that
+mixed the queue hits, where the answer is fixed by selection, with the
+flagged events, and was wrong.
 
 ### Weak closures opened again
 
@@ -686,7 +707,10 @@ any of the survey's 34 follow-up events.
 
 Since then all three follow-up checks were run on every open event that
 lacked them (14.9 GB downloaded), and none closed anything. The satellite
-check flags a close pass for five of the 125, about what chance gives. The
+check was the exception: for 68 events the orbits had been picked but the
+check itself was not run until 8 December, when a review found the gap; this
+page had said it was done. Over all 129 open events it now flags a close
+pass for seven, about what chance gives (6.5). The
 half-hour check found the line absent toward other stars for 58 of 68
 events, no other star for 8, and a single matching scan, now only a flag,
 for 2. For 20 of 72 events the star was observed again on other days (36
@@ -830,9 +854,11 @@ test signal with no download: wrong closures go from 7 to 3 of 985, leaks
 caught from 331 to 326 of 485. A second draw of 50 that the fix had not
 seen: the old rule closes 5 of 73 planted sky signals, the fixed rule 1.
 Applied to the queue, four hits were opened again (q00438, q00449, q00576,
-q00688) and one moved from local to burst. Neither draw holds a candidate:
-76 of the 100 closed and 24 are open, two of them above their controls in
-all three on-star scans, both in satellite bands. A first count of 13 of
+q00688) and one moved from local to burst. Of the 100, 76 closed and 24 are
+open. Two of the open ones are above their controls in all three on-star
+scans and so meet the definition of a candidate (s3p021, HIP69357 at
+1527.877 MHz; s3q049, HIP71395 at 1575.025 MHz). Both are in satellite
+bands, which is context and closes nothing. A first count of 13 of
 100 wrongly closed was itself wrong: in 30 of those 100 the search had found
 a real line of the band in place of the planted one. The fresh test beside the
 real cases was run again on 7 December with the fix: 38 of 1,395 sky-only
@@ -1020,10 +1046,8 @@ trigger.
   assumes unrelated lines are spread evenly over those windows. Four of the
   eight events it closed rest on one off-star scan, two of them at a chance
   above 3%.
-- Most of the 129 open events have no AI reading of their present
-  measurements, and the 93 hits opened again on 25 November have not had
-  the other-day, half-hour or satellite checks at their new status. The two events added last have had none of the three
-  follow-up checks yet.
+- The satellite check on 68 of the 129 open events was run only on
+  8 December; until then this page and the paper said all had it.
 - The hidden test signals of the queue drift by 0.5 Hz/s at most, and more
   than half of the open events drift faster. A separate test
   (`tools/fast_drift_rules.py`) put 2,316 test signals of 0.5 to 3.9 Hz/s
@@ -1048,7 +1072,10 @@ trigger.
   cached spectra of the 19 probed events (`tools/d9_null.py`, run again on
   8 December with the factor of 32): 27 (3.6%) had a corrected chance below
   0.05 before the factor, and one was closed (0.13%, at most 0.6%; the
-  factor allows 0.16% for each event). It fell on an unrelated line that
+  factor allows 0.16% for each event; counted by event, 1 of 19). The chance
+  is a rank among windows of the same spectra, so this checks the code and
+  the size of the test, not whether a search's event is like any other
+  frequency. It fell on an unrelated line that
   stands out in 54 scans of other stars, 70 kHz from xp01. The first run,
   on the 11 events probed then, closed none of 440. Rules D5 and D7 were tested on 26 open events moved to four pretend
   frequencies each (`tools/d57_test.py`): with nothing added, D5 closed none

@@ -803,7 +803,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload GOKTURK 2 at 4.644 deg, -39 s from the peak; a pass this close in 59% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -4610,7 +4610,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2481 at 1.08 deg, +15 s from the peak; a pass this close in 12% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -8799,7 +8799,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMO-SKYMED 1 at 2.27 deg, -5 s from the peak; a pass this close in 18% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -9413,7 +9413,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload INTEGRAL at 3.216 deg, -39 s from the peak; a pass this close in 76% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -9658,7 +9658,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload NAVSTAR 59 (USA 192) at 8.449 deg, -39 s from the peak; a pass this close in 91% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -13231,7 +13231,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2330 at 2.408 deg, +27 s from the peak; a pass this close in 39% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -13852,7 +13852,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2444 [GLONASS-M] at 3.824 deg, +39 s from the peak; a pass this close in 51% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -14017,7 +14017,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "a line at the same frequency toward another star in 1 of 4 scans, not counted: chance of unrelated lines 0.0394",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload MOLNIYA 1-87 at 5.243 deg, -39 s from the peak; a pass this close in 62% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -14176,7 +14176,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload MOLNIYA 1-32 at 5.541 deg, -39 s from the peak; a pass this close in 60% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -14644,7 +14644,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload ICO G1 at 0.776 deg, +39 s from the peak; a pass this close in 27% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -15778,7 +15778,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload ZHEDA PIXING 1B at 1.701 deg, +5 s from the peak; a pass this close in 20% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -16023,7 +16023,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload ZIYUAN 1-02C (ZY 1-02C) at 4.598 deg, +19 s from the peak; a pass this close in 57% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -17011,7 +17011,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2024 (ETALON 2) at 2.903 deg, +39 s from the peak; a pass this close in 50% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -18557,7 +18557,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload PHASE 3D (AO-40) at 0.997 deg, +39 s from the peak; a pass this close in 33% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -20868,7 +20868,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload ASC 1 at 1.261 deg, -39 s from the peak; a pass this close in 60% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -21336,7 +21336,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 415 at 2.059 deg, -39 s from the peak; a pass this close in 28% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -22255,7 +22255,7 @@
    "status": "open",
    "repeat": "absent in 6 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload DIRECTV 5 (TEMPO 1) at 0.155 deg, -5 s from the peak; a pass this close in 10% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -23098,7 +23098,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload SOLRAD 3 & INJUN 1 at 2.834 deg, -39 s from the peak; a pass this close in 34% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -26068,7 +26068,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload PICOSAT 1 & 2 [TETHERED] at 4.67 deg, -19 s from the peak; a pass this close in 65% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -26778,7 +26778,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.729 deg, -13 s from the peak; a pass this close in 30% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -27021,7 +27021,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2294 [GLONASS] at 7.111 deg, +39 s from the peak; a pass this close in 76% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -28099,7 +28099,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2403 [GLONASS] at 2.216 deg, +37 s from the peak; a pass this close in 28% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -28267,7 +28267,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload NATO 2B at 1.728 deg, -39 s from the peak; a pass this close in 28% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -28725,7 +28725,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload OPTOS at 7.611 deg, +31 s from the peak; a pass this close in 69% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -29353,7 +29353,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload PALAPA C2 at 3.018 deg, +39 s from the peak; a pass this close in 80% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -30278,7 +30278,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.729 deg, +5 s from the peak; a pass this close in 30% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -30743,7 +30743,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload BEIDOU-3S M3S at 6.244 deg, +39 s from the peak; a pass this close in 85% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -31137,7 +31137,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload ASC 1 at 1.186 deg, -39 s from the peak; a pass this close in 56% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -32005,7 +32005,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload METEOR 3-4 at 1.252 deg, -19 s from the peak; a pass this close in 14% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -34064,7 +34064,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 1547 at 5.075 deg, -39 s from the peak; a pass this close in 84% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -34231,7 +34231,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload SIRIUS-2 at 2.887 deg, +39 s from the peak; a pass this close in 92% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -34399,7 +34399,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2330 at 2.408 deg, +9 s from the peak; a pass this close in 37% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -34673,7 +34673,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2330 at 2.408 deg, +27 s from the peak; a pass this close in 39% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -35295,7 +35295,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload NSS-703 at 2.671 deg, +39 s from the peak; a pass this close in 94% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -35385,7 +35385,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload GALAXY 28 (G-28) at 3.655 deg, +39 s from the peak; a pass this close in 96% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -35952,7 +35952,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload TRANSIT 5E-3 at 4.457 deg, -39 s from the peak; a pass this close in 44% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -36341,7 +36341,7 @@
    "status": "open",
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload IRIDIUM 37 at 1.902 deg, +39 s from the peak; a pass this close in 68% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -36432,7 +36432,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload NAVSTAR 54 (USA 177) at 3.582 deg, -39 s from the peak; a pass this close in 56% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -36825,7 +36825,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload INTELSAT 709 (IS-709) at 1.252 deg, -39 s from the peak; a pass this close in 54% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -37462,7 +37462,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2465 [GLONASS-M] at 3.305 deg, -39 s from the peak; a pass this close in 44% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -39053,7 +39053,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload TELECOM 2D at 2.146 deg, -39 s from the peak; a pass this close in 76% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -39219,7 +39219,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload TELECOM 2D at 2.146 deg, -39 s from the peak; a pass this close in 76% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -39386,7 +39386,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 1634 at 5.942 deg, -29 s from the peak; a pass this close in 70% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -40479,7 +40479,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload SYMPHONIE 2 at 2.042 deg, +39 s from the peak; a pass this close in 60% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -40569,7 +40569,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload NIMBUS 6 at 0.679 deg, +29 s from the peak; a pass this close in 10% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -40736,7 +40736,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.729 deg, -13 s from the peak; a pass this close in 30% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -41237,7 +41237,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2465 [GLONASS-M] at 4.446 deg, -39 s from the peak; a pass this close in 64% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -41790,7 +41790,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload MOLNIYA 1-69 at 4.266 deg, +39 s from the peak; a pass this close in 60% of other times that night",
    "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 1 of 54 scans, chance 0.1 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
    "companions": "not measured",
    "flags": [
@@ -41881,7 +41881,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload TELECOM 2D at 2.134 deg, -39 s from the peak; a pass this close in 77% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -44975,7 +44975,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2270 at 5.968 deg, +39 s from the peak; a pass this close in 61% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -45065,7 +45065,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload JILIN-1 at 0.872 deg, +5 s from the peak; a pass this close in 8% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -45771,7 +45771,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 677 at 7.355 deg, -39 s from the peak; a pass this close in 81% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -46403,7 +46403,7 @@
    "status": "open",
    "repeat": "absent in 2 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload IRIDIUM 53 at 0.581 deg, -27 s from the peak; a pass this close in 19% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -46494,7 +46494,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 1367 at 2.303 deg, +39 s from the peak; a pass this close in 35% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -47678,7 +47678,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload SDO at 2.023 deg, -39 s from the peak; a pass this close in 19% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -48468,7 +48468,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload THEMIS D at 0.667 deg, -39 s from the peak; a pass this close in 12% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -48715,7 +48715,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 415 at 0.635 deg, -19 s from the peak; a pass this close in 5% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -49111,7 +49111,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 874 at 2.455 deg, +19 s from the peak; a pass this close in 22% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -50122,7 +50122,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload NAVSTAR 54 (USA 177) at 3.582 deg, -39 s from the peak; a pass this close in 56% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -50824,7 +50824,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload SBS 2 at 0.419 deg, +7 s from the peak; a pass this close in 8% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -50915,7 +50915,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2317 [GLONASS] at 6.141 deg, +39 s from the peak; a pass this close in 88% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -51621,7 +51621,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 2471 [GLONASS-K] at 2.598 deg, -39 s from the peak; a pass this close in 36% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -51712,7 +51712,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload MOLNIYA 3-31 at 3.025 deg, +39 s from the peak; a pass this close in 45% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -52520,7 +52520,7 @@
    "status": "open",
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload IRIDIUM 104 at 1.103 deg, -15 s from the peak; a pass this close in 12% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -52778,7 +52778,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload MUOS-2 at 2.171 deg, +39 s from the peak; a pass this close in 78% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -57120,7 +57120,7 @@
    "status": "open",
    "repeat": "absent in 8 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload SAUDICOMSAT 4 at 2.191 deg, +13 s from the peak; a pass this close in 29% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -58055,13 +58055,14 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.049",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload COSMOS 1199 at 0.274 deg, +1 s from the peak; a pass this close in 3% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
     "55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 113.1 against 77.0)",
     "the track keeps 56% of its S/N without its strongest time sample (S/N 201.24 on the whole scan, 113.1 without it); steady test signals kept 74% or more",
-    "a line near the event's frequency toward another star in 1 of 5 scans within half an hour; one scan is not enough to close a case"
+    "a line near the event's frequency toward another star in 1 of 5 scans within half an hour; one scan is not enough to close a case",
+    "the payload COSMOS 1199 (catalogue number 11882) passed 0.274 deg from the line of sight +1 s from the signal's peak; a payload came that close in 3.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
    ],
    "members": [],
    "readers": [
@@ -58720,7 +58721,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "not checked: no element sets picked for this event (run index)",
+   "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [

@@ -28,17 +28,23 @@ narrowly, and the 34 events flagged ``Requires follow up'' in the survey's
 public inspection table. Each case is measured again in the spectra of its
 six-scan cadence against about 46 control windows and is closed by coded
 rules that need direct evidence; the frequency band of a signal never closes
-a case. Among these we find no candidate, by which we mean a line that stands above its
-control windows in all three ON scans and that no rule closes. Of the 771
+a case. We call a candidate a line that exceeds its control windows in all
+three ON scans and that no rule closes. None of the 771 hits is one, which
+their selection largely fixes: they were chosen for lacking a catalogued hit
+in every ON scan. Of the 771
 hits, 122 are shown to be local, 367 are single-sample bursts and not steady
 tones, 113 could not be reproduced, 2 have no public data, and 167 hits in
 129 events are not explained. Of the 34 flagged events, 27 are closed, 19
 of them as measurable off the source; the survey's authors had already
 rejected at least three of the 34 by cross-reference to other stars, and our
-measurements agree for two of them. Placed beside the real cases, where the rules are
+measurements agree for two of them. Five of the seven left open meet the
+definition of a candidate: they are the survey's own flagged events, our
+rules do not explain them, and we do not put them forward as signs of a
+transmitter. Placed beside the real cases, where the rules are
 applied, the rules wrongly closed 3.2\% of 314 slowly drifting sky-only
 injections and 3.0\% of 1087 at 0.5 to 3.9\,\hzs, and 2.7\% of 1395 in a
-fresh set made after the rules were frozen; at random frequencies,
+fresh set made after the rules were frozen (2.9\% before one rule was
+corrected); at random frequencies,
 carried on 476 of the 485 downloads, they closed 4 of 918 (0.4\%) and caught
 72\% of weak off-source leaks. We describe a frequency-permutation statistic for
 the test of whether an event's line is seen toward other stars over days,
@@ -53,9 +59,9 @@ or in space its most likely origin, but the data do not show it. The code
 is public. Of six signals named by a later search of the same archive,
 run afterwards through the same rules, three are closed; two, toward
 HIP\,100064 and HIP\,54677 at 1412.484\,MHz, meet our definition of a
-candidate, but a line at that frequency is catalogued toward 18 stars over
-four months, in a band where transmission is prohibited, and we judge them
-local although no coded rule closes them.
+candidate; they share one frequency toward two stars twelve days apart,
+where a line is catalogued toward 17 other stars over four months, and we
+judge them local although no coded rule closes them.
 \end{abstract}
 
 \keywords{Search for extraterrestrial intelligence (2127) --- Technosignatures (2128) --- Radio astronomy (1338) --- Astronomy data analysis (1858)}
@@ -108,9 +114,11 @@ in Section~\ref{sec:method}: rules applied by code, hidden test signals
 injected into every download, and cases with known answers. Before
 submission the manuscript was also put through two adversarial reviews
 against the code and the literature, which changed several conclusions; the
-reports and responses are in the repository. The re-examination found no
-candidate. Of six signals named by another search and run afterwards, two
-meet our definition, and we judge them local (Section~\ref{sec:external}).
+reports and responses are in the repository. None of the 771 hits meets our
+definition of a candidate. Five of the flagged events do and stay open
+(Section~\ref{sec:followup}), and of six signals named by another search
+and run afterwards two do, which we judge local
+(Section~\ref{sec:external}).
 Sections~\ref{sec:queue} and \ref{sec:followup} give the fate of
 the 771 hits and the 34 flagged events; Section~\ref{sec:probe} describes
 the statistic for the test over days; Sections~\ref{sec:emitters} and
@@ -286,7 +294,7 @@ D7 & The same half hour & The line is within 300\,Hz in two or more scans of oth
 D8 & An explained companion & A line that rises and falls with the event in the same scans is itself closed by D1, D4, D5 or D7 \\
 D9 & The days around & The line is at the event's topocentric frequency toward other stars over days, more consistently than at other frequencies of the same spectra (Section~\ref{sec:probe}) \\
 \enddata
-\tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 run afterwards on what is still open and were tested separately on pretend events (Section~\ref{sec:probe}). D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
+\tablecomments{D1--D4 are applied automatically and are the rules exercised by the hidden test signals; D5--D9 run afterwards on what is still open; D5, D7 and D9 were tested separately on pretend events (Section~\ref{sec:probe}). D3 can hardly fire on the queue, because of the selection (Section~\ref{sec:selection}). Three conditions that closed cases in the first version of these rules are now flags only (Section~\ref{sec:queue}).}
 \end{deluxetable*}
 
 Rule D5 has a counterpart that is never decided by code: a line that
@@ -308,7 +316,7 @@ compared with the bend the Earth's motion gives a source at the star's
 position at that time. A case is flagged when its bend differs from that by
 more than five errors and is more than ten times as large. With the added
 term no bend below about $1.5\times10^{-4}$\,Hz\,s$^{-2}$ can be flagged
-from one scan, ten times the most the Earth's motion gives, so the flag
+from one scan, fifteen times the most the Earth's motion gives, so the flag
 finds only strong bends. It is not a rule, and it does not single out moving
 transmitters: a local oscillator whose frequency settles after switch-on
 bends as well, and so would a transmitter on a planet that turns once in a
@@ -389,7 +397,13 @@ than $1/(1+N)$. We use $W=50$, 500 and 2000\,Hz, the last for lines that
 wander between nights, and multiply the smallest $P$ by three. Rule D9
 closes an event when this corrected $P$, multiplied again by a family
 factor $K=32$, is below 0.05 and its window is in the top 1\% of its scan
-in at least two scans; D9 may be run on at most 32 events. The family factor
+in at least two scans; D9 may be run on at most 32 events. With the factors
+of three and 32 the smallest $P$ must be below $0.05/96$, which needs at
+least 1920 windows. Our cutouts hold 7000 to 12,000 windows at 50\,Hz but
+700 to 1200 at 500\,Hz and 170 to 290 at 2000\,Hz, so only the narrowest
+width can close an event: a line that wanders by more than 50\,Hz between
+scans cannot be closed by D9, however plain it is, and the two wider
+widths serve only to describe. The family factor
 was added after the second review of this manuscript, since a sky signal
 runs the risk of a chance closure once for every event tested. It was at
 first the running count of events probed, which let each new probe change
@@ -420,7 +434,12 @@ $P$ below 0.05, under the nominal 5\%, and one is closed by D9 (0.13\%;
 95\% upper limit 0.6\%), where the factor allows 0.16\% for each event.
 That one fell on an unrelated line that stands out in 54 scans of other
 stars, 70\,kHz from one of the signals of Section~\ref{sec:external}: the
-chance closure the factor is there to keep rare. An earlier run on the
+chance closure the factor is there to keep rare. The pretend events are 40
+to an event and not independent; counted by event, one of nineteen has a
+closure. Since $P$ is a rank among the windows of the same spectra, this
+test checks the implementation and the size of the test. It does not show
+that the frequency of an event picked out by a search is exchangeable with
+the others. An earlier run on the
 first eleven events, with the factor then in use, closed none of 440.
 
 Rules D5 and D7 were tested the same way (\texttt{tools/d57\_test.py}). Each of 26
@@ -512,8 +531,8 @@ D3 on a single weak catalogued hit toward one other star, which is why that
 rule now needs two stars, and the masked category removed others. Two
 thresholds were set on a fixed half of the running signals (the chance floor
 of the wide part of D1 and the 70\% of D4); on the other half the rules
-close 1 of 472 recovered sky-only signals (0.2\%) and catch 180 of 239 leaks
-(75\%), against 3 of 446 and 160 of 230 in the half used. The pilot (31
+close 1 of 472 recovered sky-only signals (0.2\%) and catch 179 of 239 leaks
+(75\%), against 3 of 446 and 159 of 230 in the half used. The pilot (31
 signals) and a holdout of 30 at random frequencies were run before the
 queue, on an earlier form of the rules. The set of test signals carried by
 the flagged events' downloads came after the rules for D1 to D4 had their
@@ -583,7 +602,8 @@ off the source, against 0.4\% for the running signals at the same drifts.
 Of the 329 leaks found and unmasked, 316 were caught. The excess is one of
 place: beside a real case, an unrelated line or the case's own signal is
 often near the test signal's track in an OFF scan. About 3\% is therefore
-the rate that applies to the queue, at every drift.
+the rate that applies to the queue, between 1.1\% and 3.9\% depending on
+the drift.
 
 Both tests beside the cases were run while the rules were still being
 revised. After the second review the rules were frozen and a fresh set was
@@ -659,16 +679,21 @@ reopened four hits, and the counts of Section~\ref{sec:queue} include them.
 The fresh set of Section~\ref{sec:fast}, run again with the corrected
 rule, closes 38 of its 1395 sky-only signals where it closed 41, and
 catches 1438 of 1457 leaks where it caught 1439; the two earlier sets
-beside the cases were not run again. Neither
-draw holds a candidate: of the 100 hits, 76 were closed and 24 are open,
-two of them above their controls in all three ON scans, both in satellite
-bands (1527.9 and 1575.0\,MHz).
+beside the cases were not run again. Of the 100 hits of the two draws, 76
+were closed and 24 are open. Two of the open ones exceed their controls in
+all three ON scans and so meet the definition of a candidate: HIP\,69357 at
+1527.877\,MHz and HIP\,71395 at 1575.025\,MHz. Both are in satellite
+downlink bands, which by our rules is context and closes nothing. This
+class, catalogued in all three ON scans, is the one the queue's selection
+left out.
 
 \section{Results} \label{sec:results}
 
 \subsection{The 771 near-miss hits} \label{sec:queue}
 
-Table~\ref{tab:queue} gives the outcome by class. None is a candidate.
+Table~\ref{tab:queue} gives the outcome by class. None is a candidate,
+as the selection made likely: a hit catalogued in all three ON scans could
+not enter the queue.
 
 \emph{Shown to be local: 122.} In 97 cases the line is measurable in the
 OFF scans once the predicted track is measured there directly. Twenty-three
@@ -680,7 +705,7 @@ companion that is seen off the source.
 controls over the whole scan and does not without its strongest 18\,s
 sample. In 118 more, half or more of the power is in one sample and the
 track does not stand above its controls without it. Five move with a
-companion that is itself a burst. Most of these cases drift fast: 86\% of
+companion that is itself a burst. Most of these cases drift fast: 85\% of
 the burst closures have $|{\rm drift}|>0.5$\,\hzs, outside the range of the
 test signals.
 
@@ -724,8 +749,11 @@ star was observed again in the same band, on 60 other days in all, and the
 line was absent every time at both the topocentric and the Earth-shifted
 frequency; the other 92 have no such day. A comparison of each
 line of sight with the orbits of catalogued satellites, made for all
-129, flags a close pass in six, about as many as chance
-predicts, and closes nothing. The half-hour and other-day checks had been
+129, flags a close pass in seven, about as many as chance
+predicts (6.5 at the 5\% level of the flag), and closes nothing. For 68 of
+the 129 it was made only on 2026 December 8: a review of this manuscript
+found that the orbits had been selected but the comparison not run, while
+the text said it had been. The half-hour and other-day checks had been
 run on 57 and 53 of the events before the reopening and were then run on
 the other 68 and 72, most of them reopened after review (14.9\,GB
 downloaded); neither closed anything. Another star was observed in the same
@@ -833,6 +861,21 @@ Not explained by these checks & 7 \\
 \enddata
 \end{deluxetable}
 
+Five of the seven open events meet the definition of a candidate used in
+this paper: the line exceeds its strongest control window by 1.5 in all
+three ON scans and in no OFF scan, and no rule closes it. They are
+HIP\,109427 at 1559.671\,MHz, HIP\,100064 at 1560.945 and 1595.878\,MHz,
+HIP\,29432 at 1556.346\,MHz and HIP\,42173 at 1538.712\,MHz. The other two
+are present in two ON scans (HIP\,109427 at 1560.003\,MHz) and in one
+(HIP\,87108 at 2199.097\,MHz). The survey flagged all five itself, so
+nothing here is a new detection: the statement is that our rules do not
+explain them. For three the line is seen toward other stars in the days
+around, short of the criterion of D9 (Table~\ref{tab:probe}); for
+HIP\,29432 and HIP\,42173 that probe shows nothing. All five lie between
+1538 and 1596\,MHz, in or beside satellite downlink allocations, which is
+context and closes nothing. We do not put any of them forward as evidence
+of a transmitter beyond the Earth, and we report them open.
+
 \subsection{Other stars in the days around} \label{sec:days}
 
 Table~\ref{tab:probe} and Figure~\ref{fig:probe} give the statistic of
@@ -846,10 +889,9 @@ observing session, toward 28 stars; $T$ is nearly twice the largest value among 
 other windows, and $P$ is at the floor that number sets. For HIP\,54677 at
 1435.943\,MHz the line is within 40\,Hz of the event's frequency toward
 seven other stars, mostly 10 to 11 hours earlier; none of 7150 other windows
-reaches its $T$. These are the two events that \citet{Price2020} rejected on the
-same grounds from the hit tables; the measurement in the spectra confirms
-their verdict and adds how long and toward how many stars the lines
-persist. For HIP\,100064 at 1595.878\,MHz the line toward 28 other stars
+reaches its $T$. Both are among the events that \citet{Price2020} rejected on the
+same grounds from the hit tables. For HIP\,54677 the measurement in the
+spectra confirms their verdict. For HIP\,100064 at 1595.878\,MHz the line toward 28 other stars
 is plain, but the 2\,kHz width was chosen after its offsets were seen, its
 $P$ sits at the floor that 174 windows set, and with the family factor
 the chance is 0.55: the event stays open by our rule, and the
@@ -912,7 +954,8 @@ after the family factor $K=32$. The first eight rows are flagged events; the las
 \begin{figure*}
 \plotone{figures/probe.pdf}
 \caption{Left: the event toward HIP\,100064 at 1595.878\,MHz in 54 scans of
-35 other stars after the event: offset of the strongest line of the event's
+35 other stars after the event (the line stands out in 43 scans of 28 of
+them): offset of the strongest line of the event's
 drift within 2\,kHz. Filled points are scans in which that window is in the
 top 1\% of the 2\,kHz windows of its spectrum. Right: the statistic $T$ of
 Section~\ref{sec:probe} for the nine events probed (red), against the other
@@ -946,7 +989,7 @@ of 2016. An emitter on or near the geostationary belt would produce that,
 and so would a ground source toward the south or one active in that season.
 \citet{Price2020} already associate the hit density at 1.525--1.560\,GHz
 with satellite downlinks. The belt does not single out the open events: the
-four between 1538 and 1561\,MHz lie 6 to 13 degrees from it, no closer than
+five between 1538 and 1561\,MHz, toward four stars, lie 6 to 13 degrees from it, no closer than
 the closed events of the same band. That range straddles 1559\,MHz, the
 boundary between the mobile-satellite downlink allocation and the
 radionavigation-satellite allocation, and a satellite transmitter is a
@@ -968,8 +1011,8 @@ Several groups of hits trace to one device each (Table~\ref{tab:emitters}).
 We can characterize these devices but not place them: they may be at the
 site, on a satellite, or in the instrument itself.
 
-Eight hits in one scan toward HIP\,17420 are lines spaced by exactly
-131.072\,kHz, which is $2^{17}$\,Hz; in that scan, 24 of the 29 catalogued
+Ten hits in one scan toward HIP\,17420 are lines spaced by 131.07\,kHz,
+within 4\,Hz of $2^{17}$\,Hz (131.072\,kHz); in that scan, 24 of the 29 catalogued
 hits within 60 teeth of the comb sit on a tooth, and none do when the grid
 is shifted. Eleven events in five scans toward three stars, between 2016
 February 29 and March 3, sit at 59, 62, 69 and 77 times 24\,MHz, every line
@@ -997,7 +1040,7 @@ apart, in different downloads, is a job for a rule that looks across cases.
 \tablecaption{Interfering devices characterized \label{tab:emitters}}
 \tablehead{\colhead{Signature} & \colhead{Where and when} & \colhead{Evidence}}
 \startdata
-Comb at 131.072\,kHz ($2^{17}$\,Hz) & L band, toward HIP\,17420 & 24 of 29 catalogued hits on a tooth \\
+Comb at 131.07\,kHz ($2^{17}$\,Hz) & S band, toward HIP\,17420 & 24 of 29 catalogued hits on a tooth \\
 24\,MHz clock, 70--108\,ppm slow & L band, 2016 Feb 29--Mar 3, four stars & Harmonics 58 to 77; 13 of 15 predicted lines found \\
 Comb at 2.048031\,MHz (15\,ppm fast) & S band, toward HIP\,15919 & Lines at 1, 2, 3 teeth, \sn\ up to 55,742, on and off source \\
 Drifting line near 1595.88\,MHz & L band, 27 hours, 28 stars & Table~\ref{tab:probe}; also \citet{Price2020} \\
@@ -1037,8 +1080,9 @@ star, HIP\,36366, is 12.6 arcminutes away, about two beam widths, so for an
 emitter in a far sidelobe it is the same pointing at another time and not
 an independent direction. The nearest catalogued satellite at the strongest
 moment was 4.0 degrees from the line of sight, which is ordinary for that
-night. The line was absent in 54 scans of 36 other stars from 31 hours
-before to 5.5 hours after, in clean spectra (Table~\ref{tab:probe}). The
+night. The line did not stand out in 54 scans of 36 other stars from 31 hours
+before to 5.5 hours after, in clean spectra: one scan has its window in the
+top 1\%, about what chance gives (Table~\ref{tab:probe}). The
 hit tables list nothing within 2\,kHz toward other stars within 30 days,
 which the selection largely guarantees. A transmitter at rest in the
 barycentric frame would drift at $-0.179$\,\hzs\ in that direction; the
@@ -1134,7 +1178,7 @@ night, at 2228.412\,MHz (drift $-0.22$ to $-0.25$\,Hz\,s$^{-1}$, S/N 31 to 78)
 and 2228.516\,MHz ($-0.89$ to $-0.95$\,Hz\,s$^{-1}$, S/N 36 to 274), and
 both are in all six scans, OFF as strongly as ON. The 2051.6\,MHz line is in
 the first two ON scans only. The two emitters do not switch together, and
-neither drift is the event's drift scaled by $240/221$ ($-0.08$\,Hz\,s$^{-1}$),
+neither drift is the event's drift scaled by $240/221$ ($-0.13$\,Hz\,s$^{-1}$),
 so the monitored emitter is a local source unrelated to the event. Whether
 anything was transmitting at 2051.6\,MHz that night stays open.
 
@@ -1199,12 +1243,14 @@ earlier, meet the definition of a candidate used throughout: a line above
 its control windows in all three ON scans that no rule closes. We do not think
 they come from either star. They are at the same frequency to within
 0.46\,kHz, toward two stars twelve days apart, which one transmitter at
-either star cannot do. In the hit tables a line within 1.5\,kHz of
-1412.484\,MHz is catalogued toward 18 stars between MJD 57433 and 57552
-(2016 February to June); of 1984 frequencies drawn at random nearby, 8
-(0.4\%) are catalogued toward as many. The frequency lies in 1400 to
-1427\,MHz, where transmission is prohibited, which points to a source at
-the observatory. Both are in the cadences of flagged events whose lines
+either star cannot do; that is the argument, and no rule of ours encodes
+it. In support, the hit tables list a line within 1.5\,kHz of
+1412.4842\,MHz toward 17 other stars on 11 days between MJD 57433 and 57552
+(2016 February to June); of 19,868 frequencies drawn between 1411.1 and
+1413.9\,MHz, 68 (0.3\%) are listed toward as many. The width and the range
+of that count were chosen after the two signals were seen. The frequency
+lies in 1400 to 1427\,MHz, where transmission is prohibited; by our rules
+a band is context and decides nothing. Both are in the cadences of flagged events whose lines
 are seen toward other stars in the days around (HIP\,100064 at
 1560.945\,MHz, open at a chance of 0.11, and HIP\,54677 at 1435.943\,MHz,
 closed by D9; Table~\ref{tab:probe}). No coded rule closes them. Rule D3
@@ -1225,23 +1271,24 @@ would close an event with at least five such stars on at least two days
 whose count is matched by so few draws that the chance, times a fixed factor
 of 200, is below 0.05. Before running it on any open event we read it on a
 development set with everything within 10\,kHz of 1412.484\,MHz left out:
-the 144 events the other rules had closed as local, and the 1411 injected
-controls, whose frequencies were drawn and so should never be closed. At
-widths of 0.3, 1 and 3\,kHz it closes 0, 1 and 2 of the 144, and 1, 1 and 3
-of the controls; one control landed within 0.3\,kHz of a line catalogued
-toward 887 stars. The chance itself is sound (it is below 0.05 for 2.6 to
-3.4\% of the controls), but the local signals found so far do not recur at
-one frequency across the survey more than their neighbours do: at 0.3\,kHz
-the chance is below 0.05 for 10 of the 144, where 7 are expected. A rule
-that closes almost nothing known to be local, and a control at every width,
-is not worth having. We did not adopt it, and it was not run on any open
-event or on the six signals of this section. From the count above the two
-signals at 1412.484\,MHz would be far from meeting it (0.4\%, where it asks
-for 0.025\%), so the recurrence stays what it was: evidence we describe, not
-a rule.
+the 122 queue hits and 22 flagged events the other rules had closed as
+local, and the 1411 injected controls, whose frequencies were drawn and so
+should never be closed. The plan asked for no control closed. At widths of
+0.3, 1 and 3\,kHz it closes 0, 1 and 2 of the 22 flagged events and 1, 1
+and 3 of the controls, where 0.35 are expected; one control landed within
+0.3\,kHz of a line catalogued toward 887 stars. The reading does tell local
+lines apart: its chance is below 0.05 for 10, 5 and 7 of the 22 flagged
+events, against 2.6 to 3.4\% of the controls. But the factor of 200 leaves
+it little to close, and it cannot act on the queue at all. Queue hits were
+selected for having no catalogued hit toward another target within about
+1\,kHz (Section~\ref{sec:selection}), so none of the 122 is closed at any
+width, and at 0.3\,kHz 108 of them have no other star to count. We did not
+adopt it, and it was not run on any open event or on the six signals of
+this section.
 
-D9 was run on five of the six (the sixth was closed first) and meets none
-of them once the family factor is applied.
+D9 was run on five of the six (the sixth was closed first). Their corrected
+$P$ is 0.0067, 0.39, 0.0096, 0.026 and 0.017, in the order of
+Table~\ref{tab:external}; with the family factor none is below 0.05.
 
 \section{Discussion} \label{sec:discussion}
 
@@ -1290,7 +1337,7 @@ frequency, and not over scans, turns a match into a probability and shows
 where the test has no power.
 
 The work also shows the limits of injection tests. Ours measured the rules
-within their range and missed both of our serious errors, because the
+within their range and missed all three of our errors, because the
 injections shared the pipeline's assumptions, and until a separate test was
 added they did not cover the drifts of most of the sample. Known real signals, predictions checked on
 data a rule had not seen, and an adversarial reading of the manuscript
@@ -1329,7 +1376,11 @@ time.
 
 Using public data and partial file reads, we re-measured 771 near-miss hits
 from the Breakthrough Listen 1327-star survey and the 34 events flagged for
-follow-up in its inspection table, and found no candidate.
+follow-up in its inspection table. None of the 771 meets our definition of
+a candidate, which their selection largely fixes. Five of the 34 flagged
+events do and remain open, as do two of six signals named by another search
+and two of 100 further hits drawn from the class the selection left out; we
+put none of the nine forward as a sign of a transmitter beyond the Earth.
 
 \begin{enumerate}
 \item Of the 771 hits, 122 are shown to be local, 367 are single 18\,s
@@ -1362,15 +1413,15 @@ records could decide it.
 \item Of six signals named by \citet{Painter2025}, run afterwards through
 the same rules, three are closed, including their best, toward GJ\,412B.
 Two, toward HIP\,100064 and HIP\,54677 at 1412.484\,MHz, meet our
-definition of a candidate. We judge them local: a line within 1.5\,kHz of
-that frequency is catalogued toward 18 stars over four months of 2016,
-inside a band where transmission is prohibited. No coded rule closes them,
-and we report them open.
+definition of a candidate. We judge them local: they share one frequency
+toward two stars twelve days apart, and a line within 1.5\,kHz of it is
+catalogued toward 17 other stars over four months of 2016. No coded rule
+closes them, and we report them open.
 \end{enumerate}
 
 Beside the real cases the rules wrongly closed about 3\% of sky-only test
-signals at every drift (3.2\% slow, 3.0\% fast, and 2.7\% in a fresh set
-with the rules frozen), against 0.4\% to 1.0\% at random frequencies, and caught 72\% of weak slow leaks at random
+signals (3.2\% slow, 3.0\% fast, from 1.1\% to 3.9\% by drift, and 2.7\%
+in a fresh set), against 0.4\% to 1.0\% at random frequencies, and caught 72\% of weak slow leaks at random
 frequencies. The code, the rules, the scripts
 that produce every number and figure of this paper, the definitions of the
 known-answer cases and the review reports are public at
@@ -1391,7 +1442,7 @@ SETI@home \citep{Anderson2002,Anderson2025}.
 
 The pipeline, its tests, the analysis scripts and a first draft of this
 manuscript were written with a large-language-model coding assistant
-(Claude Code, Anthropic, with Claude Opus and Fable models, November 2026).
+(Claude Code, Anthropic, with Claude Opus and Fable models, November and December 2026).
 Instances of Claude Sonnet served as the readers of Section~\ref{sec:ai},
 and further instances reviewed the manuscript against the code and the
 literature. Statements about prior work were checked against the cited
