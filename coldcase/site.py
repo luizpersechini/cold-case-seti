@@ -331,7 +331,7 @@ def page(title, active, body, desc="", head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc or "An independent second look at signals a search for extraterrestrial technology detected and discarded. No candidate was found.")}">
+<meta name="description" content="{esc(desc or "An independent second look at signals a search for extraterrestrial technology detected and discarded. None of the 771 is a candidate.")}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">

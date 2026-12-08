@@ -11,7 +11,12 @@ a queue case does: measurement, rules, the comb test, three hidden test
 signals. Results go to the ledger tables `external` and `external_controls`
 and to cases/external.json; the queue is not touched.
 
-usage: uv run python tools/external_cases.py run      probe and run every case
+The follow-up checks (other days, the same half hour, the days around) are
+run by their own commands, as for an open event of the queue; `followup`
+then reads what they wrote and closes a case that one of them explains.
+
+usage: uv run python tools/external_cases.py run       probe and run every case
+       uv run python tools/external_cases.py followup  apply D5, D7, D9 from the stored checks
        uv run python tools/external_cases.py report
 """
 
@@ -152,6 +157,43 @@ def run():
     report()
 
 
+def followup():
+    """Close an open external case that a stored follow-up check explains:
+    repeat.json (D5), session.json (D7) or probe_perm.json (D9). The checks
+    themselves are not run here."""
+    from coldcase import probe as probe_days
+
+    led = ledger.connect()
+    for cid, status in led.execute(
+        "select case_id, status from external order by case_id"
+    ).fetchall():
+        if status != "open":
+            continue
+        folder = ROOT / "cases" / "evidence" / cid
+        why = []
+        for name in ("repeat.json", "session.json"):
+            f = folder / name
+            if f.exists():
+                text = (json.loads(f.read_text()).get("summary") or {}).get(
+                    "direct_evidence"
+                )
+                if text:
+                    why.append(text)
+        d9, _ = probe_days.closure(cid)
+        if d9:
+            why.append(d9)
+        if not why:
+            print(f"{cid}: stays open")
+            continue
+        led.execute(
+            "update external set status='closed', verdict=?, why=? where case_id=?",
+            ("rfi_identified" if d9 else "rfi_probable", json.dumps(why), cid),
+        )
+        led.commit()
+        print(f"{cid}: closed. {why[0][:160]}")
+    report()
+
+
 def report():
     led = ledger.connect()
     rows = [
@@ -196,6 +238,6 @@ def report():
 
 
 if __name__ == "__main__":
-    {"run": run, "report": report}.get(
+    {"run": run, "followup": followup, "report": report}.get(
         sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__)
     )()

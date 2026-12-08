@@ -6,7 +6,7 @@ other stars' scans are read again and the event is moved to pretend
 frequencies 10 to 250 kHz away, at its own drift. A sky-only signal is
 absent toward other stars, so a pretend event is what D9 sees for one. Each
 goes through the full statistic: the three window widths, the factor of
-three, the factor for the number of events probed, and the need to stand
+three, the fixed factor D9_K (probe_perm.factor), and the need to stand
 out in two scans. Every closure is a false one.
 
 Cached data only; nothing is downloaded and the ledger is not touched.
@@ -82,7 +82,7 @@ def main():
         p.parent.name
         for p in (remote.ROOT / "cases" / "evidence").glob("*/" + probe_perm.NAME)
     )
-    n_events = probe_perm.events_probed()
+    n_events = probe_perm.factor()
     rows = []
     for cid in ids:
         ev, cuts = load(cid)
@@ -111,8 +111,8 @@ def main():
     c = sum(r["closed"] for r in rows)
     b = sum(r["P_corrected"] < 0.05 for r in rows)
     print(
-        f"all: {n} pretend events; {b} ({100 * b / max(n, 1):.1f}%) below 0.05 before the factor for "
-        f"{n_events} events; {c} closed by D9"
+        f"all: {n} pretend events; {b} ({100 * b / max(n, 1):.1f}%) below 0.05 before the factor of "
+        f"{n_events}; {c} closed by D9"
     )
 
 

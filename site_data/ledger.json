@@ -37951,7 +37951,7 @@
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload EUTELSAT 2-F2 at 2.886 deg, -39 s from the peak; a pass this close in 48% of other times that night",
-   "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 54 scans, chance 0.21 (window +-2000 Hz), 1 over the 16 events probed",
+   "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 54 scans, chance 0.21 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
    "companions": "2 lead(s) measured; none rises and falls with it",
    "flags": [
     "the line's drift changes by +7.8e-03 +- 2e-04 Hz/s^2 within a scan, 2104 times what the Earth's motion gives a source on the sky (-3.7e-06): a transmitter moving past the telescope, or one that turns fast; not enough to close a case"
@@ -39718,7 +39718,7 @@
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload MOLNIYA 1-87 at 7.122 deg, +39 s from the peak; a pass this close in 74% of other times that night",
-   "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 52 scans, chance 0.14 (window +-2000 Hz), 1 over the 16 events probed",
+   "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 52 scans, chance 0.14 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
    "companions": "5 lead(s) measured; none rises and falls with it",
    "flags": [
     "the line's drift changes by +5.3e-04 +- 8e-05 Hz/s^2 within a scan, 528 times what the Earth's motion gives a source on the sky (-9.9e-07): a transmitter moving past the telescope, or one that turns fast; not enough to close a case"
@@ -52199,7 +52199,7 @@
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 1 scans within 30 minutes",
    "satellites": "closest payload ORBCOMM FM05 at 3.962 deg, -39 s from the peak; a pass this close in 49% of other times that night",
-   "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 1 of 54 scans, chance 0.49 (window +-500 Hz), 1 over the 16 events probed",
+   "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 1 of 54 scans, chance 0.49 (window +-500 Hz), 1 with the factor of 32 set for up to 32 events",
    "companions": "not measured",
    "flags": [],
    "members": [],

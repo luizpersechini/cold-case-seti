@@ -387,11 +387,16 @@ should, so scans need not be independent; nothing is conditioned on the hit
 tables; and no control window or threshold enters. $P$ cannot be smaller
 than $1/(1+N)$. We use $W=50$, 500 and 2000\,Hz, the last for lines that
 wander between nights, and multiply the smallest $P$ by three. Rule D9
-closes an event when this corrected $P$, multiplied again by the number of
-events probed (sixteen), is below 0.05 and its window is in the top 1\% of
-its scan in at least two scans. The second factor was added after the
-second review of this manuscript: a sky signal runs the risk of a chance
-closure once for every event tested.
+closes an event when this corrected $P$, multiplied again by a family
+factor $K=32$, is below 0.05 and its window is in the top 1\% of its scan
+in at least two scans; D9 may be run on at most 32 events. The family factor
+was added after the second review of this manuscript, since a sky signal
+runs the risk of a chance closure once for every event tested. It was at
+first the running count of events probed, which let each new probe change
+the verdict on events already decided; on 2026 December 8, after sixteen
+events, it was fixed at 32. That value was chosen after the sixteen results
+were known, as the smallest round number that leaves room for more events
+and changes none of their verdicts.
 
 The statistic was designed after the data were seen, in response to the
 review, and the three widths were informed by the offsets observed, so it is
@@ -401,8 +406,9 @@ is exchangeable with the other windows of the cutout, which holds for a sky
 signal whatever the local RFI. It was run on sixteen events: the nine of
 Table~\ref{tab:probe}, the two of Section~\ref{sec:queue}, and five of the
 six of Section~\ref{sec:external}, added after the rest of this work. The
-last five raised the factor from eleven to sixteen, and one flagged event
-that D9 had closed at 0.037 was opened again at 0.054. As a check of
+last five raised the running count from eleven to sixteen, and one
+flagged event that D9 had closed at 0.037 was opened again at 0.054; it is
+at 0.11 with $K=32$. As a check of
 that null, each of the first eleven was moved to 40 pretend frequencies 10 to
 250\,kHz away in the same cached spectra, where a sky-only signal would
 show nothing toward other stars. Of the 440, 14 (3.2\%) have a corrected
@@ -837,16 +843,16 @@ same grounds from the hit tables; the measurement in the spectra confirms
 their verdict and adds how long and toward how many stars the lines
 persist. For HIP\,100064 at 1595.878\,MHz the line toward 28 other stars
 is plain, but the 2\,kHz width was chosen after its offsets were seen, its
-$P$ sits at the floor that 174 windows set, and over the sixteen events
-probed the chance is 0.27: the event stays open by our rule, and the
+$P$ sits at the floor that 174 windows set, and with the family factor
+the chance is 0.55: the event stays open by our rule, and the
 survey's rejection of it rests on the hit tables. The third,
 HIP\,100064 at 1560.945\,MHz, is in the top 1\% of its scan in ten scans; in seven, toward
 four other stars 27 to 28.5 hours later, a line lies 17 to 51\,Hz from the
 event's frequency at \sn\ up to 21, and the other three are weak (\sn\ 5
 to 6, at 0.3, 12 and $-62$ hours). The spectra are crowded enough that seven
-of 7150 other windows do as well, and over the sixteen events probed the
-chance is 0.054, just above the threshold: D9 closed it while the factor
-was eleven, and it is open now.
+of 7150 other windows do as well. D9 closed it while the family factor
+was the running count of eleven (0.037); with $K=32$ the chance is 0.11,
+and it is open.
 
 The window next to the event's on each side is left out of the ranking, so
 that a line straddling a window edge does not compete with itself, and $N$
@@ -880,9 +886,9 @@ drift by 0.02\,\hzs\ or less.
 \tablehead{\colhead{Event} & \colhead{Frequency} & \colhead{Scans} & \colhead{$W$} & \colhead{Scans in} & \colhead{Corrected} & \colhead{Outcome} \\
 \colhead{} & \colhead{(MHz)} & \colhead{} & \colhead{(Hz)} & \colhead{top 1\%} & \colhead{$P$} & \colhead{}}
 \startdata
-HIP\,100064 & 1595.878 & 54 & 2000 & 43 & 0.017\tablenotemark{a} & Open; 0.27 over sixteen events \\
+HIP\,100064 & 1595.878 & 54 & 2000 & 43 & 0.017\tablenotemark{a} & Open; 0.55 with $K=32$ \\
 HIP\,54677 & 1435.943 & 30 & 50 & 11 & 0.0004\tablenotemark{a} & Local \\
-HIP\,100064 & 1560.945 & 108 & 50 & 10 & 0.0034 & Open; 0.054 over sixteen events \\
+HIP\,100064 & 1560.945 & 108 & 50 & 10 & 0.0034 & Open; 0.11 with $K=32$ \\
 HIP\,109427 & 1559.671 & 30 & 50 & 7 & 0.08 & Open; a line within 17\,Hz in 11 scans \\
 HIP\,109427 & 1560.003 & 30 & 50 & 2 & 0.16 & Open; a line at 25--28\,Hz in 2 scans \\
 HIP\,29432 & 1556.346 & 47 & 500 & 0 & 0.96 & Open; a line at 78--117\,Hz in 10 scans \\
@@ -892,7 +898,7 @@ HIP\,36357 & 2051.617 & 54 & 500 & 1 & 0.49 & Open; clean spectra (Section~\ref{
 \enddata
 \tablenotetext{a}{At the floor set by the number of windows: no other window reaches the event's $T$.}
 \tablecomments{$W$ is the window half-width that gives the smallest $P$; the corrected $P$ is three times that value, and D9 needs it below 0.05
-after a further factor of sixteen, the number of events probed. The first eight rows are flagged events; the last is from the queue.}
+after the family factor $K=32$. The first eight rows are flagged events; the last is from the queue.}
 \end{deluxetable*}
 
 \begin{figure*}
@@ -1192,7 +1198,7 @@ either star cannot do. In the hit tables a line within 1.5\,kHz of
 1427\,MHz, where transmission is prohibited, which points to a source at
 the observatory. Both are in the cadences of flagged events whose lines
 are seen toward other stars in the days around (HIP\,100064 at
-1560.945\,MHz, open at a chance of 0.054, and HIP\,54677 at 1435.943\,MHz,
+1560.945\,MHz, open at a chance of 0.11, and HIP\,54677 at 1435.943\,MHz,
 closed by D9; Table~\ref{tab:probe}). No coded rule closes them. Rule D3
 finds lines toward other stars within 300\,Hz but sets them aside, since
 19 to 63 other targets have a line of similar drift within 10\,kHz, too
@@ -1203,7 +1209,7 @@ close these two would be fitted to them, so we leave them open and report
 them here with the evidence against them.
 
 D9 was run on five of the six (the sixth was closed first) and meets none
-of them once the number of events probed is counted.
+of them once the family factor is applied.
 
 \section{Discussion} \label{sec:discussion}
 
@@ -1305,7 +1311,7 @@ survey's authors by cross-reference to other stars. Our measurements agree
 for two, weakly for HIP\,54677 at 1439.068\,MHz, which rests on the stacked
 OFF scans at a margin of 1.2 where 1.0 is required. The third, HIP\,100064
 at 1595.878\,MHz, has its line toward 28 other stars but stays open, since
-the chance falls short once the number of events probed is counted.
+the chance falls short once the family factor is applied.
 \item A frequency-permutation statistic for the presence of an event's line
 toward other stars over days explains one flagged event and makes
 explicit that in crowded bands a line near the event's frequency is not

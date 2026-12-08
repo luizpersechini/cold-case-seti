@@ -47,12 +47,25 @@ TOP = 0.01  # a scan "stands out" when its p_s is at most this
 NAME = "probe_perm.json"
 
 
+D9_K = 32  # fixed factor: D9 may be run on at most this many events
+
+
 def events_probed():
-    """How many events have been probed this way. D9 multiplies each event's
-    corrected chance by this number: a sky signal is at risk of being closed
-    by chance once for every event tested (decided 2026-11-27, after the
-    second review, which reopened HIP100064 at 1595.878 MHz)."""
-    return max(1, len(list((remote.ROOT / "cases" / "evidence").glob("*/" + NAME))))
+    """How many events have been probed this way (one probe_perm.json each)."""
+    return len(list((remote.ROOT / "cases" / "evidence").glob("*/" + NAME)))
+
+
+def factor():
+    """D9 multiplies each event's corrected chance by D9_K, a family size set
+    in advance, so that a sky signal's total risk of a chance closure stays
+    under CHANCE_MAX over up to D9_K events and probing one more event never
+    changes the verdict on another. Decided 2026-12-08, after 16 events had
+    been probed with the running count as the factor (set 2026-11-27, after
+    the second review): with the running count, probing five outside signals
+    reopened f007. K = 32 was chosen after the 16 results were known, as the
+    smallest round number that leaves room for more events and changes none
+    of the 16 verdicts."""
+    return D9_K
 
 
 def cached(url, f_center):
@@ -168,6 +181,11 @@ def one_width(per_scan, half_hz):
 
 def run(case_id, say=print):
     folder = remote.ROOT / "cases" / "evidence" / case_id
+    if not (folder / NAME).exists() and events_probed() >= D9_K:
+        raise SystemExit(
+            f"D9 has been run on {D9_K} events, the family size set in advance "
+            f"(D9_K); a further event needs a new family, declared before it is probed"
+        )
     week = json.loads((folder / probe.NAME).read_text())
     b = json.loads((folder / "evidence.json").read_text())
     ev = week["event"]
@@ -220,8 +238,6 @@ def run(case_id, say=print):
             f"{case_id}  corrected P {out['P_corrected']:.2g} at +-{k['half_hz']:g} Hz, "
             f"{k['scans_standing_out']} scans standing out"
         )
-    # written first so that events_probed() counts this event too
-    (folder / NAME).write_text(json.dumps(out, indent=1))
     out["text"] = closure(out) or describe(out)
     (folder / NAME).write_text(json.dumps(out, indent=1))
     return out
@@ -245,15 +261,15 @@ def describe(out):
             f"toward other stars the event's frequency stands out in "
             f"{w['scans_standing_out']} of {out['scans_used']} scans (window "
             f"+-{w['half_hz']:g} Hz, chance {out['P_corrected']:.2g}), but not after the "
-            f"{events_probed()} events probed: "
-            f"{min(1.0, out['P_corrected'] * events_probed()):.2g}"
+            f"factor of {factor()} set for up to {D9_K} events: "
+            f"{min(1.0, out['P_corrected'] * factor()):.2g}"
         )
     return (
         f"toward other stars the event's frequency does not stand out from the rest of "
         f"the same spectra: {w['scans_standing_out']} of {out['scans_used']} scans, "
         f"chance {out['P_corrected']:.2g} (window +-{w['half_hz']:g} Hz), "
-        f"{min(1.0, out['P_corrected'] * events_probed()):.2g} over the "
-        f"{events_probed()} events probed"
+        f"{min(1.0, out['P_corrected'] * factor()):.2g} with the factor of {factor()} "
+        f"set for up to {D9_K} events"
     )
 
 
@@ -261,12 +277,12 @@ def closure(out):
     """Rule D9: toward other stars in the days around, the event's telescope
     frequency holds a line more consistently than the other frequencies of
     the same spectra do (chance below CHANCE_MAX after the three widths and
-    the number of events probed), and
+    the fixed factor D9_K), and
     stands out in at least MIN_SCANS scans. Returns the evidence text, or None."""
     if not out.get("widths"):
         return None
     w = _best(out)
-    n = events_probed()
+    n = factor()
     p = min(1.0, out["P_corrected"] * n)
     if p >= CHANCE_MAX or w["scans_standing_out"] < MIN_SCANS:
         return None
@@ -277,7 +293,7 @@ def closure(out):
         f"{w['scans_standing_out']} of {out['scans_used']} scans of other stars within "
         f"{max(hours):.0f} h of the event (window +-{w['half_hz']:g} Hz); {as_good} of "
         f"{w['windows']} other windows of the same spectra do as well; chance {p:.2g} "
-        f"over the {n} events probed"
+        f"with the factor of {n} set for up to {D9_K} events"
     )
 
 

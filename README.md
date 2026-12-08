@@ -516,8 +516,9 @@ it is not a test fixed in advance.
 Nine events were probed: the eight follow-up events the other rules had left
 open, and q00671. Two more (q00491, q00513) were probed later, making 11, and
 five of the signals named by another search (below) on 7 to 8 December,
-making 16. The chance in the table is per event; D9 now needs it below 0.05
-after multiplying by 16.
+making 16. The chance in the table is per event; D9 needs it below 0.05
+after multiplying by a family factor of 32, fixed on 8 December for up to 32
+events (`probe_perm.D9_K`); a 33rd event is refused.
 
 | Event  | Star, MHz           | Scans | Scans where it stands out | Chance | Outcome |
 | ------ | ------------------- | ----- | ------------------------- | ------ | ------- |
@@ -534,15 +535,15 @@ after multiplying by 16.
 - f027: the line is there toward 28 other stars over the next 27 hours,
   sliding across a 2 kHz window within each night like a drifting
   oscillator. None of the 174 other windows scores as high; 0.017 is the
-  smallest chance that many windows can give. Over the 16 events probed
-  that is 0.27, so since 27 November D9 leaves it open.
+  smallest chance that many windows can give. With the factor of 32 that
+  is 0.55, so since 27 November D9 leaves it open.
 - f024: the line is within 40 Hz toward 7 other stars, mostly 10 to 11 hours
   before the event. None of 7,150 other windows scores as high.
 - f007: the line is within 51 Hz in seven scans of four stars 27 to 28.5
   hours after the event, at S/N up to 21. Seven of 7,150 other windows score
   as high. The first reading could give it no chance at all, for lack of
-  clean frequencies. Over the 16 events probed its chance is 0.054, just
-  above 0.05, so since 8 December it is open.
+  clean frequencies. With the factor of 32 its chance is 0.11, so since 8
+  December it is open.
 - f003 was closed by the first reading and is open again. A line of its
   drift is within 17 Hz in eleven scans of other stars in the hour and a
   half before, at S/N 67 to 448, but 2.7% of the other windows of those
@@ -569,7 +570,11 @@ probed (11), because a sky signal risks a chance closure once for every
 event tested. That makes f027's chance 0.19, so it is open again, even
 though its line is plain toward 28 other stars. On 8 December five outside
 signals were probed, the count became 16, and f007 went from 0.037 to
-0.054 and opened again. f024 (0.0067) stays closed.
+0.054 and opened again. Since a running count lets every new probe change
+earlier verdicts, the factor was then fixed at 32 for up to 32 events. 32
+was chosen after the 16 results were known, as the smallest round number
+that leaves room for more and changes none of them: f024 (0.013) stays
+closed, f007 (0.11) and f027 (0.55) stay open.
 
 With these, 27 of the survey's 34 follow-up events are closed and 7 open.
 
@@ -616,7 +621,7 @@ toward two stars twelve days apart; a line within 1.5 kHz of 1412.484 MHz
 in the hit tables toward 18 stars between MJD 57433 and 57552, which 8 of
 1,984 random nearby frequencies (0.4%) match; and a band, 1400 to 1427 MHz,
 where transmission is prohibited. Both lie in the cadences of the flagged
-events f007 (open at 0.054) and f024 (closed by D9). D3 finds lines toward other stars within 300 Hz but
+events f007 (open at 0.11) and f024 (closed by D9). D3 finds lines toward other stars within 300 Hz but
 sets them aside, since 19 to 63 other targets have a similar-drift line
 within 10 kHz; D7 finds none within half an hour; D9 looks within seven
 days, and the recurrence spans four months. A rule

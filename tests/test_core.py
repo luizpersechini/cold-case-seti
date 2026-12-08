@@ -477,3 +477,38 @@ def test_curvature_measures_a_bend_and_not_a_straight_line():
     assert "not enough to close" in curvature.rule(
         {"flag": True, "bend_hz_s2": 5e-4, "bend_err": 7e-5, "times_sky": 500, "sky_hz_s2": -1e-6}
     )
+
+
+def test_d9_factor_does_not_move_when_events_are_added(tmp_path, monkeypatch):
+    """D9's factor is fixed in advance: probing another event must not change
+    the verdict or text on one already probed, and a 33rd event is refused."""
+    from coldcase import probe_perm, remote
+
+    monkeypatch.setattr(remote, "ROOT", tmp_path)
+    ev = tmp_path / "cases" / "evidence"
+    out = {
+        "case_id": "f000",
+        "scans_used": 30,
+        "P_corrected": 0.001,
+        "best_half_hz": 50.0,
+        "widths": [
+            {
+                "half_hz": 50.0,
+                "P": 0.001 / 3,
+                "windows": 7150,
+                "scans_standing_out": 5,
+                "scans": [{"p_scan": 0.001, "hours_from_event": 3.0}] * 5,
+            }
+        ],
+    }
+    before = probe_perm.closure(out)
+    assert before is not None  # 0.001 x 32 < 0.05
+    for i in range(20):
+        (ev / f"x{i:02d}").mkdir(parents=True)
+        (ev / f"x{i:02d}" / probe_perm.NAME).write_text("{}")
+    assert probe_perm.closure(out) == before
+    for i in range(20, probe_perm.D9_K):
+        (ev / f"x{i:02d}").mkdir(parents=True)
+        (ev / f"x{i:02d}" / probe_perm.NAME).write_text("{}")
+    with pytest.raises(SystemExit):
+        probe_perm.run("new_event")
