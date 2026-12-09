@@ -748,28 +748,41 @@ more are present in two on-star scans, seven in one and ten in none; six
 are not above their controls by any margin in any scan. Eight of the nine
 drift by no more than two steps of the search (about 0.01 Hz/s each).
 
-A blind review of this part of the paper (9 December, `paper/REVIEW.md`)
-found the arithmetic right and the reading too kind. What it showed, none
+Two blind reviews of this part of the paper (9 December, `paper/REVIEW.md`)
+found the arithmetic right and the reading too kind. What they showed, none
 of which is a rule:
 
 - In eight of the nine a line of S/N 8 or more lies at the predicted place
   in all three off-star scans, at times nearly as strong as on the star
   (s3r102: 291, 291, 213 on; 205, 191, 166 off). D1's crowded test takes
   the largest of the three per-scan chances, not a joint one, and asks for
-  less than 0.05. In all eight, two of the three off-star scans are below
-  0.05 on their own and the third (0.058 to 0.26) keeps the case open; had
-  the line been found in the two better scans only, five of the eight would
-  close. We read the eight as most likely local, which no rule says.
-- "Not above its controls" toward other stars is not "absent": for five of
-  the six checked, 20 of 21 other-star scans hold a track of S/N 20 to 454
-  at the predicted place, beside control windows of 85 to 3,307. Only
-  s3r109's are quiet.
+  less than 0.05. In all eight, two of the three off-star scans have a
+  chance below 0.05 and the third (0.058 to 0.26) keeps the case open. A
+  single scan would close a case only below 0.017; both better scans reach
+  that in five of the eight. Had the line been found in the two better scans
+  only, five of the eight would close. The ninth, s3r098, has a line of S/N
+  34 in its first off-star scan that D1 leaves out beside a stronger line,
+  so every one of the nine has a line off the star. We read them as most
+  likely local, which no rule says.
+- s3r098's one half-hour match is a line of S/N 163, 65 above its
+  controls, toward HIP111740 3.4 degrees away 5.6 minutes earlier. D7 needs
+  two such scans; with the off-star line, we read it as local.
+- "Not above its controls" toward other stars is not "absent": for four of
+  the six checked, all 16 other-star scans hold a track of S/N 20 to 454
+  within 34 Hz of the predicted place, beside control windows of 85 to
+  1,153. s3r092's tracks lie 148 to 304 Hz away; only s3r109's spectra are
+  quiet.
+- TELSTAR 12 cannot explain s3r102: the telescope tracks the star, so a
+  geostationary payload crosses the beam within about a minute.
 - Counted after the signals were seen, with the width used for 1412.484
   MHz: three of the nine (s3r160, s3r251, s3r287) sit in one feature of the
   hit tables about 30 kHz wide, 2200.917 to 2200.948 MHz, where every 1.5
-  kHz window is listed toward 1,440 to 2,040 other stars, about half the
-  S-band targets, on 141 days. Four more measured hits of the draw lie in it
-  and were closed by D1; a fifth (s3r177) is one of the two not measured.
+  kHz window is listed toward about 1,400 to 2,075 other stars, 2,808 in
+  all (71% of the S-band targets), on 147 days. Four more measured hits of
+  the draw lie in it and were closed by D1; two of them (s3r259, s3r265)
+  have the same pattern and closed at crowded chances of 0.022 and 0.039
+  where the three stand at 0.058 to 0.065, so open or closed turns on one
+  figure crossing 0.05. A fifth (s3r177) is one of the two not measured.
   The same count for the others: s3r102's line toward 1,797 other stars
   (58% of the L-band targets; 5% of nearby frequencies reach as many),
   s3r236's toward 617 on 25 days (0.3%, as for 1412.484 MHz), the other
@@ -777,14 +790,19 @@ of which is a rule:
   recurrence rule was tried and dropped), so all stay open.
 
 The hidden test signals say how much an open case of this set is worth.
-Of 574 placed on the star only, 440 returned the planted line and the
-rules wrongly closed 6 of those (1.4%); 113 returned a real line of the
-band instead and 21 were not recovered. Counting every recovered one, 33 of
-553 were closed (6.0%); counting all, 54 of 574 (9.4%). Scored the first
-way, the queue's running test signals had 3 of 855 closed (0.35%), a
-quarter of this set's rate. Of 287 placed in every scan, as local
-interference would be, at 12 to 25% of their strength on the star, 229
-returned the planted line and 126 were caught (55%). Those are weak
+Cases of one cadence and coarse channel share their downloads and got the
+same three test signals, so the 861 are 797 distinct; each is counted once
+(the first counts here, 440 and 6 and so on, counted some twice). Of 531
+placed on the star only, 409 returned the planted line and the rules
+wrongly closed 5 of those (1.2%); 103 returned a real line of the band
+instead (32 of them 25 to 60 Hz from the planted place at its drift, maybe
+the planted line itself) and 19 were not recovered. Counting every
+recovered one, 27 of 512 were closed (5.3%); counting all, 46 of 531
+(8.7%). Scored the first way, the queue's running test signals, which
+share none, had 3 of 855 closed (0.35%), about a third of this set's rate.
+Of 266 placed in every scan, as local interference would be, at 12 to 25%
+of their strength on the star, 215 returned the planted line and 119 were
+caught (55%). Those are weak
 synthetic leaks; D1 closed 251 of the 287 real cases. Even so, an open case
 here may well be local.
 
@@ -964,14 +982,16 @@ behave beyond the 771, 50 hits were drawn from a class the selection had
 left out (catalogued in all three on-star scans, with an off-star hit within
 1.2 kHz but not on the track), each with three hidden test signals
 (`tools/s3_pilot.py`). 42 of the 50 lay in four satellite bands. There the
-off-star rule closed 4 of 70 planted sky signals, against 3 of 855 before.
+off-star rule closed 4 of 68 planted sky signals, against 3 of 855 before.
 It had made two wrong readings: it counted an off-star measurement that sat
 beside a stronger line of another drift, and it let the line followed from
 scan to scan end on a line of another drift. Both are fixed in
 `coldcase/triage.py`. `tools/d1_replay.py` replays the rule on every stored
-test signal with no download: wrong closures go from 7 to 3 of 985, leaks
-caught from 331 to 326 of 485. A second draw of 50 that the fix had not
-seen: the old rule closes 5 of 73 planted sky signals, the fixed rule 1.
+test signal with no download: wrong closures go from 7 to 3 of 975, leaks
+caught from 331 to 326 of 484. A second draw of 50 that the fix had not
+seen: the old rule closes 5 of 71 planted sky signals, the fixed rule 1.
+(These counts take once each test signal that two cases of one download
+shared; they first said 70, 985, 485 and 73.)
 Applied to the queue, four hits were opened again (q00438, q00449, q00576,
 q00688) and one moved from local to burst. Of the 100, 76 closed and 24 are
 open. Two of the open ones are 1.5 above their controls in all three on-star

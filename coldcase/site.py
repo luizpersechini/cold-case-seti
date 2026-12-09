@@ -52,17 +52,18 @@ SECOND_DAY = "2026-12-09"  # the day the set was measured
 SECOND_MISSED = "some of the"  # set in build() from the set's test signals
 # What the blind review of 9 December found; hand-written, counts from paper/REVIEW.md
 REVIEWED = (
-    "A blind review of this set (9 December) found the counts right and our reading "
-    "too kind. In eight of the nine that pass the test, a line lies at the predicted "
-    "place in all three off-star scans; two of the three would each be enough for the "
-    "off-star rule, and the third, in a crowded spectrum, keeps the case open, because "
-    "the rule takes the worst scan and not a joint chance. We read those eight as most "
-    "likely local, which no rule says. Not above its controls toward other stars is not "
+    "Two blind reviews of this set (9 December) found the counts nearly right and our "
+    "reading too kind. Each of the nine that pass the test has a line at the predicted "
+    "place in at least one off-star scan, eight in all three; in those eight the third "
+    "scan, in a crowded spectrum, keeps the case open, because the off-star rule takes "
+    "the worst scan and not a joint chance. We read them as most likely local, which no "
+    "rule says. Test signals shared by two cases of one download are now counted once. Not above its controls toward other stars is not "
     "absent: in most of those scans a line is there, under stronger control windows. "
     "Three of the nine sit in a feature at 2200.93 MHz that the survey's tables list "
-    "toward about 2,000 other stars, a count made after they were seen. Counting every "
-    "test signal placed on the star where any line was found, 33 of 553 were wrongly "
-    "closed. The rules D6, D8 and D9 were not run on this set. "
+    "toward about 2,000 other stars, a count made after they were seen; two others in "
+    "it with the same pattern were closed. Counting every test signal placed on the "
+    "star where any line was found, 27 of 512 were wrongly closed. The rules D6, D8 and "
+    "D9 were not run on this set. "
     '<a href="https://github.com/luizpersechini/cold-case-seti/blob/main/paper/REVIEW.md">'
     "The review</a>"
 )

@@ -58,6 +58,64 @@
         9 Dec 2026
       </div>
       <div style="font-size: 13px; color: #5a5f6b">
+        Found by a second blind review
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We counted some test signals of the second set twice
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        Signals of one cadence and one coarse channel share their downloads, and our code gives them the same three hidden test signals. Counted case by case, 64 test signals of the second set were counted twice, and a few of the two earlier draws of 50. The second set has 797 distinct test signals, not 861. A second blind review found it.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Counted once each, the rules wrongly closed 5 of 409 sky signals whose planted line was found, not 6 of 440, and caught 119 of 215 leaks, not 126 of 229; the rates barely move. The paper, this site and the README now count each signal once. The test signals of the 771 were never shared and did not change.
+      </div>
+    </div>
+  </article>
+    <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        9 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
         Found by a blind review
       </div>
     </div>
@@ -82,10 +140,10 @@
         We read the nine signals of the second set more kindly than the data allow
       </h2>
       <p style="margin: 0; font-size: 16px">
-        A reviewer given only the paper, the code and the data checked the section on the second set. The numbers were right; three readings were not. In eight of the nine, a line sits at the predicted place in all three off-star scans, and two of the three would each be enough for our off-star rule; the third, in a crowded spectrum, keeps the case open, because the rule takes the worst scan and not a joint chance. We had written that the line was absent toward other stars, when it was only not above stronger comparison windows: in most of those scans a line is there. And we had singled out three of the nine for a frequency the survey's tables list toward about 2,000 other stars, a count made after we saw them, without saying so or making it for the other six.
+        A reviewer given only the paper, the code and the data checked the section on the second set. The numbers were right; three readings were not. In eight of the nine, a line sits at the predicted place in all three off-star scans, two of them with a chance below 0.05 each; the third, in a crowded spectrum, keeps the case open, because the rule takes the worst scan and not a joint chance. We had written that the line was absent toward other stars, when it was only not above stronger comparison windows: in most of those scans a line is there. And we had singled out three of the nine for a frequency the survey's tables list toward about 2,000 other stars, a count made after we saw them, without saying so or making it for the other six.
       </p>
       <div style="font-size: 15px; color: #5a5f6b">
-        <strong style="color: #1d1933">What it changed.</strong> The paper, this site and the README now say what each check measured, give every test-signal rate (33 of 553 wrongly closed counting every recovered one, not only 6 of 440), and say that three rules were not run on this set. We read the eight with off-star lines as most likely local, which no rule says. No rule was changed and nothing was closed or opened; the nine stay listed as open.
+        <strong style="color: #1d1933">What it changed.</strong> The paper, this site and the README now say what each check measured, give every test-signal rate (27 of 512 wrongly closed counting every recovered one, not only 5 of 409), and say that three rules were not run on this set. We read the eight with off-star lines as most likely local, which no rule says. No rule was changed and nothing was closed or opened; the nine stay listed as open.
       </div>
     </div>
   </article>

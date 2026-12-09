@@ -303,22 +303,31 @@ def run(max_gb=20.0, say=print, rnd=1):
 
 def test_signals(led, like):
     """Hidden test signals of a round, counted only when the planted line
-    was the one found (tools/d1_replay.py says how that is told)."""
+    was the one found (tools/d1_replay.py says how that is told). Cases of
+    one cadence and coarse channel share a download and are given the same
+    three signals (followup._grp); each such signal is counted once."""
     sys.path.insert(0, str(remote.ROOT / "tools"))
     import d1_replay
 
-    out = {}
+    out, seen = {}, set()
     for cid, kind, status in led.execute(
-        "select case_id, kind, status from s3_pilot_controls where event like ?",
+        "select case_id, kind, status from s3_pilot_controls where event like ? "
+        "order by case_id",
         (like,),
     ):
         p = remote.ROOT / "cases" / "evidence" / cid / "evidence.json"
+        b = json.loads(p.read_text()) if p.exists() else {}
+        inj = (b.get("case") or {}).get("inject") or {}
+        key = (inj.get("seed"), round(inj.get("f0_mhz", 0), 6), inj.get("kind"))
+        if inj and key in seen:
+            continue
+        seen.add(key)
         k = out.setdefault(
             "leak" if kind == "leak" else "sky",
             {"n": 0, "planted_line_found": 0, "closed": 0},
         )
         k["n"] += 1
-        if p.exists() and d1_replay.planted(json.loads(p.read_text())):
+        if b and d1_replay.planted(b):
             k["planted_line_found"] += 1
             k["closed"] += status == "closed"
     return out

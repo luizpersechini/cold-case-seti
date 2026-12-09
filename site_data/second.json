@@ -23,14 +23,14 @@
  },
  "test_signals": {
   "sky": {
-   "n": 574,
-   "planted_line_found": 440,
-   "closed": 6
+   "n": 531,
+   "planted_line_found": 409,
+   "closed": 5
   },
   "leak": {
-   "n": 287,
-   "planted_line_found": 229,
-   "closed": 126
+   "n": 266,
+   "planted_line_found": 215,
+   "closed": 119
   }
  },
  "cases": [

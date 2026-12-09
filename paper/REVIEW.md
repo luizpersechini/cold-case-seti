@@ -380,3 +380,135 @@ D5 and D7 on s3p021 (HIP69357) and s3q049 (HIP71395), run 9 December
 stars within half an hour the line does not stand above the strongest
 control (three scans and one), though HIP69357's scans hold a track of S/N
 65 to 219 beside controls of 127 to 561. Both stay open. Section 4.4 says so.
+
+## Sixth review, 9 December 2026: Section 5.8 after the corrections
+
+A fresh blind referee (a model instance that had not seen the fifth review
+or our response) read Section 5.8 as corrected in e0d92d0, with Table 8,
+Table 2's row and note e, and the dependent sentences. Verdict: the counts
+reproduce almost exactly; the interpretation is still stronger than the
+evidence, one sentence of the conclusions is false, and the test signals of
+the set are double-counted. Each point below was checked again by us; all
+hold unless noted. No text has been changed yet.
+
+1. Duplicate test signals. Two cases of one cadence and coarse channel get
+   the same three injections (`followup._controls` calls `controls.make`
+   with the group key). In the second set 64 injections appear twice (128
+   of 861 signals): distinct sky-only signals with the planted line found
+   are 409, not 440, and distinct closures 5, not 6. The same holds, on a
+   smaller scale, for the flagged events' set (102 rows, 90 distinct; 52
+   distinct planted sky-only, none closed) and the two earlier draws (300
+   rows, 279 distinct). The queue's running signals have no duplicates
+   (1428 distinct). Table 2 and every rate built on these sets need
+   recounting by distinct injection.
+2. Conclusions: "two of the three OFF scans would each be enough for D1" is
+   false. With the line in one OFF scan D1's chance is 3p, so a scan alone
+   suffices only below 0.0167: both better scans do so in five of eight
+   (HIP21402, 31167, 12530, 19855, 93805), one in HIP43790 and HIP33955,
+   neither in HIP21556 (0.019, 0.027). The section's "below 0.05 on their
+   own" is a per-scan chance, not a D1 decision, and should say so.
+3. The nine meet the definition only under the rules that were run, and
+   every one has a line at the predicted place in at least one OFF scan
+   (HIP112915: S/N 34 at -7.5 Hz in OFF scan 1, dropped by the neighbour
+   veto). Two hits of the draw in the same 2200.93 MHz feature with the
+   same pattern, s3r259 (HIP20635) and s3r265 (HIP18267), were closed by
+   D1 at a crowded chance of 0.022 and 0.039, against 0.058 to 0.065 for
+   the three left open: inside the feature, open or closed turns on one
+   chance figure crossing 0.05. The abstract and introduction count the
+   eleven beside the five flagged events without saying either.
+4. HIP112915's one D7 match is a line of S/N 163 at -2.6 Hz, 64.9 above
+   its controls, toward HIP111740 3.4 degrees away 5.6 minutes earlier.
+   With its vetoed OFF line that is direct evidence of a local origin,
+   though D7 needs two scans. The section gives only "a match in one of
+   five scans, at a chance of 0.10".
+5. "20 of their 21 scans hold a track of S/N 20 to 454 at the predicted
+   place" is wrong for HIP21402: its four tracks are 148 to 304 Hz from the
+   predicted place. One HIP33955 track is 19.8.
+6. Timing. `cases/s3_round3_plan.txt` (file time 2026-12-08 21:50:54)
+   holds the pool counts and the 289-case list, not the rule (seed, caps).
+   The rule was first committed in 48923f5 at 08:07 on 9 December, after
+   the run. The protection is that the committed code reproduces the plan
+   list exactly; the plan file's age rests on a file time, not a commit.
+7. Chance-only closures: 65 confirmed, but 22 rest on two chance items;
+   1.2 uses the smaller of each pair, the larger gives 1.6, all items 1.9.
+   "Expected to be coincidences" assumes calibration not tested in these
+   bands.
+8. "Four times the rate of the queue's running signals" (conclusions):
+   against the matched 3 of 855 it is 3.9 times with 6 of 440, 3.5 with
+   the 5 of 409 distinct; the conclusions give only the planted rate.
+   (The referee's 3.1 compares with the table's other scoring, 4 of 918.)
+9. The 2200.93 MHz paragraph: "1440 to 2040" stars per window came from a
+   2.5 kHz grid; at 0.5 kHz steps it is about 1430 to 2080, and the text
+   quotes 2075 for a line inside the feature. The feature spans 149 days;
+   141 is the count at the two lines. HIP33955's line is 6.6 kHz from
+   2200.93; the three are within 6 kHz of one another. The line listed
+   toward 1472 other stars is at 2199.999 MHz, a second common line 1 MHz
+   away. Small count differences (2077 vs 2075, HIP93805 26 vs 25 days,
+   0.37 vs 0.3%) come from excluding the own star only or all three, and
+   from the seed.
+10. TELSTAR 12: the telescope tracks the star, so a geostationary payload
+    crosses the beam in about a minute; it cannot account for a line in
+    all three ON scans and in the OFF scans. The text should say so or drop
+    the sentence.
+11. Note e: 33 of the 113 sky-only signals said to have returned "a real
+    line of the band" lie 25 to 60 Hz from the planted place at the planted
+    drift (31 of them open), plausibly the planted line just outside the
+    25 Hz cut; `d1_replay`'s docstring describes a strength test that
+    `planted()` does not apply. Not re-checked by us.
+
+Found correct by the referee: every cell of Table 8; the pool, band and
+draw counts; 287 measured, 105.9 GB; D1 251, D7 two, 36 then 34 open; the
+D5 and D7 tallies; the satellite flags; the readers (19/13/2; 4/4/1); the
+9/8/7/10 split and the counts at margins 3 and 5; the test-signal tallies
+as counted; that no rule file changed between the draw and the paper.
+
+Not checked by anyone: whether D6, D8 or D9 would close any of the nine
+(they need downloads); the satellite propagation; the readers' reasoning;
+whether file times can be trusted.
+
+### Response, 9 December 2026
+
+The author chose to correct the text and recount the test signals by
+distinct injection. No rule changed and nothing was re-measured.
+
+1. Recount (scratchpad script, read-only; duplicates have identical
+   status in every case). Second set: 797 distinct of 861; sky-only 531,
+   planted 409, closed 5 (1.2%, 0.5-2.8%); other line 103 (22 closed),
+   not recovered 19 (all closed); every recovered 27 of 512 (5.3%); all 46
+   of 531 (8.7%); leaks 266, planted 215, caught 119 (55.3%), another line
+   50, none 1. Earlier draws: round 1 planted sky 68 (was 70), round 2 71
+   and 40 leaks (were 73 and 41). Replay of D1 on all stored signals: 3 of
+   975 (was 985) and 7 before the correction; leaks 326 of 484 (was 485).
+   The flagged events' row of Table 2 was already counted per download
+   group (`followup.report`) and does not change. Table 2's second-set row
+   now reads 485 of 531, 5, 119 of 215 (its first column had been 440 - 6
+   "of 574", mixing two denominators). `tools/s3_pilot.test_signals` now
+   counts each shared signal once, so the site follows.
+2. Conclusions rewritten: each of the nine has a line in at least one OFF
+   scan, eight in all three; in five of the eight either clearer scan would
+   have been enough for D1 alone. The section gives the 0.017 threshold and
+   which cases reach it.
+3. Section and introduction say every one of the nine has an OFF line
+   (HIP112915's vetoed); the abstract says "checked less fully"; the two
+   closed hits in the 2200.93 MHz feature (s3r259, s3r265, 0.022 and 0.039)
+   are named.
+4. HIP112915's D7 match is described and read as evidence of a local
+   origin that no rule counts.
+5. The other-star tracks: four of six, 16 scans, S/N 20 to 454 within 34
+   Hz, controls 85 to 1153; HIP21402's tracks 148 to 304 Hz away.
+6. Timing stated as found: rule committed after the run; tie is the
+   committed code reproducing the plan list; plan time is a file time.
+7. Chance-only closures: 65, 22 on two items, sum 1.2 to 1.9, calibration
+   in these bands not tested.
+8. "Three to four times" the queue's running rate, with the 5.3% also
+   given.
+9. Feature: about 1400 to 2075 per window, 2808 stars in all (71%), 147
+   days; the 1472 line at 2199.999 MHz named; "within 6 kHz of one
+   another".
+10. TELSTAR 12: the text says a payload on the ring crosses the beam
+    within about a minute and cannot account for the line.
+11. The 32 near-misses of 103 (25-60 Hz, planted drift; 30 open) are
+    given. The `d1_replay` docstring mismatch is left as found.
+
+README, site (second page, case notes, errors page: a fourteenth entry
+for the double count) and `site_data/second.json` follow the paper.
