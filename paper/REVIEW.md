@@ -234,3 +234,21 @@ Not done: the leak-catching rates with masked signals counted; the 985, 485
 and 331 of the D1 replay cannot be derived from Table 2 and are not
 reconciled there; the 66 D4 closures seeded at the listed sign. The abstract
 was cut to 250 words afterwards.
+
+## After the reviews, 9 December 2026
+
+A second set of 289 hits from the class the selection left out was measured
+with the rules frozen and is now Section 5.8 and a row of Table 2: 287
+measured, 253 closed, 34 open. No referee has read this section.
+
+The site and the README, published the same morning, said ten of the open
+ones meet the definition of a candidate. That count took a track above its
+strongest control by any margin. At the margin of 1.5 the paper uses for
+presence there are nine: the tenth (HIP82588 at 2209.006 MHz, s3r220) is
+1.0 over its controls in the third ON scan. The paper says nine, so
+eighteen signals outside the 771 meet the definition, eleven of them among
+387 further hits. The nine earlier ones were counted at 1.5 and stand.
+
+The count of other stars near 2200.93 MHz (2075 and 1915 within 1.5 kHz, 0
+and 23 of 19,856 draws) was made after the three signals were seen, with
+the width of the 1412.484 MHz count and a range of 1.4 MHz either side.

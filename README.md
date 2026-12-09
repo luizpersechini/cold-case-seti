@@ -101,7 +101,7 @@ fixes: a hit catalogued in all three could not enter the queue. Nine other
 signals do meet that definition and stay open: five of the survey's own 34
 flagged events (f003, f007, f018, f019, f027), two signals named by another
 search (xp02, xp03) and two of 100 further hits (s3p021, s3q049). A second
-set of 289 hits, measured on 9 December, adds ten more (see "A second set").
+set of 289 hits, measured on 9 December, adds nine more (see "A second set").
 None is put forward as a sign of a transmitter beyond the Earth. Of the 771, 602
 are explained, 2 have no data, and 167 hits in 129 events are not explained
 by these checks. One of
@@ -721,19 +721,36 @@ line toward other stars in 3 of 5 and 3 of 4 scans). 34 are open:
 - Readers: both would leave 2 open, one of the two 13, neither 19. Readers
   rank; they close nothing.
 
-Ten of the 34 are above their controls in all three on-star scans and no
-rule closes them, so they meet the written definition of a candidate:
-s3r078 (HIP43790, 1547.085 MHz), s3r092 (HIP21402, 1380.501), s3r098
-(HIP112915, 1538.688), s3r102 (HIP31167, 1548.663), s3r109 (HIP12530,
-1181.179), s3r160 (HIP33955, 2200.923), s3r220 (HIP82588, 2209.006), s3r236
-(HIP93805, 2178.812), s3r251 (HIP21556, 2200.929) and s3r287 (HIP19855,
-2200.929). They are listed as open with the rest and none is put forward as
-anything more. Six of the 34 are not above their controls in any on-star
-scan. Two facts about the ten, neither of which is a rule: one is s3r102,
-with the satellite pass above, and three sit within 6 kHz of each other at
-2200.93 MHz with the same drift, toward three stars on three days; four
-more hits of the draw lie within 26 kHz of them toward four other stars and
-were closed by the off-star rule.
+Nine of the 34 are 1.5 or more above their strongest control in all three
+on-star scans and no rule closes them, so they meet the written definition
+of a candidate: s3r078 (HIP43790, 1547.085 MHz), s3r092 (HIP21402,
+1380.501), s3r098 (HIP112915, 1538.688), s3r102 (HIP31167, 1548.663),
+s3r109 (HIP12530, 1181.179), s3r160 (HIP33955, 2200.923), s3r236 (HIP93805,
+2178.812), s3r251 (HIP21556, 2200.929) and s3r287 (HIP19855, 2200.929).
+They are listed as open with the rest and none is put forward as anything
+more. (This page first said ten. That count took any margin over the
+controls; s3r220, HIP82588 at 2209.006 MHz, is 1.0 over in its third scan
+and does not meet the definition.) At that margin eight more are present in
+two on-star scans, seven in one and ten in none; six are not above their
+controls by any margin in any scan.
+
+Three facts about the nine, none of which is a rule:
+
+- In eight of them a line of S/N 8 or more lies at the predicted place in
+  all three off-star scans. D1 does not count it, because the control
+  windows of those scans hold lines as strong: the chance of unrelated
+  lines that close is 0.06 to 0.26 and the rule asks for less than 0.05.
+- One is s3r102, with the satellite pass above.
+- Three are one line: within 6 kHz of each other at 2200.93 MHz with the
+  same drift, toward three stars on three days. Four more hits of the draw
+  lie within 26 kHz of them toward four other stars and were closed by the
+  off-star rule. The hit tables list a line within 1.5 kHz of 2200.9234 MHz
+  toward 2,075 other stars on 141 days, about half of the targets of the
+  S-band observations, and within 1.5 kHz of 2200.9291 MHz toward 1,915; of
+  19,856 frequencies drawn within 1.4 MHz, none and 23 (0.1%) are listed
+  toward as many. That count was made after the signals were seen, with the
+  width used for 1412.484 MHz. No rule encodes it (the recurrence rule was
+  tried and dropped), so the three stay open.
 
 The hidden test signals say how much an open case of this set is worth.
 Counting those where the planted line was the one found, the rules wrongly

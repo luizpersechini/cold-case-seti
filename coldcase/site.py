@@ -45,6 +45,7 @@ NAV = (
 # The second set: signals the catalogue lists in all three on-star scans
 # (tools/s3_pilot.py, round 3). Its own ids, file, pages and counts.
 SECOND = "s3r"
+PRESENT_MARGIN = 1.5  # S/N over the strongest control for a line to count as present
 # what the draw's plan printed; checked against the run's report once it exists
 SECOND_POOL, SECOND_DRAWN = 8632, 289
 SECOND_DAY = "2026-12-09"  # the day the set was measured
@@ -422,7 +423,7 @@ def export_second(led, band_of):
             "none": tot["none"],
             "no_data": tot["no_data"],
             "unread": unread,
-            "open_all_three": sum(1 for c in opens if on_above(c) == 3),
+            "open_all_three": sum(1 for c in opens if on_present(c) == 3),
             "open_unseen": sum(1 for c in opens if on_above(c) == 0),
             "read": sum(1 for c in opens if c["readers"]),
             "checked": {
@@ -457,6 +458,20 @@ def star(k):
 def on_above(c):
     """On-star scans in which the line stands above every control window."""
     return sum(1 for s in c["scans"] if s["role"] == "ON" and s.get("above"))
+
+
+def on_present(c):
+    """On-star scans in which the line is PRESENT_MARGIN or more above its
+    strongest control window. The definition of a candidate asks for this in
+    all three; on_above takes any margin and is not that test."""
+    return sum(
+        1
+        for s in c["scans"]
+        if s["role"] == "ON"
+        and s.get("snr") is not None
+        and s.get("ctrl") is not None
+        and s["snr"] - s["ctrl"] >= PRESENT_MARGIN
+    )
 
 
 def href(c):
@@ -999,10 +1014,11 @@ def case_page(c, by, cases, has_plot):
                 "on-star scan. No rule closes it, so it stays open, but there is "
                 "little here to explain.</p>"
             )
-        if second and on and k_on == len(on) == 3:
+        if second and on_present(c) == len(on) == 3:
             extra = (
-                '<p class="note">The line stands above its controls in all three '
-                "on-star scans and no rule closes it. That is this project's written "
+                '<p class="note">The line stands 1.5 or more above its strongest '
+                "control in all three on-star scans and no rule closes it. That is "
+                "this project's written "
                 "definition of a candidate, and it says little: there is one "
                 f"observation, and beside the cases of this set the rules left open "
                 f"{SECOND_MISSED} test signals placed in every scan, as local "
@@ -1323,7 +1339,7 @@ def build_second(d2):
 <section class="hero">
 <h1>A second set: signals seen in all three scans</h1>
 <p>The 771 are signals the catalogue lists in one or two of the three scans on the star. These are the other kind of near miss: listed in all three, and discarded by the survey because an off-star scan held a signal within 1.2 kHz, though not on the line's own track. The catalogue holds {t["pool"]:,} of them at S/N 25 or more, inside the receiver band and drifting under 3.9 Hz/s. {t["drawn"]} were drawn at random by a rule written before any was measured: at most two per star and ten in any 10 MHz. {t["closed"]} are closed and {t["open"]} are open.{left} They are counted apart from the 771.</p>
-<p>Of the open ones, {t["open_all_three"]} stand above their controls in all three on-star scans, which is this project's written definition of a candidate. They are listed with the rest. {t["open_unseen"]} more do not stand above their controls in any scan.{tested}</p>
+<p>Of the open ones, {t["open_all_three"]} stand 1.5 or more above their strongest control in all three on-star scans, which is this project's written definition of a candidate. They are listed with the rest. {t["open_unseen"]} do not stand above their controls in any scan.{tested}</p>
 <p class="sub">{checked}</p>
 </section>
 <section class="pad">{strip(cs)}</section>
