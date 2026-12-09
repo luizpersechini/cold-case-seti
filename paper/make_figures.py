@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from coldcase import checks, db, ledger
+from coldcase import checks, db, ledger, positions
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "paper" / "figures"
@@ -99,7 +99,8 @@ def fig_belt():
     ).fetchall():
         if src in per:
             continue
-        g = checks.geometry(hms(ra), hms(dec), mjd, "GBT")
+        d = positions.true_dec(src, hms(dec), mjd)[0]
+        g = checks.geometry(hms(ra), d, mjd, "GBT")
         if g["geo_belt_separation_deg"] is not None:
             per[src] = g["geo_belt_separation_deg"]
     led = ledger.connect()

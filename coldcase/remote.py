@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import positions
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 API = "http://seti.berkeley.edu/opendata/api/query-files"
@@ -215,7 +217,7 @@ def read_chunk(url, f_center):
             [info["fch1"], info["fch1"] + (z["data"].shape[1] - 1) * info["foff"]]
         )
         if lo <= f_center <= hi:
-            return {"data": z["data"], **info, "cached": True}
+            return positions.correct({"data": z["data"], **info, "cached": True})
     t0 = time.time()
     for attempt in range(4):
         try:
@@ -237,7 +239,7 @@ def read_chunk(url, f_center):
     }
     k0 = int(round((fch1 - 0) / abs(foff)))  # unique per chunk start frequency
     np.savez(_chunk_path(url, k0), data=data, info=json.dumps(info))
-    return {"data": data, **info, "cached": False}
+    return positions.correct({"data": data, **info, "cached": False})
 
 
 def clear_chunks():
@@ -266,7 +268,9 @@ def cached_cutout_near(url, f_center, half_khz, max_shift_hz=2500.0):
     if best is None:
         return None
     z = np.load(best[1], allow_pickle=False)
-    return {"data": z["data"], **json.loads(str(z["info"])), "cached": True}
+    return positions.correct(
+        {"data": z["data"], **json.loads(str(z["info"])), "cached": True}
+    )
 
 
 def read_cutout(url, f_center, half_khz):
@@ -275,7 +279,9 @@ def read_cutout(url, f_center, half_khz):
     path = _cache_path(url, f_center, half_khz)
     if path.exists():
         z = np.load(path, allow_pickle=False)
-        return {"data": z["data"], **json.loads(str(z["info"])), "cached": True}
+        return positions.correct(
+            {"data": z["data"], **json.loads(str(z["info"])), "cached": True}
+        )
     t0 = time.time()
     if url.lower().endswith(".fil"):
         data, fch1, foff, hdr, net = _read_fil(url, f_center, half_khz)
@@ -312,7 +318,7 @@ def read_cutout(url, f_center, half_khz):
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, data=data, info=json.dumps(info))
-    return {"data": data, **info, "cached": False}
+    return positions.correct({"data": data, **info, "cached": False})
 
 
 def read_wide(url, f_center, fil_half_khz=500.0):
@@ -322,14 +328,16 @@ def read_wide(url, f_center, fil_half_khz=500.0):
     try:
         if url.lower().endswith(".fil"):
             data, fch1, foff, hdr, net = _read_fil(url, f_center, fil_half_khz)
-            return {
-                "data": data,
-                "url": url,
-                "fch1": fch1,
-                "foff": foff,
-                **hdr,
-                "net_bytes": net["bytes"],
-            }
+            return positions.correct(
+                {
+                    "data": data,
+                    "url": url,
+                    "fch1": fch1,
+                    "foff": foff,
+                    **hdr,
+                    "net_bytes": net["bytes"],
+                }
+            )
         ch = read_chunk(url, f_center)
         return {**ch, "net_bytes": 0 if ch["cached"] else ch["net_bytes"]}
     except Exception as e:

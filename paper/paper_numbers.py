@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from coldcase import checks, db, ledger
+from coldcase import checks, db, ledger, positions
 
 ROOT = Path(__file__).resolve().parent.parent
 EV = ROOT / "cases" / "evidence"
@@ -222,13 +222,14 @@ def belt(led):
     ).fetchall()
     per = {}
     for src, band, ra, dec, mjd in rows:
+        d = positions.true_dec(src, hms(dec), mjd)[0]
         try:
-            g = checks.geometry(hms(ra), hms(dec), mjd, "GBT")
+            g = checks.geometry(hms(ra), d, mjd, "GBT")
         except Exception:
             continue
         if g["geo_belt_separation_deg"] is not None:
             per.setdefault((band, src), []).append(
-                (g["geo_belt_separation_deg"], hms(dec), mjd)
+                (g["geo_belt_separation_deg"], d, mjd)
             )
     fu = {}
     for cid, tgt, band, status in led.execute(

@@ -34,7 +34,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from . import checks, db, investigate, ledger, remote, triage
+from . import checks, db, investigate, ledger, positions, remote, triage
 from . import dedoppler as dd
 
 CHAN_HZ = 2.7939677  # GBT fine resolution, to size cutouts before a file is read
@@ -408,7 +408,7 @@ def run(case_id, inject=None, save=True, verbose=True, bundle=None):
         )
     ev = next(s for s in b["scans"] if s["pos"] == seed["seed_pos"])
     t_e, f_e, d_e = ev["mjd"], seed["freq_mhz"], seed["drift"]
-    ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
+    ra, dec = positions.pointing(b)
     con = db.connect()
     cad = db.cadence_for(con, case["target"], t_e)
     if cad is None:

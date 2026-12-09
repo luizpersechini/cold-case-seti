@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "totals": {
   "examined": 771,
   "open_events": 129,
@@ -10882,7 +10882,7 @@
    "rule": "D1",
    "repeat": null,
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload GALAXY 19 (G-19) at 0.888 deg, -39 s from the peak; a pass this close in 92% of other times that night"
+   "satellites": "closest payload LANDSAT 1 (ERTS 1) at 0.03 deg, +35 s from the peak; a pass this close in 0% of other times that night"
   },
   {
    "id": "q00144",
@@ -10958,7 +10958,7 @@
    "rule": "D1",
    "repeat": "absent in 6 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload LANDSAT 1 (ERTS 1) at 0.068 deg, +31 s from the peak; a pass this close in 0% of other times that night"
+   "satellites": "closest payload GALAXY 19 (G-19) at 1.044 deg, -39 s from the peak; a pass this close in 87% of other times that night"
   },
   {
    "id": "q00145",
@@ -11110,7 +11110,7 @@
    "rule": "D1",
    "repeat": "same telescope frequency in 1 of 6 other observations, not counted: chance of unrelated matches 0.167",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload LANDSAT 1 (ERTS 1) at 0.068 deg, +31 s from the peak; a pass this close in 0% of other times that night"
+   "satellites": "closest payload LANDSAT 1 (ERTS 1) at 0.03 deg, +35 s from the peak; a pass this close in 0% of other times that night"
   },
   {
    "id": "q00147",
@@ -12168,7 +12168,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1011 at 4.737 deg, -39 s from the peak; a pass this close in 64% of other times that night",
+   "satellites": "closest payload COSMOS 1011 at 4.618 deg, -39 s from the peak; a pass this close in 63% of other times that night",
    "probe": null,
    "companions": "5 lead(s) measured; none rises and falls with it",
    "flags": [],
@@ -14644,7 +14644,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload ICO G1 at 0.776 deg, +39 s from the peak; a pass this close in 27% of other times that night",
+   "satellites": "closest payload BRASILSAT B4 at 0.961 deg, +15 s from the peak; a pass this close in 37% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -15778,7 +15778,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ZHEDA PIXING 1B at 1.701 deg, +5 s from the peak; a pass this close in 20% of other times that night",
+   "satellites": "closest payload ZHEDA PIXING 1B at 1.955 deg, +7 s from the peak; a pass this close in 26% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -18557,12 +18557,13 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload PHASE 3D (AO-40) at 0.997 deg, +39 s from the peak; a pass this close in 33% of other times that night",
+   "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
     "86% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 11.84 against 9.96)",
-    "the track keeps 36% of its S/N without its strongest time sample (S/N 33.25 on the whole scan, 11.84 without it); steady test signals kept 74% or more"
+    "the track keeps 36% of its S/N without its strongest time sample (S/N 33.25 on the whole scan, 11.84 without it); steady test signals kept 74% or more",
+    "the payload OPS 9331 (IDSCS 16) (catalogue number 2862) passed 0.031 deg from the line of sight -39 s from the signal's peak; a payload came that close in 0.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
    ],
    "members": [
     "q00245"
@@ -19035,7 +19036,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 2 scans within 30 minutes",
-   "satellites": "closest payload UFO 4 (USA 108) at 1.133 deg, +33 s from the peak; a pass this close in 55% of other times that night",
+   "satellites": "closest payload UFO 4 (USA 108) at 0.99 deg, +39 s from the peak; a pass this close in 46% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -20868,7 +20869,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ASC 1 at 1.261 deg, -39 s from the peak; a pass this close in 60% of other times that night",
+   "satellites": "closest payload ASC 1 at 1.252 deg, -39 s from the peak; a pass this close in 60% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -21336,7 +21337,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 415 at 2.059 deg, -39 s from the peak; a pass this close in 28% of other times that night",
+   "satellites": "closest payload COSMOS 415 at 2.459 deg, -39 s from the peak; a pass this close in 38% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -22255,7 +22256,7 @@
    "status": "open",
    "repeat": "absent in 6 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload DIRECTV 5 (TEMPO 1) at 0.155 deg, -5 s from the peak; a pass this close in 10% of other times that night",
+   "satellites": "closest payload TERRESTAR-1 at 0.759 deg, +39 s from the peak; a pass this close in 49% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -26778,7 +26779,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.729 deg, -13 s from the peak; a pass this close in 30% of other times that night",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.76 deg, -11 s from the peak; a pass this close in 30% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -28267,7 +28268,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload NATO 2B at 1.728 deg, -39 s from the peak; a pass this close in 28% of other times that night",
+   "satellites": "closest payload NATO 2B at 1.758 deg, -39 s from the peak; a pass this close in 28% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -29353,7 +29354,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload PALAPA C2 at 3.018 deg, +39 s from the peak; a pass this close in 80% of other times that night",
+   "satellites": "closest payload PALAPA C2 at 2.875 deg, +39 s from the peak; a pass this close in 78% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -30278,7 +30279,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.729 deg, +5 s from the peak; a pass this close in 30% of other times that night",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.76 deg, +7 s from the peak; a pass this close in 30% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -31137,7 +31138,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload ASC 1 at 1.186 deg, -39 s from the peak; a pass this close in 56% of other times that night",
+   "satellites": "closest payload ASC 1 at 1.179 deg, -39 s from the peak; a pass this close in 56% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -31913,7 +31914,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "the same line toward other stars in 1 of 5 scans within 30 minutes (D7)",
-   "satellites": "closest payload GALAXY 25 (G-25) at 0.917 deg, -39 s from the peak; a pass this close in 48% of other times that night",
+   "satellites": "closest payload GALAXY 25 (G-25) at 1.57 deg, -39 s from the peak; a pass this close in 61% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -33503,7 +33504,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1011 at 2.755 deg, -39 s from the peak; a pass this close in 39% of other times that night",
+   "satellites": "closest payload COSMOS 1011 at 2.759 deg, -39 s from the peak; a pass this close in 42% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [],
@@ -34231,7 +34232,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SIRIUS-2 at 2.887 deg, +39 s from the peak; a pass this close in 92% of other times that night",
+   "satellites": "closest payload SIRIUS-2 at 2.924 deg, +39 s from the peak; a pass this close in 93% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -34490,7 +34491,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload PERSEUS-M2 at 0.755 deg, -35 s from the peak; a pass this close in 22% of other times that night",
+   "satellites": "closest payload ATS 3 at 0.551 deg, +19 s from the peak; a pass this close in 16% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -35623,7 +35624,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload VANGUARD 1 at 1.885 deg, -39 s from the peak; a pass this close in 59% of other times that night",
+   "satellites": "closest payload VANGUARD 1 at 1.746 deg, -39 s from the peak; a pass this close in 56% of other times that night",
    "probe": null,
    "companions": "1 lead(s) measured; none rises and falls with it",
    "flags": [],
@@ -35864,7 +35865,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload CYGFM05 at 3.322 deg, +39 s from the peak; a pass this close in 57% of other times that night",
+   "satellites": "closest payload GLOBALSTAR M028 at 3.116 deg, -39 s from the peak; a pass this close in 54% of other times that night",
    "probe": null,
    "companions": "3 lead(s) measured; none rises and falls with it",
    "flags": [],
@@ -36341,7 +36342,7 @@
    "status": "open",
    "repeat": "absent in 2 other observations (2 with on-star scans only)",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload IRIDIUM 37 at 1.902 deg, +39 s from the peak; a pass this close in 68% of other times that night",
+   "satellites": "closest payload IRIDIUM 37 at 2.29 deg, +39 s from the peak; a pass this close in 80% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -36825,7 +36826,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload INTELSAT 709 (IS-709) at 1.252 deg, -39 s from the peak; a pass this close in 54% of other times that night",
+   "satellites": "closest payload INTELSAT 709 (IS-709) at 1.697 deg, -39 s from the peak; a pass this close in 62% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -37950,7 +37951,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload EUTELSAT 2-F2 at 2.886 deg, -39 s from the peak; a pass this close in 48% of other times that night",
+   "satellites": "closest payload EUTELSAT 2-F2 at 4.183 deg, -39 s from the peak; a pass this close in 76% of other times that night",
    "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 0 of 54 scans, chance 0.21 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
    "companions": "2 lead(s) measured; none rises and falls with it",
    "flags": [
@@ -39552,7 +39553,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload GALAXY 23 (G-23) at 0.923 deg, +39 s from the peak; a pass this close in 82% of other times that night",
+   "satellites": "closest payload GALAXY 23 (G-23) at 0.888 deg, +39 s from the peak; a pass this close in 82% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [],
@@ -40479,7 +40480,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 1 scans within 30 minutes",
-   "satellites": "closest payload SYMPHONIE 2 at 2.042 deg, +39 s from the peak; a pass this close in 60% of other times that night",
+   "satellites": "closest payload SYMPHONIE 2 at 2.966 deg, +39 s from the peak; a pass this close in 74% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -40736,7 +40737,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.729 deg, -13 s from the peak; a pass this close in 30% of other times that night",
+   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 1.76 deg, -11 s from the peak; a pass this close in 30% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -41149,7 +41150,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload COSMOS 1011 at 2.755 deg, -39 s from the peak; a pass this close in 39% of other times that night",
+   "satellites": "closest payload COSMOS 1011 at 2.759 deg, -39 s from the peak; a pass this close in 42% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [],
@@ -42130,7 +42131,7 @@
    "rule": "D1",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload TERRESTAR-1 at 1.932 deg, +39 s from the peak; a pass this close in 68% of other times that night"
+   "satellites": "closest payload TERRESTAR-1 at 2.129 deg, +39 s from the peak; a pass this close in 73% of other times that night"
   },
   {
    "id": "q00545",
@@ -43741,12 +43742,11 @@
    "status": "open",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload AEHF-2 (USA 235) at 0.117 deg, -39 s from the peak; a pass this close in 2% of other times that night",
+   "satellites": "closest payload AEHF-2 (USA 235) at 0.312 deg, -39 s from the peak; a pass this close in 6% of other times that night",
    "probe": null,
    "companions": "1 lead(s) measured; none rises and falls with it",
    "flags": [
-    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "the payload AEHF-2 (USA 235) (catalogue number 38254) passed 0.117 deg from the line of sight -39 s from the signal's peak; a payload came that close in 1.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
+    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
    ],
    "members": [],
    "readers": [
@@ -43832,7 +43832,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload TEAMSAT at 4.941 deg, +39 s from the peak; a pass this close in 80% of other times that night",
+   "satellites": "closest payload COSMOS 1317 at 4.508 deg, +39 s from the peak; a pass this close in 74% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [],
@@ -46403,7 +46403,7 @@
    "status": "open",
    "repeat": "absent in 2 other observations (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload IRIDIUM 53 at 0.581 deg, -27 s from the peak; a pass this close in 19% of other times that night",
+   "satellites": "closest payload IRIDIUM 53 at 0.568 deg, -21 s from the peak; a pass this close in 18% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -46494,7 +46494,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 1367 at 2.303 deg, +39 s from the peak; a pass this close in 35% of other times that night",
+   "satellites": "closest payload COSMOS 1367 at 2.119 deg, +39 s from the peak; a pass this close in 33% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -48301,12 +48301,10 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
-   "satellites": "closest payload UFO 4 (USA 108) at 0.207 deg, +39 s from the peak; a pass this close in 4% of other times that night",
+   "satellites": "closest payload UFO 4 (USA 108) at 0.415 deg, +39 s from the peak; a pass this close in 9% of other times that night",
    "probe": null,
    "companions": "not measured",
-   "flags": [
-    "the payload UFO 4 (USA 108) (catalogue number 23467) passed 0.207 deg from the line of sight +39 s from the signal's peak; a payload came that close in 4.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
-   ],
+   "flags": [],
    "members": [],
    "readers": [
     {
@@ -48468,11 +48466,12 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload THEMIS D at 0.667 deg, -39 s from the peak; a pass this close in 12% of other times that night",
+   "satellites": "closest payload THEMIS D at 0.253 deg, -39 s from the peak; a pass this close in 4% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
-    "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.35 against 18.37)"
+    "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.35 against 18.37)",
+    "the payload THEMIS D (catalogue number 30797) passed 0.253 deg from the line of sight -39 s from the signal's peak; a payload came that close in 4.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working"
    ],
    "members": [],
    "readers": [
@@ -48715,7 +48714,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 415 at 0.635 deg, -19 s from the peak; a pass this close in 5% of other times that night",
+   "satellites": "closest payload COSMOS 415 at 0.824 deg, -21 s from the peak; a pass this close in 10% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -49275,7 +49274,7 @@
    "status": "open",
    "repeat": "absent in 1 other observation",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload SECOR 5 (EGRS 5) at 1.526 deg, +37 s from the peak; a pass this close in 49% of other times that night",
+   "satellites": "closest payload GALAXY 19 (G-19) at 1.582 deg, +39 s from the peak; a pass this close in 88% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -52778,7 +52777,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload MUOS-2 at 2.171 deg, +39 s from the peak; a pass this close in 78% of other times that night",
+   "satellites": "closest payload MUOS-2 at 2.388 deg, +39 s from the peak; a pass this close in 85% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -53259,7 +53258,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 3 scans within 30 minutes",
-   "satellites": "closest payload OPS 9431 (DSCS 2-1) at 2.347 deg, +39 s from the peak; a pass this close in 64% of other times that night",
+   "satellites": "closest payload NATO 2B at 1.789 deg, +39 s from the peak; a pass this close in 51% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [
@@ -53581,7 +53580,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "a line at the same frequency toward another star in 1 of 5 scans, not counted: chance of unrelated lines 0.0635",
-   "satellites": "closest payload COSMOS 624 at 4.04 deg, -15 s from the peak; a pass this close in 76% of other times that night",
+   "satellites": "closest payload COSMOS 624 at 3.634 deg, -21 s from the peak; a pass this close in 66% of other times that night",
    "probe": "toward other stars the event's frequency does not stand out from the rest of the same spectra: 3 of 30 scans, chance 0.051 (window +-2000 Hz), 1 with the factor of 32 set for up to 32 events",
    "companions": "not measured",
    "flags": [
@@ -55073,7 +55072,7 @@
    "rule": "D2",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload GALAXY 23 (G-23) at 0.923 deg, +39 s from the peak; a pass this close in 82% of other times that night"
+   "satellites": "closest payload GALAXY 23 (G-23) at 0.888 deg, +39 s from the peak; a pass this close in 82% of other times that night"
   },
   {
    "id": "q00708",
@@ -55149,7 +55148,7 @@
    "rule": "D1",
    "repeat": "no other observation in this band",
    "session": "no other star observed within 30 minutes",
-   "satellites": "closest payload ATS 5 at 1.527 deg, +39 s from the peak; a pass this close in 55% of other times that night"
+   "satellites": "closest payload ATS 5 at 1.894 deg, +39 s from the peak; a pass this close in 57% of other times that night"
   },
   {
    "id": "q00709",
@@ -58964,7 +58963,7 @@
    "status": "open",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload ATS 3 at 0.77 deg, -39 s from the peak; a pass this close in 24% of other times that night",
+   "satellites": "closest payload ATS 3 at 0.551 deg, -35 s from the peak; a pass this close in 18% of other times that night",
    "probe": null,
    "companions": "not measured",
    "flags": [],

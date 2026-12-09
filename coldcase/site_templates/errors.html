@@ -57,6 +57,64 @@
       >
         8 Dec 2026
       </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found on the sky map
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        We trusted the file headers for where the telescope pointed
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        Three stars moved on our sky map between two builds. The cause: for most stars south of the equator, the survey's file headers give a declination wrong by up to 2 degrees, the minus sign having been applied to the degrees only. We had met the same fault in files from another telescope and never checked these. The stored direction was wrong for 195 of the 771 signals.
+      </p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> Directions now come from a star catalogue. No closure used the direction, so none changed. The satellite check was redone for 44 events: two flags fell and two appeared, seven as before. The search on other days was redone for four events and found nothing. About 250 stars moved on the sky map.
+      </div>
+    </div>
+  </article>
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        8 Dec 2026
+      </div>
       <div style="font-size: 13px; color: #5a5f6b">Found by a reviewer</div>
     </div>
     <div

@@ -35,8 +35,8 @@ search and two of 100 further hits; we put none of the nine forward as a
 transmitter. Beside real cases the rules wrongly close about 3\% of sky-only
 injections, or 5 to 9\% counting those hidden under stronger real lines,
 against 0.4\% at random frequencies. We give a frequency-permutation
-statistic for lines seen toward other stars over days, document a known
-drift-rate sign error in the released hit files, and describe one
+statistic for lines seen toward other stars over days, document sign
+errors in the released drift rates and header declinations, and describe one
 unexplained event, toward HIP\,36357 at 2051.617\,MHz, whose frequency maps
 through the 240/221 transponder ratio to 2228.000\,MHz within 0.2\,kHz. The
 code is public.
@@ -175,6 +175,36 @@ files are HDF5 with one storage chunk per coarse channel (2.9\,MHz) and time
 sample, and the archive honours HTTP range requests, so the pipeline reads
 only the chunks around a hit: about 60\,MB per scan. No complete file was
 downloaded.
+
+\subsection{A note on the declination in the file headers} \label{sec:dec}
+
+The headers of the spectra and of the hit files give the pointing of each
+scan, and for most Green Bank scans of stars south of the celestial equator
+the declination there is wrong. A filterbank header holds a declination as
+one number, the degrees, minutes and seconds packed as \texttt{ddmmss.s}.
+In these files a negative declination was packed with the sign on the
+degrees only: $-12^\circ32'41''$ became $-120000+3241$, which reads back
+as $-12\fdg13$. The error reaches 2 degrees, many times the beam of 6 to
+9 arcminutes.
+
+We compared every header with the position and proper motion in SIMBAD
+\citep{Wenger2000}. Of the 1569 ON scans of survey stars south of the
+equator in the hit tables, 1354 (254 stars) hold the wrongly packed value,
+12 (four stars, MJD 57508 to 57511) hold the declination with no sign at
+all,
+and 203 hold the right one. All 4404 ON scans north of the equator are
+right. With the OFF scans, 5013 of the 5939 southern scans of a catalogued
+star are wrong in the first way and 112 in the second; ten scans on two
+nights differ from the catalogue in some other way and were left as they
+are. The wrong value is an exact function of the right one, so whatever
+wrote it held the right position. We therefore take the telescope to have
+pointed where the catalogue says, which the public data do not let us test.
+
+Since some files are right, the value alone does not say whether it is
+wrong. The pipeline compares each header with the catalogue and uses the
+catalogue where the header holds the wrongly packed value. We did not have
+this check until 2026 December 8; what it changed is in
+Section~\ref{sec:errors}.
 
 \section{Method} \label{sec:method}
 
@@ -632,11 +662,11 @@ flagged (0.3\%), both at drifts above 2.5\,\hzs; their pulls have a scaled
 median absolute deviation of 1.2, so at those drifts the errors are about
 20\% too small.
 
-\subsection{Three errors of our own} \label{sec:errors}
+\subsection{Four errors of our own} \label{sec:errors}
 
 Two errors were found by hand, not by the controls, and every stored case
 was measured again from cached data after each. A third was found by a
-test on new cases.
+test on new cases, and a fourth when a sky map came out different twice.
 
 Until the drift sign of Section~\ref{sec:sign} was noticed, the pipeline
 followed every drifting case in the wrong direction. A wrong-way track
@@ -682,6 +712,30 @@ all three ON scans and so meet the definition of a candidate: HIP\,69357 at
 downlink bands, which by our rules is context and closes nothing. This
 class, catalogued in all three ON scans, is the one the queue's selection
 left out.
+
+The fourth error was found on 8 December 2026, when three stars moved on
+the project's sky map between two builds. The pipeline took the pointing of
+every case from the file header, and for most stars south of the equator
+the header's declination is wrong (Section~\ref{sec:dec}). We had met the
+same packing in the Parkes files of a known-answer case and undone it there,
+and had not checked Green Bank. The stored pointing was wrong, by up to 1.4
+degrees, for 195 of the 771 hits (38 of the 129 open events), for 24 of
+the 34 flagged events and for five of the six signals of
+Section~\ref{sec:external}. No closure used it: the 147 closed hits among
+the 195 were closed by D1, D2 or D4 or were not reproduced, and none of
+those uses direction. What did use it was done again with catalogue
+positions. The satellite comparison was repeated for the 44 events it had
+been made on with a wrong pointing, 38 of them still open: two flags fell, raised for passes 0.12 and 0.21 degrees from
+lines of sight that were themselves 0.23 and 0.62 degrees off, and two new
+ones appeared, so seven of the 129 open events are flagged as before. In
+the other-day check the Earth-shifted frequency had been predicted wrong by
+more than the 300\,Hz searched, up to 1.4\,kHz, on nine days of four open
+events; those days were measured again (2.4\,GB) and the line is absent on
+all nine. In the half-hour check 218 of 589 angles between an event and
+another star changed by more than 0.05 degrees, and no scan changed sides
+of the one degree below which a scan is not counted. The numbers of
+Section~\ref{sec:belt} barely moved (the median from 7.3 to 7.4 degrees).
+No outcome changed.
 
 \section{Results} \label{sec:results}
 
@@ -746,7 +800,9 @@ line was absent every time at both the topocentric and the Earth-shifted
 frequency; the other 92 have no such day. A comparison of each
 line of sight with the orbits of catalogued satellites, made for all
 129, flags a close pass in seven, about as many as chance
-predicts (6.5 at the 5\% level of the flag), and closes nothing. For 68 of
+predicts (6.5 at the 5\% level of the flag), and closes nothing. Two of the
+seven changed when the declinations were corrected
+(Section~\ref{sec:errors}). For 68 of
 the 129 it was made only on 2026 December 8: a review of this manuscript
 found that the orbits had been selected but the comparison not run, while
 the text said it had been. The half-hour and other-day checks had been
@@ -967,7 +1023,7 @@ weaker evidence here than there.
 
 The flagged events are not spread over the survey. Of the 22 L-band stars
 with a flagged event, 19 were pointed within 13 degrees of the
-geostationary belt as seen from Green Bank (median 7.3 degrees), against
+geostationary belt as seen from Green Bank (median 7.4 degrees), against
 33\% of the 890 L-band stars of the survey (median 26 degrees;
 Figure~\ref{fig:belt}). They are also clustered in time: 18 of the 22 were
 observed between MJD 57510 and 57600 (2016 May to July), when 34\% of the
@@ -1333,7 +1389,7 @@ frequency, and not over scans, turns a match into a probability and shows
 where the test has no power.
 
 The work also shows the limits of injection tests. Ours measured the rules
-within their range and missed all three of our errors, because the
+within their range and missed all four of our errors, because the
 injections shared the pipeline's assumptions, and until a separate test was
 added they did not cover the drifts of most of the sample. Known real signals, predictions checked on
 data a rule had not seen, and an adversarial reading of the manuscript
@@ -1398,6 +1454,10 @@ evidence.
 \item The released hit files carry the drift-rate sign error noted in the
 software's documentation; the survey's event table is corrected, the hit
 files are not flagged.
+\item Most Green Bank file headers of stars south of the equator give a
+declination wrong by up to 2 degrees, the sign having been packed on the
+degrees only (Section~\ref{sec:dec}); we used them unchecked until 2026
+December 8.
 \item The flagged events come mostly from low-declination targets observed
 in mid-2016, a pattern these data cannot attribute.
 \item One event, toward HIP\,36357 at 2051.617\,MHz, is unexplained. Its

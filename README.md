@@ -443,6 +443,15 @@ satellite and two military communications satellites, 0.1 to 0.4 degrees
 from the line of sight. One of those events is at 2264 MHz, inside the band
 such satellites use for telemetry. The check still only flags.
 
+The two military communications satellites are no longer flagged. Both
+events are toward stars south of the equator, and the check had used a
+declination 0.2 and 0.6 degrees wrong (see "Errors found and fixed"). With
+the right one the passes are 0.3 and 0.4 degrees away and not rare for the
+night. Two other events are flagged instead: q00243 (OPS 9331, at 0.03
+degrees) and q00624 (THEMIS D, at 0.25 degrees). The other angles quoted in
+this section for stars south of the equator were computed with the wrong
+declination and were not all recomputed.
+
 ### The survey's own follow-up list
 
 The 2019 survey published the 6,094 events it inspected, each with a label.
@@ -879,6 +888,45 @@ the peak of q00576, closer than at any other time that night. That is a
 flag, not a closure. All 129 open events now have all three checks and a
 reading.
 
+**Wrong declinations in the file headers (8 December).** Three stars moved
+on the site's sky map between two builds. The cause was in the data: a file
+header holds the declination as one number, `ddmmss.s`, and in most Green
+Bank files of 2016 and 2017 a negative declination was packed with the sign
+on the degrees only. -12d32m41s became -120000 + 3241, which reads back as
+-12.13 degrees. The error is up to 2 degrees; the beam is 6 to 9 arcminutes.
+Compared with SIMBAD, 1,354 of the 1,569 on-star scans of stars south of the
+equator (254 stars) hold the wrongly packed value, 12 hold the declination
+with no sign, 203 are right, and all 4,404 scans north of the equator are
+right. The wrong value is an exact function of the right one, so whatever
+wrote it held the right position, and we take the telescope to have pointed
+correctly; the public data do not let us test that.
+
+It is an error of ours too. The pipeline took every pointing from the
+header, and we had already met and undone the same packing in the Parkes
+files without checking Green Bank. The stored pointing was wrong for 195 of
+the 771 hits (38 of the 129 open events), 24 of the 34 follow-up events and
+five of the six signals of Painter et al. No closure used it: the 147
+closed hits among them were closed by D1, D2 or D4 or not reproduced.
+`coldcase/positions.py` now compares each header with a catalogue
+(`coldcase/star_positions.csv`, 5,115 stars from SIMBAD) and uses the
+catalogue where the header holds the wrongly packed value. What had used
+the pointing was done again:
+
+- **Satellites.** Redone for 44 events. Two flags fell (q00565, q00622: the
+  passes were 0.12 and 0.21 degrees from lines of sight that were 0.23 and
+  0.62 degrees off) and two appeared (q00243, q00624). Seven of the 129
+  open events are flagged, as before.
+- **Other days.** For four open events the Earth-shifted frequency had been
+  predicted wrong by more than the 300 Hz searched, up to 1.4 kHz, on nine
+  days. Measured again (2.4 GB): absent on all nine.
+- **Same half hour.** 218 of 589 angles to other stars changed by more than
+  0.05 degrees; no scan crossed the one-degree limit
+  (`tools/dec_fix_check.py`).
+- **Geostationary belt.** The follow-up stars' median angle is 7.4 degrees
+  where it was 7.3; 19 of 22 are still within 13 degrees.
+
+No outcome changed.
+
 ### AI readers
 
 **A lesson about AI readers.** With a prompt that asked "what is this signal
@@ -1010,6 +1058,7 @@ trigger.
 | Path                                               | What it holds                                                       |
 | -------------------------------------------------- | ------------------------------------------------------------------- |
 | `coldcase/remote.py`                               | Partial reads of Breakthrough Listen HDF5 and filterbank files      |
+| `coldcase/positions.py`                            | Catalogue positions; corrects the declination of the file headers   |
 | `coldcase/dedoppler.py`                            | Drift search and forced measurement along a track                   |
 | `coldcase/investigate.py`                          | Evidence bundle and plot for one case                               |
 | `coldcase/checks.py`                               | Lookalikes, clock harmonics, band use, sky geometry, expected drift |
@@ -1052,6 +1101,10 @@ trigger.
   above 3%.
 - The satellite check on 68 of the 129 open events was run only on
   8 December; until then this page and the paper said all had it.
+- Until 8 December every pointing came from the file header, which is wrong
+  by up to 2 degrees for most stars south of the equator. Off-target
+  pointings named `..._OFF` are not in the catalogue and keep the header's
+  value, as do ten scans that differ from the catalogue in another way.
 - The hidden test signals of the queue drift by 0.5 Hz/s at most, and more
   than half of the open events drift faster. A separate test
   (`tools/fast_drift_rules.py`) put 2,316 test signals of 0.5 to 3.9 Hz/s
@@ -1133,6 +1186,7 @@ trigger.
 - BLC1 verification framework: [Sheikh et al. 2021](https://www.nature.com/articles/s41550-021-01508-8).
 - Deep-learning search and its eight signals: [Ma et al. 2023](https://www.nature.com/articles/s41550-022-01872-z).
 - The idea of donating idle time: [SETI@home](https://setiathome.berkeley.edu/).
+- Star positions: the [SIMBAD](https://simbad.cds.unistra.fr/simbad/) database, CDS, Strasbourg ([Wenger et al. 2000](https://doi.org/10.1051/aas:2000332)).
 
 Built with [Claude Code](https://claude.com/claude-code). This project is not
 affiliated with Breakthrough Listen, the SETI Institute or UC Berkeley.

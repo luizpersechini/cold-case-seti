@@ -23,7 +23,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from . import checks, investigate
+from . import checks, investigate, positions
 from . import dedoppler as dd
 from .remote import ROOT
 
@@ -158,7 +158,9 @@ def measure(case, b):
     if got is None:
         return None
     scans, cuts, _ = got
-    return measure_cuts(case["id"], b["seed"], b["pointing"], b.get("site", "GBT"), scans, cuts)
+    ra, dec = positions.pointing(b)
+    point = {"ra_hours": ra, "dec_deg": dec}
+    return measure_cuts(case["id"], b["seed"], point, b.get("site", "GBT"), scans, cuts)
 
 
 def measure_cuts(cid, seed, pointing, site, scans, cuts):

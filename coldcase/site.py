@@ -23,6 +23,7 @@ import sys
 from collections import Counter, defaultdict
 from datetime import UTC, datetime, timedelta
 
+from . import positions
 from .remote import ROOT
 
 DATA = ROOT / "site_data"
@@ -139,13 +140,19 @@ def _summary(cid, name):
 
 
 def _stars(hits, per):
+    """Where each star sits: from the catalogue, since the file headers give
+    a wrong declination for most stars south of the equator (positions.py).
+    A star the catalogue lacks takes the header of its first scan."""
     rows = hits.sql(
-        "select s.source, any_value(s.ra), any_value(s.dec) from cadences c "
-        "join scans s using(file_id) where c.pos % 2 = 0 group by 1"
+        "select s.source, s.ra, s.dec from cadences c "
+        "join scans s using(file_id) where c.pos % 2 = 0 "
+        "order by s.mjd, s.source, s.ra, s.dec"
     ).fetchall()
     pos = {}
     for name, ra, dec in rows:
-        pos.setdefault(name.upper(), (round(_hms(ra), 2), round(_dms(dec), 2)))
+        cat = positions.at(name, 57800.0)
+        at = cat or (_hms(ra), _dms(dec))
+        pos.setdefault(name.upper(), (round(at[0], 2), round(at[1], 2)))
     out = []
     for k, (ra, dec) in sorted(pos.items()):
         out.append({"k": k, "ra": ra, "dec": dec, "cases": per.get(k, [])})

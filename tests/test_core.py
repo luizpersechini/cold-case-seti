@@ -538,3 +538,34 @@ def test_d10_recurrence_reading():
     assert w["P"] == 1 / (1 + out["draws"]) and recur.meets(w)
     assert not recur.meets(dict(w, stars=4)) and not recur.meets(dict(w, days=1))
     assert recur.star_of("hip42333_off") == "HIP42333"
+
+
+def test_header_declination_corrected_from_the_catalogue():
+    from coldcase import positions
+
+    # -12d32m41s packed with the sign on the degrees only reads back as -12.13
+    assert abs(positions.packed_wrong(-12.5447) - (-12.1331)) < 1e-3
+    # borrow across the degree: -6d50m36s reads back as -5.83
+    assert abs(positions.packed_wrong(-6.8433) - (-5.8345)) < 1e-3
+    # between 0 and -1 degree the sign is lost altogether
+    assert positions.packed_wrong(-0.726) > 0
+    cat = positions.at("Hip100064", 57529.4)[1]
+    assert abs(cat - (-12.545)) < 0.01
+    # a wrong header is replaced, a right one and an unknown star are kept
+    assert positions.true_dec("HIP100064", -12.1331, 57529.4) == (
+        cat,
+        "sign on the degrees only",
+    )
+    assert positions.true_dec("HIP100064", -12.5447, 58223.5) == (-12.5447, None)
+    assert positions.true_dec("HIP71253", 12.521, 57511.3)[1] == "sign dropped"
+    assert positions.true_dec("VOYAGER1", 12.2, 57000.0) == (12.2, None)
+    assert positions.true_dec("HIP36357", 23.9, 57000.0) == (23.9, None)
+    d = positions.correct(
+        {"source_name": "HIP54677", "dec_deg": -13.684, "tstart": 57541.0}
+    )
+    assert abs(d["dec_deg"] - (-14.99)) < 0.01 and d["dec_header"] == -13.684
+    b = {
+        "pointing": {"ra_hours": 20.30092, "dec_deg": -12.1331},
+        "case": {"target": "HIP100064", "mjd": 57529.4},
+    }
+    assert abs(positions.pointing(b)[1] - cat) < 1e-9

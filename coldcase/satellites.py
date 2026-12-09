@@ -35,7 +35,7 @@ from datetime import date
 
 import numpy as np
 
-from . import ledger, triage
+from . import ledger, positions, triage
 from .checks import SITES
 from .remote import ROOT
 
@@ -303,7 +303,7 @@ def run(case_id, save=True, say=print):
     peak = row["mjd"] + (at + tsamp / 2) / 86400.0
     half = tsamp / 2 + PAD_S
     offs = np.arange(-half, half + STEP_S / 2, STEP_S)
-    ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
+    ra, dec = positions.pointing(b)
     obs, up = _site()
     ids = sorted(int(k) for k in sets)
     sats = SatrecArray([Satrec.twoline2rv(*sets[str(k)]) for k in ids])

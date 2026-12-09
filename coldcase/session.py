@@ -24,7 +24,7 @@ from math import acos, cos, degrees, radians, sin
 
 import numpy as np
 
-from . import db, investigate, ledger, remote, repeat, triage
+from . import db, investigate, ledger, positions, remote, repeat, triage
 from . import dedoppler as dd
 
 WINDOW_MIN, MAX_SCANS = 30.0, 8
@@ -169,7 +169,7 @@ def _inject(scans, cuts, f_e, d_e, b, n, snr=30.0):
     """Tests only: a tone at the event's telescope frequency and drift, from
     the start of each of the first n scans that D7 would count (read, a
     degree or more from the event). Returns the positions injected."""
-    ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
+    ra, dec = positions.pointing(b)
     done = []
     for s, cu in zip(scans, cuts):
         if len(done) == n:
@@ -287,7 +287,7 @@ def run(
         assert not save, "injection is for tests only"
         out["injected"] = _inject(scans, cuts, f_e, d_e, b, inject)
     rows = repeat._measure(scans, cuts, [f_e] * len(scans), [d_e] * len(scans), dtol)
-    ra, dec = b["pointing"]["ra_hours"], b["pointing"]["dec_deg"]
+    ra, dec = positions.pointing(b)
     for s, cu, r in zip(scans, cuts, rows):
         r["minutes_from_event"] = round((s["mjd"] - t_e) * 1440, 1)
         if "error" not in cu and cu.get("ra_hours") is not None:
