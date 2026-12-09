@@ -100,8 +100,9 @@ all three on-star scans that no rule closes), which their selection largely
 fixes: a hit catalogued in all three could not enter the queue. Nine other
 signals do meet that definition and stay open: five of the survey's own 34
 flagged events (f003, f007, f018, f019, f027), two signals named by another
-search (xp02, xp03) and two of 100 further hits (s3p021, s3q049). None is
-put forward as a sign of a transmitter beyond the Earth. Of the 771, 602
+search (xp02, xp03) and two of 100 further hits (s3p021, s3q049). A second
+set of 289 hits, measured on 9 December, adds ten more (see "A second set").
+None is put forward as a sign of a transmitter beyond the Earth. Of the 771, 602
 are explained, 2 have no data, and 167 hits in 129 events are not explained
 by these checks. One of
 those, toward HIP36357 at 2051.617 MHz, is the hardest to explain.
@@ -687,6 +688,70 @@ adopted and was never run on an open event or on the six signals above;
 the known local signals do not recur more than their neighbours; that
 mixed the queue hits, where the answer is fixed by selection, with the
 flagged events, and was wrong.
+
+### A second set: hits catalogued in all three scans
+
+The 771 are hits the catalogue lists in one or two of the three on-star
+scans; a hit listed in all three could not enter the queue. On 9 December a
+second set was drawn from that class: a hit in all three on-star scans, with
+an off-star hit within 1.2 kHz of it but not on its track (`tools/strata.py`).
+The class holds 15,517 hits in band and under 3.9 Hz/s, 8,632 of them at
+S/N 25 or more. The draw rule was written in `tools/s3_pilot.py` (round 3)
+before any case was measured: a random order from a fixed seed, at most two
+per star and ten in any 10 MHz, and none of the 100 hits of the two earlier
+draws. The aim was 300. The two limits leave 289, on 213 stars. 84% of the
+class lies in a few satellite bands; with the limit, 108 of the 289 do.
+
+Each case went through the first stage as it stands (D1 to D4 and the comb
+test), with three hidden test signals per download. 287 were measured (106
+GB, 433 minutes); the other two have a scan with no public file. The
+off-star rule (D1) closed 251. The 36 left open then had the other-day,
+half-hour and satellite checks and were read by the two AI readers (1.45M
+tokens). The half-hour check closed two (D7, s3r076 and s3r232: the same
+line toward other stars in 3 of 5 and 3 of 4 scans). 34 are open:
+
+- Other days: 9 have another observation in the band and the line is absent
+  there; 25 have none.
+- Same half hour: absent toward other stars for 26, no other star for 7, one
+  match that the rule does not count.
+- Satellites: three flags, which close nothing. A catalogued payload passed
+  0.02 degrees from the line of sight one second from the peak of s3r066
+  (TEMPSAT 2), 0.003 degrees one second from the peak of s3r102 (TELSTAR 12),
+  and 0.66 degrees from that of s3r171 (COSMOS 2012).
+- Readers: both would leave 2 open, one of the two 13, neither 19. Readers
+  rank; they close nothing.
+
+Ten of the 34 are above their controls in all three on-star scans and no
+rule closes them, so they meet the written definition of a candidate:
+s3r078 (HIP43790, 1547.085 MHz), s3r092 (HIP21402, 1380.501), s3r098
+(HIP112915, 1538.688), s3r102 (HIP31167, 1548.663), s3r109 (HIP12530,
+1181.179), s3r160 (HIP33955, 2200.923), s3r220 (HIP82588, 2209.006), s3r236
+(HIP93805, 2178.812), s3r251 (HIP21556, 2200.929) and s3r287 (HIP19855,
+2200.929). They are listed as open with the rest and none is put forward as
+anything more. Six of the 34 are not above their controls in any on-star
+scan. Two facts about the ten, neither of which is a rule: one is s3r102,
+with the satellite pass above, and three sit within 6 kHz of each other at
+2200.93 MHz with the same drift, toward three stars on three days; four
+more hits of the draw lie within 26 kHz of them toward four other stars and
+were closed by the off-star rule.
+
+The hidden test signals say how much an open case of this set is worth.
+Counting those where the planted line was the one found, the rules wrongly
+closed 6 of 440 placed on the star only (1.4%) and caught 126 of 229
+placed in every scan, as local interference would be (55%). In the other 134
+and 58 the search returned a real line of the band in place of the planted
+one. So in these bands the first stage leaves open nearly half of what it
+should close, and an open case here may well be local.
+
+No rule was changed because of what appeared. The set has its own ids
+(s3r001 to s3r289), its own file (`site_data/second.json`) and its own page
+on the site (`/second/`); the counts of the 771 are the same everywhere.
+
+```bash
+uv run python -I tools/s3_pilot.py plan --round 3     # the draw, no download
+uv run python -I tools/s3_pilot.py run --round 3 --max-gb 130
+uv run python -I tools/s3_pilot.py report --round 3
+```
 
 ### Weak closures opened again
 

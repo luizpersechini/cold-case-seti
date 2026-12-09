@@ -15,6 +15,17 @@ satellites) and the AI readers are not run.
 Results go to their own tables (s3_pilot, s3_pilot_controls) and to
 cases/s3_pilot.json; the queue and its counts are untouched.
 
+Round 3 (2026-12-08) is not a pilot: up to 300 cases for a second
+collection on the site, beside the 771. The draw gives 289: the two caps
+leave no more. The rule of the draw, written before anything was
+measured: the same pool, none of the 100 signals of rounds 1 and 2, at most
+two per star and ten in any 10 MHz, seed 20261208, and no quota by drift
+rate, so within the caps the draw follows the class (83% of the pool
+drifts at 0.5 Hz/s or slower). The caps bind: the pool holds 8632 signals
+in 63 such bins, and ten from each bin is 346 at most, so the draw takes
+nearly everything outside the crowded satellite bands and ten from each of
+those.
+
 usage: python tools/s3_pilot.py plan
        python tools/s3_pilot.py run [--max-gb 20]
        python tools/s3_pilot.py report
@@ -43,6 +54,14 @@ ROUNDS = {
         "cap": 5,
         "out": OUT.with_name("s3_pilot_round2.json"),
     },
+    3: {
+        "seed": 20261208,
+        "prefix": "s3r",
+        "cap": 10,
+        "n": 300,
+        "halves": False,
+        "out": OUT.with_name("s3_round3.json"),
+    },
 }
 POOL = """cls = 'S2' and abs(drift) < 3.9 and snr >= 25 and (
     (band = 'L' and freq between 1100 and 1900 and not freq between 1200 and 1340) or
@@ -61,8 +80,10 @@ def pool_counts():
 
 
 def sample(rnd=1):
-    """The 50 cases of a round, in the order they are run."""
+    """The cases of a round, in the order they are run."""
     cfg = ROUNDS[rnd]
+    n, halves = cfg.get("n", N), cfg.get("halves", True)
+    want = {"slow": n // 2, "fast": n // 2} if halves else {"any": n}
     taken = (
         {
             (c["target"].upper(), round(c["freq_mhz"], 6))
@@ -89,11 +110,11 @@ def sample(rnd=1):
     }
     g = np.random.default_rng(cfg["seed"])
     order = g.permutation(len(rows))
-    per_star, per_bin, picked = {}, {}, {"slow": [], "fast": []}
+    per_star, per_bin, picked = {}, {}, {k: [] for k in want}
     for i in order:
         cad, tgt, band, seed, f, d, snr = rows[i]
-        kind = "slow" if abs(d) <= 0.5 else "fast"
-        if len(picked[kind]) >= N // 2 or per_star.get(tgt.upper(), 0) >= PER_STAR:
+        kind = "any" if not halves else "slow" if abs(d) <= 0.5 else "fast"
+        if len(picked[kind]) >= want[kind] or per_star.get(tgt.upper(), 0) >= PER_STAR:
             continue
         if (tgt.upper(), round(float(f), 6)) in taken:
             continue
@@ -102,9 +123,13 @@ def sample(rnd=1):
         per_bin[int(f // 10)] = per_bin.get(int(f // 10), 0) + 1
         per_star[tgt.upper()] = per_star.get(tgt.upper(), 0) + 1
         picked[kind].append((cad, tgt, band, seed, f, d, snr))
-        if all(len(v) >= N // 2 for v in picked.values()):
+        if all(len(v) >= want[k] for k, v in picked.items()):
             break
-    both = [x for pair in zip(picked["slow"], picked["fast"]) for x in pair]
+    both = (
+        [x for pair in zip(picked["slow"], picked["fast"]) for x in pair]
+        if halves
+        else picked["any"]
+    )
     out = []
     for cad, tgt, band, seed, f, d, snr in both:
         out.append(
@@ -279,6 +304,7 @@ def run(max_gb=20.0, say=print, rnd=1):
 def test_signals(led, like):
     """Hidden test signals of a round, counted only when the planted line
     was the one found (tools/d1_replay.py says how that is told)."""
+    sys.path.insert(0, str(remote.ROOT / "tools"))
     import d1_replay
 
     out = {}
@@ -326,7 +352,7 @@ def report(say=print, rnd=1):
     mins = sum(r["seconds"] or 0 for r in rows) / 60
     summary = {
         "pool": pool_counts() if TRACKS.exists() else None,
-        "drawn": N,
+        "drawn": len(sample(rnd)),
         "done": len(rows),
         "measured": len(ok),
         "other": {

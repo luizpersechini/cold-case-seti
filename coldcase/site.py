@@ -35,12 +35,20 @@ F0, F1 = 1100.0, 2800.0
 NAV = (
     ("open", "/open/", "Open events"),
     ("closed", "/closed/", "Closed cases"),
+    ("second", "/second/", "Second set"),
     ("sky", "/sky/", "Sky"),
     ("rules", "/rules/", "Rules"),
     ("atlas", "/atlas/", "Atlas"),
     ("errors", "/errors/", "Errors"),
     ("about", "/about/", "About"),
 )
+# The second set: signals the catalogue lists in all three on-star scans
+# (tools/s3_pilot.py, round 3). Its own ids, file, pages and counts.
+SECOND = "s3r"
+# what the draw's plan printed; checked against the run's report once it exists
+SECOND_POOL, SECOND_DRAWN = 8632, 289
+SECOND_DAY = "2026-12-09"  # the day the set was measured
+SECOND_MISSED = "some of the"  # set in build() from the set's test signals
 KINDS = {
     "local": "Shown to be local",
     "burst": "A burst, not a tone",
@@ -298,8 +306,136 @@ def export():
     DATA.mkdir(exist_ok=True)
     (DATA / "ledger.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     (DATA / "stars.json").write_text(json.dumps(stars, ensure_ascii=False))
-    n = _plots(ids)
+    second = export_second(led, band_of)
+    n = _plots(ids + second)
     print(out["totals"], f"; {len(stars)} stars; {n} plots written")
+
+
+def export_second(led, band_of):
+    """The second set, written to site_data/second.json. Nothing of the 771
+    is read or changed. Returns the ids that have a page."""
+    from . import dossier, triage
+
+    try:
+        rows = led.execute(
+            "select case_id, target, freq_mhz, mjd, status, verdict, why from "
+            "s3_pilot where case_id like ? order by case_id",
+            (SECOND + "%",),
+        ).fetchall()
+    except sqlite3.OperationalError:
+        rows = []
+    if not rows:
+        return []
+    cases, unread = [], 0
+    for cid, target, f, mjd, status, verdict, why in rows:
+        p = EV / cid / "evidence.json"
+        if status == "no_data":
+            cases.append(
+                {
+                    "id": cid,
+                    "set": "second",
+                    "star": target,
+                    "status": "closed",
+                    "kind": "no_data",
+                    "freq": round(f, 6),
+                    "drift": None,
+                    "found_again": False,
+                    "mjd": mjd,
+                    "band": "L" if f < 1850 else "S",
+                    "strongest": None,
+                    "scans": [],
+                    "why": [why or "no public data"],
+                    "rule": None,
+                }
+            )
+            continue
+        if status not in ("open", "closed") or not p.exists():
+            unread += 1
+            continue
+        c = _base(cid, target, json.loads(p.read_text()), band_of)
+        c["set"] = "second"
+        why = json.loads(why) if why and why.startswith("[") else []
+        flags = []
+        if status == "open":
+            # the later rules, with whatever follow-up checks exist by now
+            dec = triage.decide_case(cid)
+            if dec["status"] != "open":
+                status, verdict = "closed", dec["verdict"]
+                why = list(dec["direct_evidence"])
+            else:
+                flags = list(dec.get("flags", []))
+        checks = {
+            k: _summary(cid, f"{k}.json") for k in ("repeat", "session", "satellites")
+        }
+        if status == "open":
+            c.update(
+                status="open",
+                flags=flags,
+                members=[],
+                readers=[
+                    {
+                        "label": label,
+                        "says": dossier._rating(v)[1],
+                        "open": v.get("verdict") == "unresolved",
+                        "text": v.get("rationale") or "",
+                    }
+                    for label, v in dossier.readings(cid)
+                ],
+                **checks,
+            )
+        else:
+            t = " | ".join(why)
+            if verdict in ("rfi_probable", "rfi_identified"):
+                kind = "local"
+            elif verdict == "not_recovered" or "no tone at the catalogue position" in t:
+                kind = "none"
+            else:
+                kind = "burst"
+            m = re.match(r"(D\d+)", why[0]) if why else None
+            c.update(
+                status="closed",
+                kind=kind,
+                verdict=verdict,
+                why=why,
+                rule=m.group(1) if m else None,
+                **checks,
+            )
+        cases.append(c)
+    tot = Counter(c["status"] if c["status"] != "closed" else c["kind"] for c in cases)
+    opens = [c for c in cases if c["status"] == "open"]
+    rp = ROOT / "cases" / "s3_round3.json"
+    summ = json.loads(rp.read_text())["summary"] if rp.exists() else {}
+    if summ:
+        assert summ["drawn"] >= SECOND_DRAWN == summ["done"], summ
+        assert summ["pool"]["of those, S/N 25 or more"] == SECOND_POOL, summ
+    out = {
+        "generated": datetime.now(UTC).strftime("%Y-%m-%d"),
+        "totals": {
+            "drawn": SECOND_DRAWN,
+            "pool": SECOND_POOL,
+            "done": len(rows),
+            "examined": len(cases) - tot["no_data"],
+            "open": tot["open"],
+            "closed": tot["local"] + tot["burst"] + tot["none"],
+            "local": tot["local"],
+            "burst": tot["burst"],
+            "none": tot["none"],
+            "no_data": tot["no_data"],
+            "unread": unread,
+            "open_all_three": sum(1 for c in opens if on_above(c) == 3),
+            "open_unseen": sum(1 for c in opens if on_above(c) == 0),
+            "read": sum(1 for c in opens if c["readers"]),
+            "checked": {
+                k: sum(1 for c in opens if c.get(k))
+                for k in ("repeat", "session", "satellites")
+            },
+        },
+        "test_signals": summ.get("test_signals") or {},
+        "cases": cases,
+    }
+    (DATA / "second.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    print("second set:", out["totals"])
+    return [c["id"] for c in cases]
 
 
 # ----------------------------------------------------------------- build
@@ -324,6 +460,8 @@ def on_above(c):
 
 
 def href(c):
+    if c.get("set") == "second":
+        return f"/s/{c['id']}/"
     return f"/{'c' if c['status'] == 'closed' else 'e'}/{c['id']}/"
 
 
@@ -832,6 +970,7 @@ def case_page(c, by, cases, has_plot):
     name = star(c["star"])
     title = f"{name} at {c['freq']:.3f} MHz"
     is_open = c["status"] in ("open", "member")
+    second = c.get("set") == "second"
     on = [s for s in c["scans"] if s["role"] == "ON" and not s.get("error")]
     off = [s for s in c["scans"] if s["role"] == "OFF" and not s.get("error")]
     k_on, k_off = sum(s["above"] for s in on), sum(s["above"] for s in off)
@@ -859,6 +998,15 @@ def case_page(c, by, cases, has_plot):
                 "The line does not stand above its strongest control window in any "
                 "on-star scan. No rule closes it, so it stays open, but there is "
                 "little here to explain.</p>"
+            )
+        if second and on and k_on == len(on) == 3:
+            extra = (
+                '<p class="note">The line stands above its controls in all three '
+                "on-star scans and no rule closes it. That is this project's written "
+                "definition of a candidate, and it says little: there is one "
+                f"observation, and beside the cases of this set the rules left open "
+                f"{SECOND_MISSED} test signals placed in every scan, as local "
+                'interference would be. <a href="/second/">About this set</a></p>'
             )
         if c["status"] == "member":
             p = by.get(c["parent"])
@@ -903,6 +1051,8 @@ def case_page(c, by, cases, has_plot):
                 f'<span class="sub">How it was tested: {esc(r["tested"])}.</span> '
                 '<a href="/rules/">All rules</a></p>'
             )
+    if second:
+        crumb = '<a href="/second/">Second set</a>'
     h = [
         f'<div class="crumb mono">{crumb} / {c["id"]}</div>',
         '<section class="casehead">',
@@ -978,9 +1128,10 @@ def case_page(c, by, cases, has_plot):
     h.append('<div class="endpad"></div>')
     return page(
         f"{c['id']}: {title} · Cold Case",
-        "open" if is_open else "closed",
+        "second" if second else "open" if is_open else "closed",
         "\n".join(x for x in h if x),
-        desc=f"{'Open event' if is_open else 'Closed case'} {c['id']}: {title}. {lead}",
+        desc=f"{('Open signal' if second else 'Open event') if is_open else 'Closed case'} "
+        f"{c['id']}: {title}. {lead}",
     )
 
 
@@ -1085,6 +1236,121 @@ def build_closed(d, by):
     write("closed/index.html", page("Closed cases · Cold Case", "closed", body))
 
 
+def second_note(d2):
+    """The line on the home page's list of changes."""
+    t = d2["totals"]
+    day = datetime.strptime(SECOND_DAY, "%Y-%m-%d")
+    cand = (
+        f" Of the open ones, {t['open_all_three']} pass our written test for a "
+        "candidate and are listed with the rest."
+        if t["open_all_three"]
+        else ""
+    )
+    return f"""<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; padding: 14px 0; border-top: 1px solid #c6cac7">
+<div style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 14px; color: #5a5f6b; flex: none; width: 110px">{day.day} {day:%b %Y}</div>
+<div style="flex: 1 1 320px; min-width: 0">A <a href="/second/">second set</a> of {t["drawn"]} discarded signals, the kind listed in all three scans on the star, went through the same rules: {t["closed"]} closed, {t["open"]} open.{cand} Counted apart from the 771.</div>
+</div>"""
+
+
+def build_second(d2):
+    """The list page of the second set."""
+    cs, t = d2["cases"], d2["totals"]
+    cs = sorted(
+        cs, key=lambda c: (c["status"] != "open", c.get("kind") == "no_data", c["id"])
+    )
+    rows = []
+    for c in cs:
+        if c["status"] == "open":
+            g, r = "open", "open"
+            fl = c.get("flags") or []
+            what = _cap(fl[0]) if fl else "No rule found evidence that it is local"
+            more = len(fl) - 1
+        else:
+            g, r = c["kind"], c.get("rule") or "–"
+            what = re.sub(r"^D\d+: ", "", (c.get("why") or [""])[0])
+            what, more = _cap(what), len(c.get("why") or []) - 1
+        rows.append(
+            f'<div class="tr" data-g="{g}"><div class="mono"><a href="{href(c)}">'
+            f"{c['id']}</a></div><div>{esc(star(c['star']))}</div>"
+            f'<div class="mono r">{c["freq"]:.3f}</div>'
+            f'<div class="mono r">{fsign(c["drift"], 3) if c.get("drift") is not None else ""}</div>'
+            f"<div>{glyph(c) if c['scans'] else ''}</div>"
+            f'<div class="mono">{r}</div>'
+            f'<div class="{"amber" if g == "open" and c.get("flags") else "sub"}">'
+            f"{esc(what)}{f' (+{more} more)' if more > 0 else ''}</div></div>"
+        )
+    opts = [("all", "All"), ("open", f"Open, {t['open']}")] + [
+        (k, f"{label}, {t[k]}")
+        for k, label in (
+            ("local", "Shown to be local"),
+            ("burst", "A burst, not a tone"),
+            ("none", "Not found again"),
+        )
+        if t[k]
+    ]
+    ts = d2.get("test_signals") or {}
+    sky, leak = ts.get("sky") or {}, ts.get("leak") or {}
+    tested = ""
+    if sky.get("planted_line_found") and leak.get("planted_line_found"):
+        tested = (
+            f" Test signals were hidden beside these cases as beside the others: the "
+            f"rules wrongly closed {sky['closed']} of {sky['planted_line_found']} placed on "
+            f"the star only, and caught {leak['closed']} of "
+            f"{leak['planted_line_found']} placed in every scan, as local "
+            f"interference would be. The rest of those stayed open, so an open case "
+            f"here may well be local."
+        )
+    left = ""
+    if t["no_data"] or t["unread"]:
+        left = (
+            f" The other {t['no_data'] + t['unread']} of the {t['drawn']} have a scan "
+            "with no public file and were not examined."
+        )
+    ck = t["checked"]
+    if ck["repeat"] == ck["session"] == ck["satellites"] == t["read"] == t["open"]:
+        checked = (
+            "Every open one was then looked for on the star's other days, toward "
+            "other stars in the same half hour and against satellite orbits, and "
+            "was read by the two AI readers."
+        )
+    else:
+        checked = (
+            f"Checks on the open ones so far: another day for {ck['repeat']}, other "
+            f"stars in the same half hour for {ck['session']}, satellites for "
+            f"{ck['satellites']}. Read by the two AI readers: {t['read']}."
+        )
+    body = f"""
+<section class="hero">
+<h1>A second set: signals seen in all three scans</h1>
+<p>The 771 are signals the catalogue lists in one or two of the three scans on the star. These are the other kind of near miss: listed in all three, and discarded by the survey because an off-star scan held a signal within 1.2 kHz, though not on the line's own track. The catalogue holds {t["pool"]:,} of them at S/N 25 or more, inside the receiver band and drifting under 3.9 Hz/s. {t["drawn"]} were drawn at random by a rule written before any was measured: at most two per star and ten in any 10 MHz. {t["closed"]} are closed and {t["open"]} are open.{left} They are counted apart from the 771.</p>
+<p>Of the open ones, {t["open_all_three"]} stand above their controls in all three on-star scans, which is this project's written definition of a candidate. They are listed with the rest. {t["open_unseen"]} more do not stand above their controls in any scan.{tested}</p>
+<p class="sub">{checked}</p>
+</section>
+<section class="pad">{strip(cs)}</section>
+{_filters("Outcome", opts, len(cs))}
+<section class="tablewrap"><div class="table closed">
+<div class="tr th"><div>Case</div><div>Star</div><div class="r">MHz</div><div class="r">Drift, Hz/s</div><div>Scans</div><div>Rule</div><div>What was found</div></div>
+{"".join(rows)}
+</div></section>
+<section class="legendrow">
+<div><span class="glyph big" aria-hidden="true"><i class="f"></i><i></i><i class="f"></i><i></i><i class="f"></i><i></i></span><div><strong>Scans.</strong> Top row: the three scans on the star. Bottom row: the three off it. Filled where the line stood above its control windows.</div></div>
+<div><strong>Rule.</strong> The rule whose evidence closed the case. <a href="/rules/">Each rule and how often it is wrong</a></div>
+</section>
+<script>{FILTER_JS}</script>
+"""
+    write(
+        "second/index.html",
+        page(
+            "A second set: signals seen in all three scans · Cold Case",
+            "second",
+            body,
+            desc="A second set of discarded signals, the ones catalogued in all three "
+            "on-star scans, measured again with the same rules and counted apart "
+            "from the 771.",
+        ),
+    )
+
+
 def build():
     d = json.loads((DATA / "ledger.json").read_text())
     stars = json.loads((DATA / "stars.json").read_text())
@@ -1126,6 +1392,10 @@ def build():
     home = (TPL / "home.html").read_text()
     assert "<!--STRIP-->" in home and "<!--SKYDISC-->" in home
     home = fill(home).replace("<!--STRIP-->", full).replace("<!--SKYDISC-->", sd)
+    sp = DATA / "second.json"
+    d2 = json.loads(sp.read_text()) if sp.exists() else None
+    assert "<!--SECOND-->" in home
+    home = home.replace("<!--SECOND-->", second_note(d2) if d2 else "")
     write("index.html", page("Cold Case: a second look at discarded signals", "", home))
     for name, title in (
         ("rules", "What closes a case"),
@@ -1142,6 +1412,22 @@ def build():
         write(
             href(c).strip("/") + "/index.html", case_page(c, by, cases, c["id"] in have)
         )
+    if d2:
+        global SECOND_MISSED
+        lk = (d2.get("test_signals") or {}).get("leak") or {}
+        if lk.get("planted_line_found"):
+            SECOND_MISSED = (
+                f"{lk['planted_line_found'] - lk['closed']} of the "
+                f"{lk['planted_line_found']}"
+            )
+        write("data/second.json", json.dumps(d2, ensure_ascii=False))
+        by2 = {c["id"]: c for c in d2["cases"]}
+        build_second(d2)
+        for c in d2["cases"]:
+            write(
+                href(c).strip("/") + "/index.html",
+                case_page(c, by2, d2["cases"], c["id"] in have),
+            )
     write(
         "404.html",
         page(
