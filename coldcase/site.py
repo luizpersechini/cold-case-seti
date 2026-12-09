@@ -50,6 +50,22 @@ PRESENT_MARGIN = 1.5  # S/N over the strongest control for a line to count as pr
 SECOND_POOL, SECOND_DRAWN = 8632, 289
 SECOND_DAY = "2026-12-09"  # the day the set was measured
 SECOND_MISSED = "some of the"  # set in build() from the set's test signals
+# What the blind review of 9 December found; hand-written, counts from paper/REVIEW.md
+REVIEWED = (
+    "A blind review of this set (9 December) found the counts right and our reading "
+    "too kind. In eight of the nine that pass the test, a line lies at the predicted "
+    "place in all three off-star scans; two of the three would each be enough for the "
+    "off-star rule, and the third, in a crowded spectrum, keeps the case open, because "
+    "the rule takes the worst scan and not a joint chance. We read those eight as most "
+    "likely local, which no rule says. Not above its controls toward other stars is not "
+    "absent: in most of those scans a line is there, under stronger control windows. "
+    "Three of the nine sit in a feature at 2200.93 MHz that the survey's tables list "
+    "toward about 2,000 other stars, a count made after they were seen. Counting every "
+    "test signal placed on the star where any line was found, 33 of 553 were wrongly "
+    "closed. The rules D6, D8 and D9 were not run on this set. "
+    '<a href="https://github.com/luizpersechini/cold-case-seti/blob/main/paper/REVIEW.md">'
+    "The review</a>"
+)
 KINDS = {
     "local": "Shown to be local",
     "burst": "A burst, not a tone",
@@ -1017,8 +1033,9 @@ def case_page(c, by, cases, has_plot):
         if second and on_present(c) == len(on) == 3:
             extra = (
                 '<p class="note">The line stands 1.5 or more above its strongest '
-                "control in all three on-star scans and no rule closes it. That is "
-                "this project's written "
+                "control in all three on-star scans and in no off-star scan, and no "
+                "rule that was run closes it (three were not run on this set). That "
+                "is this project's written "
                 "definition of a candidate, and it says little: there is one "
                 f"observation, and beside the cases of this set the rules left open "
                 f"{SECOND_MISSED} test signals placed in every scan, as local "
@@ -1327,7 +1344,7 @@ def build_second(d2):
         checked = (
             "Every open one was then looked for on the star's other days, toward "
             "other stars in the same half hour and against satellite orbits, and "
-            "was read by the two AI readers."
+            "was read by the two AI readers (one model in two roles)."
         )
     else:
         checked = (
@@ -1341,6 +1358,7 @@ def build_second(d2):
 <p>The 771 are signals the catalogue lists in one or two of the three scans on the star. These are the other kind of near miss: listed in all three, and discarded by the survey because an off-star scan held a signal within 1.2 kHz, though not on the line's own track. The catalogue holds {t["pool"]:,} of them at S/N 25 or more, inside the receiver band and drifting under 3.9 Hz/s. {t["drawn"]} were drawn at random by a rule written before any was measured: at most two per star and ten in any 10 MHz. {t["closed"]} are closed and {t["open"]} are open.{left} They are counted apart from the 771.</p>
 <p>Of the open ones, {t["open_all_three"]} stand 1.5 or more above their strongest control in all three on-star scans, which is this project's written definition of a candidate. They are listed with the rest. {t["open_unseen"]} do not stand above their controls in any scan.{tested}</p>
 <p class="sub">{checked}</p>
+<p class="sub">{REVIEWED}</p>
 </section>
 <section class="pad">{strip(cs)}</section>
 {_filters("Outcome", opts, len(cs))}

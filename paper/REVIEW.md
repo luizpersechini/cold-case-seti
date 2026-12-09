@@ -252,3 +252,131 @@ eighteen signals outside the 771 meet the definition, eleven of them among
 The count of other stars near 2200.93 MHz (2075 and 1915 within 1.5 kHz, 0
 and 23 of 19,856 draws) was made after the three signals were seen, with
 the width of the 1412.484 MHz count and a range of 1.4 MHz either side.
+
+## Fifth review, 9 December 2026: Section 5.8 only
+
+One blind referee (a model instance given the section, the code and the
+data, and no opinion of ours) read Section 5.8, Table 8, the new row of
+Table 2 and the sentences that depend on them. Verdict: the arithmetic
+reproduces; the interpretation does not hold as written. Each point below
+was checked again by us against the evidence files, the ledger and the hit
+tables, and holds. No text has been changed yet; the decisions are the
+author's.
+
+1. The "chance" of Table 8 is not a joint chance. It is the largest of the
+   three per-scan chances (`triage.off_crowded`). In all eight cases two of
+   the three OFF scans are below 0.05 on their own (e.g. HIP31167: 0.003,
+   0.005, 0.074) and one scan keeps the case open. The rule is not
+   monotone: had the line been found in the two better OFF scans only, it
+   would close five of the eight. The table gives ON as margins and OFF as
+   raw S/N, which hides that the OFF line is often as strong as the ON one
+   (HIP31167: ON 291, 291, 213; OFF 205, 191, 166).
+2. "No rule closes them" holds for the rules that were run. On the second
+   set D6, D8 and D9 were not run. On the two signals of the earlier 100
+   (s3p021, s3q049) nothing after D1 to D4 was run. So the eighteen were
+   examined at four levels: five flagged events (D1 to D9), two outside
+   signals (D1 to D5, D7, D9), nine here (D1 to D5, D7), two (D1 to D4).
+   D3 cannot fire where a line is common, and Table 1 does not say so.
+3. The 2200.93 MHz paragraph. The feature is about 30 kHz wide (every
+   1.5 kHz window from 2200.920 to 2200.945 MHz is listed toward 1700 to
+   1950 stars), not one line; the draws that match are inside the same
+   feature; the count is post hoc and the section does not say so; a fifth
+   hit of the draw on it (s3r177) is one of the two not measured. The same
+   count on the other six: HIP31167 at 1548.663 MHz is listed toward 1797
+   other stars (58% of the L-band targets; 5% of draws as many), HIP93805
+   at 2178.812 toward 617 (0.3% of draws). The paragraph singles out three
+   of nine.
+4. "Absent" toward other stars and on other days means "not 1.5 above the
+   strongest control". For HIP33955 the other-star scans have control
+   maxima of 276 to 544; the check has no power there.
+5. Test signals. Of the 134 sky-only signals not counted, 21 were not
+   recovered at all (all closed) and 113 returned another line. Counting
+   every recovered sky-only signal, 33 of 553 were closed (6.0%); counting
+   all, 54 of 574 (9.4%). The section gives only 1.4%. The matched
+   comparison is the queue's running signals scored the same way, 3 of 855
+   (0.35%), not the sets beside the cases. "Leaves open nearly half of what
+   it should close" is true of synthetic leaks at 12 to 25% of the ON
+   strength; on the real cases D1 closed 251 of 287. Sixty-six of the 251
+   rest on chance estimates alone.
+6. "84% in a few satellite bands; 108 of the 289" reproduces only with
+   1525 to 1610 and 2170 to 2200 MHz, which the text does not define and
+   which leaves out 2200 to 2290 MHz, called a downlink band in the same
+   section. The 84% is of the 8632, not of the class.
+7. The draw was made on the evening of 8 December local time (plan file
+   21:50:54, five seconds before the run log), not on 9 December. The plan
+   file is the only record that predates the run; the round's code was
+   first committed after it. The current code reproduces the plan line for
+   line.
+8. The definition is worded three ways in the paper (with and without the
+   margin and the OFF condition). The nine meet the strict form. The count
+   depends on the absolute 1.5: seven at a margin of 3, six at 5.
+9. Table 8 has no drift column (eight of nine are within two steps of
+   zero), does not define its MJD, and the text omits that HIP31167 lies
+   0.06 to 0.1 degrees from the geostationary belt as seen from Green Bank.
+10. "The two language models" are one model in two roles, the second
+    reading the first.
+11. Minor: 387 is not defined; the class excludes zero-drift catalogue
+    hits; "D1 to D4 and the comb test" names D2 twice; the test signals do
+    not pass through the comb test.
+
+Found correct by the referee: every count of the draw, the run, the checks
+and the readers; every cell of Table 8; the test-signal counts and
+intervals; that no rule file changed around the run; that the nine earlier
+signals pass at 1.5.
+
+Not checked by anyone: the measurements themselves (nothing was re-measured
+from spectra), and the satellite geometry.
+
+### Response, 9 December 2026
+
+The author chose to correct the text on every point and to run D5 and D7
+on the two signals of the earlier 100. No rule was changed and nothing was
+re-measured except by those two checks.
+
+1. Table 8 now gives the raw ON and OFF S/N, the ON margins, the drift and
+   the three per-scan chances, the one D1 uses in bold. The text says the
+   rule takes the largest, not a joint chance, that two of three scans are
+   below 0.05 in all eight, that the rule is not monotone (five of eight),
+   and that we read the eight as most likely local, a judgement no coded
+   rule makes.
+2. The section says D6, D8 and D9 were not run on the set; the
+   introduction, the limitations and the conclusions say how far each
+   group of the eighteen was examined. Table 1's note says D3 cannot fire
+   where a line is common. D5 and D7 were run on s3p021 and s3q049 (below).
+3. The other-star paragraph is marked as made after the nine were seen,
+   describes the feature (2200.917 to 2200.948 MHz, 1440 to 2040 stars per
+   1.5 kHz window, no more than 1472 elsewhere), says the matching draws lie
+   inside it, names s3r177, and gives the same count for all nine with the
+   paper's recipe (seed 7): HIP31167 1797 (5.4% of draws), HIP93805 617
+   (0.31%), the other four 148 to 1221 (16 to 36%).
+4. "Absent" is replaced by "does not stand 1.5 above its controls", and
+   the section says that for five of the six, 20 of 21 other-star scans
+   hold a track of S/N 20 to 454 at the predicted place beside control
+   windows of 85 to 3307; only HIP12530's are quiet.
+5. The test-signal paragraph gives 6 of 440, 33 of 553 and 54 of 574,
+   the 21 not recovered, the queue's running signals scored the same way
+   (3 of 855), and says the leaks are synthetic at 12 to 25% of the ON
+   strength. Table 2 note e changed to match. Correction to the report:
+   the closures of the set that rest on chance estimates alone are 65, not
+   66 (counted from the ledger and again with the current code; the sum of
+   their chances is 1.2).
+6. The bands are named (1525 to 1610 and 2170 to 2200 MHz), the 84% is
+   said to be of the 8632, and the 27 hits in 2200 to 2290 MHz are given.
+7. The draw is dated the evening of 8 December, local time, and the plan
+   file is named as the only record older than the run.
+8. Abstract, Section 4.4 and Section 5.7 now use the definition of Section
+   5.2; the section gives the count at margins of 3 and 5.
+9. Table 8 has a drift column and its MJD is defined; the text says
+   HIP31167 lay 0.06 degrees from the geostationary ring and that
+   TELSTAR 12 is a geostationary payload.
+10. "The two language models" is now "the two readers ..., one model in
+    two roles, the second reading the first".
+11. 387 is defined in the introduction; the class is said to exclude zero
+    drift; the comb test is named as part of D2 and the test signals are
+    said to be scored without it.
+
+D5 and D7 on s3p021 (HIP69357) and s3q049 (HIP71395), run 9 December
+(0.25 GB): neither star has another observation in the band; toward other
+stars within half an hour the line does not stand above the strongest
+control (three scans and one), though HIP69357's scans hold a track of S/N
+65 to 219 beside controls of 127 to 561. Both stay open. Section 4.4 says so.
