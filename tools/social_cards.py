@@ -123,8 +123,8 @@ T = {
         "n1": ("discarded signals examined", "of 47 million the survey logged"),
         "n2": ("explained", "each by a rule that is code"),
         "n3": ("events still open", f"{t['open_signals']} signals"),
-        "n4": ("candidates", "none found"),
-        "num_l": "No candidate was found. “Open” means only “not explained by these checks”.",
+        "n4": ("candidates", "among the 771"),
+        "num_l": "None of the 771 is a candidate. “Open” means only “not explained by these checks”.",
         "st": ("Open", "Not explained by these checks"),
         "ev_h": "HIP 36357 at 2051.617 MHz",
         "ev_side": [
@@ -135,7 +135,7 @@ T = {
         ],
         "gl": ("on the star", "off the star"),
         "q": "<span class='amberT'>“Open”</span> means only “not explained by these checks”.",
-        "q_l": f"{t['closed']} of {t['examined']} signals explained, each by a rule that is code, with its error rate beside it. 0 candidates.",
+        "q_l": f"{t['closed']} of {t['examined']} signals explained, each by a rule that is code, with its error rate beside it. None of the 771 is a candidate.",
     },
     "pt": {
         "sky_h": "Para onde o telescópio apontava",
@@ -147,8 +147,8 @@ T = {
         "n1": ("sinais descartados examinados", "de 47 milhões registrados"),
         "n2": ("explicados", "cada um por uma regra em código"),
         "n3": ("eventos ainda em aberto", f"{t['open_signals']} sinais"),
-        "n4": ("candidatos", "nenhum encontrado"),
-        "num_l": "Nenhum candidato foi encontrado. “Em aberto” quer dizer apenas “não explicado por estas verificações”.",
+        "n4": ("candidatos", "entre os 771"),
+        "num_l": "Nenhum dos 771 é candidato. “Em aberto” quer dizer apenas “não explicado por estas verificações”.",
         "st": ("Em aberto", "Não explicado por estas verificações"),
         "ev_h": "HIP 36357 em 2051,617 MHz",
         "ev_side": [
@@ -159,7 +159,7 @@ T = {
         ],
         "gl": ("na estrela", "fora da estrela"),
         "q": "<span class='amberT'>“Em aberto”</span> quer dizer apenas “não explicado por estas verificações”.",
-        "q_l": f"{t['closed']} de {t['examined']} sinais explicados, cada um por uma regra em código, com a taxa de erro ao lado. 0 candidatos.",
+        "q_l": f"{t['closed']} de {t['examined']} sinais explicados, cada um por uma regra em código, com a taxa de erro ao lado. Nenhum dos 771 é candidato.",
     },
 }
 
