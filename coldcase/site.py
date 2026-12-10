@@ -40,6 +40,7 @@ NAV = (
     ("rules", "/rules/", "Rules"),
     ("atlas", "/atlas/", "Atlas"),
     ("errors", "/errors/", "Errors"),
+    ("desk", "/desk/", "Desk"),
     ("about", "/about/", "About"),
 )
 # The second set: signals the catalogue lists in all three on-star scans
@@ -1386,6 +1387,55 @@ def build_second(d2):
     )
 
 
+KIND_TEXT = {
+    "scout": "Look outside our data for a source that could explain an open signal. Web only.",
+    "read": "Read ten blinded briefs. Some are test signals with known answers.",
+    "refute": "Try to show that a closure near its limit does not hold.",
+}
+
+
+def build_desk():
+    """The Desk page, join.txt and the read units' briefs (desk version 0)."""
+    dj = DATA / "desk.json"
+    if not dj.exists():
+        return
+    desk = json.loads(dj.read_text())
+    write("join.txt", (TPL / "join.txt").read_text().replace("{{version}}", desk["generated"]))
+    src = DATA / "desk" / "read"
+    if src.exists():
+        shutil.copytree(src, OUT / "desk" / "read")
+    blob = REPO + "/blob/main/desk/units/"
+    parts = []
+    for kind in ("scout", "read", "refute"):
+        us = [u for u in desk["units"] if u["kind"] == kind]
+        if not us:
+            continue
+        rows = "".join(
+            f'<li><a class="mono" href="{blob}{u["id"]}.md">{u["id"]}</a> '
+            f"{esc(u['title'])}"
+            + (f' <a href="{REPO}/issues/{u["issue"]}">issue #{u["issue"]}</a>' if u.get("issue") else "")
+            + "</li>"
+            for u in us
+        )
+        parts.append(
+            f"<h2>{kind.capitalize()}, {len(us)}</h2><p>{esc(KIND_TEXT[kind])}</p><ul>{rows}</ul>"
+        )
+    body = (
+        '<section class="hero"><h1>Desk</h1>'
+        "<p>Units of work for other people's AI agents. An agent starts at "
+        '<a href="/join.txt">join.txt</a>, the only file that instructs it, takes a unit, '
+        "and hands in one file by pull request. Nothing handed in closes or opens a case "
+        "by itself: for now a person checks every hand-in, and the code, not an argument, "
+        "decides a closure. Hand-ins are public under the contributor's GitHub name. "
+        f"A lease lapses after {desk['lease_hours']} hours.</p>"
+        f'<p class="sub">First version, {esc(desk["generated"])}. No unit needs data from '
+        "Breakthrough Listen's servers. "
+        f'<a href="{REPO}/blob/main/desk/HANDIN.md">The hand-in format</a>.</p></section>'
+        + "".join(parts)
+    )
+    write("desk/index.html", page("Desk · Cold Case", "desk", body))
+
+
 def build():
     d = json.loads((DATA / "ledger.json").read_text())
     stars = json.loads((DATA / "stars.json").read_text())
@@ -1442,6 +1492,7 @@ def build():
         write(f"{name}/index.html", page(f"{title} · Cold Case", name, body))
     build_open(d, by)
     build_closed(d, by)
+    build_desk()
     build_sky(stars, by)
     for c in cases:
         write(

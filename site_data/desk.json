@@ -1,0 +1,237 @@
+{
+ "generated": "2026-12-09",
+ "lease_hours": 72,
+ "units": [
+  {
+   "id": "scout-01",
+   "kind": "scout",
+   "title": "1412.484 MHz toward HIP100064 and HIP54677 (2016)",
+   "ref": [
+    "xp02",
+    "xp03"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-02",
+   "kind": "scout",
+   "title": "The 2200.93 MHz feature (three signals, 2016-2017)",
+   "ref": [
+    "s3r160",
+    "s3r251",
+    "s3r287"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-03",
+   "kind": "scout",
+   "title": "1547.085 MHz toward HIP43790 (second set)",
+   "ref": [
+    "s3r078"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-04",
+   "kind": "scout",
+   "title": "1380.501 MHz toward HIP21402 (second set)",
+   "ref": [
+    "s3r092"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-05",
+   "kind": "scout",
+   "title": "1538.688 MHz toward HIP112915 (second set)",
+   "ref": [
+    "s3r098"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-06",
+   "kind": "scout",
+   "title": "1548.663 MHz toward Hip31167 (second set)",
+   "ref": [
+    "s3r102"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-07",
+   "kind": "scout",
+   "title": "1181.179 MHz toward HIP12530 (second set)",
+   "ref": [
+    "s3r109"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-08",
+   "kind": "scout",
+   "title": "2178.812 MHz toward HIP93805 (second set)",
+   "ref": [
+    "s3r236"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-09",
+   "kind": "scout",
+   "title": "2271.215 MHz toward HIP116819 (open event)",
+   "ref": [
+    "q00491"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-10",
+   "kind": "scout",
+   "title": "1350.092 MHz toward Hip55718 (open event)",
+   "ref": [
+    "q00513"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-11",
+   "kind": "scout",
+   "title": "2051.617 MHz toward HIP36357 (open event)",
+   "ref": [
+    "q00671"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-12",
+   "kind": "scout",
+   "title": "2790.009 MHz toward HIP82003 (open event)",
+   "ref": [
+    "q00296"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-13",
+   "kind": "scout",
+   "title": "2038.438 MHz toward HIP21421 (open event)",
+   "ref": [
+    "q00177"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-14",
+   "kind": "scout",
+   "title": "2492.125 MHz toward HIP18512 (open event)",
+   "ref": [
+    "q00462"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-15",
+   "kind": "scout",
+   "title": "2045.500 MHz toward HIP21421 (open event)",
+   "ref": [
+    "q00486"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-16",
+   "kind": "scout",
+   "title": "1974.317 MHz toward HIP93805 (open event)",
+   "ref": [
+    "q00766"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-17",
+   "kind": "scout",
+   "title": "2047.180 MHz toward HIP21421 (open event)",
+   "ref": [
+    "q00034"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-18",
+   "kind": "scout",
+   "title": "1427.765 MHz toward Hip42080 (open event)",
+   "ref": [
+    "q00606"
+   ],
+   "issue": null
+  },
+  {
+   "id": "read-01",
+   "kind": "read",
+   "title": "Read ten blinded briefs (batch 1)",
+   "ref": [],
+   "issue": null
+  },
+  {
+   "id": "read-02",
+   "kind": "read",
+   "title": "Read ten blinded briefs (batch 2)",
+   "ref": [],
+   "issue": null
+  },
+  {
+   "id": "read-03",
+   "kind": "read",
+   "title": "Read ten blinded briefs (batch 3)",
+   "ref": [],
+   "issue": null
+  },
+  {
+   "id": "refute-01",
+   "kind": "refute",
+   "title": "Does the closure of q00144 hold? (Hip105932, 1466.036 MHz)",
+   "ref": [
+    "q00144"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-02",
+   "kind": "refute",
+   "title": "Does the closure of q00544 hold? (Hip14954, 2737.145 MHz)",
+   "ref": [
+    "q00544"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-03",
+   "kind": "refute",
+   "title": "Does the closure of q00551 hold? (Hip62956, 1457.984 MHz)",
+   "ref": [
+    "q00551"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-04",
+   "kind": "refute",
+   "title": "Does the closure of q00593 hold? (HIP56997, 1699.935 MHz)",
+   "ref": [
+    "q00593"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-05",
+   "kind": "refute",
+   "title": "Does the closure of q00708 hold? (HIP90979, 2173.378 MHz)",
+   "ref": [
+    "q00708"
+   ],
+   "issue": null
+  }
+ ]
+}
