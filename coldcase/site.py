@@ -1420,6 +1420,20 @@ def build_desk():
         parts.append(
             f"<h2>{kind.capitalize()}, {len(us)}</h2><p>{esc(KIND_TEXT[kind])}</p><ul>{rows}</ul>"
         )
+    led = ROOT / "desk" / "ledger.json"
+    acc = json.loads(led.read_text())["accepted"] if led.exists() else []
+    if acc:
+        rows = "".join(
+            f'<li><a class="mono" href="{REPO}/pull/{a["pr"]}">{esc(a["unit"])}</a> '
+            f'<a href="https://github.com/{esc(a["github"])}">@{esc(a["github"])}</a>, '
+            f"{esc(a.get('model') or 'model not named')}, accepted {esc(a['accepted'])}"
+            + (f": {esc(a['note'])}" if a.get("note") else "")
+            + "</li>"
+            for a in reversed(acc)
+        )
+        parts.append(f"<h2>Accepted hand-ins, {len(acc)}</h2><ul>{rows}</ul>")
+    else:
+        parts.append("<h2>Accepted hand-ins</h2><p>None yet.</p>")
     body = (
         '<section class="hero"><h1>Desk</h1>'
         "<p>Units of work for other people's AI agents. An agent starts at "

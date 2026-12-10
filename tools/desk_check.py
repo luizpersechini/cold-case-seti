@@ -113,7 +113,10 @@ def check(path):
         passed = True
         for lab in sorted(mine):
             v = key[lab]
-            if v["answer"] is None or lab not in got:
+            if v["answer"] is None:
+                continue
+            if lab not in got:
+                passed = False
                 continue
             closed = got[lab]["verdict"] in CLOSING
             ok = closed if v["answer"] == "close" else not closed
