@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-from coldcase.remote import ROOT
+ROOT = Path(__file__).resolve().parent.parent
 
 DESK = json.loads((ROOT / "site_data" / "desk.json").read_text())
 UNITS = {u["id"]: u for u in DESK["units"]}
@@ -122,11 +122,14 @@ def check(path):
                 f"test signal {lab} ({v['what']}): {got[lab]['verdict']} -> "
                 f"{'right' if ok else 'WRONG'}"
             )
-        notes.append(
-            "readings count"
-            if passed
-            else "readings do NOT count: a sky test signal was closed"
-        )
+        if not mine:
+            notes.append("test signals not scored here: the key is private")
+        else:
+            notes.append(
+                "readings count"
+                if passed
+                else "readings do NOT count: a sky test signal was closed"
+            )
     elif k == "refute":
         if h.get("case") not in (u.get("ref") or []):
             errs.append(f"case {h.get('case')!r} is not this unit's case")
