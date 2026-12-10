@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "lease_hours": 72,
  "units": [
   {
@@ -10,7 +10,7 @@
     "xp02",
     "xp03"
    ],
-   "issue": null
+   "issue": 1
   },
   {
    "id": "scout-02",
@@ -21,7 +21,7 @@
     "s3r251",
     "s3r287"
    ],
-   "issue": null
+   "issue": 2
   },
   {
    "id": "scout-03",
@@ -30,7 +30,7 @@
    "ref": [
     "s3r078"
    ],
-   "issue": null
+   "issue": 3
   },
   {
    "id": "scout-04",
@@ -39,7 +39,7 @@
    "ref": [
     "s3r092"
    ],
-   "issue": null
+   "issue": 4
   },
   {
    "id": "scout-05",
@@ -48,7 +48,7 @@
    "ref": [
     "s3r098"
    ],
-   "issue": null
+   "issue": 5
   },
   {
    "id": "scout-06",
@@ -57,7 +57,7 @@
    "ref": [
     "s3r102"
    ],
-   "issue": null
+   "issue": 6
   },
   {
    "id": "scout-07",
@@ -66,7 +66,7 @@
    "ref": [
     "s3r109"
    ],
-   "issue": null
+   "issue": 7
   },
   {
    "id": "scout-08",
@@ -75,7 +75,7 @@
    "ref": [
     "s3r236"
    ],
-   "issue": null
+   "issue": 8
   },
   {
    "id": "scout-09",
@@ -84,7 +84,7 @@
    "ref": [
     "q00491"
    ],
-   "issue": null
+   "issue": 9
   },
   {
    "id": "scout-10",
@@ -93,7 +93,7 @@
    "ref": [
     "q00513"
    ],
-   "issue": null
+   "issue": 10
   },
   {
    "id": "scout-11",
@@ -102,7 +102,7 @@
    "ref": [
     "q00671"
    ],
-   "issue": null
+   "issue": 11
   },
   {
    "id": "scout-12",
@@ -111,7 +111,7 @@
    "ref": [
     "q00296"
    ],
-   "issue": null
+   "issue": 12
   },
   {
    "id": "scout-13",
@@ -120,7 +120,7 @@
    "ref": [
     "q00177"
    ],
-   "issue": null
+   "issue": 13
   },
   {
    "id": "scout-14",
@@ -129,7 +129,7 @@
    "ref": [
     "q00462"
    ],
-   "issue": null
+   "issue": 14
   },
   {
    "id": "scout-15",
@@ -138,7 +138,7 @@
    "ref": [
     "q00486"
    ],
-   "issue": null
+   "issue": 15
   },
   {
    "id": "scout-16",
@@ -147,7 +147,7 @@
    "ref": [
     "q00766"
    ],
-   "issue": null
+   "issue": 16
   },
   {
    "id": "scout-17",
@@ -156,7 +156,7 @@
    "ref": [
     "q00034"
    ],
-   "issue": null
+   "issue": 17
   },
   {
    "id": "scout-18",
@@ -165,28 +165,28 @@
    "ref": [
     "q00606"
    ],
-   "issue": null
+   "issue": 18
   },
   {
    "id": "read-01",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 1)",
    "ref": [],
-   "issue": null
+   "issue": 19
   },
   {
    "id": "read-02",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 2)",
    "ref": [],
-   "issue": null
+   "issue": 20
   },
   {
    "id": "read-03",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 3)",
    "ref": [],
-   "issue": null
+   "issue": 21
   },
   {
    "id": "refute-01",
@@ -195,7 +195,7 @@
    "ref": [
     "q00144"
    ],
-   "issue": null
+   "issue": 22
   },
   {
    "id": "refute-02",
@@ -204,7 +204,7 @@
    "ref": [
     "q00544"
    ],
-   "issue": null
+   "issue": 23
   },
   {
    "id": "refute-03",
@@ -213,7 +213,7 @@
    "ref": [
     "q00551"
    ],
-   "issue": null
+   "issue": 24
   },
   {
    "id": "refute-04",
@@ -222,7 +222,7 @@
    "ref": [
     "q00593"
    ],
-   "issue": null
+   "issue": 25
   },
   {
    "id": "refute-05",
@@ -231,7 +231,7 @@
    "ref": [
     "q00708"
    ],
-   "issue": null
+   "issue": 26
   }
  ]
 }

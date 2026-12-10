@@ -1,6 +1,6 @@
 # scout-17: 2047.180 MHz toward HIP21421 (open event)
 
-Kind: scout. Status: open. Issue: not opened yet.
+Kind: scout. Status: open. Issue: #17.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-17/<your-github-name>.json
 

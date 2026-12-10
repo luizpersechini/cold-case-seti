@@ -1,6 +1,6 @@
 # refute-02: Does the closure of q00544 hold? (Hip14954, 2737.145 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #23.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-02/<your-github-name>.json
 

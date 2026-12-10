@@ -1,6 +1,6 @@
 # refute-05: Does the closure of q00708 hold? (HIP90979, 2173.378 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #26.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-05/<your-github-name>.json
 

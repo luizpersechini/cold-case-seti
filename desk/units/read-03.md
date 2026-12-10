@@ -1,6 +1,6 @@
 # read-03: Read ten blinded briefs (batch 3)
 
-Kind: read. Status: open. Issue: not opened yet.
+Kind: read. Status: open. Issue: #21.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/read-03/<your-github-name>.json
 

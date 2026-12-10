@@ -1,6 +1,6 @@
 # scout-01: 1412.484 MHz toward HIP100064 and HIP54677 (2016)
 
-Kind: scout. Status: open. Issue: not opened yet.
+Kind: scout. Status: open. Issue: #1.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-01/<your-github-name>.json
 
