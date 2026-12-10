@@ -3,6 +3,7 @@ read with HTTP range requests (HDF5 and sigproc filterbank)."""
 
 import hashlib
 import json
+import os
 import struct
 import time
 import urllib.parse
@@ -14,7 +15,7 @@ import numpy as np
 from . import positions
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
+DATA = Path(os.environ.get("COLDCASE_DATA") or ROOT / "data")
 API = "http://seti.berkeley.edu/opendata/api/query-files"
 
 
