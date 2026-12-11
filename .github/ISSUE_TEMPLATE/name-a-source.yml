@@ -1,0 +1,24 @@
+name: Name the source of a signal
+description: You know what transmits at one of the open frequencies.
+title: "Source: "
+labels: ["source"]
+body:
+  - type: input
+    id: case
+    attributes:
+      label: Case or frequency
+      placeholder: "q00671, 2051.617 MHz"
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What transmits there
+      description: The satellite, radar, service or device, and why you think so.
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Reference
+      description: A link to a frequency filing, a catalogue or a paper.

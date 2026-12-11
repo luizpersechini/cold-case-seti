@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Cold Case, please cite it as below."
+title: "Cold Case: a second look at discarded radio SETI signals"
+abstract: "An independent audit of signals that Breakthrough Listen's Green Bank survey of nearby stars detected and discarded. Each is measured again in the open data and closed only by a written rule, with hidden test signals to measure how often the rules are wrong."
+type: software
+authors:
+  - family-names: Persechini
+    given-names: Luiz
+repository-code: "https://github.com/luizpersechini/cold-case-seti"
+url: "https://coldcaseseti.org"
+license: MIT
+version: "1.0"
+date-released: "2026-12-11"
+keywords:
+  - SETI
+  - technosignatures
+  - radio astronomy
+  - Breakthrough Listen
+  - open data
+  - citizen science

@@ -52,7 +52,7 @@ LEASE_H = 72
 N_SCOUT_OPEN = 10  # top of the open board
 N_READ, PER_READ, N_SKY = 3, 10, 3
 REFUTE = ["q00144", "q00544", "q00551", "q00593", "q00708"]
-# the nine of the second set that meet the written definition (README)
+# the nine of the second set that meet the written definition (docs/notebook.md)
 NINE = [
     "s3r078",
     "s3r092",

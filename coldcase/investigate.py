@@ -90,7 +90,7 @@ def _brightest(cu, f_pred):
 # How far from the catalogue frequency a signal may start and still be the
 # catalogued hit, before the drift over one time sample is added. Where the
 # true position is known, in the blind controls, the seeds found with a far
-# wider window sat this close (see README); 2026-11-21.
+# wider window sat this close (see docs/notebook.md); 2026-11-21.
 SEED_HZ = 50.0
 
 

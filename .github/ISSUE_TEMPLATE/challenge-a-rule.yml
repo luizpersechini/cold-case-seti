@@ -1,0 +1,32 @@
+name: Challenge a rule
+description: Show where a rule closed a case it should not have, or let interference through.
+title: "Rule challenge: "
+labels: ["rule challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. The rules are at https://coldcaseseti.org/rules/. Evidence beats argument: a plot, a number or a reference is best.
+  - type: input
+    id: rule
+    attributes:
+      label: Which rule
+      placeholder: "D1, D3, D9..."
+    validations:
+      required: true
+  - type: input
+    id: cases
+    attributes:
+      label: Which case or cases
+      description: Case ids from the site, for example q00671 or s3r220.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you think happens instead
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Plots, numbers, references, code.
