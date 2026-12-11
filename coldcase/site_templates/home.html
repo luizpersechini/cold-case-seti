@@ -33,6 +33,8 @@
   </p>
 </section>
 
+<!--DESKJOIN-->
+
 <section
   aria-label="The numbers"
   style="
@@ -59,7 +61,7 @@
         line-height: 1;
       "
     >
-      771
+      {{all_examined}}
     </div>
     <div style="font-weight: 600">discarded signals examined</div>
     <div
@@ -69,7 +71,7 @@
         color: #5a5f6b;
       "
     >
-      of 47 million the survey logged
+      in {{all_sets}} sets, of 47 million the survey logged
     </div>
   </div>
   <div
@@ -90,7 +92,7 @@
         color: #0f6e6a;
       "
     >
-      {{closed}}
+      {{all_closed}}
     </div>
     <div style="font-weight: 600">explained</div>
     <div
@@ -100,7 +102,7 @@
         color: #5a5f6b;
       "
     >
-      {{closed}} of {{examined}}, each by a named rule
+      {{all_closed}} of {{all_examined}}, each by a named rule
     </div>
   </div>
   <div
@@ -121,9 +123,9 @@
         color: #8f5200;
       "
     >
-      {{open_events}}
+      {{all_open}}
     </div>
-    <div style="font-weight: 600">events still open</div>
+    <div style="font-weight: 600">signals still open</div>
     <div
       style="
         font-family: &quot;IBM Plex Mono&quot;, monospace;
@@ -131,7 +133,7 @@
         color: #5a5f6b;
       "
     >
-      {{open_signals}} signals; {{open_unseen}} events not above their controls
+      {{open_events}} events among the 771, {{open_unseen}} of them not above their controls
     </div>
   </div>
   <div
@@ -151,9 +153,9 @@
         line-height: 1;
       "
     >
-      0
+      {{all_cand}}
     </div>
-    <div style="font-weight: 600">candidates</div>
+    <div style="font-weight: 600">pass our written candidate test</div>
     <div
       style="
         font-family: &quot;IBM Plex Mono&quot;, monospace;
@@ -161,10 +163,11 @@
         color: #5a5f6b;
       "
     >
-      among the 771
+      all in {{all_cand_where}}, which says what the test asks; we read them as most likely local
     </div>
   </div>
 </section>
+<p style="margin: 12px 0 0; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 13px; color: #5a5f6b">Counted together above, measured apart: {{all_split}}.</p>
 
 <section
   style="

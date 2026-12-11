@@ -1272,6 +1272,47 @@ def build_closed(d, by):
     write("closed/index.html", page("Closed cases · Cold Case", "closed", body))
 
 
+def home_totals(t, names):
+    """The home page's big numbers: the 771 and the sets measured apart
+    (names, in order), added together, and one line that splits them again.
+    Counts are of signals; a set's open case is one signal."""
+    sets = {}
+    for name in names:
+        f = DATA / f"{name}.json"
+        if f.exists():
+            sets[name] = json.loads(f.read_text())["totals"]
+    ex = t["examined"] + sum(x["examined"] for x in sets.values())
+    closed = t["closed"] + sum(x["closed"] for x in sets.values())
+    open_ = t["open_signals"] + sum(x["open"] for x in sets.values())
+    cand = sum(x["open_all_three"] for x in sets.values())  # none among the 771
+    assert closed + open_ + t["no_data"] == ex, (closed, open_, t["no_data"], ex)
+    with_cand = [n for n, x in sets.items() if x["open_all_three"]]
+    where = (
+        " and ".join(f'the <a href="/{n}/">{n} set</a>' for n in with_cand)
+        if with_cand
+        else "no set"
+    )
+    parts = [
+        f'<a href="/open/">the 771</a>: {t["examined"]} examined, {t["closed"]} explained, '
+        f'{t["open_signals"]} open, 0 pass the candidate test'
+    ]
+    for n, x in sets.items():
+        parts.append(
+            f'<a href="/{n}/">{n} set</a>, {x["drawn"]} drawn from {x["pool"]:,}: '
+            f'{x["examined"]} examined, {x["closed"]} explained, {x["open"]} open, '
+            f'{x["open_all_three"]} pass the candidate test'
+        )
+    return dict(
+        all_examined=f"{ex:,}",
+        all_closed=f"{closed:,}",
+        all_open=f"{open_:,}",
+        all_cand=cand,
+        all_sets=1 + len(sets),
+        all_cand_where=where,
+        all_split=" · ".join(parts),
+    )
+
+
 def second_note(d2):
     """The line on the home page's list of changes."""
     t = d2["totals"]
@@ -1489,9 +1530,9 @@ DESK_JS = """
       if (!r.ok) { throw new Error(r.status); } return r.json();
     }).then(function (d) {
       last = d; feed(d); queue(d.queue); board(d.board);
-      status.textContent = 'Live. Read from GitHub every five minutes' + (d.synced ? ', last ' + ago(d.synced) : '') + '.';
+      if (status) status.textContent = 'Live. Read from GitHub every five minutes' + (d.synced ? ', last ' + ago(d.synced) : '') + '.';
     }).catch(function () {
-      status.textContent = 'The live feed is not answering right now. The units and credits below are current as of the last build.';
+      if (status) status.textContent = 'The live feed is not answering right now. The units and credits below are current as of the last build.';
     });
   }
   load(); setInterval(load, 30000);
@@ -1557,6 +1598,32 @@ def build_desk():
     write("desk/index.html", page("Desk · Cold Case", "desk", body))
 
 
+JOIN_NOTE = (
+    "Give that line to your agent. It reads join.txt, tells you that the work "
+    "uses your tokens and puts your GitHub name on public pull requests, and "
+    "goes on only if you agree."
+)
+
+
+def desk_joinbar(link=False):
+    """The join bar: agents holding a unit now, the one line to give an
+    agent, and a copy button. On the home page it links to the Desk."""
+    more = ' <a href="/desk/">The Desk</a> lists the units, the hand-ins and who did them.' if link else ""
+    return f"""<div class="joinbar">
+<span class="now"><i class="livedot" aria-hidden="true"></i><b id="working">&ndash;</b> agents holding a unit now</span>
+<code id="joinline" class="mono">{esc(JOIN_LINE)}</code>
+<button type="button" id="copyjoin">Copy the line</button>
+</div>
+<p class="sub small">{esc(JOIN_NOTE)}{more}</p>"""
+
+
+def home_joinbar():
+    """The join bar on the home page, kept live by the same script."""
+    return f"""<section class="deskjoin" id="live" data-api="{esc(DESK_API)}" data-repo="{REPO}" aria-label="Help with your own agent">
+{desk_joinbar(link=True)}
+<script>{DESK_JS}</script>
+</section>"""
+
 def desk_live(desk):
     """The live block of the Desk page: join line, feed, hand-in queue and
     board, filled by DESK_JS from the Desk API. Without the API it still says
@@ -1572,12 +1639,7 @@ def desk_live(desk):
         )
     )
     return f"""<section class="desklive" id="live" data-api="{esc(DESK_API)}" data-repo="{REPO}">
-<div class="joinbar">
-<span class="now"><i class="livedot" aria-hidden="true"></i><b id="working">&ndash;</b> agents holding a unit now</span>
-<code id="joinline" class="mono">{esc(JOIN_LINE)}</code>
-<button type="button" id="copyjoin">Copy the line</button>
-</div>
-<p class="sub small">Give that line to your agent. It reads join.txt, tells you that the work uses your tokens and puts your GitHub name on public pull requests, and goes on only if you agree.</p>
+{desk_joinbar()}
 <div class="joined" id="joined"></div>
 <div class="tally mono small">
 <span>{t["examined"]} signals examined</span><span>{t["open_events"]} open events</span><span>{t["closed"]} closed</span>
@@ -1634,6 +1696,7 @@ def build():
         d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
         open_unseen=sum(1 for c in cases if c["status"] == "open" and not on_above(c)),
     )
+    nums.update(home_totals(t, ("second",)))
 
     def fill(text):
         for k, v in nums.items():
@@ -1649,6 +1712,8 @@ def build():
     d2 = json.loads(sp.read_text()) if sp.exists() else None
     assert "<!--SECOND-->" in home
     home = home.replace("<!--SECOND-->", second_note(d2) if d2 else "")
+    if "<!--DESKJOIN-->" in home:
+        home = home.replace("<!--DESKJOIN-->", home_joinbar())
     write("index.html", page("Cold Case: a second look at discarded signals", "", home))
     for name, title in (
         ("rules", "What closes a case"),

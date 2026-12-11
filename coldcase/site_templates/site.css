@@ -216,3 +216,5 @@ details p { margin: 10px 0 0; color: var(--sub); }
 .board .you { color: var(--sub); }
 .joinchip { white-space: nowrap; }
 .livecols h2:not(:first-child) { margin-top: 28px; }
+.deskjoin { display: flex; flex-direction: column; gap: 8px; padding: 0 0 40px; }
+.deskjoin p { margin: 0; }
