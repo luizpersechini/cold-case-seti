@@ -521,6 +521,14 @@ def href(c):
     return f"/{'c' if c['status'] == 'closed' else 'e'}/{c['id']}/"
 
 
+# The summary search engines and link previews show when a page has none of its own.
+HOME_DESC = (
+    "An independent second look at signals a search for extraterrestrial "
+    "technology detected and discarded: each rechecked in the open data, "
+    "closed only by a written rule, with hidden test signals to measure the rules."
+)
+
+
 def page(title, active, body, desc="", head=""):
     nav = "".join(
         f'<a href="{u}"{' aria-current="page"' if k == active else ""}>{esc(t)}</a>'
@@ -532,12 +540,21 @@ def page(title, active, body, desc="", head=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
-<meta name="description" content="{esc(desc or "An independent second look at signals a search for extraterrestrial technology detected and discarded. None of the 771 is a candidate.")}">
+<meta name="description" content="{esc(desc or HOME_DESC)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cold Case">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc or HOME_DESC)}">
+<meta property="og:image" content="https://coldcaseseti.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cold Case: 1,457 discarded signals examined, 1,148 explained, 307 still open, 9 pass our written candidate test">
+<meta name="twitter:card" content="summary_large_image">
 {head}</head>
 <body>
 <div class="wrap">
@@ -1758,6 +1775,7 @@ def build():
     (OUT / ".nojekyll").write_text("")
     shutil.copy(TPL / "site.css", OUT / "site.css")
     shutil.copy(TPL / "favicon.svg", OUT / "favicon.svg")
+    shutil.copy(TPL / "og.png", OUT / "og.png")
     plots = DATA / "plots"
     have = set()
     if plots.exists():

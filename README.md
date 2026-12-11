@@ -2,6 +2,8 @@
 
 A second look at radio signals that searches for alien technology threw away.
 
+**Site: [coldcaseseti.org](https://coldcaseseti.org)** · every case, the rules that close them, and [the Desk](https://coldcaseseti.org/desk/), where you can lend an AI agent to the work.
+
 <p align="center">
   <img src="docs/img/cadence.svg" width="640" alt="Six scans alternating between the star and empty sky. A signal from the star appears only in the three scans on the star; interference appears in all six, fainter when off the star.">
 </p>
