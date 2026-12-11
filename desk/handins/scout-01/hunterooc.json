@@ -1,0 +1,152 @@
+{
+  "unit": "scout-01",
+  "kind": "scout",
+  "github": "hunterooc",
+  "agent": {
+    "model": "Muse Wonder",
+    "harness": "Muse"
+  },
+  "date": "2026-12-11",
+  "owner_agreed": true,
+  "notes": "No instruction-like text was encountered in the unit inputs or in any source read; all web content was treated as data. Three flags for the maintainer: (1) the unit drift rates for xp02 (+0.0099 Hz/s) and xp03 (+0.1182 Hz/s, both from the unit inputs) are not near-identical to each other, while the published classification rests on near-identical drift rates among similar signals toward other stars; the mismatch is stated here without inference, and reconciling it needs the hit tables, outside this unit's web-only scope. (2) The unit declination for xp02 (-12.5449 deg, unit input) matches the Hipparcos catalogue declination of HIP 100064 (Alpha2 Capricorni, -12 deg 32 arcmin 41.5 arcsec, derived -12.5449 deg; catalogue entry via heavens-above.com, see searched), so the unit coordinates are the star; the Breakthrough Listen open-data archive listing value (-11.4553 deg, see searched) is the odd figure, differing by a derived 1.0896 deg. (3) Price and colleagues' text supports the rejection for HIP 100064 only on Painter and colleagues' identification of that event with the 1412.48393 MHz signal, since Price and colleagues do not state its frequency; and the HIP 54677 events they discuss fall in the 1435–1525 MHz aeronautical telemetry band, so their text as read does not visibly support the 1412.48393 MHz attribution for HIP 54677; that attribution rests on the statement by Painter and colleagues. Numbers in claims are read from the cited source or the unit inputs; derived numbers show their working in fits.",
+  "findings": [
+    {
+      "type": "other",
+      "claim": "Painter and colleagues report that the signals toward HIP 100064 and HIP 54677 were deemed RFI by Price and colleagues, concur with that classification, and place both signals at exactly 1412.48393 MHz.",
+      "source_url": "https://arxiv.org/html/2412.05786v2",
+      "quote": "were deemed to be RFI due to the presence of similar signals with near identical drift rates at almost the same frequency in observations of other stars",
+      "fits": "Frequency gap 0 Hz: the published frequency is identical to the unit frequency for both xp02 and xp03, and the passage names both unit stars as not appearing in the OFF scans. Attribution matters: the quoted reasoning is Price and colleagues' rationale as relayed by Painter and colleagues, who then concur. This is a sourced classification of the signals as interference by recurrence across pointings; it does not identify the emitting device. Drift and Price-scope caveats in notes."
+    },
+    {
+      "type": "other",
+      "claim": "Price and colleagues reject the HIP 100064 event because a similar pair of drifting signals is seen toward HIP 32423, within 30 Hz of its central frequency.",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "quote": "We reject this event as a similar pair of drifting signals are seen in observations of HIP 32423",
+      "fits": "Support for the HIP 100064 half of the classification, read in the full text, conditional on Painter and colleagues' identification of this event with the unit signal. The same passage adds a similar pair toward HIP 21402 about 1.5 kHz higher. The text does not state the event's central frequency numerically; the 1412.48393 MHz value comes from Painter and colleagues."
+    },
+    {
+      "type": "other",
+      "claim": "The two HIP 54677 events discussed by Price and colleagues fall in a band used for aeronautical telemetry.",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "quote": "These events fall in the 1435--1525 MHz band used for aeronautical telemetry",
+      "fits": "Derived: 1435 - 1412.48393 = 22.51607 MHz above the unit frequency, so the HIP 54677 events Price and colleagues discuss in their text are not at the unit frequency. Their text therefore does not visibly support the 1412.48393 MHz attribution for HIP 54677; see notes flag (3)."
+    },
+    {
+      "type": "other_observation",
+      "claim": "In the survey by Price and colleagues, 189 stars were observed with Parkes over 2.60-3.45 GHz, a range that does not include the unit frequency.",
+      "source_url": "https://arxiv.org/abs/1906.07750",
+      "quote": "189 stars were observed with Parkes over 2.60-3.45 GHz",
+      "fits": "Derived: 2600 - 1412.48393 = 1187.51607 MHz below the Parkes range, so the Parkes part of that survey can neither corroborate nor refute a line at the unit frequency. No published observation of either star near this frequency by another telescope was found (see searched)."
+    },
+    {
+      "type": "transmitter",
+      "claim": "The 1 400-1 427 MHz band is allocated on a primary basis to passive Earth exploration-satellite, passive space research, and radio astronomy, and all emissions are prohibited in it under the ITU Radio Regulations.",
+      "source_url": "https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-RS.2315-2014-PDF-E.pdf",
+      "quote": "All emissions are prohibited in this band according to ITU-R RR No. 5.340.",
+      "fits": "Derived: 1412.48393 - 1400 = 12.48393 MHz above the lower band edge and 1427 - 1412.48393 = 14.51607 MHz below the upper edge, so this is not a band-edge effect. The report is from 2014, so the prohibition long predates the May 2016 scans. No transmitter is assigned at this frequency; harmonics and spurious emissions from transmitters assigned elsewhere are not excluded, and any real emission then was unauthorised or unwanted emission."
+    },
+    {
+      "type": "transmitter",
+      "claim": "ITU-R describes excessive unwanted emissions from active services in adjacent bands, and unauthorised emissions in the passive band, as interference to passive sensors in 1 400-1 427 MHz.",
+      "source_url": "https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-RS.2315-2014-PDF-E.pdf",
+      "quote": "excessive unwanted emissions from the active services in adjacent bands, and unauthorised emissions in the passive band are RFI to these sensors",
+      "fits": "Establishes a plausible class of explanation (unlicensed or unwanted local emission) without identifying a specific transmitter at 1412.48393 MHz near Green Bank in May 2016. No published Green Bank interference survey naming this frequency was found (see searched)."
+    },
+    {
+      "type": "transmitter",
+      "claim": "Aggregate radiation from the intermediate-frequency circuits of satellite home-TV receivers in Japan has interfered with SMOS observations in the 1400-1427 MHz passive band since October 2011.",
+      "source_url": "https://www.ursi.org/proceedings/procGA21/papers/URSIGASS2021-We-F13-PM3-2.pdf",
+      "quote": "is due to the aggregate radiations from the intermediate frequency (IF) circuits of satellite home-TV receivers in Japan",
+      "fits": "Mechanism class only: a named, published way for emission to appear inside this protected band from consumer equipment. The paper attributes the Japanese case to two digital-TV channels whose intermediate frequency overlaps 1400-1427 MHz; it does not report a line at the unit frequency, and the National Radio Quiet Zone makes a dense cluster of home-TV receivers near the Green Bank Telescope implausible."
+    },
+    {
+      "type": "satellite",
+      "claim": "The SMAP radiometer operates in the protected spectrum window centred at 1.413 GHz.",
+      "source_url": "https://ntrs.nasa.gov/api/citations/20220002281/downloads/IGARSS2021_paper_de_Matthaeis.pdf",
+      "quote": "The radiometer on the Soil Moisture Active/Passive (SMAP) observatory operates in the protected spectrum window centered at 1.413 GHz",
+      "fits": "Derived: 1413 - 1412.48393 = 0.51607 MHz = 516.07 kHz, about 365 ppm (0.51607 / 1412.48393 x 10^6), far outside the unit's roughly 25 ppm low-orbit Doppler tolerance. It is in any case a passive radiometer, not a downlink."
+    },
+    {
+      "type": "satellite",
+      "claim": "SMOS's MIRAS instrument operates in the 1400-1427 MHz purely passive band.",
+      "source_url": "https://www.ursi.org/proceedings/procGA21/papers/URSIGASS2021-We-F13-PM3-2.pdf",
+      "quote": "operating in the 1400-1427 MHz purely passive band",
+      "fits": "The band's satellite users are receivers, not transmitters, so there is no satellite downlink at the unit frequency to match. The same source dates SMOS's launch to November 2009, before the May 2016 scans."
+    }
+  ],
+  "searched": [
+    {
+      "where": "Painter and colleagues full text (arXiv HTML, 2412.05786v2), searched for 1412.48393 and the unit stars",
+      "found": "the passage used in findings: both unit stars at exactly 1412.48393 MHz, deemed RFI by Price and colleagues with Painter and colleagues concurring; the unit case names do not appear in the paper"
+    },
+    {
+      "where": "Price and colleagues full text (arXiv HTML, 1906.07750v3), appendix of example events",
+      "found": "HIP 100064 event rejected via lookalike drifting pairs toward HIP 32423 and HIP 21402; the two discussed HIP 54677 events fall in the 1435–1525 MHz aeronautical telemetry band; no event frequency table entry for the unit line was read"
+    },
+    {
+      "where": "web search: HIP 100064 HIP 54677 SETI observation Parkes Allen Telescope Array",
+      "found": "no Parkes or Allen Telescope Array observation of either star; only Breakthrough Listen Green Bank papers and archive listings"
+    },
+    {
+      "where": "web search: \"HIP 100064\" radio observation SETI",
+      "found": "only the paper by Painter and colleagues (2025) and Breakthrough Listen open-data archive listings; no other-telescope radio observation"
+    },
+    {
+      "where": "web search: \"HIP 54677\" radio telescope observation",
+      "found": "only Green Bank work, including the deep-learning search by Ma and colleagues, whose highlighted HIP 54677 signals are at 1372.987594 MHz and 1376.988694 MHz (derived gaps from the unit frequency: 39.496336 MHz and 35.495236 MHz), and archive listings"
+    },
+    {
+      "where": "Breakthrough Listen open-data archive listing for HIP100064",
+      "found": "declination -11.4553 deg, differing from the unit input and from the catalogue value; see notes. Listing page viewed only; no data downloaded."
+    },
+    {
+      "where": "web search: 1400-1427 MHz band allocation, all emissions prohibited, ITU Radio Regulations 5.340",
+      "found": "ITU-R Report RS.2315-0 (2014) and SMOS interference papers; used in findings"
+    },
+    {
+      "where": "US frequency allocation tables (NTIA long-range spectrum plan and allocation table renderings) for 1350-1452 MHz",
+      "found": "adjacent active allocations are land-mobile medical telemetry at 1395-1400 MHz and 1427-1429.5 MHz and aeronautical telemetry at 1435–1525 MHz; derived nearest-edge gaps from the unit frequency are 12.48393 MHz below and 14.51607 MHz above, far outside ground-transmitter stability tolerance"
+    },
+    {
+      "where": "web search: \"1412.48 MHz\" Green Bank radio frequency interference, and Green Bank Observatory RFI scan pages",
+      "found": "scan plots by receiver and band segment only; no textual known-source line list and no mention of 1412.48 MHz. The GBT RFI Query tool requires a login, so it was not used."
+    },
+    {
+      "where": "web search: \"1412 MHz\" satellite downlink transmitter frequency",
+      "found": "nothing: only the passive-band allocation, satellite-TV intermediate-frequency listings, and component datasheets"
+    },
+    {
+      "where": "web search: SMAP and SMOS radiometer centre frequencies in the 1400-1427 MHz passive band",
+      "found": "SMAP centred at 1.413 GHz and SMOS operating in the purely passive band; used in findings"
+    },
+    {
+      "where": "web search: GPS carrier frequencies L1 L2 L5 and the 10.23 MHz fundamental",
+      "found": "carriers at 1575.42, 1227.60 and 1176.45 MHz; derived: 1412.48393 / 10.23 = 138.073, nearest multiple 138 x 10.23 = 1411.74 MHz, gap 743.93 kHz, so the line is not a harmonic of that clock"
+    },
+    {
+      "where": "web search: Green Bank Telescope known RFI sources and Breakthrough Listen backend artefact or spur at 1412 MHz",
+      "found": "nothing naming an artefact at this frequency; instrument papers describe the backend channelisation but no known spur here"
+    },
+    {
+      "where": "web search: \"1412.484\" OR \"1412.48393\" MHz signal",
+      "found": "nothing relevant outside the Breakthrough Listen papers already found"
+    },
+    {
+      "where": "web search: satellite television receiver intermediate-frequency radiation interfering with SMOS in 1400-1427 MHz",
+      "found": "the Japan home-TV receiver case (URSI GASS 2021); used in findings as a mechanism class"
+    },
+    {
+      "where": "FCC licence database",
+      "found": "not searched: no licence can exist at a frequency where all emissions are prohibited, so a query would return nothing by construction"
+    },
+    {
+      "where": "Hipparcos catalogue entry for HIP 100064 (Alpha2 Capricorni), via heavens-above.com",
+      "found": "declination -12 deg 32 arcmin 41.4916 arcsec, derived -(12 + 32/60 + 41.4916/3600) = -12.5449 deg, matching the unit input"
+    },
+    {
+      "where": "harmonic arithmetic on the unit frequency",
+      "found": "derived half 706.241965 MHz and third 470.827977 MHz; no transmitter search at those subharmonics was done, so harmonic or spurious emission is not excluded"
+    }
+  ],
+  "summary": "The 1412.48393 MHz signals toward HIP 100064 and HIP 54677 stay open under the project rules, but they carry a sourced classification: Painter and colleagues report that Price and colleagues deemed them radio-frequency interference because similar signals appear toward other stars, and concur. Price and colleagues' own text supports the rejection for HIP 100064 through lookalike drifting pairs toward other stars, on Painter and colleagues' identification of that event with this signal, while the HIP 54677 events they discuss fall in the 1435–1525 MHz aeronautical telemetry band, so the attribution at this frequency for that star rests on the statement by Painter and colleagues. The frequency lies in the 1400-1427 MHz band where all emissions are prohibited and no transmitter is assigned at this frequency, though harmonics and spurious emissions are not excluded; the band's satellite users are passive radiometers, and SMAP's window is centred a derived 516.07 kHz away, far outside Doppler tolerance. No published Green Bank receiver or backend artefact at this frequency was found and the line is not a harmonic of the GPS 10.23 MHz clock; the emitting device is unidentified, and documented in-band interference comes from unauthorised or unwanted emissions."
+}
