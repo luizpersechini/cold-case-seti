@@ -103,9 +103,10 @@ def read_case(client, code, role, system, source="manual"):
         # used about 5k tokens per reply in a test and truncated the answer.
         # Readers write their reasoning in the reply, so it is off unless asked.
         # (This model rejects type "disabled" and asks for "between_tools".)
+        # Haiku has thinking off by default and rejects "between_tools".
         extra = (
             {}
-            if os.environ.get("COLDCASE_THINKING")
+            if os.environ.get("COLDCASE_THINKING") or "haiku" in MODEL
             else {"thinking": {"type": "between_tools"}}
         )
         resp = client.messages.create(

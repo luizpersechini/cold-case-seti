@@ -62,14 +62,43 @@ ROUNDS = {
         "halves": False,
         "out": OUT.with_name("s3_round3.json"),
     },
+    # Round 4 (2026-12-10) is a third collection, written before anything was
+    # measured: the class of the 771 (a hit in one or two of the three
+    # on-star scans, the same filters as the queue: in band, under 3.9 Hz/s,
+    # at most one source, at most 20 hits per seed scan) but S/N 15 to under
+    # 25, just below the queue's cut. At most two per star and ten in any
+    # 10 MHz, seed 20261210, no quota by drift. Cases run in the order drawn,
+    # so a run stopped early leaves a random subset.
+    4: {
+        "seed": 20261210,
+        "prefix": "s4a",
+        "cap": 10,
+        "n": 2000,
+        "halves": False,
+        "pool": "near",
+        "origin": "below the cut: a hit in one or two on-star scans, S/N 15 to 25",
+        "out": OUT.with_name("s4_round4.json"),
+    },
 }
+BAND = """abs(drift) < 3.9 and (
+    (band = 'L' and freq between 1100 and 1900 and not freq between 1200 and 1340) or
+    (band = 'S' and freq between 1800 and 2800 and not freq between 2300 and 2360))"""
+NEAR = f"""with s2 as (select * from '{TRACKS}' where {BAND}),
+s3 as (select * from s2 where nsrc <= 1),
+s4 as (select * from s3 where (cadence, seed_scan) in
+    (select cadence, seed_scan from s3 group by 1, 2 having count(*) <= 20))
+select cadence, target, band, seed_scan, freq, drift, snr from s4
+where snr >= 15 and snr < 25 order by cadence, freq"""
 POOL = """cls = 'S2' and abs(drift) < 3.9 and snr >= 25 and (
     (band = 'L' and freq between 1100 and 1900 and not freq between 1200 and 1340) or
     (band = 'S' and freq between 1800 and 2800 and not freq between 2300 and 2360))"""
 
 
-def pool_counts():
+def pool_counts(rnd=1):
     con = duckdb.connect()
+    if ROUNDS[rnd].get("pool") == "near":
+        n = con.execute(f"select count(*) from ({NEAR})").fetchone()[0]
+        return {"the queue's filters, S/N 15 to under 25": n}
     q = f"select count(*) from '{TRACKS}' where "
     return {
         "all three on-star scans, off-star hit nearby (in band, under 3.9 Hz/s)": con.execute(
@@ -93,14 +122,13 @@ def sample(rnd=1):
         if rnd > 1
         else set()
     )
-    rows = (
-        duckdb.connect()
-        .execute(
-            f"select cadence, target, band, seed_scan, freq, drift, snr from '{TRACKS}' "
-            f"where {POOL} order by cadence, freq"
-        )
-        .fetchall()
+    sql = (
+        NEAR
+        if cfg.get("pool") == "near"
+        else f"select cadence, target, band, seed_scan, freq, drift, snr from '{TRACKS}' "
+        f"where {POOL} order by cadence, freq"
     )
+    rows = duckdb.connect().execute(sql).fetchall()
     hits = db.connect()
     mjd_of = {
         (c, p): m
@@ -135,8 +163,11 @@ def sample(rnd=1):
         out.append(
             {
                 "id": f"{cfg['prefix']}{len(out) + 1:03d}",
-                "origin": "pilot: all three on-star scans, off-star hit within "
-                "1.2 kHz but not on the track",
+                "origin": cfg.get(
+                    "origin",
+                    "pilot: all three on-star scans, off-star hit within "
+                    "1.2 kHz but not on the track",
+                ),
                 "target": tgt,
                 "site": "GBT",
                 "freq_mhz": float(f),
@@ -360,7 +391,7 @@ def report(say=print, rnd=1):
     gb = sum(r["net_mb"] or 0 for r in rows) / 1000
     mins = sum(r["seconds"] or 0 for r in rows) / 60
     summary = {
-        "pool": pool_counts() if TRACKS.exists() else None,
+        "pool": pool_counts(rnd) if TRACKS.exists() else None,
         "drawn": len(sample(rnd)),
         "done": len(rows),
         "measured": len(ok),
@@ -399,7 +430,7 @@ def main():
     cmd = args[0] if args else "plan"
     rnd = int(args[args.index("--round") + 1]) if "--round" in args else 1
     if cmd == "plan":
-        for k, v in pool_counts().items():
+        for k, v in pool_counts(rnd).items():
             print(f"{v:>8}  {k}")
         cases = sample(rnd)
         for c in cases:
