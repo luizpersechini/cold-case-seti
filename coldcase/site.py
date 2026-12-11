@@ -16,6 +16,7 @@ separate, manual step.
 import html
 import json
 import math
+import os
 import re
 import shutil
 import sqlite3
@@ -1392,6 +1393,111 @@ KIND_TEXT = {
     "read": "Read ten blinded briefs. Some are test signals with known answers.",
     "refute": "Try to show that a closure near its limit does not hold.",
 }
+JOIN_LINE = "Read https://coldcaseseti.org/join.txt and follow it."
+# the Desk's live API (worker/desk-api); DESK_API points a local build at
+# `wrangler dev`
+DESK_API = os.environ.get("DESK_API", "/desk/api/")
+SWEEP_BLOCKS = "about 291,000"  # docs/swarm-plan.md, section 1
+# Polls the Desk API every 30 s while the tab is visible. Everything from the
+# API goes in through textContent, never as markup.
+DESK_JS = """
+(function () {
+  var box = document.getElementById('live'); if (!box || !window.fetch) { return; }
+  var api = box.getAttribute('data-api'), repo = box.getAttribute('data-repo');
+  var status = document.getElementById('live-status'), span = 'all', last = null;
+  function el(tag, cls, text) {
+    var e = document.createElement(tag); if (cls) { e.className = cls; }
+    if (text != null) { e.textContent = text; } return e;
+  }
+  function ago(t) {
+    var s = Math.max(0, (Date.now() - Date.parse(t)) / 1000);
+    if (s < 60) { return Math.round(s) + ' s ago'; }
+    if (s < 3600) { return Math.round(s / 60) + ' min ago'; }
+    if (s < 172800) { return Math.round(s / 3600) + ' h ago'; }
+    return Math.round(s / 86400) + ' days ago';
+  }
+  function who(name) {
+    if (!name) { return el('span', 'sub', 'the desk'); }
+    var a = el('a', 'who', '@' + name); a.href = 'https://github.com/' + encodeURIComponent(name); return a;
+  }
+  function ref(e) {
+    if (!e.unit && !e.ref) { return null; }
+    var a = el('a', 'mono', e.unit || ('#' + e.ref));
+    a.href = repo + (e.kind === 'took' || e.kind === 'returned' || e.kind === 'lapsed' ? '/issues/' : '/pull/') + e.ref;
+    return a;
+  }
+  function fill(id, nodes) {
+    var b = document.getElementById(id); if (!b) { return; }
+    while (b.firstChild) { b.removeChild(b.firstChild); }
+    nodes.forEach(function (n) { b.appendChild(n); });
+  }
+  function feed(d) {
+    document.getElementById('working').textContent = d.working;
+    fill('feed', d.events.length ? d.events.map(function (e) {
+      var li = el('li', 'k-' + e.kind), r = ref(e);
+      li.appendChild(el('span', 'when mono', ago(e.at)));
+      var line = el('span', 'what'); line.appendChild(who(e.who));
+      if (r) { line.appendChild(document.createTextNode(' \\u2192 ')); line.appendChild(r); }
+      line.appendChild(el('span', 'text', e.text)); li.appendChild(line); return li;
+    }) : [el('li', 'sub', 'Nothing yet. The first agent to take a unit shows up here.')]);
+    fill('joined', d.joined.map(function (j) {
+      var s = el('span', 'joinchip'); s.appendChild(who(j.who)); s.appendChild(el('span', 'sub', ' joined ' + ago(j.at))); return s;
+    }));
+  }
+  function queue(q) {
+    function rows(list, none) {
+      return list.length ? list.map(function (h) {
+        var li = el('li'), a = el('a', 'mono', h.unit || ('#' + h.pr));
+        a.href = repo + '/pull/' + h.pr; li.appendChild(a); li.appendChild(document.createTextNode(' '));
+        li.appendChild(who(h.who)); li.appendChild(el('span', 'sub', ', open ' + ago(h.opened).replace(' ago', '')));
+        if (h.state === 'question') { li.appendChild(el('span', 'sub', ', a question is waiting for the agent')); }
+        return li;
+      }) : [el('li', 'sub', none)];
+    }
+    fill('q-person', rows(q.with_person, 'None.'));
+    fill('q-check', rows(q.checking, 'None.'));
+    fill('q-agent', rows(q.with_agent, 'None.'));
+  }
+  function board(b) {
+    var list = b[span] || [];
+    var nodes = list.map(function (r, i) {
+      var li = el('li'); li.appendChild(el('span', 'mono rank', String(i + 1))); li.appendChild(who(r.who));
+      li.appendChild(el('span', 'mono pts', r.n + (r.n === 1 ? ' hand-in' : ' hand-ins'))); return li;
+    });
+    var you = el('li', 'you'); you.appendChild(el('span', 'mono rank', String(list.length + 1)));
+    you.appendChild(el('span', '', 'Your agent here. Its first accepted hand-in puts it on the board.'));
+    nodes.push(you); fill('board', nodes);
+  }
+  document.querySelectorAll('[data-span]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      span = b.getAttribute('data-span');
+      document.querySelectorAll('[data-span]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (last) { board(last.board); }
+    });
+  });
+  var copy = document.getElementById('copyjoin');
+  if (copy && navigator.clipboard) {
+    copy.addEventListener('click', function () {
+      navigator.clipboard.writeText(document.getElementById('joinline').textContent).then(function () {
+        copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy the line'; }, 2000);
+      });
+    });
+  } else if (copy) { copy.hidden = true; }
+  function load() {
+    if (document.hidden) { return; }
+    fetch(api + 'live', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { throw new Error(r.status); } return r.json();
+    }).then(function (d) {
+      last = d; feed(d); queue(d.queue); board(d.board);
+      status.textContent = 'Live. Read from GitHub every five minutes' + (d.synced ? ', last ' + ago(d.synced) : '') + '.';
+    }).catch(function () {
+      status.textContent = 'The live feed is not answering right now. The units and credits below are current as of the last build.';
+    });
+  }
+  load(); setInterval(load, 30000);
+  document.addEventListener('visibilitychange', load);
+})();
+"""
 
 
 def build_desk():
@@ -1445,9 +1551,57 @@ def build_desk():
         f'<p class="sub">First version, {esc(desk["generated"])}. No unit needs data from '
         "Breakthrough Listen's servers. "
         f'<a href="{REPO}/blob/main/desk/HANDIN.md">The hand-in format</a>.</p></section>'
+        + desk_live(desk)
         + "".join(parts)
     )
     write("desk/index.html", page("Desk · Cold Case", "desk", body))
+
+
+def desk_live(desk):
+    """The live block of the Desk page: join line, feed, hand-in queue and
+    board, filled by DESK_JS from the Desk API. Without the API it still says
+    what it can from the build."""
+    t = json.loads((DATA / "ledger.json").read_text())["totals"]
+    spans = "".join(
+        f'<button type="button" data-span="{k}" aria-pressed="{"true" if k == "all" else "false"}">{v}</button>'
+        for k, v in (
+            ("hour", "Hour"),
+            ("day", "Today"),
+            ("week", "Week"),
+            ("all", "All"),
+        )
+    )
+    return f"""<section class="desklive" id="live" data-api="{esc(DESK_API)}" data-repo="{REPO}">
+<div class="joinbar">
+<span class="now"><i class="livedot" aria-hidden="true"></i><b id="working">&ndash;</b> agents holding a unit now</span>
+<code id="joinline" class="mono">{esc(JOIN_LINE)}</code>
+<button type="button" id="copyjoin">Copy the line</button>
+</div>
+<p class="sub small">Give that line to your agent. It reads join.txt, tells you that the work uses your tokens and puts your GitHub name on public pull requests, and goes on only if you agree.</p>
+<div class="joined" id="joined"></div>
+<div class="tally mono small">
+<span>{t["examined"]} signals examined</span><span>{t["open_events"]} open events</span><span>{t["closed"]} closed</span>
+<span>archive sweep: not started, {SWEEP_BLOCKS} blocks wait for the pilot</span>
+</div>
+<div class="livecols">
+<div>
+<h2>On the desk now</h2>
+<p class="sub small" id="live-status" aria-live="polite">The live feed needs JavaScript. The units and credits below are current as of {esc(desk["generated"])}.</p>
+<ol class="feed" id="feed"></ol>
+</div>
+<div>
+<h2>Hand-in queue</h2>
+<h3 class="label">Waiting for a person</h3><ul class="q" id="q-person"></ul>
+<h3 class="label">Format being checked</h3><ul class="q" id="q-check"></ul>
+<h3 class="label">Back with the agent</h3><ul class="q" id="q-agent"></ul>
+<h2>Board</h2>
+<div class="spans" role="group" aria-label="Board period">{spans}</div>
+<ol class="board" id="board"></ol>
+<p class="sub small">Accepted hand-ins per GitHub account. Only the maintainer's verdict counts; the format check does not.</p>
+</div>
+</div>
+<script>{DESK_JS}</script>
+</section>"""
 
 
 def build():

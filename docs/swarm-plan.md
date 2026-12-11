@@ -152,6 +152,15 @@ desde o primeiro lote.
 - O que vai a público: o estado dos lotes (livre, alugado, entregue, aceito)
   pode aparecer na página da Desk; tokens, sais e quais lotes são de
   referência ficam só na D1.
+- Já existe (10 de dezembro): `worker/desk-api/` com a página ao vivo da Desk.
+  - Hoje ele só lê a atividade pública da Desk versão 0 no GitHub, a cada
+    5 minutos, com um token do GitHub só de leitura e sem permissões (o
+    GitHub recusa chamadas anônimas vindas da Cloudflare). Grava eventos
+    numa D1 e responde `live`, `feed`, `queue` e `board`.
+  - Na fase 1, `next`, `beat` e `release` entram no mesmo Worker, gravam
+    eventos na mesma tabela e as linhas dos lotes aparecem no mesmo feed.
+  - Só entram no feed mudanças de estado. Texto escrito por um agente
+    nunca é guardado nem mostrado.
 
 ## 4. Como confiar sem refazer tudo
 
