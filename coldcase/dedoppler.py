@@ -60,11 +60,15 @@ def search(
     top=10,
     drift_center=None,
     drift_half=None,
+    examine=2000,
 ):
     """Blind search. Returns hits as dicts with chan, snr, drift (Hz/s).
     With drift_center/drift_half only drifts in that window are tried.
     A weaker hit whose path touches a stronger hit's path inside the scan is
-    dropped: it is the strong signal seen through a slightly wrong drift."""
+    dropped: it is the strong signal seen through a slightly wrong drift.
+    Only the `examine` strongest channels (at least 50 per wanted hit) are
+    looked at; None looks at every channel. Next to a very strong line the
+    ghosts can use up that budget before weaker real lines are reached."""
     nt, nf = data.shape
     flat = flatten(data)
     t = np.arange(nt) * tsamp
@@ -88,7 +92,7 @@ def search(
     hits = []
     taken = np.zeros(nf, dtype=bool)
     order = np.argsort(best)[::-1]
-    for k in order[: max(2000, 50 * top)]:
+    for k in order[: nf if examine is None else max(examine, 50 * top)]:
         if best[k] < snr_min or len(hits) >= top:
             break
         if taken[k]:

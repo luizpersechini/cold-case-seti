@@ -17,8 +17,11 @@ The rule, written before anything was measured (2026-12-10):
   seed from the node's channels whose centre lies in 1100-1900 MHz outside
   1200-1340 MHz (the queue's band rule), the two edge channels left out.
 - Search: dedoppler.search on each ON scan of a block, |drift| up to 3.9 Hz/s,
-  S/N 15 or more, drift not zero. An ON scan with more than 20 such hits in
-  a block is crowded and gives no cases (the queue's crowding rule). Hits in
+  S/N 15 or more, drift not zero, every channel looked at (the default budget
+  of 2000 is used up by the ghosts of a strong RFI line). An ON scan with
+  more than 20 such hits in a block is crowded and gives no cases (the
+  queue's crowding rule); a test signal only in crowded scans counts as not
+  searched, not as missed. Hits in
   different ON scans that lie on one track count once, at the strongest.
 - Each hit is a case run through the first pass as it stands
   (investigate.run without hit tables, then triage.decide: rules D1 to D7
@@ -250,6 +253,7 @@ def search_block(cad, f_c, say):
             max_drift=MAX_DRIFT,
             snr_min=SNR_MIN,
             top=CROWDED + 1,
+            examine=None,
         )
         step = dd.drift_step(fo, cu["tsamp"], cu["data"].shape[0])
         hs = [h for h in hs if abs(h["drift"]) > 0.5 * step]
@@ -386,6 +390,14 @@ def do_block(led, cad, f_c, say):
         led.commit()
     for t in tests:
         if t["kind"] not in seen_tests:
+            # an ON scan with more than CROWDED hits is not searched: a test
+            # signal only in such scans was never looked for
+            on = [p for p, c in zip(t["inject"]["present_on"], crowded) if p and not c]
+            why = (
+                "not found by the search"
+                if on
+                else "not searched: its ON scans crowded"
+            )
             led.execute(
                 "insert or replace into bl_extra_controls values (?,?,?,?,?,?,?,?,?)",
                 (
@@ -395,12 +407,12 @@ def do_block(led, cad, f_c, say):
                     t["kind"],
                     0,
                     0,
-                    "not found by the search",
+                    why,
                     "",
                     "",
                 ),
             )
-            say(f"  test signal {t['kind']}: NOT found by the search")
+            say(f"  test signal {t['kind']}: {why.upper() if on else why}")
     led.execute(
         "insert or replace into bl_extra_blocks values (?,?,?,?,?,?,?,?,?,?)",
         (
@@ -492,9 +504,9 @@ def report(say=print):
             )
         ),
         "tests": [
-            {"kind": k, "n": n, "found": f, "open": o}
-            for k, n, f, o in q(
-                "select kind, count(*), sum(found), sum(status = 'open') from bl_extra_controls group by 1 order by 1"
+            {"kind": k, "n": n, "found": f, "not_searched": ns, "open": o}
+            for k, n, f, ns, o in q(
+                "select kind, count(*), sum(found), sum(status like 'not searched%'), sum(status = 'open') from bl_extra_controls group by 1 order by 1"
             )
         ],
         "open": [
