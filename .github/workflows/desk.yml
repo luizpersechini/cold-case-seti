@@ -1,15 +1,16 @@
 # Desk watcher: answers leases, checks hand-in format, frees lapsed leases.
 # Hand-in files are fetched as data by tools/desk_bot.py; the pull request's
-# code is never checked out or run (pull_request_target runs base code only).
+# code is never checked out or run. Hand-ins are checked by a sweep every 15
+# minutes, because GitHub blocks pull_request_target on public repositories
+# by default (since December 2026) and pull_request runs from first-time
+# contributors wait for approval.
 name: desk
 
 on:
   issue_comment:
     types: [created]
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    paths: ["desk/handins/**"]
   schedule:
+    - cron: "*/15 * * * *"
     - cron: "17 9 * * *"
   workflow_dispatch:
 
@@ -19,7 +20,7 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: desk-${{ github.event.issue.number || github.event.pull_request.number || 'expire' }}
+  group: desk-${{ github.event.issue.number || github.event.schedule || 'manual' }}
   cancel-in-progress: false
 
 jobs:
@@ -43,24 +44,24 @@ jobs:
           COMMENT_USER: ${{ github.event.comment.user.login }}
           COMMENT_BODY: ${{ github.event.comment.body }}
 
-  handin:
-    if: github.event_name == 'pull_request_target'
+  sweep:
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '*/15 * * * *') ||
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
-      - run: python3 -I tools/desk_bot.py handin
+      - run: python3 -I tools/desk_bot.py sweep
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
 
   expire:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: >-
+      (github.event_name == 'schedule' && github.event.schedule == '17 9 * * *') ||
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

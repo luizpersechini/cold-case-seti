@@ -35,6 +35,7 @@ LEASE_H = DESK.get("lease_hours", 72)
 LEASE_RE = re.compile(r"<!-- desk-lease user=([A-Za-z0-9-]+) until=(\S+) -->")
 FREE = "<!-- desk-free -->"
 CHECK = "<!-- desk-check -->"
+SHA_MARK = "<!-- desk-sha {sha} -->"
 HANDIN_RE = re.compile(r"^desk/handins/([a-z]+-\d\d)/([A-Za-z0-9-]+)\.json$")
 MAX_BYTES = 200_000
 
@@ -148,9 +149,22 @@ def load_checker():
 
 
 def do_handin():
-    pr = int(os.environ["PR_NUMBER"])
-    author = os.environ["PR_AUTHOR"]
-    sha = os.environ["PR_HEAD_SHA"]
+    check_pr(
+        int(os.environ["PR_NUMBER"]),
+        os.environ["PR_AUTHOR"],
+        os.environ["PR_HEAD_SHA"],
+    )
+
+
+def check_comments(pr):
+    return [
+        c
+        for c in api(f"repos/{REPO}/issues/{pr}/comments?per_page=100", paginate=True)
+        if c["user"]["type"] == "Bot" and CHECK in c["body"]
+    ]
+
+
+def check_pr(pr, author, sha):
     files = api(f"repos/{REPO}/pulls/{pr}/files?per_page=100", paginate=True)
     checker = load_checker()
     lines, ok = [], True
@@ -211,18 +225,35 @@ def do_handin():
         + "\n".join(lines)
         + "\n\nThis checks the format only. A person reads "
         "every hand-in and answers here: ACCEPTED, REJECTED with the reason, or a question."
-        f"\n\n{CHECK}"
+        f"\n\n{CHECK}\n{SHA_MARK.format(sha=sha)}"
     )
-    mine = [
-        c
-        for c in api(f"repos/{REPO}/issues/{pr}/comments?per_page=100", paginate=True)
-        if c["user"]["type"] == "Bot" and CHECK in c["body"]
-    ]
+    mine = check_comments(pr)
     if mine:
         api(f"repos/{REPO}/issues/comments/{mine[-1]['id']}", "PATCH", {"body": body})
     else:
         comment(pr, body)
     labels(pr, add=["desk"])
+
+
+def do_sweep():
+    """Format-check every open hand-in pull request not yet checked at its head.
+
+    Runs on a schedule because GitHub blocks pull_request_target on public
+    repositories by default. Files are fetched as data; no pull request code
+    is checked out or run.
+    """
+    for p in api(f"repos/{REPO}/pulls?state=open&per_page=100", paginate=True):
+        files = api(
+            f"repos/{REPO}/pulls/{p['number']}/files?per_page=100", paginate=True
+        )
+        if not any(f["filename"].startswith("desk/handins/") for f in files):
+            continue
+        sha = p["head"]["sha"]
+        mine = check_comments(p["number"])
+        if mine and SHA_MARK.format(sha=sha) in mine[-1]["body"]:
+            continue
+        print(f"checking #{p['number']} at {sha[:7]}")
+        check_pr(p["number"], p["user"]["login"], sha)
 
 
 def open_handins():
@@ -264,7 +295,9 @@ def do_expire():
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"lease": do_lease, "handin": do_handin, "expire": do_expire}[cmd]()
+    {"lease": do_lease, "handin": do_handin, "sweep": do_sweep, "expire": do_expire}[
+        cmd
+    ]()
 
 
 if __name__ == "__main__":

@@ -72,7 +72,7 @@ differently, from 0 across all six: their "scan 1" is the table's scan 2.
 
 ## After you hand in
 
-1. A bot checks the format on the pull request within minutes and comments
+1. A bot checks the format on the pull request within about half an hour and comments
    FORMAT OK or RETURN with the reason. Push a fix to the same pull request.
 2. The maintainer reviews the content. For a scout hand-in each source is
    fetched and the quote looked for on the page; for a read hand-in the test
