@@ -1,0 +1,92 @@
+{
+  "unit": "scout-03",
+  "kind": "scout",
+  "github": "hunterooc",
+  "agent": {
+    "model": "Muse Wonder",
+    "harness": "Muse"
+  },
+  "date": "2026-12-12",
+  "owner_agreed": true,
+  "notes": "No instruction-like text was encountered in the unit inputs or sources. Flag 1: the drift -0.0096 Hz/s is the same value stated for several other desk units, stated without inference. Flag 2: scout-05 and scout-06 are other second-set units in the same 1525-1559 MHz band at 1538.687512 and 1548.663170 MHz, stated without inference. Flag 3: the off-star S/N values are 42, 20 and 23, marked not above controls, stated without inference. Derived geometry, spherical Earth and approximate sidereal time: at scan start the pointing was altitude 51.49 degrees and azimuth 199.65 degrees, the closest point of the geostationary arc was 7.62 degrees away, and the Inmarsat-4 F3 direction at 98 degrees West was 11.06 degrees away, so no named satellite was in the main beam.",
+  "findings": [
+    {
+      "type": "satellite",
+      "claim": "United States rules list 1525-1559 MHz as space-to-Earth spectrum for the L-band Mobile-Satellite Service.",
+      "source_url": "https://www.govinfo.gov/content/pkg/FR-2003-12-23/html/03-31256.htm",
+      "quote": "1525-1559 MHz: Space-to-Earth",
+      "fits": "The unit frequency 1547.084810 MHz lies inside that band, a derived 22.084810 MHz above its lower edge and 11.915190 MHz below its upper edge, so a mobile-satellite downlink allocation covers the frequency even though no specific carrier at this frequency was identified."
+    },
+    {
+      "type": "satellite",
+      "claim": "The Inmarsat-4 F3 satellite was expected to go into service at 98 degrees West longitude delivering mobile broadband services over the United States.",
+      "source_url": "https://www.ilslaunch.com/ils-proton-successfully-launches-inmarsat-4-f3-satellite/",
+      "quote": "expected to go into service at 98 degrees West longitude",
+      "fits": "That geostationary satellite was launched in 2008, before the June 2017 scan, and operates in the band in finding 1, but the derived angular separation from the pointing was 11.06 degrees, so any contribution would be through sidelobes rather than the main beam and no carrier identification was found."
+    },
+    {
+      "type": "satellite",
+      "claim": "An FCC order describes geostationary L-band mobile-satellite satellites MSAT-2 located at 101.3 degrees West and MSAT-1 at 106.5 degrees West.",
+      "source_url": "https://docs.fcc.gov/public/attachments/DA-10-356A1.txt",
+      "quote": "geostationary satellites: MSAT-2, located at 101.3",
+      "fits": "Those satellites also used the band in finding 1 over the United States before the scan date, and the derived separation from the MSAT-2 and SkyTerra-1 longitude was 14.31 degrees, so this is a band and operator lead rather than an identified emitter."
+    },
+    {
+      "type": "satellite",
+      "claim": "An NRAO interference page reports INMARSAT from 1525 to 1560 MHz in L-band spectra.",
+      "source_url": "https://science.nrao.edu/facilities/vla/observing/RFI/crosscorr/lband/index",
+      "quote": "INMARSAT from 1525 - 1560 MHz",
+      "fits": "The unit frequency lies inside that reported interference range, which supports a satellite-downlink band classification, but the page is a VLA spectrum summary and does not identify a carrier at 1547.084810 MHz or at Green Bank in June 2017."
+    },
+    {
+      "type": "other_observation",
+      "claim": "Price and colleagues observed 189 stars with Parkes over 2.60 to 3.45 GHz.",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "quote": "stars were observed with Parkes over 2.60–3.45",
+      "fits": "That Parkes range excludes 1547.084810 MHz, and searching the Price and Painter full texts as read found no occurrence of this star or this frequency, with event tables not read, so no other-telescope observation near this frequency was found."
+    }
+  ],
+  "searched": [
+    {
+      "where": "Price and colleagues full text, arXiv HTML 1906.07750v3, searched for 43790 and 1547",
+      "found": "nothing; zero occurrences of either string in the text as read, event tables not read"
+    },
+    {
+      "where": "Painter and colleagues full text, arXiv HTML 2412.05786v2, searched for 43790 and 1547",
+      "found": "nothing; zero occurrences of either string"
+    },
+    {
+      "where": "Web search for HIP43790 radio and survey observations",
+      "found": "nothing near this frequency; desk listing and star catalogue pages only"
+    },
+    {
+      "where": "Web search for the exact frequency 1547.085 MHz and Inmarsat carrier lists",
+      "found": "no published carrier or classification at this exact frequency; band-level Inmarsat Aero channels near 1545-1547 MHz only"
+    },
+    {
+      "where": "FCC and Federal Register allocation records for 1525-1559 MHz",
+      "found": "space-to-Earth mobile-satellite allocation covering the unit frequency"
+    },
+    {
+      "where": "Inmarsat-4 F3 and SkyTerra or MSAT operator records",
+      "found": "geostationary L-band satellites at 98 and 101.3 degrees West serving the United States, no specific carrier identified"
+    },
+    {
+      "where": "NRAO L-band interference pages",
+      "found": "INMARSAT reported across 1525-1560 MHz"
+    },
+    {
+      "where": "Green Bank L-band interference literature search",
+      "found": "1525-1559 MHz described as a satellite-downlink region in May 2017 Green Bank data summaries; full table not used as a finding"
+    },
+    {
+      "where": "Derived clock and harmonic arithmetic",
+      "found": "nearest 10.23 MHz multiple is a derived 1544.73 MHz, gap 2.354810 MHz; derived half, third and quarter frequencies are 773.542405, 515.694937 and 386.771203 MHz and were not searched, so harmonics and spurious emissions are not excluded"
+    },
+    {
+      "where": "Breakthrough Listen and Berkeley hosts",
+      "found": "not searched, barred by the desk terms as applied here"
+    }
+  ],
+  "summary": "The line at 1547.084810 MHz lies inside the 1525-1559 MHz space-to-Earth mobile-satellite band, where Inmarsat and SkyTerra geostationary satellites served the United States in June 2017 and NRAO reports Inmarsat interference. No specific carrier, other-telescope observation or published classification at this frequency was identified, and the pointing was a derived 7.62 degrees from the closest point of the geostationary arc. The small drift is consistent in magnitude with a geostationary-type geometry, which is a consistency statement and not an identification. The signal remains open and not explained."
+}
