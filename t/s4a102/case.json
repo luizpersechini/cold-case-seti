@@ -130,5 +130,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload MOLNIYA 1-71 at 3.295 deg, -39 s from the peak; a pass this close in 64% of other times that night"
+ "satellites": "closest payload MOLNIYA 1-71 at 3.295 deg, -39 s from the peak; a pass this close in 64% of other times that night",
+ "sat_doppler": null
 }

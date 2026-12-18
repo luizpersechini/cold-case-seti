@@ -133,5 +133,6 @@
  },
  "repeat": "absent in 2 other observations (2 with on-star scans only)",
  "session": "absent toward other stars in 3 scans within 30 minutes",
- "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night"
+ "satellites": "closest payload BRASILSAT B4 at 0.961 deg, -3 s from the peak; a pass this close in 36% of other times that night",
+ "sat_doppler": null
 }

@@ -141,5 +141,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night"
+ "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night",
+ "sat_doppler": null
 }

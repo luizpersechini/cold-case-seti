@@ -133,5 +133,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "no other star observed within 30 minutes",
- "satellites": "closest payload COSMOS 1295 at 1.641 deg, +21 s from the peak; a pass this close in 52% of other times that night"
+ "satellites": "closest payload COSMOS 1295 at 1.641 deg, +21 s from the peak; a pass this close in 52% of other times that night",
+ "sat_doppler": null
 }

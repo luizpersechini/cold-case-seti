@@ -136,5 +136,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload EKRAN 14 at 11.934 deg, +39 s from the peak; a pass this close in 100% of other times that night"
+ "satellites": "closest payload EKRAN 14 at 11.934 deg, +39 s from the peak; a pass this close in 100% of other times that night",
+ "sat_doppler": null
 }

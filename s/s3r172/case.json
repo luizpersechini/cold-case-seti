@@ -135,5 +135,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload SUPERBIRD-B1 at 2.016 deg, -39 s from the peak; a pass this close in 68% of other times that night"
+ "satellites": "closest payload SUPERBIRD-B1 at 2.016 deg, -39 s from the peak; a pass this close in 68% of other times that night",
+ "sat_doppler": null
 }

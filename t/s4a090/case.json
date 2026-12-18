@@ -130,5 +130,6 @@
  },
  "repeat": "absent in 1 other observation",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload SPEKTR-R at 8.076 deg, -39 s from the peak; a pass this close in 93% of other times that night"
+ "satellites": "closest payload SPEKTR-R at 8.076 deg, -39 s from the peak; a pass this close in 93% of other times that night",
+ "sat_doppler": null
 }

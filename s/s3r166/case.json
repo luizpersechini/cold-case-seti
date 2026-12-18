@@ -134,5 +134,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "no other star observed within 30 minutes",
- "satellites": "closest payload INTEGRAL at 2.25 deg, +39 s from the peak; a pass this close in 36% of other times that night"
+ "satellites": "closest payload INTEGRAL at 2.25 deg, +39 s from the peak; a pass this close in 36% of other times that night",
+ "sat_doppler": null
 }

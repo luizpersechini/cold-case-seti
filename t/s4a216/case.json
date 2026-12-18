@@ -131,5 +131,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload ICO G1 at 2.039 deg, +39 s from the peak; a pass this close in 78% of other times that night"
+ "satellites": "closest payload ICO G1 at 2.039 deg, +39 s from the peak; a pass this close in 78% of other times that night",
+ "sat_doppler": null
 }

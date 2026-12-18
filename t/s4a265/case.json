@@ -135,5 +135,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload ORBCOMM FM14 at 2.567 deg, -23 s from the peak; a pass this close in 26% of other times that night"
+ "satellites": "closest payload ORBCOMM FM14 at 2.567 deg, -23 s from the peak; a pass this close in 26% of other times that night",
+ "sat_doppler": null
 }

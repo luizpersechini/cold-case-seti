@@ -136,5 +136,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night"
+ "satellites": "closest payload GSAT0202 (GALILEO 6) at 3.496 deg, +39 s from the peak; a pass this close in 38% of other times that night",
+ "sat_doppler": null
 }

@@ -133,5 +133,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload GLOBALSTAR M081 at 1.874 deg, +5 s from the peak; a pass this close in 44% of other times that night"
+ "satellites": "closest payload GLOBALSTAR M081 at 1.874 deg, +5 s from the peak; a pass this close in 44% of other times that night",
+ "sat_doppler": null
 }

@@ -136,5 +136,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "absent toward other stars in 3 scans within 30 minutes",
- "satellites": "closest payload COSMOS 2012 at 0.66 deg, +3 s from the peak; a pass this close in 4% of other times that night"
+ "satellites": "closest payload COSMOS 2012 at 0.66 deg, +3 s from the peak; a pass this close in 4% of other times that night",
+ "sat_doppler": null
 }

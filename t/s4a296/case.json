@@ -130,5 +130,6 @@
  },
  "repeat": "absent in 1 other observation",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night"
+ "satellites": "closest payload OPS 6392 (FLTSATCOM 2) at 2.357 deg, +39 s from the peak; a pass this close in 43% of other times that night",
+ "sat_doppler": null
 }

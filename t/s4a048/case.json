@@ -136,5 +136,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload NAVSTAR 18 (USA 50) at 4.546 deg, +39 s from the peak; a pass this close in 53% of other times that night"
+ "satellites": "closest payload NAVSTAR 18 (USA 50) at 4.546 deg, +39 s from the peak; a pass this close in 53% of other times that night",
+ "sat_doppler": null
 }

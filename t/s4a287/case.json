@@ -132,5 +132,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload TOPO 1 at 2.469 deg, +9 s from the peak; a pass this close in 32% of other times that night"
+ "satellites": "closest payload TOPO 1 at 2.469 deg, +9 s from the peak; a pass this close in 32% of other times that night",
+ "sat_doppler": null
 }

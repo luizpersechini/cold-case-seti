@@ -126,5 +126,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 3 scans within 30 minutes",
- "satellites": "closest payload COSMOS 1884 [GLONASS] at 6.521 deg, -39 s from the peak; a pass this close in 73% of other times that night"
+ "satellites": "closest payload COSMOS 1884 [GLONASS] at 6.521 deg, -39 s from the peak; a pass this close in 73% of other times that night",
+ "sat_doppler": null
 }

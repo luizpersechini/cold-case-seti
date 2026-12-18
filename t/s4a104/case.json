@@ -130,5 +130,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload SACI 1 at 2.145 deg, +29 s from the peak; a pass this close in 30% of other times that night"
+ "satellites": "closest payload SACI 1 at 2.145 deg, +29 s from the peak; a pass this close in 30% of other times that night",
+ "sat_doppler": null
 }

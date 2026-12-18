@@ -130,5 +130,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "no other star observed within 30 minutes",
- "satellites": "closest payload OPS 8579 (DMSP 5B F5) at 5.059 deg, +39 s from the peak; a pass this close in 67% of other times that night"
+ "satellites": "closest payload OPS 8579 (DMSP 5B F5) at 5.059 deg, +39 s from the peak; a pass this close in 67% of other times that night",
+ "sat_doppler": null
 }

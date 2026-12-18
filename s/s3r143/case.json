@@ -124,5 +124,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "absent toward other stars in 4 scans within 30 minutes",
- "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night"
+ "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night",
+ "sat_doppler": null
 }

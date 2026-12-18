@@ -133,5 +133,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "a line at the same frequency toward another star in 1 of 3 scans, not counted: chance of unrelated lines 0.0297",
- "satellites": "closest payload LRE at 4.444 deg, -39 s from the peak; a pass this close in 50% of other times that night"
+ "satellites": "closest payload LRE at 4.444 deg, -39 s from the peak; a pass this close in 50% of other times that night",
+ "sat_doppler": null
 }

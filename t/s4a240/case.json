@@ -134,5 +134,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night"
+ "satellites": "closest payload OPS 9331 (IDSCS 16) at 0.031 deg, -39 s from the peak; a pass this close in 0% of other times that night",
+ "sat_doppler": null
 }

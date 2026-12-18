@@ -135,5 +135,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload JILIN-1 03 at 2.055 deg, -11 s from the peak; a pass this close in 69% of other times that night"
+ "satellites": "closest payload JILIN-1 03 at 2.055 deg, -11 s from the peak; a pass this close in 69% of other times that night",
+ "sat_doppler": null
 }

@@ -125,5 +125,6 @@
  },
  "repeat": "absent in 4 other observations (2 with on-star scans only)",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload AMSC 1 at 0.756 deg, +39 s from the peak; a pass this close in 33% of other times that night"
+ "satellites": "closest payload AMSC 1 at 0.756 deg, +39 s from the peak; a pass this close in 33% of other times that night",
+ "sat_doppler": null
 }

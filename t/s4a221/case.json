@@ -134,5 +134,6 @@
  },
  "repeat": "no other observation in this band",
  "session": "no other star observed within 30 minutes",
- "satellites": "closest payload COSMOS 1652 [GLONASS] at 6.265 deg, -39 s from the peak; a pass this close in 82% of other times that night"
+ "satellites": "closest payload COSMOS 1652 [GLONASS] at 6.265 deg, -39 s from the peak; a pass this close in 82% of other times that night",
+ "sat_doppler": null
 }

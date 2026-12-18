@@ -137,5 +137,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload EUTELSAT 115 WEST A at 1.306 deg, -39 s from the peak; a pass this close in 36% of other times that night"
+ "satellites": "closest payload EUTELSAT 115 WEST A at 1.306 deg, -39 s from the peak; a pass this close in 36% of other times that night",
+ "sat_doppler": null
 }

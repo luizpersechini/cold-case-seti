@@ -132,5 +132,6 @@
  },
  "repeat": "absent in 1 other observation (1 with on-star scans only)",
  "session": "absent toward other stars in 5 scans within 30 minutes",
- "satellites": "closest payload TRANSIT 5B-2 at 6.71 deg, +33 s from the peak; a pass this close in 68% of other times that night"
+ "satellites": "closest payload TRANSIT 5B-2 at 6.71 deg, +33 s from the peak; a pass this close in 68% of other times that night",
+ "sat_doppler": null
 }
