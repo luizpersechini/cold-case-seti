@@ -630,6 +630,14 @@ dl.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
 .legacy .board .you { color: var(--sub); }
 .legacy .joinchip { white-space: nowrap; }
 .legacy .livecols h2:not(:first-child) { margin-top: 28px; }
+.legacy .wanted { margin: 0 0 32px; padding: 20px 24px; border: 2px solid var(--ink); background: #fff; }
+.legacy .wanted .label { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
+.legacy .wanted h2 { margin: 0 0 6px; font-size: 28px; }
+.legacy .wanted .facts { margin: 0 0 12px; color: var(--sub); font-size: 14px; }
+.legacy .wanted p { max-width: 760px; }
+.legacy .models { padding: 0 0 32px; border-bottom: 1px solid var(--hair); margin-bottom: 32px; }
+.legacy .models h2 { font-size: 24px; margin-bottom: 8px; }
+.legacy .badgeline { display: block; padding: 6px 10px; background: var(--paper); border: 1px solid var(--hair); overflow-wrap: anywhere; }
 .legacy .deskjoin { display: flex; flex-direction: column; gap: 8px; padding: 0 0 40px; }
 .legacy .deskjoin p { margin: 0; }
 
