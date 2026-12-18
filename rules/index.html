@@ -442,9 +442,12 @@
         satellite still working, with a carrier from its system's
         published documents, is predicted from its orbit at the line's
         frequency and drift in every scan on the star where the line was
-        measured, and pretend frequencies match so rarely that the 95%
-        bound of their share is under 5%. A line of a spreading code's
-        comb needs two scans. GLONASS and carriers from the
+        measured. Pretend lines that start where the line starts but
+        move as a line from the sky would match so rarely that the 95%
+        bound of their share is under 5%, and the line's offset from the
+        predicted curve stays within three channels from scan to scan.
+        A line of a spreading code's comb needs two scans. GLONASS and
+        carriers from the
         <a href="https://db.satnogs.org">SatNOGS database</a> (CC BY-SA)
         only flag.
       </div>
@@ -457,11 +460,11 @@
         0
       </div>
       <div style="color: #5a5f6b">
-        Wrongly closed 0 of 1,256 pretend sky signals, 0 of 224 of
-        them inside a navigation code's comb. Caught 0 of 516
-        satellite lines: inside a comb, a pretend frequency lands on
-        another code line 4% of the time or more, so no match clears the
-        bound. Closes nothing until that test is redone for combs.
+        Wrongly closed 0 of 1,996 pretend sky signals: 0 of 448 inside
+        a navigation code's comb, and 0 of 516 planted on a satellite's
+        own line in the first scan (0 of 76 seen in two scans or more).
+        Caught 46 of 516 satellite lines, 46 of the 76 seen in two scans
+        or more; one scan never closes.
       </div>
       <div style="color: #0f6e6a; font-weight: 600">In use</div>
     </div>
