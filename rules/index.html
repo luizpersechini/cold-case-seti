@@ -438,13 +438,15 @@
         D10
       </div>
       <div>
-        <strong>A satellite's own Doppler.</strong> A satellite still
-        working, with a carrier known to 100 Hz (navigation satellites,
-        and SatNOGS entries stated that precisely), is predicted from its
-        orbit at the line's frequency and drift in every scan on the
-        star where the line was measured. Carriers from the
+        <strong>A satellite's own Doppler.</strong> A navigation
+        satellite still working, with a carrier from its system's
+        published documents, is predicted from its orbit at the line's
+        frequency and drift in every scan on the star where the line was
+        measured, and pretend frequencies match so rarely that the 95%
+        bound of their share is under 5%. A line of a spreading code's
+        comb needs two scans. GLONASS and carriers from the
         <a href="https://db.satnogs.org">SatNOGS database</a> (CC BY-SA)
-        and the navigation systems' published documents.
+        only flag.
       </div>
       <div
         style="
@@ -455,10 +457,11 @@
         0
       </div>
       <div style="color: #5a5f6b">
-        Wrongly closed 2 of 1,032 pretend sky signals. Caught 351
-        of 516 satellite lines: 184 of 189 on plain carriers, 167 of
-        327 on a navigation code's 1 kHz comb, where a random
-        frequency also lands about 4% of the time.
+        Wrongly closed 0 of 1,256 pretend sky signals, 0 of 224 of
+        them inside a navigation code's comb. Caught 0 of 516
+        satellite lines: inside a comb, a pretend frequency lands on
+        another code line 4% of the time or more, so no match clears the
+        bound. Closes nothing until that test is redone for combs.
       </div>
       <div style="color: #0f6e6a; font-weight: 600">In use</div>
     </div>
