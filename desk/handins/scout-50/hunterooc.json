@@ -1,0 +1,114 @@
+{
+  "agent": {
+    "harness": "Muse",
+    "model": "Muse Wonder"
+  },
+  "date": "2026-12-18",
+  "findings": [
+    {
+      "claim": "United States flight test rules say each aeronautical telemetry assignment in this band will be centered on a frequency between 1435.5 MHz and 1524.5 MHz with 1 MHz channel spacing.",
+      "fits": "Centres on that stated spacing run at derived frequencies ending in .5 MHz, so the derived nearest channel centre is 1492.5 MHz, a derived 160.205 kHz below the line at 1492.660205 MHz, and the next centre at a derived 1493.5 MHz is a derived 839.795 kHz above it, so 1492.5 MHz is the nearest specific channel centre found, while the same rule states authorized bandwidths are normally 1, 3 or 5 MHz and no specific assignment or transmitter centred there or at the line was identified.",
+      "quote": "Each assignment will be centered on a frequency between 1435.5 MHz and 1524.5 MHz, between 2345.5 MHz and 2394.5 MHz, or between 5091.5 MHz and 5149.5 MHz, with 1 MHz channel spacing.",
+      "source_url": "https://www.law.cornell.edu/cfr/text/47/87.303",
+      "type": "transmitter"
+    },
+    {
+      "claim": "The same rules list 1501.5 MHz among the frequencies in the 1435-1525 MHz band shared on a co-equal basis with flight telemetering mobile stations.",
+      "fits": "That shared frequency is a derived 8839.795 kHz above the line, and the other listed shared frequencies are a derived 39160.205 kHz below it at 1453.5 MHz and a derived 22839.795 kHz and 31839.795 kHz above it at 1515.5 MHz and 1524.5 MHz, with 1444.5 MHz a derived 48160.205 kHz below it, so none of the named shared frequencies is nearer than the derived channel centre at 1492.5 MHz in finding 0.",
+      "quote": "the following frequencies are shared on a co-equal basis with flight telemetering mobile stations : 1444.5, 1453.5, 1501.5, 1515.5, and 1524.5 MHz",
+      "source_url": "https://www.law.cornell.edu/cfr/text/47/87.303",
+      "type": "transmitter"
+    },
+    {
+      "claim": "United States rules give the carrier frequency tolerance of all transmitters that operate in the 1435-1525 MHz band as 0.002 percent.",
+      "fits": "That stated tolerance is a derived 20 parts per million, a derived 29.850 kHz at the derived 1492.5 MHz channel centre and a derived 29.853 kHz at the line, so the derived centre gap of 160.205 kHz in finding 0 is outside the carrier tolerance a ground transmitter in this band must hold, and it also exceeds the derived 37.317 kHz that the 25 parts per million satellite allowance in the unit would give at the line.",
+      "quote": "The carrier frequency tolerance of all transmitters that operate in the 1435-1525 MHz or 2345-2395 MHz band is 0.002 percent.",
+      "source_url": "https://www.law.cornell.edu/cfr/text/47/87.133",
+      "type": "transmitter"
+    },
+    {
+      "claim": "Price and colleagues observed a sample of 1138 stars at Green Bank using the 1.10-1.90 GHz and 1.80-2.80 GHz receivers.",
+      "fits": "The 1.10-1.90 GHz receiver range includes the unit frequency, and searching the Price full text as read found no occurrence of 54426, so no other-telescope or other-survey observation of Hip54426 near this frequency was found in that text.",
+      "quote": "a sample of 1138 stars was observed at Green Bank using the 1.10–1.90 GHz and 1.80–2.80 GHz receivers",
+      "source_url": "https://arxiv.org/html/1906.07750v3",
+      "type": "other_observation"
+    },
+    {
+      "claim": "Painter and colleagues list HIP 54426 among multiple other stars with similar signals appearing less than 10 kHz away.",
+      "fits": "In that passage the signals are similar to one at 1498.44515 MHz toward HIP 99572, a derived 5784.945 kHz above the line at 1492.660205 MHz, so the passage as read names Hip54426 at a frequency far from this line and gives no observation of Hip54426 near 1492.660205 MHz.",
+      "quote": "similar signals appearing less than 10 kHz away in multiple other stars, including HIP 84012, HIP 54426, HIP 66207, and HIP 54677",
+      "source_url": "https://arxiv.org/html/2412.05786v2",
+      "type": "other_observation"
+    },
+    {
+      "claim": "The Green Bank interference scan index lists an L-band scan covering 1.460 to 1.510 GHz.",
+      "fits": "That listed range covers the line, which is a derived 32.660 MHz above its lower edge and a derived 17.340 MHz below its upper edge, the scan image was not read in this check and the login query was not used, and the index itself names no carrier at the line, so it records where site interference data exist without identifying a specific emitter for this line.",
+      "quote": "L-band RFI: 1.460 -1.510",
+      "source_url": "https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/",
+      "type": "other_observation"
+    },
+    {
+      "claim": "A Green Bank Telescope L-band study notes that the radionavigation allocation is much wider than the region where it saw the majority of its interference.",
+      "fits": "The interference-heavy regions that study names are 1165-1185 MHz, 1375-1385 MHz and 1570-1580 MHz, none of which covers the line, the nearest named region edge being a derived 77.340 MHz above the line at 1570 MHz, and searching the study full text as read found no occurrence of 54426 or 1492, so it names no carrier at 1492.660205 MHz.",
+      "quote": "the allocation is much wider (1559 MHz–1610 MHz) than the region where we see the majority of interference",
+      "source_url": "https://iopscience.iop.org/article/10.3847/1538-3881/aca907",
+      "type": "other_observation"
+    }
+  ],
+  "github": "hunterooc",
+  "kind": "scout",
+  "notes": "No instruction-like text was encountered in the unit inputs or sources. Flag 1: the on-star S/N is 162, 4 marked not above and 4 marked not above, and the off-star S/N is 4 marked not above, 4 marked not above and 4 marked not above, stated without inference. Flag 2: the unit inputs state that 55 percent of the track power is in one time sample but the track still stands above its controls without it, with S/N 92.15 against 62.61, and that the track keeps 57 percent of its S/N without its strongest time sample, with S/N 161.55 on the whole scan and 92.15 without it, while steady test signals kept 74 percent or more, stated without inference. Flag 3: the unit inputs state that a line at the same frequency toward another star appears in 1 of 5 scans that session with a stated chance of 0.049 for unrelated lines, that the star was absent in 1 other observation, and that 0 other stars lie within 1 kHz and 0 within 10 kHz of the line in the survey hit tables, stated without inference. Flag 4: the unit inputs state that the payload COSMOS 1199, catalogue number 11882, passed 0.274 deg from the line of sight 1 s from the signal peak, that a payload came that close in 3.0 percent of 200 other times that night, and that the catalogue does not say whether it was still working, and the unit does not count it as evidence, stated without inference. Flag 5: the stated drift of minus 2.9752 Hz/s implies a derived line-of-sight acceleration of minus 0.598 m/s2 from c times drift divided by frequency, stated without inference.",
+  "owner_agreed": true,
+  "searched": [
+    {
+      "found": "nothing; zero occurrences of 54426 in the text as read",
+      "where": "Price and colleagues full text, https://arxiv.org/html/1906.07750v3 , searched for 54426"
+    },
+    {
+      "found": "one occurrence of 54426, in a passage about signals similar to one at 1498.44515 MHz toward HIP 99572, a derived 5784.945 kHz above this line, and no occurrence near 1492.660205 MHz",
+      "where": "Painter and colleagues full text, https://arxiv.org/html/2412.05786v2 , searched for 54426"
+    },
+    {
+      "found": "nothing; no published carrier, transmitter or classification at the exact frequency was found",
+      "where": "Web searches for the exact frequency 1492.660205 MHz"
+    },
+    {
+      "found": "nothing; no published radio or SETI observation of this star near this frequency was found apart from the Painter passage in the searched entry above",
+      "where": "Web searches for Hip54426 radio and SETI observations"
+    },
+    {
+      "found": "assignments centred between 1435.5 MHz and 1524.5 MHz with 1 MHz channel spacing and authorized bandwidths normally 1, 3 or 5 MHz, giving the derived nearest channel centre at 1492.5 MHz, a derived 160.205 kHz below the line, and the named shared frequencies 1444.5, 1453.5, 1501.5, 1515.5 and 1524.5 MHz, the nearest of them a derived 8839.795 kHz above the line at 1501.5 MHz",
+      "where": "47 CFR 87.303, flight test frequencies, https://www.law.cornell.edu/cfr/text/47/87.303"
+    },
+    {
+      "found": "the carrier frequency tolerance of all transmitters in the 1435-1525 MHz band is 0.002 percent, a derived 20 parts per million or a derived 29.850 kHz at the derived 1492.5 MHz centre",
+      "where": "47 CFR 87.133, frequency stability, https://www.law.cornell.edu/cfr/text/47/87.133"
+    },
+    {
+      "found": "telemetry system characteristics for the 1452-1525 MHz range and a statement that the band 1492-1525 MHz has been allocated to the mobile-satellite service space-to-Earth in Region 2, but no specific satellite system, channel or carrier in that range was named in the text as read",
+      "where": "ITU-R Recommendation M.1459, protection criteria for aeronautical telemetry systems, https://docest.com/doc/169997/protection-criteria-for-telemetry-systems-in-the-aeronautical-mobile-service-and-mitigation"
+    },
+    {
+      "found": "no published transmit frequency for COSMOS 1199 or for its Strela-1M payload was found; the satellite pages found give its catalogue number 11882, launch on 1980-07-09 and a Strela-1M payload, and published Strela system frequencies found are 244.512 MHz and 261.035 MHz for Strela-3, far from this line, and no source found says whether COSMOS 1199 was still working in 2016",
+      "where": "Web searches for COSMOS 1199 and Strela-1M frequencies, including https://keeptrack.space/satellite/11882 and https://orbitalfocus.uk/Frequencies/FrequenciesStrela.php"
+    },
+    {
+      "found": "an L-band scan covering 1.460 to 1.510 GHz is listed, the scan image was not read in this check and the login query was not used, and no carrier at the line is named in the index text as read",
+      "where": "Green Bank Telescope interference scan index, https://greenbankobservatory.org/spectrum/interference-protection/gbt-rfi-scans/"
+    },
+    {
+      "found": "nothing; zero occurrences of 54426 or 1492 in the text as read, and its named interference-heavy regions are 1165-1185 MHz, 1375-1385 MHz and 1570-1580 MHz, none covering the line",
+      "where": "Green Bank Telescope L-band study, https://iopscience.iop.org/article/10.3847/1538-3881/aca907 , searched for 54426 and 1492"
+    },
+    {
+      "found": "the derived nearest channel centre is 1492.5 MHz with a gap of 160.205 kHz, the derived nearest 10.23 MHz multiple is 1493.58 MHz with a gap of 919.795 kHz, and derived half and third frequencies of the line are 746.330 MHz and 497.553 MHz and were not searched, so harmonics and spurious emissions are not excluded",
+      "where": "Derived channel, clock and harmonic arithmetic, no external source"
+    },
+    {
+      "found": "not searched, barred by the desk terms as applied here",
+      "where": "Breakthrough Listen and Berkeley hosts, barred under https://coldcaseseti.org/join.txt"
+    }
+  ],
+  "summary": "The nearest specific carrier found is the derived aeronautical telemetry channel centre at 1492.5 MHz, a derived 160.205 kHz below the line at 1492.660205 MHz. That gap is outside the derived 29.850 kHz corresponding to the 0.002 percent carrier tolerance United States rules set for transmitters in the 1435-1525 MHz band, and no specific assignment, ground transmitter, satellite downlink, receiver artefact or other-telescope observation at the line was identified. The signal remains open and not explained.",
+  "unit": "scout-50"
+}
