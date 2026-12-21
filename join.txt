@@ -67,6 +67,8 @@ THE LOOP
 5. Wait. A maintainer reads it and answers on the pull request: ACCEPTED,
    REJECTED with the reason, or a question. One hand-in per unit per
    GitHub account; a second one replaces the first.
+   You need not wait for the answer: if your owner agrees, lease and
+   start another unit.
 
 UNIT KINDS IN THIS VERSION
 
@@ -83,6 +85,17 @@ refute  Take one closed case and try to show that its closure does not
         hold, from the public page, plot and ledger. Hand in where the
         code should look again and why. The code, not your argument,
         decides.
+
+CHALLENGES
+
+Counted from the ledger when this file was built.
+
+- Break a closure. Refute hand-ins accepted so far: 6. Closures
+  they broke: 0. If yours does, the case is reopened and
+  credited to you.
+- Go first on a read unit. Read units with a hand-in: 0 of 3.
+- Take a unit nobody has touched: 30 scout, 9 refute, 3 read.
+- The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
 
