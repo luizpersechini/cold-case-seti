@@ -1,0 +1,124 @@
+{
+ "id": "q00122",
+ "star": "HIP105769",
+ "freq": 1635.924382,
+ "drift": 0.0985,
+ "found_again": true,
+ "mjd": 57458.765914351854,
+ "band": "L",
+ "strongest": 16.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP105769",
+   "snr": 16.9,
+   "ctrl": 13.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP105769_OFF",
+   "snr": 2.8,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP105769",
+   "snr": 2.7,
+   "ctrl": 4.0,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP105769_OFF",
+   "snr": 2.6,
+   "ctrl": 4.4,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP105769",
+   "snr": 2.9,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP105769_OFF",
+   "snr": 3.0,
+   "ctrl": 4.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  8.3,
+  10.4
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload INTEGRAL at 3.216 deg, -39 s from the peak; a pass this close in 76% of other times that night",
+ "probe": null,
+ "companions": "2 of 4 lead(s) rise and fall with it: 1635.913184 MHz (r = 0.99, itself open); 1635.934981 MHz (r = 0.99, itself open)",
+ "flags": [
+  "2 line(s) elsewhere in the band rise and fall with it: 1635.913184 MHz (r = 0.99), 1635.934981 MHz (r = 0.99)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.7,
+  "satellite": {
+   "name": "INTEGRAL",
+   "separation_deg": 3.216,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.76,
+   "geo_belt_deg": 52.63
+  },
+  "controls": [
+   46,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_83/holding/spliced_blc02030405_2bit_guppi_57458_66175_HIP105769_0022.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1635.924385,
+   "catalogue_drift": -0.078824,
+   "ra_deg": 321.331454,
+   "dec_deg": 46.714341,
+   "header_dec_deg": 46.7144,
+   "hit_snr": 32.81
+  }
+ },
+ "readers": []
+}

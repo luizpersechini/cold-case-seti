@@ -1,0 +1,127 @@
+{
+ "id": "q00167",
+ "star": "HIP34414",
+ "freq": 1630.736218,
+ "drift": -1.8176,
+ "found_again": true,
+ "mjd": 57887.03288194445,
+ "band": "L",
+ "strongest": 9.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP34414",
+   "snr": 3.5,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP33678",
+   "snr": 4.5,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP34414",
+   "snr": 3.8,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP33709",
+   "snr": 3.9,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP34414",
+   "snr": 9.4,
+   "ctrl": 6.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP33767",
+   "snr": 2.8,
+   "ctrl": 6.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.2,
+  14.1
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload MERIDIAN 1 at 2.014 deg, -39 s from the peak; a pass this close in 42% of other times that night",
+ "probe": null,
+ "companions": "1 of 5 lead(s) rise and fall with it: 1544.050470 MHz (r = 0.54, itself open)",
+ "flags": [
+  "1 line(s) elsewhere in the band rise and fall with it: 1544.050470 MHz (r = 0.54)"
+ ],
+ "rfi_signs": [],
+ "members": [
+  "q00169",
+  "q00168"
+ ],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 0.77,
+  "satellite": {
+   "name": "MERIDIAN 1",
+   "separation_deg": 2.014,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.425,
+   "geo_belt_deg": 35.54
+  },
+  "controls": [
+   17,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_66/holding/spliced_blc3031323334353637_guppi_57887_02841_HIP34414_0038.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1630.736216,
+   "catalogue_drift": 1.808067,
+   "ra_deg": 107.017662,
+   "dec_deg": 29.834496,
+   "header_dec_deg": 29.8331,
+   "hit_snr": 42.97
+  }
+ },
+ "readers": []
+}
