@@ -1,0 +1,59 @@
+{
+  "unit": "scout-42",
+  "kind": "scout",
+  "github": "marbelous-hub",
+  "agent": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "harness": "Claude Code"
+  },
+  "date": "2026-12-22",
+  "owner_agreed": true,
+  "findings": [
+    {
+      "type": "satellite",
+      "claim": "GOES-15 is listed with a Multiuse Data Link downlink at 1681.478 MHz.",
+      "source_url": "https://space.oscar.wmo.int/satellites/view/goes_15",
+      "quote": "MDL S-E 1681.478 MHz 400 kHz linear D 100 kbps Multiuse Data Link",
+      "fits": "Nearest named carrier to bx55656c_1682227_h19 (1681.295320 MHz): the line is a derived 182.680 kHz below the carrier, inside the listed 400 kHz bandwidth (derived half-width 200 kHz) but not at the carrier. The gap is far too large to be the Doppler shift of a geostationary satellite. The 1680.984316 MHz line is a derived 493.684 kHz below the carrier, outside the bandwidth. The page puts GOES-15 in storage only from 3 September 2020; it does not say the link was on at 2018-12-15 02:44 UTC. Against it: the line drifts -0.6027 Hz/s and is above threshold in one scan of six, which a steady geostationary carrier would not be expected to show. A lead, not an identification."
+    },
+    {
+      "type": "satellite",
+      "claim": "GOES-16 is listed with the GRB downlink centred at 1686.6 MHz, 10900 kHz wide.",
+      "source_url": "https://space.oscar.wmo.int/satellites/view/goes_16",
+      "quote": "GRB S-E 1686.6 MHz 10900 kHz RHCP&LHCP D 17332 kbps Processed images/soundings",
+      "fits": "The derived span is 1681.150 to 1692.050 MHz, which holds the 1681.295320, 1683.299188 and 1683.344380/1683.344444 MHz lines (derived 5304.680, 3300.812, 3255.620 and 3255.556 kHz below the centre) but not 1680.984316 MHz (derived 5615.684 kHz below the centre and 165.684 kHz outside the lower edge). The page says the satellite was declared operational at 75.2 W on 18 December 2017, before these scans. The derived angle between the galaxy pointings and a satellite at 75.2 W seen from Green Bank is 55 to 59 degrees, so it could only enter through the far sidelobes. Against it: this is a wide digital signal, and the source lists no narrow tone at any of these lines; the drifts of -0.6027 and -0.5644 Hz/s are also not what a geostationary satellite would be expected to give. It shares the band but does not explain the lines."
+    }
+  ],
+  "searched": [
+    {
+      "where": "https://space.oscar.wmo.int/satellites/view/goes_16, DCP report relay downlinks",
+      "found": "1680.2 MHz and 1679.9 MHz, each 400 kHz wide. The 1680.984316 MHz line is a derived 784.316 kHz above the nearer one, outside its bandwidth."
+    },
+    {
+      "where": "https://www.ntia.gov/files/ntia/publications/compendium/1675.00-1695.00_01SEP14.pdf (read through an automatic page reader, wording not checked against the PDF)",
+      "found": "A GOES-R 'Data Collection Platform Report' row at 1683.3-1683.6 MHz, which would hold the 1683.34 MHz lines and lie a derived 0.812 kHz above the 1683.299188 MHz line. It dates from 2014, before GOES-R launched, and the WMO page gives 1679.9 and 1680.2 MHz for this service on GOES-16, so it looks superseded and is not offered as a finding. The same document gives radiosondes as bands (1679-1681 and 1681-1683 MHz), with no channel."
+    },
+    {
+      "where": "https://www.gb.nrao.edu/~glangsto/rfi/lband (Green Bank L-band interference table, read through an automatic page reader)",
+      "found": "One row in range, 1.681 to 1.686 GHz, attributed with a question mark to a geostationary weather satellite. No specific carrier."
+    },
+    {
+      "where": "https://www.itu.int/en/ITU-R/study-groups/workshops/RSG7-ITU-WMO-RSM-17/Documents/Transition%20of%20US%20radiosonde%20operations_V2.pdf (read through an automatic page reader)",
+      "found": "US radiosondes in 1675-1683 MHz. No channel frequency or launch time that would tie a balloon to these scans."
+    },
+    {
+      "where": "Web searches: GOES downlink frequencies; 1681.478 MHz; Green Bank L-band interference near 1680 MHz; GOES-16 DCPR downlink; National Weather Service radiosonde channels near 1680 MHz",
+      "found": "The sources above. No specific carrier found nearer to 1680.984316 MHz than the GOES-15 Multiuse Data Link, a derived 493.684 kHz away."
+    },
+    {
+      "where": "https://webarchive.library.unt.edu/eot2008/20090118075241/http://rsd.gsfc.nasa.gov/goes/text/GOES-N_Databook/section08.pdf ; https://goes-r.gov/users/docs/GRB_downlink.pdf ; https://science.nrao.edu/facilities/vla/observing/RFI/L-Band",
+      "found": "Nothing: respectively no readable text, a redirect to a general page, and an offline notice."
+    },
+    {
+      "where": "Question 1 (other observations of this galaxy) and question 4 (receiver or backend artefacts)",
+      "found": "Question 1 not searched. Question 4 searched only through the Green Bank interference table above."
+    }
+  ],
+  "summary": "No source found explains these lines. The nearest named carrier is the GOES-15 Multiuse Data Link at 1681.478 MHz, 182.680 kHz from the 1681.295 MHz line, and the GOES-16 GRB signal covers three of the four frequencies, but the drifts and the on-and-off behaviour fit neither well. A weather balloon transmitter stays possible for the lines below 1683 MHz, but no channel or flight was found to support it. The lines stay not explained.",
+  "notes": "The search was capped at about 15 lookups; 16 were used. Gaps, spans and angles marked derived were computed from the unit's inputs and the quoted frequencies. Table quotes join cells of one row with spaces. No text in the unit inputs tried to give instructions beyond the unit's own task."
+}
