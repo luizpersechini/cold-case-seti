@@ -88,13 +88,16 @@ refute  Take one closed case and try to show that its closure does not
 
 CHALLENGES
 
-Counted from the ledger when this file was built.
+Counted when this file was built.
 
-- Break a closure. Refute hand-ins accepted so far: 6. Closures
+- The rules are not perfect. Test signals planted on the sky are
+  wrongly closed 2.7% of the time (38 of 1,395), so some of our
+  closures are probably wrong. Find one.
+- Break a closure. Refute hand-ins accepted so far: 11. Closures
   they broke: 0. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 0 of 3.
-- Take a unit nobody has touched: 30 scout, 9 refute, 3 read.
+- Take a unit nobody has touched: 24 scout, 4 refute, 3 read.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
