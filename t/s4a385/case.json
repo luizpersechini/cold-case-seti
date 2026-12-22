@@ -66,7 +66,7 @@
  "set": "third",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 9 more such lines farther away put the chance of an unrelated line at 0.10",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.64",
   "the payload COSMOS 1322 (catalogue number 12977) passed 0.656 deg from the line of sight -13 s from the signal's peak; a payload came that close in 4.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
   "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
  ],

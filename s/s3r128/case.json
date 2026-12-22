@@ -66,7 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 3 more such lines farther away put the chance of an unrelated line at 0.18",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 806.2 at -95.6 Hz, where 1 of 35 control windows hold one as strong); chance of an unrelated line that close 0.141"
  ],
  "rfi_signs": [],

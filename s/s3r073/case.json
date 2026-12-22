@@ -1,0 +1,128 @@
+{
+ "id": "s3r073",
+ "star": "HIP111169",
+ "freq": 1598.285013,
+ "drift": -0.6996,
+ "found_again": true,
+ "mjd": 57535.52006944444,
+ "band": "L",
+ "strongest": 59.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP111169",
+   "snr": 59.3,
+   "ctrl": 55.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP110291",
+   "snr": 46.2,
+   "ctrl": 57.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP111169",
+   "snr": 52.8,
+   "ctrl": 52.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP110339",
+   "snr": 56.0,
+   "ctrl": 63.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP111169",
+   "snr": 57.4,
+   "ctrl": 65.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP110351",
+   "snr": 60.9,
+   "ctrl": 66.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  163.1,
+  165.6
+ ],
+ "others_1khz": 151,
+ "others_10khz": 194,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 60.9 at +111.3 Hz, where 1 of 19 control windows hold one as strong); chance of an unrelated line that close 0.063",
+  "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1559.0,
+    "hi": 1610.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "COSMOS 1997",
+   "separation_deg": 1.098,
+   "seconds_from_peak": 19.0,
+   "in_window": true,
+   "share_this_close": 0.145,
+   "geo_belt_deg": 56.4
+  },
+  "controls": [
+   19,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_205/holding/spliced_blc0001020304050607_guppi_57535_44934_HIP111169_0015.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1598.285016,
+   "catalogue_drift": 0.709419,
+   "ra_deg": 337.822923,
+   "dec_deg": 50.282492,
+   "header_dec_deg": 50.2825,
+   "hit_snr": 42.57
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 1997 at 1.098 deg, +19 s from the peak; a pass this close in 14% of other times that night",
+ "sat_doppler": null
+}

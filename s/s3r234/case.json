@@ -1,0 +1,126 @@
+{
+ "id": "s3r234",
+ "star": "HIP15411",
+ "freq": 1934.993112,
+ "drift": -0.0574,
+ "found_again": true,
+ "mjd": 57661.406909722224,
+ "band": "S",
+ "strongest": 150.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP15411",
+   "snr": 139.4,
+   "ctrl": 105.8,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP14648",
+   "snr": 115.3,
+   "ctrl": 124.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP15411",
+   "snr": 150.0,
+   "ctrl": 106.0,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP14941",
+   "snr": 104.3,
+   "ctrl": 124.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP15411",
+   "snr": 130.2,
+   "ctrl": 97.0,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP15029",
+   "snr": 125.1,
+   "ctrl": 110.6,
+   "above": true
+  }
+ ],
+ "off_summed": [
+  344.7,
+  203.4
+ ],
+ "others_1khz": 115,
+ "others_10khz": 119,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 115.3 at -30.8 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.180"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1930.0,
+    "hi": 1995.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (PCS)"
+   }
+  ],
+  "share_of_full_snr": 0.96,
+  "satellite": {
+   "name": "COSMOS 2301",
+   "separation_deg": 0.487,
+   "seconds_from_peak": 27.0,
+   "in_window": true,
+   "share_this_close": 0.07,
+   "geo_belt_deg": 12.52
+  },
+  "controls": [
+   46,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_33/holding/spliced_blc0001020304050607_guppi_57661_35157_HIP15411_0017.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1934.993109,
+   "catalogue_drift": 0.038266,
+   "ra_deg": 49.671458,
+   "dec_deg": -18.559792,
+   "header_dec_deg": -18.5601,
+   "hit_snr": 87.4
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2301 at 0.487 deg, +27 s from the peak; a pass this close in 7% of other times that night",
+ "sat_doppler": null
+}

@@ -66,6 +66,7 @@
  "set": "third",
  "status": "open",
  "flags": [
+  "a line -983 Hz from the predicted place in OFF scan 1 (S/N 159.8) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 90.1 at -13.1 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
   "58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.83 against 21.11)",
   "the track keeps 51% of its S/N without its strongest time sample (S/N 46.98 on the whole scan, 23.83 without it); steady test signals kept 74% or more"

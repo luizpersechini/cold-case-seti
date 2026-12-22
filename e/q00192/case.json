@@ -70,7 +70,7 @@
  "probe": null,
  "companions": "not measured",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 3 more such lines farther away put the chance of an unrelated line at 0.18",
+  "a line +73 Hz from the predicted place in OFF scan 1 (S/N 249.3) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 215.1 at +17.3 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070",
   "50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 209.19 against 78.55)",
   "1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0478 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case"

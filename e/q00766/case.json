@@ -70,7 +70,7 @@
  "probe": null,
  "companions": "5 lead(s) measured; none rises and falls with it",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 13 more such lines farther away put the chance of an unrelated line at 0.62",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.96",
   "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 33.6 at -69.1 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.424",
   "11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (+0.0887 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case"
  ],

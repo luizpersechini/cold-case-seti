@@ -1,0 +1,127 @@
+{
+ "id": "s3r110",
+ "star": "HIP12530",
+ "freq": 1685.286924,
+ "drift": -0.0493,
+ "found_again": true,
+ "mjd": 57544.6559837963,
+ "band": "L",
+ "strongest": 70.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP12530",
+   "snr": 45.8,
+   "ctrl": 61.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP11124",
+   "snr": 32.4,
+   "ctrl": 98.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP12530",
+   "snr": 70.1,
+   "ctrl": 74.2,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP11136",
+   "snr": 25.1,
+   "ctrl": 31.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP12530",
+   "snr": 48.1,
+   "ctrl": 62.4,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP11139",
+   "snr": 16.2,
+   "ctrl": 22.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  73.7,
+  112.1
+ ],
+ "others_1khz": 329,
+ "others_10khz": 575,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 32.4 at -9.9 Hz, where 17 of 46 control windows hold one as strong); chance of an unrelated line that close 0.125",
+  "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1675.0,
+    "hi": 1695.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.97,
+  "satellite": {
+   "name": "UFO 5 (USA 111)",
+   "separation_deg": 3.101,
+   "seconds_from_peak": -27.0,
+   "in_window": true,
+   "share_this_close": 0.915,
+   "geo_belt_deg": 5.42
+  },
+  "controls": [
+   46,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 3,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_215/holding/spliced_blc0001020304050607_guppi_57544_56677_HIP12530_0047.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1685.286943,
+   "catalogue_drift": 0.019706,
+   "ra_deg": 40.308322,
+   "dec_deg": -0.695662,
+   "header_dec_deg": -0.6963
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 3 scans within 30 minutes",
+ "satellites": "closest payload UFO 5 (USA 111) at 3.101 deg, -27 s from the peak; a pass this close in 92% of other times that night",
+ "sat_doppler": null
+}

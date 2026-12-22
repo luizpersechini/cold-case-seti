@@ -70,7 +70,7 @@
  "probe": null,
  "companions": "not measured",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 2 more such lines farther away put the chance of an unrelated line at 0.12",
+  "a line +381 Hz from the predicted place in OFF scan 1 (S/N 10.4) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 9.0 at -15.7 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.320",
   "a line near the event's frequency toward another star in 1 of 4 scans within half an hour; one scan is not enough to close a case"
  ],

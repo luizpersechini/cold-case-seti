@@ -1,0 +1,130 @@
+{
+ "id": "s3r136",
+ "star": "HIP60759",
+ "freq": 1681.425005,
+ "drift": 0.0099,
+ "found_again": true,
+ "mjd": 57522.21335648148,
+ "band": "L",
+ "strongest": 147.5,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP60759",
+   "snr": 112.0,
+   "ctrl": 175.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP59833",
+   "snr": 72.6,
+   "ctrl": 85.6,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP60759",
+   "snr": 147.5,
+   "ctrl": 32.2,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP59877",
+   "snr": 26.3,
+   "ctrl": 30.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP60759",
+   "snr": 68.5,
+   "ctrl": 114.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP59910",
+   "snr": 56.3,
+   "ctrl": 163.6,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  155.3,
+  168.0
+ ],
+ "others_1khz": 2538,
+ "others_10khz": 2740,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 56.3 at +26.2 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.064",
+  "the payload STRELA 3 (catalogue number 37153) passed 0.179 deg from the line of sight -33 s from the signal's peak; a payload came that close in 2.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
+  "the line drifts +0.0099 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.112 Hz/s here (12 steps away): like a transmitter on the ground; not enough to close a case",
+  "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "ground-like drift (D12)",
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1675.0,
+    "hi": 1695.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 0.87,
+  "satellite": {
+   "name": "STRELA 3",
+   "separation_deg": 0.179,
+   "seconds_from_peak": -33.0,
+   "in_window": true,
+   "share_this_close": 0.025,
+   "geo_belt_deg": 32.8
+  },
+  "controls": [
+   46,
+   46
+  ],
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_188/holding/spliced_blc0001020304050607_guppi_57522_18434_HIP60759_0023.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1681.424993,
+   "catalogue_drift": -0.009853,
+   "ra_deg": 186.80715,
+   "dec_deg": 27.024679,
+   "header_dec_deg": 27.0233
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload STRELA 3 at 0.179 deg, -33 s from the peak; a pass this close in 2% of other times that night",
+ "sat_doppler": null
+}

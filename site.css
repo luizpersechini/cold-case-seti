@@ -646,3 +646,15 @@ dl.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
 
 /* a strip whose line is too faint to see says so under the picture */
 .scantab .plot .faint-note { margin: 6px 0 0; font-size: 13px; color: var(--on-dark-sub); }
+
+/* the home page's counter: open now, closed since the site went up */
+.counter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 14px; margin-top: 36px; padding-block: 22px; border-block: 1px solid var(--ink); align-items: start; }
+.counter .ct { margin: 0; grid-column: span 4; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.counter .ct b { font: 500 64px/1 var(--serif); }
+.counter .ct-open b { color: var(--amber); }
+.counter .ct-note { margin: 10px 0 0; grid-column: span 4; font-size: 14px; color: var(--sub); }
+@media (max-width: 767px) {
+  .counter .ct { grid-column: span 6; justify-content: flex-start; align-self: start; font-size: 15px; }
+  .counter .ct b { font-size: 44px; }
+  .counter .ct-note { grid-column: 1 / -1; margin-top: 0; }
+}

@@ -66,7 +66,7 @@
  "set": "third",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 5 more such lines farther away put the chance of an unrelated line at 0.29",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.96",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.6 at +27.5 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.300",
   "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.5, 96%, scan 2: S/N 2.4, 96%, scan 4: S/N 11.8, 11%)"
  ],

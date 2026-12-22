@@ -66,7 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but 10 more such lines farther away put the chance of an unrelated line at 0.51",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.77",
   "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 18.6 at -45.1 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.108",
   "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.084 Hz/s here (8 steps away): like a transmitter on the ground; not enough to close a case",
   "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"

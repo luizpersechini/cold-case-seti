@@ -66,7 +66,7 @@
  "set": "third",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but 8 more such lines farther away put the chance of an unrelated line at 0.08",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.64",
   "the track keeps 67% of its S/N without its strongest time sample (S/N 46.8 on the whole scan, 31.35 without it); steady test signals kept 74% or more"
  ],
  "rfi_signs": [],

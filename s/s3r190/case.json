@@ -1,0 +1,129 @@
+{
+ "id": "s3r190",
+ "star": "Gj866",
+ "freq": 1182.557389,
+ "drift": -0.2487,
+ "found_again": true,
+ "mjd": 57580.36646990741,
+ "band": "L",
+ "strongest": 52.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Gj866",
+   "snr": 42.4,
+   "ctrl": 27.0,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip110663",
+   "snr": 22.9,
+   "ctrl": 14.6,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Gj866",
+   "snr": 30.5,
+   "ctrl": 16.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip110741",
+   "snr": 12.3,
+   "ctrl": 20.5,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Gj866",
+   "snr": 52.6,
+   "ctrl": 65.9,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip110902",
+   "snr": 32.5,
+   "ctrl": 43.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  67.7,
+  50.8
+ ],
+ "others_1khz": 595,
+ "others_10khz": 1284,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 12.3 at +31.0 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.099",
+  "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1164.0,
+    "hi": 1215.0,
+    "kind": "sat_down",
+    "service": "Radionavigation satellite"
+   }
+  ],
+  "share_of_full_snr": 0.98,
+  "satellite": {
+   "name": "ASC 1",
+   "separation_deg": 0.735,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.34,
+   "geo_belt_deg": 9.14
+  },
+  "controls": [
+   42,
+   46
+  ],
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_237/holding/spliced_blc0001020304050607_guppi_57580_31663_Gj866_0039.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1182.557389,
+   "catalogue_drift": 0.248729,
+   "ra_deg": 339.6399,
+   "dec_deg": -15.299933,
+   "header_dec_deg": -15.2894,
+   "hit_snr": 41.29
+  }
+ },
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload ASC 1 at 0.735 deg, -39 s from the peak; a pass this close in 34% of other times that night",
+ "sat_doppler": null
+}

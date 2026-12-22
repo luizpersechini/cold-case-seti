@@ -1,0 +1,117 @@
+{
+ "id": "s3r205",
+ "star": "HIP98416",
+ "freq": 1921.353481,
+ "drift": 0.0765,
+ "found_again": true,
+ "mjd": 57929.25890046296,
+ "band": "S",
+ "strongest": 44.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP98416",
+   "snr": 44.2,
+   "ctrl": 46.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP97600",
+   "snr": 15.3,
+   "ctrl": 17.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP98416",
+   "snr": 17.7,
+   "ctrl": 18.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP97860",
+   "snr": 7.3,
+   "ctrl": 7.6,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP98416",
+   "snr": 29.3,
+   "ctrl": 28.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP97885",
+   "snr": 16.5,
+   "ctrl": 19.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  39.2,
+  42.9
+ ],
+ "others_1khz": 1304,
+ "others_10khz": 4163,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 16.5 at -62.1 Hz, where 20 of 46 control windows hold one as strong); chance of an unrelated line that close 0.783"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "share_of_full_snr": 0.95,
+  "satellite": {
+   "name": "CTS",
+   "separation_deg": 1.257,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.485,
+   "geo_belt_deg": 3.87
+  },
+  "controls": [
+   46,
+   46
+  ],
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_87/holding/spliced_blc1011121314151617_guppi_57929_22369_HIP98416_0014.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1921.35348,
+   "catalogue_drift": -0.066965,
+   "ra_deg": 299.947001,
+   "dec_deg": -9.958232,
+   "header_dec_deg": -9.9597,
+   "hit_snr": 49.04
+  }
+ },
+ "repeat": "absent in 1 other observation (1 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload CTS at 1.257 deg, -39 s from the peak; a pass this close in 48% of other times that night",
+ "sat_doppler": null
+}

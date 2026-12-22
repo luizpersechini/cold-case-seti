@@ -1,0 +1,127 @@
+{
+ "id": "s3r246",
+ "star": "HIP171",
+ "freq": 2226.411651,
+ "drift": -0.7749,
+ "found_again": true,
+ "mjd": 57697.14753472222,
+ "band": "S",
+ "strongest": 12.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP171",
+   "snr": 8.2,
+   "ctrl": 27.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP1234",
+   "snr": 8.1,
+   "ctrl": 20.9,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP171",
+   "snr": 8.4,
+   "ctrl": 10.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP1294",
+   "snr": 12.8,
+   "ctrl": 25.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP171",
+   "snr": 12.8,
+   "ctrl": 19.1,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP214",
+   "snr": 6.3,
+   "ctrl": 8.8,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  27.2,
+  47.6
+ ],
+ "others_1khz": 1092,
+ "others_10khz": 2420,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "a line -791 Hz from the predicted place in OFF scan 3 (S/N 25.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 8.1 at -48.4 Hz, where 7 of 46 control windows hold one as strong); chance of an unrelated line that close 0.302",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.98,
+  "satellite": {
+   "name": "RESOURCESAT-2",
+   "separation_deg": 2.139,
+   "seconds_from_peak": -31.0,
+   "in_window": true,
+   "share_this_close": 0.375,
+   "geo_belt_deg": 33.2
+  },
+  "controls": [
+   32,
+   46
+  ],
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 8,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_61/holding/spliced_blc0001020304050607_guppi_57697_12747_HIP171_0041.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2226.412101,
+   "catalogue_drift": 0.755753,
+   "ra_deg": 0.54312,
+   "dec_deg": 27.081833,
+   "header_dec_deg": 27.0781
+  }
+ },
+ "repeat": "absent in 8 other observations (7 with on-star scans only)",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload RESOURCESAT-2 at 2.139 deg, -31 s from the peak; a pass this close in 38% of other times that night",
+ "sat_doppler": null
+}

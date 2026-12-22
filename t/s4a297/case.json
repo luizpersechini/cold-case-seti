@@ -1,0 +1,126 @@
+{
+ "id": "s4a297",
+ "star": "HIP29432",
+ "freq": 1110.980107,
+ "drift": 0.2296,
+ "found_again": true,
+ "mjd": 57886.906064814815,
+ "band": "L",
+ "strongest": 38.4,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP29432",
+   "snr": 3.0,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP28696",
+   "snr": 26.5,
+   "ctrl": 23.8,
+   "above": true
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP29432",
+   "snr": 38.4,
+   "ctrl": 28.8,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP28848",
+   "snr": 3.0,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP29432",
+   "snr": 3.1,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP28893",
+   "snr": 3.1,
+   "ctrl": 5.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  32.6,
+  30.7
+ ],
+ "others_1khz": 1,
+ "others_10khz": 3,
+ "set": "third",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line +110 Hz from the predicted place in OFF scan 1 (S/N 28.4) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "the line followed from scan to scan reaches off-star scan 1 only on a line of another drift (+0.038 Hz/s)"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 960.0,
+    "hi": 1164.0,
+    "kind": "aero",
+    "service": "Aeronautical radionavigation"
+   }
+  ],
+  "share_of_full_snr": 0.75,
+  "satellite": {
+   "name": "OPS 9444 (DSCS 2-14)",
+   "separation_deg": 1.728,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.59,
+   "geo_belt_deg": 12.76
+  },
+  "controls": [
+   46,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 2,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_66/holding/spliced_blc3031323334353637_guppi_57886_78284_HIP29432_0006.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1110.980103,
+   "catalogue_drift": -0.258295,
+   "ra_deg": 93.002362,
+   "dec_deg": 6.783072,
+   "header_dec_deg": 6.782,
+   "hit_snr": 18.4
+  }
+ },
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 2 scans within 30 minutes",
+ "satellites": "closest payload OPS 9444 (DSCS 2-14) at 1.728 deg, +39 s from the peak; a pass this close in 59% of other times that night",
+ "sat_doppler": null
+}

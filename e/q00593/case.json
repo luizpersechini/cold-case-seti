@@ -1,0 +1,128 @@
+{
+ "id": "q00593",
+ "star": "HIP56997",
+ "freq": 1699.935285,
+ "drift": -5.0448,
+ "found_again": true,
+ "mjd": 57476.327002314814,
+ "band": "L",
+ "strongest": 11.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP56997",
+   "snr": 4.1,
+   "ctrl": 4.1,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP56997_OFF",
+   "snr": 4.1,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP56997",
+   "snr": 5.0,
+   "ctrl": 10.9,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP56997_OFF",
+   "snr": 6.5,
+   "ctrl": 9.8,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP56997",
+   "snr": 11.6,
+   "ctrl": 12.3,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP56997_OFF",
+   "snr": 4.3,
+   "ctrl": 8.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  14.9,
+  17.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 21,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "absent toward other stars in 1 scans within 30 minutes",
+ "satellites": "closest payload COSMOS 2214 at 4.258 deg, -27 s from the peak; a pass this close in 40% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "a line +772 Hz from the predicted place in OFF scan 3 (S/N 9.0) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.1, 10%, scan 2: S/N 5.0, 12%, scan 4: S/N 11.6, 6%)",
+  "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1695.0,
+    "hi": 1710.0,
+    "kind": "sat_down",
+    "service": "Meteorological satellite downlink; mobile uplink"
+   }
+  ],
+  "share_of_full_snr": 0.98,
+  "satellite": {
+   "name": "COSMOS 2214",
+   "separation_deg": 4.258,
+   "seconds_from_peak": -27.0,
+   "in_window": true,
+   "share_this_close": 0.4,
+   "geo_belt_deg": 39.91
+  },
+  "controls": [
+   9,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 1,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_114/holding/spliced_blc02030405_2bit_guppi_57476_28253_HIP56997_0020.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.8355,
+   "tsamp_s": 17.986,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1699.935222,
+   "catalogue_drift": 3.89195,
+   "ra_deg": 175.262568,
+   "dec_deg": 34.201634,
+   "header_dec_deg": 34.1997,
+   "hit_snr": 38.37
+  }
+ },
+ "readers": []
+}
