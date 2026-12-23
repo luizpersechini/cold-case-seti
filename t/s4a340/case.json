@@ -67,6 +67,7 @@
  "status": "open",
  "flags": [
   "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line +146 Hz from the predicted place in OFF scan 1 (S/N 23.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 20.0 at +11.5 Hz, where 17 of 46 control windows hold one as strong); chance of an unrelated line that close 0.434"
  ],
  "rfi_signs": [],

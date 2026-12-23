@@ -67,7 +67,7 @@
  "status": "open",
  "flags": [
   "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 16 more such lines in one of them put the chance of an unrelated line at 1.00",
   "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 12.3 at +31.0 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.099",
   "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
  ],

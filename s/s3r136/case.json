@@ -66,7 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 13 more such lines in one of them put the chance of an unrelated line at 0.83",
   "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 56.3 at +26.2 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.064",
   "the payload STRELA 3 (catalogue number 37153) passed 0.179 deg from the line of sight -33 s from the signal's peak; a payload came that close in 2.5% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
   "the line drifts +0.0099 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.112 Hz/s here (12 steps away): like a transmitter on the ground; not enough to close a case",

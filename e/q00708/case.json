@@ -1,0 +1,126 @@
+{
+ "id": "q00708",
+ "star": "HIP90979",
+ "freq": 2173.377542,
+ "drift": 3.377,
+ "found_again": true,
+ "mjd": 57825.52097222222,
+ "band": "S",
+ "strongest": 56.9,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP90979",
+   "snr": 56.9,
+   "ctrl": 47.2,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP89792",
+   "snr": -0.3,
+   "ctrl": 30.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP90979",
+   "snr": 14.1,
+   "ctrl": 4.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP89844",
+   "snr": 3.7,
+   "ctrl": 7.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP90979",
+   "snr": 4.3,
+   "ctrl": 16.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP89973",
+   "snr": 4.5,
+   "ctrl": 18.7,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  7.9,
+  56.5
+ ],
+ "others_1khz": 1,
+ "others_10khz": 13,
+ "status": "open",
+ "repeat": "no other observation in this band",
+ "session": "no other star observed within 30 minutes",
+ "satellites": "closest payload ATS 5 at 1.894 deg, +39 s from the peak; a pass this close in 57% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2110.0,
+    "hi": 2200.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband downlink (AWS)"
+   }
+  ],
+  "curvature": {
+   "flag": false,
+   "times_sky": 2557.5
+  },
+  "share_of_full_snr": 0.9,
+  "satellite": {
+   "name": "ATS 5",
+   "separation_deg": 1.894,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.575,
+   "geo_belt_deg": 5.56
+  },
+  "controls": [
+   11,
+   46
+  ],
+  "repeat": {
+   "outcome": "no_other_day",
+   "days_counted": 0,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "no_other_star",
+   "scans_counted": 0,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_24/holding/spliced_blc0001020304050607_guppi_57825_45012_HIP90979_0003.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2173.377542,
+   "catalogue_drift": -3.376971,
+   "ra_deg": 278.370134,
+   "dec_deg": -11.636034,
+   "header_dec_deg": -11.0408,
+   "hit_snr": 27.46
+  }
+ },
+ "readers": []
+}

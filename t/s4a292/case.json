@@ -66,7 +66,8 @@
  "set": "third",
  "status": "open",
  "flags": [
-  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted"
+  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line +433 Hz from the predicted place in OFF scan 3 (S/N 12.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself"
  ],
  "rfi_signs": [],
  "members": [],

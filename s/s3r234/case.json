@@ -67,7 +67,7 @@
  "status": "open",
  "flags": [
   "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 115.3 at -30.8 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.180"
  ],
  "rfi_signs": [],

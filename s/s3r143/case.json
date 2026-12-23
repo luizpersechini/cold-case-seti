@@ -66,7 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
-  "a line -900 Hz from the predicted place in OFF scan 3 (S/N 8.8) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "a line -998 Hz from the predicted place in OFF scan 3 (S/N 9.4) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.2 at +2.1 Hz, where 18 of 46 control windows hold one as strong); chance of an unrelated line that close 0.135",
   "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 11.6, 17%, scan 2: S/N 11.4, 47%, scan 4: S/N 21.8, 21%)"
  ],

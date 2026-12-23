@@ -66,6 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
+  "a line +948 Hz from the predicted place in OFF scan 3 (S/N 52.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 106.6 at -52.0 Hz, where 12 of 46 control windows hold one as strong); chance of an unrelated line that close 0.531"
  ],
  "rfi_signs": [],

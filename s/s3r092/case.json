@@ -66,7 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
-  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.64",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.77",
   "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 63.1 at -123.9 Hz, where 7 of 25 control windows hold one as strong); chance of an unrelated line that close 0.259",
   "41 lines toward 5 other stars within 30 kHz and 30 min share the line's drift (-0.5644 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.5% of drifts match as many; not enough to close a case",
   "5 line(s) elsewhere in the band rise and fall with it: 1380.809298 MHz (r = 0.95), 1380.849299 MHz (r = 0.96), 1380.943299 MHz (r = 0.94), 1380.839299 MHz (r = 0.95), 1380.574306 MHz (r = 0.99)"

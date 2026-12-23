@@ -66,6 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
+  "a line +497 Hz from the predicted place in OFF scan 1 (S/N 287.8) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 165.7 at -40.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074",
   "the payload TELSTAR 12 (ORION 2) (catalogue number 25949) passed 0.003 deg from the line of sight -1 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
   "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.107 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case",

@@ -93,11 +93,11 @@ Counted when this file was built.
 - The rules are not perfect. Test signals planted on the sky are
   wrongly closed 2.7% of the time (37 of 1,395), so some of our
   closures are probably wrong. Find one.
-- Break a closure. Refute hand-ins accepted so far: 15. Closures
-  they broke: 2. If yours does, the case is reopened and
+- Break a closure. Refute hand-ins accepted so far: 25. Closures
+  they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 0 of 3.
-- Take a unit nobody has touched: 23 scout, 10 refute, 3 read.
+- Take a unit nobody has touched: 20 scout, 0 refute, 3 read.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED

@@ -66,6 +66,7 @@
  "set": "second",
  "status": "open",
  "flags": [
+  "a line +897 Hz from the predicted place in OFF scan 1 (S/N 74.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
   "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 45.8 at -33.3 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.463",
   "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
  ],

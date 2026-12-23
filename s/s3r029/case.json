@@ -1,0 +1,125 @@
+{
+ "id": "s3r029",
+ "star": "HIP109388",
+ "freq": 1381.051364,
+ "drift": -0.354,
+ "found_again": true,
+ "mjd": 57574.432534722226,
+ "band": "L",
+ "strongest": 6594.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP109388",
+   "snr": 6594.2,
+   "ctrl": 4205.4,
+   "above": true
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP108459",
+   "snr": 3.2,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP109388",
+   "snr": 3555.3,
+   "ctrl": 3709.8,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP108460",
+   "snr": 262.6,
+   "ctrl": 530.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP109388",
+   "snr": 45.1,
+   "ctrl": 148.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP108550",
+   "snr": 3.5,
+   "ctrl": 4.2,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  269.4,
+  536.8
+ ],
+ "others_1khz": 665,
+ "others_10khz": 997,
+ "set": "second",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1350.0,
+    "hi": 1390.0,
+    "kind": "radar",
+    "service": "Fixed/mobile/radiolocation"
+   }
+  ],
+  "share_of_full_snr": 0.9,
+  "satellite": {
+   "name": "AMC-18",
+   "separation_deg": 1.429,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.57,
+   "geo_belt_deg": 1.42
+  },
+  "controls": [
+   35,
+   46
+  ],
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16A_999_233/holding/spliced_blc0001020304050607_guppi_57574_37371_HIP109388_0045.gpuspec.0000.h5",
+   "scan": 1,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1381.05137,
+   "catalogue_drift": 0.38266,
+   "ra_deg": 332.418101,
+   "dec_deg": -4.640736,
+   "header_dec_deg": -4.6408,
+   "hit_snr": 2693.2
+  }
+ },
+ "repeat": "absent in 1 other observation",
+ "session": "absent toward other stars in 5 scans within 30 minutes",
+ "satellites": "closest payload AMC-18 at 1.429 deg, +39 s from the peak; a pass this close in 57% of other times that night",
+ "sat_doppler": null
+}
