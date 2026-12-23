@@ -120,5 +120,18 @@
    "hit_snr": 32.81
   }
  },
- "readers": []
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (scans[0].track.snr 16.9 against control max 13.0, margin 3.9), but no direct-evidence test is met. D1 fails: off_scans_stacked.margin_over_control_max is -2.1, every OFF scan has a negative track_vs_controls margin (-1.1, -1.8, -1.0), none has track_exceeds_all_controls true, and the OFF scans have empty strongest_in_cutout lists. D2 is untestable (clock_probes not done). D3 fails: lookalikes_1khz.strongest_other is empty. D4 is borderline but not met: largest_single_sample_share is 0.49, just under 0.5, and track_without_strongest_sample keeps share_of_full_snr 0.70 with snr 11.91 above control_max_snr 9.19, so the signal survives removal of its strongest sample (a strongly varying signal, context only). The remaining ON scans (pos 2 and 4) show nothing above controls, so the signal appears in only one ON scan. Context is highly suspicious: the band is a mobile satellite uplink (Inmarsat terminals), the measured drift +0.0985 differs in sign from the catalogue drift and from the expected -0.053, and 8 other hits are in the neighbourhood of the seed scan only. The plot shows broadband bursts in the ON scan at roughly 90-290 s that look like wideband interference (brightest sample 239.8 noise units, 3.3 kHz away). Priority is low because of the single-scan appearance and the noisy context."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the numbers. D1 fails: off_scans_stacked.margin_over_control_max is -2.1, the three OFF scans have track_vs_controls margins of -1.1, -1.8 and -1.0, none has track_exceeds_all_controls true, and every OFF scan has an empty strongest_in_cutout. D2 cannot be tested because clock_probes.done is false (HDF5 file), so it cannot close the case. D3 fails: lookalikes_1khz.strongest_other is empty and lookalikes_1khz.other_targets is 0. D4 sits close to the line but neither branch is met. scans[0].track_time_profile.largest_single_sample_share is 0.49, under the 0.5 threshold. In track_without_strongest_sample, full_snr is 16.9 above full_control_max_snr 12.97, but snr 11.91 is also above control_max_snr 9.19, so the condition 'snr not above control_max_snr' is not satisfied. share_of_full_snr is 0.70, which is not under 0.70 and in any case does not close the case while snr remains above its controls. Without a qualifying D1-D4 item the case has to stay open. Context raises suspicion considerably: the band is a mobile satellite uplink (allocation, 1626.5-1660.5 MHz), the seed drift +0.0985 has the opposite sign to the catalogue drift -0.0788 and to the expected drift -0.053, and 59 same-drift twins sit in the ON scan with none in OFF. The brightest sample in the cutout (239.8 noise units, at 197.8 s, -3343 Hz from the prediction) coincides in time with the track's strongest sample, and the seed scan's other compatible and strongest entries share the drift 0.0985 and 0.0788, which suggests a structured broadband event. The signal appears in only 1 of 3 ON scans (scans[2] and scans[4] are below controls), which lowers follow-up priority."
+  }
+ ]
 }

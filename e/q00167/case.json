@@ -123,5 +123,18 @@
    "hit_snr": 42.97
   }
  },
- "readers": []
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered in the seed ON scan (scans[4].track.snr 9.4) and exceeds all 46 controls (margin_over_control_max 3.3), but only 1 of 3 ON scans shows it (seed.on_scans_with_a_hit = 1; the other ON scans have negative margins of -1.4 and -1.1). D1 is not met: off_scans_stacked.margin_over_control_max is -2.9, OFF scans 1-3 have margins of -0.8, -0.8 and -3.8, no OFF scan has track_exceeds_all_controls true, and every OFF scan's strongest_in_cutout list is empty. D2 is not met because there is no clock_probes block. D3 is not met: lookalikes_1khz has no entries in strongest_other, and the 10 kHz hits are not same-frequency and same-drift matches toward two or more targets. D4 is not met: the seed scan's largest_single_sample_share is 0.24, and track_without_strongest_sample keeps a share of 0.77, with snr 7.25 still above its control_max_snr of 5.75. The case therefore stays open. Context is suspicious: the band is a mobile satellite uplink (Inmarsat terminals), the measured drift of -1.82 Hz/s is far from the expected -0.05 Hz/s, the catalogue drift has the opposite sign, and the family block shows three lines with the same drift, one near -5 kHz. The signal is also seen in only one ON scan. The two other ON scans and the plotted OFF scans show nothing at the track, so these points lower follow-up priority but do not close the case."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I rechecked D1-D4 against the brief and none qualifies. D1: off_scans_stacked.margin_over_control_max is -2.9 (not above 1.0). The OFF scans' track_vs_controls margins are -0.8 (scans[1]), -0.8 (scans[3]) and -3.8 (scans[5]), all below the 1.5 threshold. No OFF scan has track_exceeds_all_controls true, and every OFF strongest_in_cutout list is empty, so there is no near-prediction entry either. D2: there is no clock_probes block. D3: lookalikes_1khz.strongest_other is empty and hits_other_targets is 0; the 10 kHz hits are outside the 300 Hz window and are context only. D4: in the seed scan (scans[4]), largest_single_sample_share is 0.24 (under 0.5), and track_without_strongest_sample gives share_of_full_snr 0.77 with snr 7.25 still above control_max_snr 5.75, so a burst explanation is not supported. The seed exceeds all 46 controls (margin 3.3), which is the condition for staying open. Context is clearly suspicious: allocation is a mobile satellite uplink (Inmarsat terminals), the measured drift of -1.82 Hz/s is far from expected_drift_barycentric_rest (-0.05 Hz/s), the sign differs from the catalogue drift, the family block shows a line at -5.1 kHz with exactly the same drift (-1.8176), and the seed scan also has three compatible signals at the same drift (other_compatible within 45 Hz) plus 6 other hits in the neighbourhood. Only 1 of 3 ON scans has a hit (the other ON margins are -1.4 and -1.1). The first reading is right on the verdict. I would put context_suspicion slightly higher because the same-drift lines at -23 Hz, +27 Hz and -5.1 kHz form an equally spaced comb-like structure, which is suspicious but not a D2 test since clock_probes is absent."
+  }
+ ]
 }

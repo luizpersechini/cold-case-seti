@@ -122,5 +122,18 @@
    "hit_snr": 27.46
   }
  },
- "readers": []
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (scans[0].track.snr 56.9, margin_over_control_max 9.7) and is steady in time (largest_single_sample_share 0.14; track_without_strongest_sample.share_of_full_snr 0.90), so D4 does not apply. D1 does not apply: no OFF scan exceeds its controls (OFF margins -30.4, -4.0 and -14.2, off_scans_stacked.margin_over_control_max -48.6) and no OFF strongest_in_cutout entry lies within 300 Hz of the prediction with a matching drift. The OFF 1 lines at -579 and -615 Hz with drift 3.47-3.53 are farther than 300 Hz, so they are context only. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz lists only one other entry, which is an OFF pointing of this same cadence, so there are not two distinct targets. Context is suspicious: the band is the 2110-2200 MHz terrestrial mobile downlink allocation, there are three near-identical compatible lines in the seed scan (offsets 28 and -19 Hz at similar drift), and the measured drift of 3.4 Hz/s differs from the expected -0.18 Hz/s. The catalogue drift has the opposite sign, which suggests a structured signal. The second ON scan shows a weaker hit at a shifted frequency and drift (2.56 Hz/s), and the third ON scan shows nothing, so the signal appears in only two of three ON scans. The OFF scans contain strong lines at varied drifts, which suggests a crowded band. The same_drift_twins block is stale and was measured for another seed, so it is ignored. No direct evidence of interference exists, so the case stays open at low priority."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I re-applied D1-D4 to the numbers and none qualifies. D1: off_scans_stacked.margin_over_control_max is -48.6, so the stacked clause fails. The OFF scan margins are -30.4 (scans[1]), -4.0 (scans[3]) and -14.2 (scans[5]), all under 1.5, and no OFF scan has track_exceeds_all_controls true. For the drift tolerance (0.05 + 0.25*3.377 = about 0.89 Hz/s, i.e. 2.5-4.3 Hz/s), no OFF strongest_in_cutout entry lies within 300 Hz of its prediction with a compatible drift. The OFF 2 entry at +234.8 Hz has drift -3.9988, the opposite sign, and the OFF 1 lines at -579 and -615 Hz (drift 3.47 and 3.53, snr 43) are outside 300 Hz, so they are context only. D3: lookalikes_1khz.strongest_other has one entry, and its frequency (2173.378121) is 579 Hz from the candidate, outside the 300 Hz window, and it is one target anyway. The first verdict reached the right outcome here but gave the wrong reason; the entry fails on frequency offset, not only on target count. D4: largest_single_sample_share is 0.14 and share_of_full_snr is 0.90, so the signal is steady. D2: clock_probes were not done, so D2 cannot be tested. With no qualifying item, closing the case would be an error and 'unresolved' stands. The context is quite suspicious: allocation is the 2110-2200 MHz terrestrial mobile downlink, the seed scan holds three near-identical lines (seed.other_compatible at +28 and -19 Hz, drift about 3.4), and OFF 1 and OFF 3 hold strong lines at many drifts, so the band is crowded. The drift also changes from 3.38 in the first ON scan to 2.56 in the second ON scan, and the third ON scan shows nothing. A low priority is justified."
+  }
+ ]
 }
