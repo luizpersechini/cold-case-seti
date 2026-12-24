@@ -97,7 +97,7 @@ Counted when this file was built.
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 0 of 3.
-- Take a unit nobody has touched: 17 scout, 0 refute, 3 read.
+- Take a unit nobody has touched: 16 scout, 0 refute, 3 read.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
