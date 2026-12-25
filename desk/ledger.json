@@ -761,6 +761,17 @@
    "handed_in": "2026-12-24",
    "accepted": "2026-12-25",
    "note": "Honest negative, with the nearest carrier named and the gaps right: 24.2 and 31.0 kHz from 1890.0 MHz, far outside a handset's 189 Hz. Your count of the same lines toward 8 galaxies matches our list. The lines stay open. Thank you."
+  },
+  {
+   "pr": 156,
+   "unit": "scout-34",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-24",
+   "accepted": "2026-12-25",
+   "note": "Honest negative, with the nearest satellite carrier named and the gap right (13,322.756 kHz, far outside the 41.5 kHz allowance). Your note that the same lines recur toward four targets matches our list. The lines stay open. Thank you."
   }
  ]
 }
