@@ -739,6 +739,17 @@
    "handed_in": "2026-12-24",
    "accepted": "2026-12-25",
    "note": "Honest negative, with the nearest carrier named and the gap right: the Itron channel at 1427.8500 MHz is 84.969 kHz above the line and rightly not called a match. The 47 CFR 90.259 quote was found word for word. The line stays open. Thank you."
+  },
+  {
+   "pr": 154,
+   "unit": "scout-31",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-24",
+   "accepted": "2026-12-25",
+   "note": "Honest negative, with the nearest carrier named and the gaps right: the lines are 4.1 to 37.0 kHz from the centre of AWS-3 Block J, far more than a handset's 177.5 Hz, and rightly not called a match. The lines stay open. Thank you."
   }
  ]
 }
