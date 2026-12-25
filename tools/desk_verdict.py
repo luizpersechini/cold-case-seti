@@ -176,6 +176,15 @@ def main():
             check=False,
             capture_output=True,
         )
+        if h.get("kind") != "read":  # a read unit stays open for a second reader
+            for lab in ("help wanted", "good first issue"):
+                subprocess.run(
+                    ["gh", "issue", "edit", str(unit["issue"]), "-R", REPO]
+                    + ["--remove-label", lab],
+                    check=False,
+                    capture_output=True,
+                )
+            gh("issue", "close", str(unit["issue"]), "-R", REPO, "-r", "completed")
     print(
         "accepted, merged and credited; rebuild and publish the site to show the credit"
     )

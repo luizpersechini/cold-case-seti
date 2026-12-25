@@ -2193,3 +2193,24 @@ Blemishes on the split. The second part was written about a quarter of an hour a
 the cutoff; two blocks had finished by then, and nothing of them was used. Three
 fresh lines, all closed by D1, were read in the search's log while checking that it
 still ran. A block still being searched is in neither set.
+
+## q00613 reopened by hand: D7 counted one line twice (25 December)
+
+@ivolunu-rgb questioned D7 on pull request 147, and a read-only check of
+q00613 (HIP47701, 1895.627121 MHz) agreed. Its two matches, HIP46592 at +18
+min (-81 Hz, 3.2 over controls) and HIP47741 at +24 min (-67 Hz, 12.4 over
+controls), look like one faint line running through two neighbouring scans:
+one coincidence, not two. The event's drift (+0.1339 Hz/s) would put it at
++145 and +193 Hz by then. The event is a burst of about four samples and 0 of
+196 shifted places nearby match, so it may still be local; D7 does not show
+it. With Luiz's ok the case is open again (queue status open_unread, a triage
+verdict that says so). Scripts and plots: report/d2-d7-check-2026-12-25/.
+
+D7 itself is not changed: `triage.decide_case` still closes q00613 from its
+session.json, so `runner.recheck --apply` would close it again. Do not apply
+that closure until D7 is changed. What the check found about the rule: at
+shifted places it passes at 51 of 9,312 (0.55%, 97 of the 286 cases with
+other-star scans), against the 0.06% it stated for this case, because
+neighbouring scans are not independent. A change needs a spec. Ledger backup:
+cases/ledger.before-q00613.sqlite. Counts now: 596 of the 771 closed, 173
+open (133 events).
