@@ -750,6 +750,17 @@
    "handed_in": "2026-12-24",
    "accepted": "2026-12-25",
    "note": "Honest negative, with the nearest carrier named and the gaps right: the lines are 4.1 to 37.0 kHz from the centre of AWS-3 Block J, far more than a handset's 177.5 Hz, and rightly not called a match. The lines stay open. Thank you."
+  },
+  {
+   "pr": 155,
+   "unit": "scout-33",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-24",
+   "accepted": "2026-12-25",
+   "note": "Honest negative, with the nearest carrier named and the gaps right: 24.2 and 31.0 kHz from 1890.0 MHz, far outside a handset's 189 Hz. Your count of the same lines toward 8 galaxies matches our list. The lines stay open. Thank you."
   }
  ]
 }
