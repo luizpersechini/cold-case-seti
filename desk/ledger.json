@@ -783,6 +783,17 @@
    "handed_in": "2026-12-24",
    "accepted": "2026-12-25",
    "note": "Honest negative, with the nearest carrier named and the gaps right; the channel numbering was found word for word in its source. The 62.5 Hz comb across the six lines is a useful lead: the arithmetic holds. The lines stay open. Thank you."
+  },
+  {
+   "pr": 158,
+   "unit": "read-01",
+   "kind": "read",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-24",
+   "accepted": "2026-12-25",
+   "note": "Accepted: the ten verdicts agree with our own reader and the hidden test signals were answered correctly; every evidence reference resolves in its brief. The ON/OFF label mismatch you reported in the briefs is confirmed. Thank you."
   }
  ]
 }
