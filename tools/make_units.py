@@ -805,7 +805,7 @@ def blind_units(units):
         units.append(
             {
                 "kind": "scout",
-                "ref": ids,
+                "ref": list(ids),
                 "title": title,
                 "body": "## Inputs\n\n"
                 f"Found by our own blind search of Breakthrough Listen's observations "
@@ -1127,7 +1127,9 @@ def limit_refute_units(*sets):
     units = []
     for i, part in LIMIT_REFUTE:
         c = by[i]
-        assert c["status"] == "closed" and len(c["why"]) == 1, (i, c["why"])
+        if c["status"] != "closed":
+            continue  # reopened since, by its own unit: handed_out keeps that one
+        assert len(c["why"]) == 1, (i, c["why"])
         page, data = folder["q" if i[0] == "q" else i[:3]]
         units.append(
             {
@@ -1148,6 +1150,116 @@ def limit_refute_units(*sets):
                     "The reason counts scans from 0 across all six; the page's table "
                     "counts from 1. If the closure holds, say so: that is a result too. "
                     "Hand in where the code should measure again; it decides.\n"
+                ),
+            }
+        )
+    return units
+
+
+# Added 2026-12-25. Open events of the first set with no unit, in the order of
+# the open board, leaving out the 21 that the read units show blinded.
+MORE_SCOUT = [
+    "q00613", "q00122", "q00709", "q00167", "q00481", "q00749", "q00548",
+    "q00731", "q00609", "q00625", "q00565", "q00072", "q00046", "q00760",
+    "q00756", "q00622", "q00252", "q00511", "q00759", "q00419",
+]  # fmt: skip
+MORE_NOTE = {
+    "q00613": "\nClosed by D7 until 2026-12-25, then reopened by hand. D7 had "
+    "counted a line in two scans of other stars, 18 and 24 minutes later, as two "
+    "matches. That line sat 81 and 67 Hz below this one; a line with this one's "
+    "drift would have been 145 and 193 Hz above by then. It is probably one "
+    "other line seen twice.\n",
+}
+
+
+def more_scout_units(d, pos, units):
+    """MORE_SCOUT as scout units, numbered after those already in the list."""
+    by = {c["id"]: c for c in d["cases"]}
+    seen = {r for u in units for r in u["ref"]}
+    for i in MORE_SCOUT:
+        if i in seen:
+            continue
+        c = by[i]
+        assert c["status"] == "open", (i, c["status"])
+        units.append(
+            {
+                "kind": "scout",
+                "id": f"scout-{len(units) + 1:02d}",
+                "ref": [i],
+                "title": f"{c['freq']:.3f} MHz toward {c['star']} (open event)",
+                "body": "## Inputs\n\n"
+                + signal_block(c, pos, f"{WEB}/e/{i}/")
+                + MORE_NOTE.get(i, "")
+                + "\n## What to do\n\n"
+                + SCOUT_ASK,
+            }
+        )
+    return units
+
+
+# The closures by D6, which no unit had challenged: one unit per star.
+D6_REFUTE = [
+    ["q00373", "q00225", "q00238", "q00374", "q00226", "q00239", "q00227"],
+    ["q00380", "q00339"],
+    ["q00510", "q00673"],
+    ["q00661"],
+]
+D6_ASK = (
+    "D6 closes two or more lines of one scan that sit at different whole multiples "
+    "of one clock rate, all the same fraction off nominal: harmonics of a single "
+    "oscillator. It tries every whole number of MHz from 4 to 50 as the rate, lets "
+    "the oscillator sit up to 200 ppm off, and asks the lines to agree within "
+    "0.3 ppm. No unit has challenged a closure by D6 before. Do the lines fit "
+    "this clock rate only, or others as well? Is the chance figure fair for the "
+    "number of rates and multiples tried? Is each line there off the star too, as "
+    "an oscillator at the telescope would be, or only on it? Do the lines of one "
+    "reason drift alike and vary alike from scan to scan?"
+)
+
+
+def d6_refute_units(d):
+    """Refute units for D6_REFUTE, numbered last."""
+    by = {c["id"]: c for c in d["cases"]}
+    units = []
+    for ids in D6_REFUTE:
+        cs = [by[i] for i in ids if by[i]["status"] == "closed"]
+        if len(cs) < len(ids):
+            continue  # one was reopened since: handed_out keeps the unit as it was
+        for c in cs:
+            assert c["rule"] == "D6" and len(c["why"]) == 1, (c["id"], c["why"])
+        c = cs[0]
+        title = (
+            f"Does the closure of {c['id']} by D6 hold? ({c['star']}, {c['freq']:.3f} MHz)"
+            if len(cs) == 1
+            else f"Do the {len(cs)} closures by D6 toward {c['star']} hold? "
+            "(harmonics of one oscillator)"
+        )
+        units.append(
+            {
+                "kind": "refute",
+                "ref": list(ids),
+                "title": title,
+                "body": (
+                    "## Inputs\n\n"
+                    + "".join(
+                        signal_block(c, {}, f"{WEB}/c/{c['id']}/").replace(
+                            ", position not in our table", ""
+                        )
+                        + "  closed by D6 on one reason (index 0 on the page):\n"
+                        f"  {c['why'][0]}\n"
+                        for c in cs
+                    )
+                    + f"\nThe ledger as one file: {WEB}/data/ledger.json\n"
+                    f"The rules and their error rates: {WEB}/rules/\n\n"
+                    f"## What to do\n\n{D6_ASK} "
+                    + (
+                        ""
+                        if len(cs) == 1
+                        else "Name one of the lines above as `case` in your hand-in. "
+                    )
+                    + "The page's scan table counts from 1. If the closure holds, say "
+                    "so: that is a result too. Hand in where the code should measure "
+                    "again; it decides.\n"
                 ),
             }
         )
@@ -1179,10 +1291,11 @@ def refutes(d, d2, d4):
             + second_refute_units(d2)
             + third_refute_units(d4)
             + limit_refute_units(d, d2, d4)
+            + d6_refute_units(d)
         )
     units = handed_out("refute")
     seen = {r for u in units for r in u["ref"]}
-    for u in limit_refute_units(d, d2, d4):
+    for u in limit_refute_units(d, d2, d4) + d6_refute_units(d):
         if not seen & set(u["ref"]):
             units.append({**u, "id": f"refute-{len(units) + 1:02d}"})
     return units
@@ -1278,6 +1391,7 @@ def main():
                 ),
             )
         )
+    more_scout_units(d, pos, units)
     if not private.get("labels"):
         reads, labels = read_units(d, rng)
         private = {"seed": seed, "labels": labels}

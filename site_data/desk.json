@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-25",
  "lease_hours": 72,
  "units": [
   {
@@ -567,6 +567,186 @@
    "issue": 89
   },
   {
+   "id": "scout-58",
+   "kind": "scout",
+   "title": "1895.627 MHz toward HIP47701 (open event)",
+   "ref": [
+    "q00613"
+   ],
+   "issue": 165
+  },
+  {
+   "id": "scout-59",
+   "kind": "scout",
+   "title": "1635.924 MHz toward HIP105769 (open event)",
+   "ref": [
+    "q00122"
+   ],
+   "issue": 166
+  },
+  {
+   "id": "scout-60",
+   "kind": "scout",
+   "title": "1699.856 MHz toward Hip75761 (open event)",
+   "ref": [
+    "q00709"
+   ],
+   "issue": 167
+  },
+  {
+   "id": "scout-61",
+   "kind": "scout",
+   "title": "1630.736 MHz toward HIP34414 (open event)",
+   "ref": [
+    "q00167"
+   ],
+   "issue": 168
+  },
+  {
+   "id": "scout-62",
+   "kind": "scout",
+   "title": "1650.801 MHz toward Hip19930 (open event)",
+   "ref": [
+    "q00481"
+   ],
+   "issue": 169
+  },
+  {
+   "id": "scout-63",
+   "kind": "scout",
+   "title": "1929.075 MHz toward HIP10644 (open event)",
+   "ref": [
+    "q00749"
+   ],
+   "issue": 170
+  },
+  {
+   "id": "scout-64",
+   "kind": "scout",
+   "title": "1699.693 MHz toward HIP53767 (open event)",
+   "ref": [
+    "q00548"
+   ],
+   "issue": 171
+  },
+  {
+   "id": "scout-65",
+   "kind": "scout",
+   "title": "1700.898 MHz toward HIP59608 (open event)",
+   "ref": [
+    "q00731"
+   ],
+   "issue": 172
+  },
+  {
+   "id": "scout-66",
+   "kind": "scout",
+   "title": "1700.105 MHz toward Hip115331 (open event)",
+   "ref": [
+    "q00609"
+   ],
+   "issue": 173
+  },
+  {
+   "id": "scout-67",
+   "kind": "scout",
+   "title": "1700.264 MHz toward HIP40671 (open event)",
+   "ref": [
+    "q00625"
+   ],
+   "issue": 174
+  },
+  {
+   "id": "scout-68",
+   "kind": "scout",
+   "title": "2418.463 MHz toward HIP23941 (open event)",
+   "ref": [
+    "q00565"
+   ],
+   "issue": 175
+  },
+  {
+   "id": "scout-69",
+   "kind": "scout",
+   "title": "1628.442 MHz toward HIP49699 (open event)",
+   "ref": [
+    "q00072"
+   ],
+   "issue": 176
+  },
+  {
+   "id": "scout-70",
+   "kind": "scout",
+   "title": "2226.651 MHz toward HIP51658 (open event)",
+   "ref": [
+    "q00046"
+   ],
+   "issue": 177
+  },
+  {
+   "id": "scout-71",
+   "kind": "scout",
+   "title": "1648.844 MHz toward HIP19990 (open event)",
+   "ref": [
+    "q00760"
+   ],
+   "issue": 178
+  },
+  {
+   "id": "scout-72",
+   "kind": "scout",
+   "title": "2286.402 MHz toward HIP58576 (open event)",
+   "ref": [
+    "q00756"
+   ],
+   "issue": 179
+  },
+  {
+   "id": "scout-73",
+   "kind": "scout",
+   "title": "2264.202 MHz toward HIP70956 (open event)",
+   "ref": [
+    "q00622"
+   ],
+   "issue": 180
+  },
+  {
+   "id": "scout-74",
+   "kind": "scout",
+   "title": "1629.063 MHz toward HIP45493 (open event)",
+   "ref": [
+    "q00252"
+   ],
+   "issue": 181
+  },
+  {
+   "id": "scout-75",
+   "kind": "scout",
+   "title": "2261.489 MHz toward HIP15919 (open event)",
+   "ref": [
+    "q00511"
+   ],
+   "issue": 182
+  },
+  {
+   "id": "scout-76",
+   "kind": "scout",
+   "title": "1631.731 MHz toward HIP22498 (open event)",
+   "ref": [
+    "q00759"
+   ],
+   "issue": 183
+  },
+  {
+   "id": "scout-77",
+   "kind": "scout",
+   "title": "1641.741 MHz toward HIP86340 (open event)",
+   "ref": [
+    "q00419"
+   ],
+   "issue": 184
+  },
+  {
    "id": "read-01",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 1)",
@@ -811,6 +991,50 @@
     "s3r025"
    ],
    "issue": 134
+  },
+  {
+   "id": "refute-26",
+   "kind": "refute",
+   "title": "Do the 7 closures by D6 toward GJ280 hold? (harmonics of one oscillator)",
+   "ref": [
+    "q00373",
+    "q00225",
+    "q00238",
+    "q00374",
+    "q00226",
+    "q00239",
+    "q00227"
+   ],
+   "issue": 185
+  },
+  {
+   "id": "refute-27",
+   "kind": "refute",
+   "title": "Do the 2 closures by D6 toward HIP87579 hold? (harmonics of one oscillator)",
+   "ref": [
+    "q00380",
+    "q00339"
+   ],
+   "issue": 186
+  },
+  {
+   "id": "refute-28",
+   "kind": "refute",
+   "title": "Do the 2 closures by D6 toward HIP37766 hold? (harmonics of one oscillator)",
+   "ref": [
+    "q00510",
+    "q00673"
+   ],
+   "issue": 187
+  },
+  {
+   "id": "refute-29",
+   "kind": "refute",
+   "title": "Does the closure of q00661 by D6 hold? (HIP87108, 1415.847 MHz)",
+   "ref": [
+    "q00661"
+   ],
+   "issue": 188
   }
  ]
 }
