@@ -1,0 +1,124 @@
+{
+ "id": "q00613",
+ "star": "HIP47701",
+ "freq": 1895.627121,
+ "drift": 0.1339,
+ "found_again": true,
+ "mjd": 57695.5859837963,
+ "band": "S",
+ "strongest": 155.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP47701",
+   "snr": 4.3,
+   "ctrl": 4.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP46588",
+   "snr": 3.7,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP47701",
+   "snr": 2.8,
+   "ctrl": 4.5,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP46590",
+   "snr": 2.4,
+   "ctrl": 3.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP47701",
+   "snr": 155.0,
+   "ctrl": 4.1,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP46604",
+   "snr": 3.0,
+   "ctrl": 4.3,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  9.2,
+  11.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 1,
+ "status": "open",
+ "repeat": "not checked",
+ "session": "the same line toward other stars in 2 of 4 scans within 30 minutes (D7)",
+ "satellites": "not checked",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "the track keeps 62% of its S/N without its strongest time sample (S/N 155.0 on the whole scan, 96.26 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1850.0,
+    "hi": 1915.0,
+    "kind": "terrestrial",
+    "service": "Mobile broadband uplink (PCS)"
+   }
+  ],
+  "share_of_full_snr": 0.62,
+  "controls": [
+   46,
+   46
+  ],
+  "session": {
+   "outcome": "seen_toward_other_stars",
+   "scans_counted": 4,
+   "scans_matched": 2
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_60/holding/spliced_blc0001020304050607_guppi_57695_50629_HIP47701_0025.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1895.627121,
+   "catalogue_drift": -0.124364,
+   "ra_deg": 145.888583,
+   "dec_deg": 29.974477,
+   "header_dec_deg": 29.9739,
+   "hit_snr": 36.06
+  }
+ },
+ "readers": [
+  {
+   "label": "Reader 1",
+   "says": "low",
+   "open": true,
+   "text": "The seed is recovered (seed.recovered true) and is strong in the third ON scan: scans[4].track_vs_controls.margin_over_control_max is 94.6, and track_exceeds_all_controls is true. D1 does not apply. All three OFF scans have negative margins (-0.4, -1.4, -1.4), off_scans_stacked.margin_over_control_max is -1.8, and no OFF scan lists a strongest_in_cutout entry. D2 cannot be tested because clock_probes was not run. D3 does not apply because lookalikes_1khz.strongest_other is empty and lookalikes_10khz has only one other target. D4 does not apply: scans[4].track_time_profile.largest_single_sample_share is 0.38, below the 0.5 threshold. The plot shows a bright feature in ON panel 3 at about 50-110 s, which suggests the signal is present for only part of the scan. The other two ON scans have margins of -1.4 and -1.6, so the signal appears in one of three ON scans. The context is suspicious but is not direct evidence. The 1850-1915 MHz band is the PCS mobile uplink (allocation). The measured drift is 0.019 to -0.048 Hz/s against an expected -0.124 Hz/s, though a mismatch proves nothing on its own. The catalogue drift is -0.124 and the blind detections show +0.12 to +0.13 Hz/s. Because the blind detections are strong and split into several lines (strongest_in_cutout, other_compatible), the signal may be a structured or wideband burst. The same_drift_twins entry, which is far away and also in the OFF scan, is context only. The case stays open at low priority: the signal appears in only one ON scan, it sits in a terrestrial band, and its drift is inconsistent."
+  },
+  {
+   "label": "Reader 2, checking the first",
+   "says": "low",
+   "open": true,
+   "text": "I applied D1-D4 to the numbers. D1: all OFF scans have negative margins (scans[1] -0.4, scans[3] -1.4, scans[5] -1.4) against the 1.5 threshold. No scan has track_exceeds_all_controls true except scans[4]. off_scans_stacked.margin_over_control_max is -1.8, below 1.0. strongest_in_cutout is empty in all three OFF scans, so there is no near-prediction entry. D1 does not apply. D2: clock_probes.done is false, so it is untested and cannot be claimed. D3: lookalikes_1khz.strongest_other is empty and lookalikes_10khz lists one target, so the two-target requirement is not met. D4: scans[4].track_time_profile.largest_single_sample_share is 0.38, below 0.5, so it does not qualify, although it is clearly time-concentrated. The bright feature in the plot spans roughly 40-110 s of one ON scan, which is not a single sample. Without a qualifying item the case stays open. The context is suspicious: allocation is PCS mobile uplink, the signal is in only one of three ON scans (the other two have margins -1.4 and -1.6), and the blind detections (+0.134 and +0.124 Hz/s, snr 155 and 90) are at several nearby lines with the opposite drift sign to the track drift. The blind +0.124 is also the same magnitude as the catalogue drift -0.124, which looks like a drift-sign convention issue, not a sky signal. The same_drift_twins entry is far away and in the OFF scan, so it is context only."
+  }
+ ]
+}
