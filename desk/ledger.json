@@ -816,6 +816,17 @@
    "handed_in": "2026-12-25",
    "accepted": "2026-12-25",
    "note": "Accepted: the ten verdicts agree with our own reader and the hidden test signals were answered correctly; every evidence reference resolves in its brief. The note on bursts that the one-sample test does not catch is useful. Thank you."
+  },
+  {
+   "pr": 161,
+   "unit": "scout-36",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-25",
+   "accepted": "2026-12-25",
+   "note": "Honest negative, with the nearest carrier named and the gap right: GMR-1 channel 1035 is 1.706 kHz above the line, a chance of 0.11, and rightly not called a finding. The reading of one wandering track through all six scans is a useful lead. The line stays open. Thank you."
   }
  ]
 }
