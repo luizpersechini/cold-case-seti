@@ -1298,3 +1298,81 @@ def test_atlas_blind_layer_counts_lines_and_crowded_blocks():
     assert b["blocks_with_a_crowded_scan"] == 1
     assert (b["lines"], b["galaxies_with_a_line"]) == (2, 2)
     assert atlas.lookup(con, 1700.0)["blind"] is None
+
+
+def _survey_line(monkeypatch, scans, hits, freqs):
+    from coldcase import surveyline as sl
+
+    for k, v in (("MIN_SCANS", 3), ("MIN_TARGETS", 2), ("MIN_DAYS", 2), ("STAND_OUT", 2)):
+        monkeypatch.setattr(sl, k, v)
+    return sl.measure(_atlas(scans, hits), freqs)
+
+
+D16_SCANS = [
+    (1, "STAR_A", 57800.1, "L"),
+    (2, "STAR_A", 57800.1, "L"),  # the same scan, shipped twice
+    (3, "STAR_B_OFF", 57800.2, "L"),
+    (4, "STAR_C", 57840.3, "L"),
+    (5, "STAR_D", 57841.3, "L"),
+    (6, "STAR_E", 57800.3, "L"),  # labelled L, hits at 2100 MHz: an S-band scan
+]
+
+
+def test_d16_closes_a_line_the_survey_kept_catalogueing(monkeypatch):
+    """Three scans, two targets and two days within 100 Hz close it; the same
+    hits 140 Hz or more away do not, and a frequency outside L band never does."""
+    from coldcase import surveyline as sl
+
+    hits = [(1, 1500.00050, 12.0), (1, 1500.00052, 40.0), (3, 1500.00045, 11.0)]
+    hits += [(4, 1500.00058, 15.0), (6, 2100.5, 20.0)]
+    near, far, out = _survey_line(
+        monkeypatch, D16_SCANS, hits, [1500.00050, 1500.00066, 2100.5]
+    )
+    assert (near["scans"], near["targets"], near["days"]) == (3, 3, 2)
+    assert near["closes"] and (near["first_day"], near["last_day"]) == (57800, 57840)
+    assert sl.closure(near).startswith("D16: ") and "3 scans" in sl.closure(near)
+    assert not far["closes"] and far["scans"] == 1  # only scan 4 is within 100 Hz
+    assert not out["closes"] and sl.closure(out) is None
+
+
+def test_d16_needs_scans_targets_and_days(monkeypatch):
+    """A scan shipped twice counts once, and one day or one target is not
+    enough however many hits there are."""
+    twice = [(1, 1500.0005, 12.0), (2, 1500.0005, 12.0), (3, 1500.0005, 11.0)]
+    (r,) = _survey_line(monkeypatch, D16_SCANS, twice, [1500.0005])
+    assert not r["closes"] and r.get("scans", 0) <= 2
+    one_day = D16_SCANS[:3] + [(7, "STAR_F", 57800.4, "L"), (8, "STAR_G", 57800.5, "L")]
+    hits = [(i, 1500.0005, 12.0) for i in (1, 3, 7, 8)]
+    (r,) = _survey_line(monkeypatch, one_day, hits, [1500.0005])
+    assert (r["scans"], r["days"]) == (4, 1) and not r["closes"]
+    one_star = [(i, "STAR_A", 57800.0 + i, "L") for i in range(1, 5)]
+    (r,) = _survey_line(monkeypatch, one_star, [(i, 1500.0005, 12.0) for i in range(1, 5)], [1500.0005])
+    assert (r["scans"], r["targets"]) == (4, 1) and not r["closes"]
+
+
+def test_d16_window_across_a_khz_edge_is_not_dropped(monkeypatch):
+    """The atlas's 1 kHz bins only rule a frequency out: hits on both sides of
+    a bin edge still add up."""
+    hits = [(1, 1500.00095, 12.0), (3, 1500.00098, 12.0), (4, 1500.00104, 12.0)]
+    r, empty = _survey_line(monkeypatch, D16_SCANS, hits, [1500.00100, 1620.0])
+    assert r["closes"] and r["scans"] == 3
+    assert empty == {"closes": False, "scans_at_most": 0}
+
+
+def test_d16_line_must_stand_out_from_the_places_nearby(monkeypatch):
+    """Where the band is as busy 2 to 8 kHz to either side, the count says
+    nothing about the line, and D16 leaves it open."""
+    from coldcase import surveyline as sl
+
+    line = [(i, 1500.0005, 12.0) for i in (1, 3, 4, 5)]
+    (alone,) = _survey_line(monkeypatch, D16_SCANS, line, [1500.0005])
+    assert alone["closes"] and alone["scans_nearby"] == 0
+    assert "against 0 at the places" in sl.closure(alone)
+    crowd = [(i, 1500.0005 + k / 1000, 12.0) for k in sl.NEARBY_KHZ for i in (1, 3, 4)]
+    (r,) = _survey_line(monkeypatch, D16_SCANS, line + crowd, [1500.0005])
+    assert (r["scans"], r["scans_nearby"]) == (4, 3) and not r["closes"]
+    # five of the eight places busy is still a busy median; three is not
+    few = [h for h in crowd if h[1] > 1500.0005 + 0.0039]
+    (r,) = _survey_line(monkeypatch, D16_SCANS, line + few, [1500.0005])
+    assert r["scans_nearby"] == 0 and r["closes"]
+

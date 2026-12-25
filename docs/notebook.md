@@ -1471,6 +1471,7 @@ trigger.
 | `coldcase/finecomb.py`                             | Is the line a tooth of a comb inside its own window (D14, a flag)?  |
 | `coldcase/othergalaxies.py`                        | Did the blind search find the line toward other galaxies (D15)?     |
 | `coldcase/atlas.py`                                | How often was a line catalogued at a frequency at Green Bank?       |
+| `coldcase/surveyline.py`                           | Did the survey keep catalogueing the line's frequency (D16)?        |
 | `coldcase/companions.py`                           | Lines elsewhere in the band that rise and fall with an open event   |
 | `tests/`                                           | Unit tests on synthetic data                                        |
 | `coldcase/session.py`                              | The same line toward other stars within half an hour                |
@@ -2137,3 +2138,58 @@ look, and no more, since a transmitter on the sky could share a frequency with o
 on the ground. A rule would need its own plan, with limits fixed before testing. The
 lookup page on the site and the file in the dataset wait for the search now running
 to end, because it re-imports the site's code.
+
+## D16, a line the survey kept catalogueing: written, not in use (25 December)
+
+The look the atlas asked for (24 December; table in `report/atlas/open_on_busy.txt`):
+51 of the 225 open lines of the blind search sat in a 1 kHz with a survey hit in 1% or
+more of the scans. About 23 are fixed lines that the survey catalogued within 100 Hz,
+at no drift, for years: 1716.670 MHz in 2,591 scans toward 1,071 stars, 1149.996 MHz
+in up to 1,186 scans toward 856. About 20 are in the satellite navigation bands.
+
+A pattern nobody had asked about: lines pile up within 5 kHz of whole multiples of
+10.23 MHz, the clock of GPS, whose carriers are multiples of it (L1 is 154 times, L5
+115 times). 137 of 3,408 lines closed as interference (4.0%), 7 of 225 open ones and 1
+of 1,781 planted signals (0.1%, which is chance). The multiples are 113 to 117, 153,
+155 and 156; in the survey those, and 135, 152 and 154, have a hit in 4 to 32% of the
+scans per 1 kHz, against a median of 0.02% for the other multiples. Why a satellite
+would leave narrow lines there was not established. It is a finding, not a rule: all 7
+open lines there meet D16's limits anyway.
+
+D16 (`coldcase/surveyline.py`) has two parts. The survey has an L-band hit within
+100 Hz of the line in 100 scans or more, toward 10 targets or more, on 3 days or more.
+And the line stands out: 5 times as many scans as the median of the same count at
+eight places, 2, 4, 6 and 8 kHz to either side (or as one scan, where that median is
+none). Drift is not compared; the lines it is for are the ones the drift comparisons
+left open. Lines of the blind search only.
+
+The second part was added on 25 December, before any fresh block was scored. With the
+first part alone, on the blocks already seen, 953 of 82,420 lines moved by 20 to 500
+kHz closed (1.2%, above the bar of 1%), nearly all in two places: 1170 to 1180 MHz
+(552 of 2,645, GPS L5 and Galileo E5a) and 1680 to 1690 MHz (153 of 2,427, weather
+satellites). The survey's hits there are drifting satellite signals spread over the
+whole band, and nearly any frequency has one within 100 Hz in 100 scans: the count
+spoke of the band and not of the line. The factor hardly matters to real lines (554
+closed as interference at 2, 506 at 10), which are narrow spikes over a quiet
+neighbourhood.
+
+All the limits were chosen after looking, so the lines looked at cannot judge them.
+`tools/d16_rule.py fresh` scores them once, after the search run ends, on blocks
+searched after 02:15:00 UTC on 25 December, with 400 planted signals or more. The
+bars: at most 0.5% of planted signals closed; at most 1% of real lines closed after
+each is moved by 20 to 500 kHz; and lines already closed as interference closed at
+least 10 times as often as planted signals. Until then no verdict reads its file, and
+`apply` closes nothing.
+
+On the blocks already seen (`tools/d16_rule.py seen`, no bar scored there):
+
+- planted: 2 of 1,914 (0.1%)
+- moved by 20 to 500 kHz: 328 of 82,240 (0.4%)
+- closed as interference: 529 of 3,633 (14.6%); closed as not a tone: 28 of 234
+- open: 17 of 245. With the first part alone it was 22; the 5 dropped are at 1177.010
+  MHz and near 1599.96 MHz, where the neighbours are as busy as the line.
+
+Blemishes on the split. The second part was written about a quarter of an hour after
+the cutoff; two blocks had finished by then, and nothing of them was used. Three
+fresh lines, all closed by D1, were read in the search's log while checking that it
+still ran. A block still being searched is in neither set.
