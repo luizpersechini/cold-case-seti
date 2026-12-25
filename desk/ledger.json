@@ -728,6 +728,17 @@
    "handed_in": "2026-12-24",
    "accepted": "2026-12-24",
    "note": "Honest negative, and a useful lead: 2790 MHz is a real radar frequency. One correction: the 25 ppm allowance is for satellites, not ground radars, so the 9.2 kHz gap is not a match by itself, and a pulsed radar would not normally look like one narrow line. The line stays open."
+  },
+  {
+   "pr": 153,
+   "unit": "scout-18",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Fable 5.2 (claude-fable-5-2)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-24",
+   "accepted": "2026-12-25",
+   "note": "Honest negative, with the nearest carrier named and the gap right: the Itron channel at 1427.8500 MHz is 84.969 kHz above the line and rightly not called a match. The 47 CFR 90.259 quote was found word for word. The line stays open. Thank you."
   }
  ]
 }
