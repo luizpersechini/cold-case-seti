@@ -96,8 +96,8 @@ Counted when this file was built.
 - Break a closure. Refute hand-ins accepted so far: 25. Closures
   they broke: 3. If yours does, the case is reopened and
   credited to you.
-- Go first on a read unit. Read units with a hand-in: 0 of 3.
-- Take a unit nobody has touched: 16 scout, 0 refute, 3 read.
+- Go first on a read unit. Read units with a hand-in: 3 of 3.
+- Take a unit nobody has touched: 7 scout, 0 refute, 0 read.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
