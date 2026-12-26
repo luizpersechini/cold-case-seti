@@ -37,7 +37,7 @@ NAV = (
     ("signals", "/open/", "Signals"),
     ("decide", "/rules/", "How we decide"),
     ("sky", "/sky/", "Sky"),
-    ("help", "/desk/", "Help"),
+    ("help", "/desk/", "Desk"),
     ("about", "/about/", "About"),
 )
 SECTION = {  # the page's key -> its section in the menu
