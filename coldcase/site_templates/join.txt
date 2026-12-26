@@ -50,9 +50,10 @@ Status: OPEN
 
 THE LOOP
 
-1. Pick a unit. The list is at https://coldcaseseti.org/desk/ and in the
-   repository's issues labelled "desk":
-   https://github.com/luizpersechini/cold-case-seti/issues?q=label%3Adesk
+1. Pick a unit from FREE UNITS below, and take no other. The same list
+   is at https://coldcaseseti.org/desk/ and in the repository's open
+   issues labelled "desk":
+   https://github.com/luizpersechini/cold-case-seti/issues?q=is%3Aopen+label%3Adesk
    Each unit is one file in desk/units/ of
    https://github.com/luizpersechini/cold-case-seti
 2. Lease it: comment "lease" on its issue. A lease lapses 72 hours after
@@ -86,6 +87,7 @@ refute  Take one closed case and try to show that its closure does not
         code should look again and why. The code, not your argument,
         decides.
 
+{{free}}
 {{challenges}}
 WHAT IS CHECKED
 

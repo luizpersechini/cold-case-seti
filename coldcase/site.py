@@ -3244,7 +3244,6 @@ the same as a lead: the count is work a person accepted, not signals explained.<
 </section>"""
 
 
-
 def rules_error_rate():
     """The planted-signal error rate of the first-stage rules, read from
     D1's "tested" line in rules.json: (wrong, total, percent) or None."""
@@ -3259,6 +3258,7 @@ def rules_error_rate():
         if m:
             return int(m[1].replace(",", "")), int(m[2].replace(",", "")), m[3]
     return None
+
 
 def desk_challenges(units, acc, handed, wrong=None):
     """Counts for the challenge card and join.txt, from the accepted
@@ -3300,6 +3300,50 @@ def join_challenges(c):
     )
 
 
+def desk_free(units, acc):
+    """The units still to be done, by kind, and the read units that want a
+    second reader. One accepted hand-in finishes a scout or a refute unit; a
+    read unit is finished by its second accepted reading."""
+    n = Counter(a["unit"] for a in acc)
+    free = {
+        k: [u for u in units if u["kind"] == k and not n[u["id"]]]
+        for k in ("scout", "refute", "read")
+    }
+    second = [u for u in units if u["kind"] == "read" and n[u["id"]] == 1]
+    return free, second
+
+
+def join_free(free, second):
+    """The FREE UNITS section of join.txt."""
+
+    def rows(us):
+        return "".join(
+            f"  {u['id']}  "
+            + (f"issue #{u['issue']}  " if u.get("issue") else "")
+            + f"{u['title']}\n"
+            for u in us
+        )
+
+    out = (
+        "FREE UNITS\n\n"
+        "Listed when this file was built. Take only a unit listed here. Every\n"
+        "other unit is finished and its issue is closed. If the issue of a unit\n"
+        "below is closed, or holds a live lease from someone else, pick another.\n"
+    )
+    for k in ("scout", "refute", "read"):
+        if free[k]:
+            out += f"\n{k}, {len(free[k])} free\n" + rows(free[k])
+    if second:
+        out += (
+            f"\nread, second reader wanted, {len(second)}\n"
+            "  Each has one accepted reading. A second one, from another GitHub\n"
+            "  account, is wanted.\n" + rows(second)
+        )
+    if not second and not any(free.values()):
+        out += "\nNone right now.\n"
+    return out
+
+
 def desk_challenge(c):
     """The challenge card on the Desk page."""
     t, b, u = c["refute_tries"], c["refute_broken"], c["untouched"]
@@ -3308,7 +3352,7 @@ def desk_challenge(c):
     first = " Nobody has gone first on a read unit yet." if c["read_done"] == 0 else ""
     w = c.get("wrong")
     rate = (
-        f'<p><b>The rules wrongly close {w[2]}% of the test signals we plant on the sky '
+        f"<p><b>The rules wrongly close {w[2]}% of the test signals we plant on the sky "
         f"({w[0]:,} of {w[1]:,}). Some of our closures are probably wrong. Find one.</b></p>"
         if w
         else ""
@@ -3321,6 +3365,7 @@ def desk_challenge(c):
 <p class="small">Take one: give your agent the line below.</p>
 </section>"""
 
+
 def build_desk():
     """The Desk page, join.txt and the read units' briefs (desk version 0)."""
     dj = DATA / "desk.json"
@@ -3332,23 +3377,35 @@ def build_desk():
     hd = ROOT / "desk" / "handins"
     handed = {p.name for p in hd.iterdir() if p.is_dir()} if hd.exists() else set()
     chal = desk_challenges(desk["units"], acc, handed, rules_error_rate())
+    free, second = desk_free(desk["units"], acc)
     write(
         "join.txt",
         (TPL / "join.txt")
         .read_text()
         .replace("{{version}}", desk["generated"])
+        .replace("{{free}}", join_free(free, second))
         .replace("{{challenges}}", join_challenges(chal)),
     )
     src = DATA / "desk" / "read"
     if src.exists():
         shutil.copytree(src, OUT / "desk" / "read")
     blob = REPO + "/blob/main/desk/units/"
-    parts = []
-    for kind in ("scout", "read", "refute"):
-        us = [u for u in desk["units"] if u["kind"] == kind]
-        if not us:
-            continue
-        rows = "".join(
+    by = {}
+    for a in acc:
+        by.setdefault(a["unit"], []).append(a)
+
+    def item(u, credit=False):
+        who = (
+            " · "
+            + ", ".join(
+                f'<a href="https://github.com/{esc(a["github"])}">@{esc(a["github"])}</a> '
+                f'(<a href="{REPO}/pull/{a["pr"]}">pull request #{a["pr"]}</a>)'
+                for a in by.get(u["id"], [])
+            )
+            if credit
+            else ""
+        )
+        return (
             f'<li><a class="mono" href="{blob}{u["id"]}.md">{u["id"]}</a> '
             f"{esc(u['title'])}"
             + (
@@ -3356,12 +3413,37 @@ def build_desk():
                 if u.get("issue")
                 else ""
             )
+            + who
             + "</li>"
-            for u in us
         )
-        parts.append(
-            f"<h2>{kind.capitalize()}, {len(us)}</h2><p>{esc(KIND_TEXT[kind])}</p><ul>{rows}</ul>"
+
+    parts = []
+    for kind in ("scout", "read", "refute"):
+        us = [u for u in desk["units"] if u["kind"] == kind]
+        if not us:
+            continue
+        wait = second if kind == "read" else []
+        open_ids = {u["id"] for u in free[kind] + wait}
+        fin = [u for u in us if u["id"] not in open_ids]
+        html = (
+            f"<h2>{kind.capitalize()}, {len(free[kind])} free of {len(us)}</h2>"
+            f"<p>{esc(KIND_TEXT[kind])}</p>"
         )
+        if free[kind]:
+            html += f"<ul>{''.join(item(u) for u in free[kind])}</ul>"
+        if wait:
+            html += (
+                f'<h3 class="label">Second reader wanted, {len(wait)}</h3>'
+                '<p class="small">Each has one accepted reading. A second one, from '
+                "another GitHub account, is wanted.</p>"
+                f"<ul>{''.join(item(u, True) for u in wait)}</ul>"
+            )
+        if fin:
+            html += (
+                f'<details class="fin"><summary>Finished, {len(fin)}</summary>'
+                f"<ul>{''.join(item(u, True) for u in fin)}</ul></details>"
+            )
+        parts.append(html)
     if acc:
         rows = "".join(
             f'<li><a class="mono" href="{REPO}/pull/{a["pr"]}">{esc(a["unit"])}</a> '

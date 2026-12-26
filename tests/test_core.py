@@ -882,6 +882,36 @@ def test_desk_badge_says_the_count():
     assert "Cold Case Desk: 1 case<" in site.badge_svg(1)
 
 
+def test_desk_free_lists_units_without_an_accepted_hand_in():
+    """One accepted hand-in finishes a scout or refute unit; a read unit
+    with one reading waits for a second reader and is not free."""
+    from coldcase import site
+
+    units = [
+        {"id": "scout-1", "kind": "scout", "title": "a", "issue": 1},
+        {"id": "scout-2", "kind": "scout", "title": "b", "issue": 2},
+        {"id": "refute-1", "kind": "refute", "title": "c"},
+        {"id": "read-1", "kind": "read", "title": "d", "issue": 4},
+        {"id": "read-2", "kind": "read", "title": "e", "issue": 5},
+    ]
+    acc = [
+        {"unit": "scout-1", "kind": "scout"},
+        {"unit": "read-1", "kind": "read"},
+        {"unit": "read-2", "kind": "read"},
+        {"unit": "read-2", "kind": "read"},
+    ]
+    free, second = site.desk_free(units, acc)
+    assert [u["id"] for u in free["scout"]] == ["scout-2"]
+    assert [u["id"] for u in free["refute"]] == ["refute-1"]
+    assert free["read"] == []
+    assert [u["id"] for u in second] == ["read-1"]
+    txt = site.join_free(free, second)
+    assert "scout, 1 free\n  scout-2  issue #2  b\n" in txt
+    assert "  refute-1  c\n" in txt
+    assert "read, second reader wanted, 1\n" in txt and "read-1  issue #4" in txt
+    assert "scout-1" not in txt and "read-2" not in txt
+
+
 def test_desk_challenges_count_tries_breaks_and_untouched_units():
     from coldcase import site
 

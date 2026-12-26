@@ -387,6 +387,8 @@ def do_block(led, cad, f_c, say):
             case["inject"] = t["inject"]
         try:
             b, dec = one_case(case)
+        except remote.CacheFull:
+            raise  # the budget stops the run; the block is searched again later
         except Exception as e:  # noqa: BLE001
             say(f"  {cid}: failed: {type(e).__name__}: {e}"[:200])
             continue
@@ -549,6 +551,14 @@ def run(max_gb=150.0, max_cadences=None, redo=False, first=(), say=print):
                         set_aside(led, cad["key"], f_c)
                     total += do_block(led, cad, f_c, say) / 1000
                     old.discard((cad["key"], round(f_c, 4)))
+                except remote.CacheFull as e:
+                    # a refused download stops the run: the block gets no row,
+                    # so it is not counted as searched and the next run does it
+                    led.rollback()
+                    raise SystemExit(
+                        f"stopping at {cad['target']} block {f_c:.3f} MHz: {e}\n"
+                        "no block was skipped; make room, then run again"
+                    ) from None
                 except Exception as e:  # noqa: BLE001
                     say(f"  block failed: {type(e).__name__}: {e}"[:200])
                     led.execute(

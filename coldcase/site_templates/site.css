@@ -630,6 +630,9 @@ dl.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
 .legacy .board .you { color: var(--sub); }
 .legacy .joinchip { white-space: nowrap; }
 .legacy .livecols h2:not(:first-child) { margin-top: 28px; }
+.legacy details.fin { margin: 8px 0 24px; }
+.legacy details.fin summary { cursor: pointer; color: var(--sub); }
+.legacy details.fin ul { margin-top: 8px; }
 .legacy .wanted { margin: 0 0 32px; padding: 20px 24px; border: 2px solid var(--ink); background: #fff; }
 .legacy .wanted .label { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); font-weight: 600; }
 .legacy .wanted h2 { margin: 0 0 6px; font-size: 28px; }
