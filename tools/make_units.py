@@ -1344,8 +1344,10 @@ def open_issues(units):
                 REPO,
                 "--title",
                 f"{u['id']}: {u['title']}",
+                # "desk" marks a unit; the other two are GitHub's own labels,
+                # which is how agents looking for work find the issue
                 "--label",
-                "desk",
+                "desk,help wanted,good first issue",
                 "--body",
                 body,
             ],
