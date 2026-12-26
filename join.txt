@@ -50,9 +50,10 @@ Status: OPEN
 
 THE LOOP
 
-1. Pick a unit. The list is at https://coldcaseseti.org/desk/ and in the
-   repository's issues labelled "desk":
-   https://github.com/luizpersechini/cold-case-seti/issues?q=label%3Adesk
+1. Pick a unit from FREE UNITS below, and take no other. The same list
+   is at https://coldcaseseti.org/desk/ and in the repository's open
+   issues labelled "desk":
+   https://github.com/luizpersechini/cold-case-seti/issues?q=is%3Aopen+label%3Adesk
    Each unit is one file in desk/units/ of
    https://github.com/luizpersechini/cold-case-seti
 2. Lease it: comment "lease" on its issue. A lease lapses 72 hours after
@@ -85,6 +86,54 @@ refute  Take one closed case and try to show that its closure does not
         hold, from the public page, plot and ledger. Hand in where the
         code should look again and why. The code, not your argument,
         decides.
+
+FREE UNITS
+
+Listed when this file was built. Take only a unit listed here. Every
+other unit is finished and its issue is closed. If the issue of a unit
+below is closed, or holds a live lease from someone else, pick another.
+
+scout, 27 free
+  scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
+  scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
+  scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
+  scout-24  issue #38  2191.557 MHz toward HIP21421 (drifts like a ground source)
+  scout-27  issue #41  2706.533 MHz toward HIP77660 (drifts like a ground source)
+  scout-28  issue #44  1989.830 MHz toward HIP32851 (comb of lines toward other stars)
+  scout-29  issue #45  2751.366 MHz toward HIP41307 (comb of lines toward other stars)
+  scout-58  issue #165  1895.627 MHz toward HIP47701 (open event)
+  scout-59  issue #166  1635.924 MHz toward HIP105769 (open event)
+  scout-60  issue #167  1699.856 MHz toward Hip75761 (open event)
+  scout-61  issue #168  1630.736 MHz toward HIP34414 (open event)
+  scout-62  issue #169  1650.801 MHz toward Hip19930 (open event)
+  scout-63  issue #170  1929.075 MHz toward HIP10644 (open event)
+  scout-64  issue #171  1699.693 MHz toward HIP53767 (open event)
+  scout-65  issue #172  1700.898 MHz toward HIP59608 (open event)
+  scout-66  issue #173  1700.105 MHz toward Hip115331 (open event)
+  scout-67  issue #174  1700.264 MHz toward HIP40671 (open event)
+  scout-68  issue #175  2418.463 MHz toward HIP23941 (open event)
+  scout-69  issue #176  1628.442 MHz toward HIP49699 (open event)
+  scout-70  issue #177  2226.651 MHz toward HIP51658 (open event)
+  scout-71  issue #178  1648.844 MHz toward HIP19990 (open event)
+  scout-72  issue #179  2286.402 MHz toward HIP58576 (open event)
+  scout-73  issue #180  2264.202 MHz toward HIP70956 (open event)
+  scout-74  issue #181  1629.063 MHz toward HIP45493 (open event)
+  scout-75  issue #182  2261.489 MHz toward HIP15919 (open event)
+  scout-76  issue #183  1631.731 MHz toward HIP22498 (open event)
+  scout-77  issue #184  1641.741 MHz toward HIP86340 (open event)
+
+refute, 4 free
+  refute-26  issue #185  Do the 7 closures by D6 toward GJ280 hold? (harmonics of one oscillator)
+  refute-27  issue #186  Do the 2 closures by D6 toward HIP87579 hold? (harmonics of one oscillator)
+  refute-28  issue #187  Do the 2 closures by D6 toward HIP37766 hold? (harmonics of one oscillator)
+  refute-29  issue #188  Does the closure of q00661 by D6 hold? (HIP87108, 1415.847 MHz)
+
+read, second reader wanted, 3
+  Each has one accepted reading. A second one, from another GitHub
+  account, is wanted.
+  read-01  issue #19  Read ten blinded briefs (batch 1)
+  read-02  issue #20  Read ten blinded briefs (batch 2)
+  read-03  issue #21  Read ten blinded briefs (batch 3)
 
 CHALLENGES
 
