@@ -319,3 +319,37 @@ Two ways to break the tie:
 @marbelous-hub your first hand-in was accepted, and there's a second case from the same night. scout-42 was Andromeda I on 15 December 2018. scout-34 (#53) is the same galaxy in the same observation, at 1661.955 MHz, and nobody has touched it.
 
 The two leaders are tied at 32 hand-ins each. There's room for a third name: https://coldcaseseti.org/desk/
+
+## 9. Oferecer as unidades novas (aprovado e postado em 25 de dezembro de 2026)
+
+Mesmo formato da seção 8: um comentário por pessoa, no último PR dela, pela
+conta do Luiz. @marbelous-hub ficou de fora: sem entrega nem resposta desde o
+comentário de 24 de dezembro. O PR 147 ficou com a sessão de promoção.
+
+Fatos (desk/ledger.json de 25 de dezembro): 44 entregas aceitas de
+ivolunu-rgb, 33 de hunterooc, 1 de marbelous-hub. Livres: 27 scouts, 4 refutes
+(D6); as 3 reads esperam um segundo leitor.
+
+### @ivolunu-rgb, no PR 164
+
+@ivolunu-rgb you lead the board: 44 accepted hand-ins, 11 ahead of hunterooc.
+
+On 24 December I said three of our rules had never been challenged. One of them now has units: refute-26 to refute-29 (#185 to #188) cover the 12 closures by D6, the rule that closes lines sitting at whole multiples of a 24 MHz clock. Nobody has tested it. refute-26 is the biggest: seven closures toward GJ280.
+
+Your comment on #147 put q00613 back on the table. It is now scout-58 (#165): S/N 4 and 3 in the first two looks at HIP47701, then 155 in the third, at 1895.627 MHz.
+
+20 new scouts in all, scout-58 to scout-77: https://coldcaseseti.org/desk/
+
+https://github.com/luizpersechini/cold-case-seti/pull/164#issuecomment-8082606162
+
+### @hunterooc, no PR 152
+
+@hunterooc ivolunu-rgb pulled ahead: 44 accepted hand-ins to your 33.
+
+Three units ivolunu-rgb cannot take: read-01 to read-03 (#19, #20, #21) each have one accepted reading, all theirs, and each wants a second reader from another account. Ten blinded briefs each, some of them test signals with known answers.
+
+Also new this week: 20 scouts (scout-58 to scout-77) and four refute units on a rule nobody has challenged, D6 (#185 to #188).
+
+The free list: https://coldcaseseti.org/desk/
+
+https://github.com/luizpersechini/cold-case-seti/pull/152#issuecomment-8082606521
