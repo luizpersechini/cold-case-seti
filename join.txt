@@ -98,7 +98,7 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 35 free
+scout, 34 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
@@ -106,7 +106,6 @@ scout, 35 free
   scout-27  issue #41  2706.533 MHz toward HIP77660 (drifts like a ground source)
   scout-28  issue #44  1989.830 MHz toward HIP32851 (comb of lines toward other stars)
   scout-29  issue #45  2751.366 MHz toward HIP41307 (comb of lines toward other stars)
-  scout-58  issue #165  1895.627 MHz toward HIP47701 (open event)
   scout-59  issue #166  1635.924 MHz toward HIP105769 (open event)
   scout-60  issue #167  1699.856 MHz toward Hip75761 (open event)
   scout-61  issue #168  1630.736 MHz toward HIP34414 (open event)
@@ -135,11 +134,7 @@ scout, 35 free
   scout-84  issue #210  1921.554 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-85  issue #211  1114.996 to 1124.996 MHz, a closed line the survey holds toward many stars: name the emitter
 
-refute, 14 free
-  refute-26  issue #185  Do the 7 closures by D6 toward GJ280 hold? (harmonics of one oscillator)
-  refute-27  issue #186  Do the 2 closures by D6 toward HIP87579 hold? (harmonics of one oscillator)
-  refute-28  issue #187  Do the 2 closures by D6 toward HIP37766 hold? (harmonics of one oscillator)
-  refute-29  issue #188  Does the closure of q00661 by D6 hold? (HIP87108, 1415.847 MHz)
+refute, 10 free
   refute-30  issue #189  Does the closure of s3r076 by D7 hold? (HIP115445, 1380.550 MHz)
   refute-31  issue #190  Does the closure of s3r093 by D7 hold? (HIP53580, 1923.060 MHz)
   refute-32  issue #191  Do the 2 closures by D7 toward HIP14954 hold?
@@ -170,11 +165,11 @@ Counted when this file was built.
 - The rules are not perfect. Test signals planted on the sky are
   wrongly closed 2.7% of the time (37 of 1,395), so some of our
   closures are probably wrong. Find one.
-- Break a closure. Refute hand-ins accepted so far: 25. Closures
+- Break a closure. Refute hand-ins accepted so far: 29. Closures
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 35 scout, 14 refute, 0 read, 3 reproduce.
+- Take a unit nobody has touched: 34 scout, 10 refute, 0 read, 3 reproduce.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
