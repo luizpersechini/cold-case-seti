@@ -98,7 +98,7 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 34 free
+scout, 33 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
@@ -129,7 +129,6 @@ scout, 34 free
   scout-79  issue #205  1441.947 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-80  issue #206  1681.453 to 1681.515 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-81  issue #207  1529.481 to 1529.737 MHz, a closed line the survey holds toward many stars: name the emitter
-  scout-82  issue #208  1694.297 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-83  issue #209  2430.985 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-84  issue #210  1921.554 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-85  issue #211  1114.996 to 1124.996 MHz, a closed line the survey holds toward many stars: name the emitter
@@ -169,7 +168,7 @@ Counted when this file was built.
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 34 scout, 10 refute, 0 read, 3 reproduce.
+- Take a unit nobody has touched: 33 scout, 10 refute, 0 read, 3 reproduce.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
