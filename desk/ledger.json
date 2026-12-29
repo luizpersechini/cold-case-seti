@@ -1047,6 +1047,17 @@
    "handed_in": "2026-12-29",
    "accepted": "2026-12-29",
    "note": "No emitter named, and the negative is well searched. Your prediction holds in the survey tables: of 4,720 hits near 1115 MHz, 3,839 have a partner near 1125 MHz with the same error to 0.01 ppm (spread 2.4 Hz), on 114 nights from May 2016 to November 2018; with the partner shifted by 0.15 to 1 ppm the count is 0 to 21. The same error is on 27 multiples of 5 MHz from 1100 to 1530 MHz; 1100, 1110 and 1195 MHz hold it in 98% of those scans. 1120, 1130 and 1415 MHz hold none, so there is no odd-only pattern and no sign of the 1415 MHz birdie."
+  },
+  {
+   "pr": 230,
+   "unit": "scout-78",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-29",
+   "note": "Three sourced findings for SGLS channel 9 and the SDS relay satellites; we read the Orbital Focus row ourselves and it matches. Your tests, run on the survey tables: 5,612 of 6,720 scans hold two or three lines within 10 kHz of 2242.5 MHz. Each line has a daily wave, about 0.2, 0.8 and 0.7 kHz peak to peak from scan-to-scan slopes; the upper one keeps its phase in sidereal time over seven months, the other two we could not decide. The upper line is in all 36 scans of February and April 2016 at +4.0 kHz, absent on 8 and 27 August 2016, comes and goes from 28 August and is steady from 28 October 2016 at +3.2 kHz, which fits the return of USA 227. Which line is which satellite stays open, as you say."
   }
  ]
 }
