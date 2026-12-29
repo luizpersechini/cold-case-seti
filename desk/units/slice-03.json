@@ -1,0 +1,65 @@
+{
+ "unit": "slice-03",
+ "commit": "0881b7d8a463f8d1b9d6b6551986ff51524d4ab6",
+ "code": "6554fd4fb789",
+ "observation": {
+  "key": "AGBT18B_999_80/blc46_blp06/58467.0346",
+  "target": "IC1613",
+  "scans": [
+   {
+    "name": "blc46_guppi_58467_02988_IC1613_0002.gpuspec.0000.h5",
+    "source": "IC1613",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc46_blp06/blc46_guppi_58467_02988_IC1613_0002.gpuspec.0000.h5",
+    "mjd": 58467.034583333334
+   },
+   {
+    "name": "blc46_guppi_58467_03321_HIP4557_0003.gpuspec.0000.h5",
+    "source": "HIP4557",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc46_blp06/blc46_guppi_58467_03321_HIP4557_0003.gpuspec.0000.h5",
+    "mjd": 58467.0384375
+   },
+   {
+    "name": "blc46_guppi_58467_03653_IC1613_0004.gpuspec.0000.h5",
+    "source": "IC1613",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc46_blp06/blc46_guppi_58467_03653_IC1613_0004.gpuspec.0000.h5",
+    "mjd": 58467.042280092595
+   },
+   {
+    "name": "blc46_guppi_58467_03985_HIP4582_0005.gpuspec.0000.h5",
+    "source": "HIP4582",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc46_blp06/blc46_guppi_58467_03985_HIP4582_0005.gpuspec.0000.h5",
+    "mjd": 58467.046122685184
+   },
+   {
+    "name": "blc46_guppi_58467_04317_IC1613_0006.gpuspec.0000.h5",
+    "source": "IC1613",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc46_blp06/blc46_guppi_58467_04317_IC1613_0006.gpuspec.0000.h5",
+    "mjd": 58467.04996527778
+   },
+   {
+    "name": "blc46_guppi_58467_04647_HIP4737_0007.gpuspec.0000.h5",
+    "source": "HIP4737",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc46_blp06/blc46_guppi_58467_04647_HIP4737_0007.gpuspec.0000.h5",
+    "mjd": 58467.05378472222
+   }
+  ],
+  "blocks": [
+   1846.2891,
+   1852.1484,
+   1855.0781,
+   1860.9375,
+   1872.6562,
+   1875.5859,
+   1884.375,
+   1890.2344,
+   1893.1641,
+   1896.0937
+  ]
+ }
+}

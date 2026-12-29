@@ -1,0 +1,65 @@
+{
+ "unit": "slice-01",
+ "commit": "0881b7d8a463f8d1b9d6b6551986ff51524d4ab6",
+ "code": "6554fd4fb789",
+ "observation": {
+  "key": "AGBT18B_999_80/blc47_blp07/58467.0583",
+  "target": "AND_XIV",
+  "scans": [
+   {
+    "name": "blc47_guppi_58467_05041_And_XIV_0008.gpuspec.0000.h5",
+    "source": "AND_XIV",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc47_blp07/blc47_guppi_58467_05041_And_XIV_0008.gpuspec.0000.h5",
+    "mjd": 58467.058344907404
+   },
+   {
+    "name": "blc47_guppi_58467_05400_HIP3301_0009.gpuspec.0000.h5",
+    "source": "HIP3301",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc47_blp07/blc47_guppi_58467_05400_HIP3301_0009.gpuspec.0000.h5",
+    "mjd": 58467.0625
+   },
+   {
+    "name": "blc47_guppi_58467_05757_And_XIV_0010.gpuspec.0000.h5",
+    "source": "AND_XIV",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc47_blp07/blc47_guppi_58467_05757_And_XIV_0010.gpuspec.0000.h5",
+    "mjd": 58467.06663194444
+   },
+   {
+    "name": "blc47_guppi_58467_06110_HIP3312_0011.gpuspec.0000.h5",
+    "source": "HIP3312",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc47_blp07/blc47_guppi_58467_06110_HIP3312_0011.gpuspec.0000.h5",
+    "mjd": 58467.07071759259
+   },
+   {
+    "name": "blc47_guppi_58467_06461_And_XIV_0012.gpuspec.0000.h5",
+    "source": "AND_XIV",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc47_blp07/blc47_guppi_58467_06461_And_XIV_0012.gpuspec.0000.h5",
+    "mjd": 58467.07478009259
+   },
+   {
+    "name": "blc47_guppi_58467_06812_HIP3805_0013.gpuspec.0000.h5",
+    "source": "HIP3805",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT18B_999_80/blc47_blp07/blc47_guppi_58467_06812_HIP3805_0013.gpuspec.0000.h5",
+    "mjd": 58467.07884259259
+   }
+  ],
+  "blocks": [
+   1658.7891,
+   1670.5078,
+   1673.4375,
+   1705.6641,
+   1749.6094,
+   1755.4687,
+   1758.3984,
+   1778.9062,
+   1793.5547,
+   1831.6406
+  ]
+ }
+}

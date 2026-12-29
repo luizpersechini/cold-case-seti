@@ -1,0 +1,65 @@
+{
+ "unit": "slice-02",
+ "commit": "0881b7d8a463f8d1b9d6b6551986ff51524d4ab6",
+ "code": "6554fd4fb789",
+ "observation": {
+  "key": "AGBT19B_999_129/blc77_blp07/58847.4723",
+  "target": "SEXA",
+  "scans": [
+   {
+    "name": "blc77_guppi_58847_40807_SexA_0010.gpuspec.0000.h5",
+    "source": "SEXA",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT19B_999_129/blc77_blp07/blc77_guppi_58847_40807_SexA_0010.gpuspec.0000.h5",
+    "mjd": 58847.47230324074
+   },
+   {
+    "name": "blc77_guppi_58847_41123_HIP49832_0011.gpuspec.0000.h5",
+    "source": "HIP49832",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT19B_999_129/blc77_blp07/blc77_guppi_58847_41123_HIP49832_0011.gpuspec.0000.h5",
+    "mjd": 58847.475960648146
+   },
+   {
+    "name": "blc77_guppi_58847_41440_SexA_0012.gpuspec.0000.h5",
+    "source": "SEXA",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT19B_999_129/blc77_blp07/blc77_guppi_58847_41440_SexA_0012.gpuspec.0000.h5",
+    "mjd": 58847.479629629626
+   },
+   {
+    "name": "blc77_guppi_58847_41757_HIP50084_0013.gpuspec.0000.h5",
+    "source": "HIP50084",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT19B_999_129/blc77_blp07/blc77_guppi_58847_41757_HIP50084_0013.gpuspec.0000.h5",
+    "mjd": 58847.483298611114
+   },
+   {
+    "name": "blc77_guppi_58847_42074_SexA_0014.gpuspec.0000.h5",
+    "source": "SEXA",
+    "role": "ON",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT19B_999_129/blc77_blp07/blc77_guppi_58847_42074_SexA_0014.gpuspec.0000.h5",
+    "mjd": 58847.486967592595
+   },
+   {
+    "name": "blc77_guppi_58847_42392_HIP50105_0015.gpuspec.0000.h5",
+    "source": "HIP50105",
+    "role": "OFF",
+    "url": "https://bldata.berkeley.edu/pipeline/AGBT19B_999_129/blc77_blp07/blc77_guppi_58847_42392_HIP50105_0015.gpuspec.0000.h5",
+    "mjd": 58847.490648148145
+   }
+  ],
+  "blocks": [
+   1667.5781,
+   1682.2266,
+   1685.1562,
+   1734.9609,
+   1740.8203,
+   1784.7656,
+   1787.6953,
+   1790.625,
+   1816.9922,
+   1825.7812
+  ]
+ }
+}

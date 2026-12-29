@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "lease_hours": 72,
  "units": [
   {
@@ -1271,6 +1271,33 @@
     "closed_burst": 158,
     "closed_none": 45
    }
+  },
+  {
+   "id": "slice-01",
+   "kind": "slice",
+   "title": "Search 10 slices of AND_XIV (trial, by invitation)",
+   "ref": [
+    "AGBT18B_999_80/blc47_blp07/58467.0583"
+   ],
+   "issue": 226
+  },
+  {
+   "id": "slice-02",
+   "kind": "slice",
+   "title": "Search 10 slices of SEXA (trial, by invitation)",
+   "ref": [
+    "AGBT19B_999_129/blc77_blp07/58847.4723"
+   ],
+   "issue": 227
+  },
+  {
+   "id": "slice-03",
+   "kind": "slice",
+   "title": "Search 10 slices of IC1613 (trial, by invitation)",
+   "ref": [
+    "AGBT18B_999_80/blc46_blp06/58467.0346"
+   ],
+   "issue": 228
   }
  ]
 }
