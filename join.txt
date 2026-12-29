@@ -138,22 +138,10 @@ scout, 33 free
   scout-84  issue #210  1921.554 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-85  issue #211  1114.996 to 1124.996 MHz, a closed line the survey holds toward many stars: name the emitter
 
-refute, 10 free
-  refute-30  issue #189  Does the closure of s3r076 by D7 hold? (HIP115445, 1380.550 MHz)
-  refute-31  issue #190  Does the closure of s3r093 by D7 hold? (HIP53580, 1923.060 MHz)
-  refute-32  issue #191  Do the 2 closures by D7 toward HIP14954 hold?
-  refute-33  issue #192  Does the closure of s3r206 by D7 hold? (HIP78241, 1922.998 MHz)
-  refute-34  issue #193  Does the closure of s3r232 by D7 hold? (HIP83591, 1694.478 MHz)
-  refute-35  issue #194  Does the closure of s4a068 by D7 hold? (HIP38325, 2253.580 MHz)
-  refute-36  issue #195  Does the closure of s4a174 by D7 hold? (HIP66222, 1157.609 MHz)
+refute, 3 free
   refute-37  issue #196  Do the 10 closures by D2 toward HIP17420 hold?
   refute-38  issue #197  Does the closure of q00707 by D2 hold? (HIP15919, 2258.417 MHz)
   refute-39  issue #198  Does the closure of s4a314 by D2 hold? (HIP81300, 2750.955 MHz)
-
-reproduce, 3 free
-  reproduce-01  issue #212  Count again: The 771 (771 signals, 600 closed, 169 open)
-  reproduce-02  issue #213  Count again: Seen three times (287 signals, 252 closed, 35 open)
-  reproduce-03  issue #214  Count again: Just below the cut (399 signals, 296 closed, 103 open)
 
 read, second reader wanted, 3
   Each has one accepted reading. A second one, from another GitHub
@@ -169,11 +157,11 @@ Counted when this file was built.
 - The rules are not perfect. Test signals planted on the sky are
   wrongly closed 2.7% of the time (37 of 1,395), so some of our
   closures are probably wrong. Find one.
-- Break a closure. Refute hand-ins accepted so far: 29. Closures
+- Break a closure. Refute hand-ins accepted so far: 36. Closures
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 33 scout, 10 refute, 0 read, 3 reproduce.
+- Take a unit nobody has touched: 33 scout, 3 refute, 0 read.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
