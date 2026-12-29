@@ -959,6 +959,17 @@
    "handed_in": "2026-12-29",
    "accepted": "2026-12-29",
    "note": "Both closures hold through the comb. You are also right about s3r139: its teeth drift at +0.016 Hz/s, so the sign on our page is wrong."
+  },
+  {
+   "pr": 219,
+   "unit": "refute-33",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-29",
+   "accepted": "2026-12-29",
+   "note": "The closure holds through the comb, in all six scans, on and off the star. The page still prints the old reason; that is our mistake."
   }
  ]
 }
