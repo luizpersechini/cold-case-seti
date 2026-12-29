@@ -8275,11 +8275,11 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D7: the same line toward other stars in 4 of 4 scans within half an hour (e.g. HIP51658, -30 min: +6.6 over controls at -22 Hz); chance of unrelated lines 0.000"
+    "D7: the line is one tooth of a comb of lines 100 Hz apart, about as bright as the others; the same comb is there toward other stars in all 4 scans within half an hour, and in all three of this signal's own off-star scans"
    ],
    "rule": "D7",
    "repeat": "same telescope frequency in 1 of 2 other observations, not counted: chance of unrelated matches 1.0",
-   "session": "the same line toward other stars in 4 of 4 scans within 30 minutes (D7)",
+   "session": "the same comb of lines toward other stars in 4 of 4 scans within 30 minutes (D7)",
    "satellites": null,
    "sat_doppler": null
   },
@@ -12465,11 +12465,11 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D7: the same line toward other stars in 5 of 5 scans within half an hour (e.g. HIP14614, -28 min: +19.4 over controls at +56 Hz); chance of unrelated lines 0.000"
+    "D7: the line is one tooth of a comb of lines 100 Hz apart, about as bright as the others; the same comb is there toward other stars in all 5 scans within half an hour, and in all three of this signal's own off-star scans"
    ],
    "rule": "D7",
    "repeat": "same telescope frequency in 1 of 1 other observations, not counted: chance of unrelated matches 1.0",
-   "session": "the same line toward other stars in 5 of 5 scans within 30 minutes (D7)",
+   "session": "the same comb of lines toward other stars in 5 of 5 scans within 30 minutes (D7)",
    "satellites": null,
    "sat_doppler": null
   },
@@ -17762,11 +17762,11 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D7: the same line toward other stars in 5 of 5 scans within half an hour (e.g. HIP14614, -28 min: +5.1 over controls at +160 Hz); chance of unrelated lines 0.000"
+    "D7: the line is one tooth of a comb of lines 100 Hz apart, about as bright as the others; the same comb is there toward other stars in all 5 scans within half an hour, and in all three of this signal's own off-star scans"
    ],
    "rule": "D7",
    "repeat": "same telescope frequency in 1 of 1 other observations, not counted: chance of unrelated matches 1.0",
-   "session": "the same line toward other stars in 5 of 5 scans within 30 minutes (D7)",
+   "session": "the same comb of lines toward other stars in 5 of 5 scans within 30 minutes (D7)",
    "satellites": null,
    "sat_doppler": null
   },
@@ -18035,11 +18035,11 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D7: the same line toward other stars in 3 of 5 scans within half an hour (e.g. HIP78353, +24 min: +13.0 over controls at -139 Hz); chance of unrelated lines 0.000"
+    "D7: the line is one tooth of a comb of lines 100 Hz apart, about as bright as the others; the same comb is there toward other stars in all 5 scans within half an hour, and in all three of this signal's own off-star scans"
    ],
    "rule": "D7",
    "repeat": "no other observation in this band",
-   "session": "the same line toward other stars in 3 of 5 scans within 30 minutes (D7)",
+   "session": "the same comb of lines toward other stars in 5 of 5 scans within 30 minutes (D7)",
    "satellites": null,
    "sat_doppler": null
   },

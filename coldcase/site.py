@@ -840,6 +840,7 @@ def export_set(led, band_of, name, hits=None):
                 **checks,
             )
         else:
+            why, checks = _reworded(cid, why, checks)
             t = " | ".join(why)
             if verdict in ("rfi_probable", "rfi_identified"):
                 kind = "local"
@@ -1464,6 +1465,15 @@ def _notes():
 
 
 NOTES = _notes()
+
+
+def _reworded(cid, why, checks):
+    """The reason as checked by hand (site_templates/reworded.json) in place
+    of the one the rule writes, while that rule is still the only reason."""
+    r = json.loads((TPL / "reworded.json").read_text()).get(cid)
+    if r and len(why) == 1 and why[0].split(":")[0] == r["why"].split(":")[0]:
+        return [r["why"]], {**checks, "session": r["session"]}
+    return why, checks
 
 
 def _facts(c):

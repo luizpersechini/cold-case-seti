@@ -1636,3 +1636,22 @@ def test_slice_compare_sees_every_kind_of_change():
     assert sl.problems(good | {"slices": [bad]}, unit)
     bad["lines"][1] = "text"
     assert sl.problems(good | {"slices": [bad]}, unit)
+
+
+def test_reworded_reasons_are_the_published_ones():
+    """A reason checked by hand replaces the rule's text, and only that."""
+    import json
+
+    from coldcase import site
+
+    d = json.loads((site.DATA / "second.json").read_text())
+    pub = {c["id"]: c for c in d["cases"]}
+    for cid, r in json.loads((site.TPL / "reworded.json").read_text()).items():
+        assert pub[cid]["why"] == [r["why"]] and pub[cid]["session"] == r["session"]
+        rule = r["why"].split(":")[0]
+        got = site._reworded(cid, [f"{rule}: old"], {"session": "old", "repeat": "x"})
+        assert got == ([r["why"]], {"session": r["session"], "repeat": "x"})
+        two = [f"{rule}: old", "D1: another"]
+        assert site._reworded(cid, two, {}) == (two, {})
+        assert site._reworded(cid, ["D1: another"], {}) == (["D1: another"], {})
+    assert site._reworded("q00001", ["D7: old"], {}) == (["D7: old"], {})

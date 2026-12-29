@@ -2419,3 +2419,30 @@ of 0.042, 0.043 and 0.005 printed in their reasons. The last two rest on a margi
 that noise can reach. Of the 5,086 real lines closed, 15 rest on that part of D1
 alone, and 2 of those with a margin under 2: bx37dc98_1374023_h23 and
 bx01f1af_1696289_h06. No rule was changed.
+
+## Four closures by D7 rest on a comb (29 December)
+
+refute-30 to refute-36 (@ivolunu-rgb, pull requests 216 to 222) went through the
+eight closures by D7. All eight hold. For s3r076, s3r232, s4a068 and s4a174 the
+matches are the line itself. s4a068 and s4a174 run on through the scans of other
+stars on one track, at -23 and -26 minutes too, outside D7's window or under its
+limit.
+
+The other four, s3r093, s3r139, s3r203 and s3r206, are teeth of combs 100.0 Hz
+apart. D7's window of 300 Hz to each side holds several teeth, so the chance it
+prints does not apply, and most of its matches are neighbouring teeth. Measured
+in every cutout (time average, autocorrelation at 100 to 400 Hz): the comb stands
+at 0.85 to 0.93 in all 12 off-star scans, all 12 on-star scans and all 19 scans
+of other stars (14 different ones, since s3r139 and s3r203 share theirs), against
+0.35 at most halfway between teeth. The line is 0.87 to 1.03 times as bright as the
+brightest other tooth of its scan.
+
+The pages now give the comb as the reason (site_templates/reworded.json, which
+the export puts in place of D7's text while D7 is the only reason). No verdict
+changed, and D7 itself is as it was. The drift of s3r139, -0.0191 Hz/s, has the
+wrong sign: the comb moves at +0.016 Hz/s over the six scans and at about +0.02
+within the line's own scan. The stored number stays, with a note on the page.
+
+s3r112 and s3r143 are open and sit in combs of 100 Hz in all six scans. D14
+cannot decide them: it asks that 2% or less of the places on the comb be as
+bright as the line, and at 100 Hz one channel is already 2.8%.
