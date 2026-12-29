@@ -3515,8 +3515,8 @@ def build_desk():
         "by itself: for now a person checks every hand-in, and the code, not an argument, "
         "decides a closure. Hand-ins are public under the contributor's GitHub name. "
         f"A lease lapses after {desk['lease_hours']} hours.</p>"
-        f'<p class="sub">First version, {esc(desk["generated"])}. No unit needs data from '
-        "Breakthrough Listen's servers. "
+        f'<p class="sub">First version, {esc(desk["generated"])}. No unit listed here '
+        "needs data from Breakthrough Listen's servers. "
         f'<a href="{REPO}/blob/main/desk/HANDIN.md">The hand-in format</a>.</p></section>'
         + desk_wanted(desk)
         + desk_challenge(chal)

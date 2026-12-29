@@ -2367,3 +2367,55 @@ use the label. Two effects, read from the tables on 28 December:
   observation with a wrong label.
 
 The database was not touched, because the blind search is running.
+
+## Slices for helpers (28 December)
+
+The blind search takes weeks here, and the time goes on downloads. A trial lets
+one helper's machine search some of it. `tools/slice.py run` calls the same
+functions as `tools/bl_extra.py` on one observation, ten slices, and writes one
+result file; it does not touch our ledger. `tools/slice.py check` compares a hand-in
+with our own searches:
+
+- slices searched here before must agree, and the task says openly that some
+  were, without saying which;
+- every slice with an open line is searched again here, and one in ten of the
+  others, drawn at random after the hand-in. Of the 1,883 slices done here so
+  far, 142 (8%) hold an open line;
+- the planted test signals are no proof of work: their places follow from the
+  public code.
+
+The checker was tried on 25 finished observations rebuilt from the ledger. It
+passed the 25 true files and refused all 100 with one change each: an open line
+closed, a line dropped, a line made up, a test signal's result altered.
+
+Then `run` itself, from a fresh copy of the repository with nothing stored,
+searched three finished slices again (MAFFEI1 1482.4219, NGC4136 1889.6484 and
+NGC5846 1116.2109 MHz). All 29 lines, their verdicts and reasons, and the nine
+test signals came out as in our ledger. Each took 16 to 18 minutes here, beside
+three other downloads.
+
+## Test signals from the sky that the blind search closed (29 December)
+
+The blind page of 23 December says that none of 1,395 recovered sky test signals
+was closed. That was right then. Since then 5 were: now 5 of 2,459 (0.2%). All
+2,459 were decided again from their stored evidence with today's rules, and no
+verdict changed. A sixth, bx4a8c6b_1883789_t03, was planted at S/N 13 and not
+recovered; that is a miss of the measurement, not a closure by a rule.
+
+Each of the five was measured on its stored cutouts with and without the planted
+signal. The off-star scans are the same both ways, so the planted signal did not
+leak into them:
+
+| test signal | why it was closed |
+| --- | --- |
+| bx86550f_1195312_t03 | a real line (S/N 33) in off-star scan 5, 3.8 Hz from the place |
+| bx3917b6_1678711_t01 | a real line (S/N 10) in off-star scan 1, 21.8 Hz from the place |
+| bxf38a21_1157227_t05 | a real line (S/N 27) in off-star scan 5, 2.7 Hz from the place |
+| bx4bdd0d_1494141_t04 | noise: the stack of the off-star scans 1.3 over its controls |
+| bx4d65ce_1889648_t09 | noise: the stack 1.1 over its controls; the rule asks for 1.0 |
+
+The first three are the unrelated line close by that D1 allows for, with chances
+of 0.042, 0.043 and 0.005 printed in their reasons. The last two rest on a margin
+that noise can reach. Of the 5,086 real lines closed, 15 rest on that part of D1
+alone, and 2 of those with a margin under 2: bx37dc98_1374023_h23 and
+bx01f1af_1696289_h06. No rule was changed.

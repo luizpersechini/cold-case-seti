@@ -1577,3 +1577,62 @@ def test_suspects_peaks_and_families():
     table = [{"freq": 1694.2974, "tol": 400.0, "name": "pilot"}]
     assert suspects.name_of(1694.2972, table)["name"] == "pilot"
     assert suspects.name_of(1694.2968, table) is None
+
+
+def _slice(**kw):
+    line = {"freq_mhz": 1400.1, "drift": 0.1, "snr": 30.0, "scan": 0}
+    s = {
+        "block_mhz": 1400.0,
+        "hits": [2, 0, 1],
+        "crowded": [False, False, False],
+        "tests": {"leak": "closed", "sky_persistent": "open", "sky_intermittent": "open"},
+        "lines": [
+            line | {"status": "closed", "verdict": "rfi_identified", "why": ["D1: x"]},
+            line | {"freq_mhz": 1400.2, "status": "open", "verdict": "unresolved", "why": []},
+        ],
+    }
+    return s | kw
+
+
+def test_slice_compare_sees_every_kind_of_change():
+    """A changed, missing or invented line of a slice hand-in is seen."""
+    import copy
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    import slice as sl
+
+    ours = _slice()
+    near = copy.deepcopy(ours)
+    near["lines"][0]["freq_mhz"] += 1e-6  # under a channel: the same line
+    near["lines"].reverse()
+    assert sl.compare(ours, near) == []
+    for change in ("status", "missing", "invented", "moved", "tests", "hits"):
+        t = copy.deepcopy(ours)
+        if change == "status":
+            t["lines"][1] |= {"status": "closed", "verdict": "rfi_identified"}
+        elif change == "missing":
+            t["lines"].pop()
+        elif change == "invented":
+            t["lines"].append(t["lines"][0] | {"freq_mhz": 1400.3})
+        elif change == "moved":
+            t["lines"][0]["freq_mhz"] += 1e-4
+        elif change == "tests":
+            t["tests"]["leak"] = "open"
+        else:
+            t["hits"] = [2, 1, 1]
+        assert sl.compare(ours, t), change
+
+    unit = {"code": "abc", "observation": {"blocks": [1400.0]}}
+    good = {"code": "abc", "slices": [ours]}
+    assert sl.problems(good, unit) == []
+    assert sl.problems(good | {"code": "old"}, unit)
+    assert sl.problems(good | {"slices": []}, unit)
+    assert sl.problems(good | {"slices": [ours, ours]}, unit)
+    assert sl.problems(good | {"slices": [_slice(crowded=[True, False, False])]}, unit)
+    bad = copy.deepcopy(ours)
+    bad["lines"][1]["why"] = ["D1: x"]  # open, with a reason
+    assert sl.problems(good | {"slices": [bad]}, unit)
+    bad["lines"][1] = "text"
+    assert sl.problems(good | {"slices": [bad]}, unit)

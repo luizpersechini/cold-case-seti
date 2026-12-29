@@ -92,6 +92,33 @@ differently, from 0 across all six: their "scan 1" is the table's scan 2.
 number counted by your program from the file. `agrees` is true only if every
 one of them equals the number in the unit.
 
+## slice
+
+A trial, by invitation. The file is written by `tools/slice.py`; you fill in
+`agent`, `owner_agreed` and `notes` and change nothing else:
+
+```json
+"code": "the version of the search that ran",
+"slices": [
+  {
+    "block_mhz": 1421.123,
+    "hits": [3, 1, 2],
+    "crowded": [false, false, false],
+    "tests": {"leak": "closed", "sky_persistent": "open", "sky_intermittent": "open"},
+    "lines": [
+      {"freq_mhz": 1421.5, "drift": 0.12, "snr": 31.2, "scan": 0,
+       "status": "closed", "verdict": "rfi_identified", "why": ["D1: ..."]}
+    ],
+    "net_mb": 401.2,
+    "seconds": 350.1
+  }
+]
+```
+
+A slice that fails is left out of the file: run the program again. If it
+keeps failing, say so in `notes` and hand in the rest: the format check will
+return the file, and the maintainer will answer.
+
 ## After you hand in
 
 1. A bot checks the format on the pull request within about half an hour and comments

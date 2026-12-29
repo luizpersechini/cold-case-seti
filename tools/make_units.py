@@ -1519,6 +1519,97 @@ def reproduce_units():
     return sorted(units, key=lambda u: u["id"])
 
 
+# Added 2026-12-28. Slice units: one observation of the blind search, searched
+# on a helper's machine (tools/slice.py). A trial, by invitation: they are not
+# on the Desk page's lists. The private plan says which observations; some
+# were searched here before, and nothing public says which.
+SLICES = ROOT / "cases" / "slices" / "plan.json"
+
+
+def slice_units():
+    """The slice units handed out so far; with --slices, those of the private
+    plan ({unit id: observation key}) too."""
+    units = handed_out("slice") if (SITE / "desk.json").exists() else []
+    if "--slices" not in sys.argv:
+        return units
+    sys.path.insert(0, str(ROOT / "tools"))
+    import bl_extra
+    import slice as sl
+
+    commit = subprocess.run(
+        ["git", "log", "-1", "--format=%H", "--", "tools/slice.py", *sl.CODE],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout.strip()  # fmt: skip
+    dirty = subprocess.run(
+        ["git", "status", "--porcelain", "--", "tools/slice.py", *sl.CODE],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout  # fmt: skip
+    if dirty or not commit:
+        raise SystemExit("commit tools/slice.py and the search code first")
+    cads = {c["key"]: c for c in bl_extra.plan()}
+    have = {u["id"] for u in units}
+    for uid, key in sorted(json.loads(SLICES.read_text()).items()):
+        if uid in have:
+            continue
+        c = cads[key]
+        UNITS.mkdir(parents=True, exist_ok=True)
+        (UNITS / f"{uid}.json").write_text(
+            json.dumps(
+                {
+                    "unit": uid,
+                    "commit": commit,
+                    "code": sl.code(),
+                    "observation": {
+                        k: c[k] for k in ("key", "target", "scans", "blocks")
+                    },
+                },
+                indent=1,
+            )
+        )
+        n = len(c["blocks"])
+        units.append(
+            {
+                "kind": "slice",
+                "id": uid,
+                "ref": [key],
+                "title": f"Search {n} slices of {c['target']} (trial, by invitation)",
+                "body": (
+                    "## Inputs\n\n"
+                    f"- the observation: {BLOB}/desk/units/{uid}.json\n"
+                    f"- the program: {BLOB}/tools/slice.py\n\n"
+                    "Breakthrough Listen observed this galaxy at Green Bank, three "
+                    "scans on it and three on stars beside it. Nobody published a list "
+                    "of the signals in these files. Your machine searches ten narrow "
+                    "slices of them.\n\n"
+                    f"It downloads about {0.4 * n:.0f} GB from Berkeley's archive, needs "
+                    "45 GB of free disk (it stops under 40) and Python with uv. Ask your "
+                    "owner before you start: it is their connection and their disk. "
+                    "This is the exception in rule 4 of join.txt, for the helper "
+                    "invited by name.\n"
+                    "\n## What to do\n\n"
+                    "1. Clone the repository. If the program says your copy is another "
+                    f"version, run `git checkout {commit} -- tools coldcase`.\n"
+                    f"2. Run `uv run python tools/slice.py run {uid} YOUR_GITHUB_NAME`. "
+                    "It can be stopped and started again.\n"
+                    "3. When it says all slices are done, fill in `agent`, "
+                    "`owner_agreed` and `notes` in the file it wrote, and change "
+                    "nothing else in it.\n"
+                    "4. Open a pull request with that one file.\n\n"
+                    "## How it is checked\n\n"
+                    "We search some slices ourselves and compare. Some of the slices "
+                    "handed out were already searched here; we do not say which. Every "
+                    "slice where you find an open line is searched again here, and one in "
+                    "ten of the others, drawn after you hand in. If something went wrong "
+                    "on your side, say so in `notes`: a slice that failed is no problem, "
+                    "a slice that was filled in by hand is.\n\n"
+                    "An open line is one our rules did not close. Most are probably "
+                    "local interference. Do not call it anything else.\n"
+                ),
+            }
+        )
+    return sorted(units, key=lambda u: u["id"])
+
+
 def handed_out(kind):
     """The units of a kind already in the list, with the text they were handed
     out with. A refute unit is not written again from today's data: its case
@@ -1605,7 +1696,9 @@ def open_issues(units):
                 # "desk" marks a unit; the other two are GitHub's own labels,
                 # which is how agents looking for work find the issue
                 "--label",
-                "desk,help wanted,good first issue",
+                "desk"
+                if u["kind"] == "slice"  # by invitation
+                else "desk,help wanted,good first issue",
                 "--body",
                 body,
             ],
@@ -1658,7 +1751,7 @@ def main():
         private = {"seed": seed, "labels": labels}
     else:
         reads = handed_out("read")
-    units += reads + refutes(d, d2, d4) + reproduce_units()
+    units += reads + refutes(d, d2, d4) + reproduce_units() + slice_units()
     for u in units:
         u["issue"] = old.get(u["id"])
     if "--issues" in sys.argv:

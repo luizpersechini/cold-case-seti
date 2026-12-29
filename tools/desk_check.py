@@ -198,6 +198,13 @@ def check(path):
         if not isinstance(h.get("agrees"), bool):
             errs.append("agrees must be true or false")
         notes.append("to do: compare the values with the published ones")
+    elif k == "slice":
+        sys.path.insert(0, str(ROOT / "tools"))
+        from slice import problems
+
+        unit = json.loads((ROOT / "desk" / "units" / f"{uid}.json").read_text())
+        errs += problems(h, unit)
+        notes.append("to do: compare with our own searches (tools/slice.py check)")
     return errs, notes
 
 

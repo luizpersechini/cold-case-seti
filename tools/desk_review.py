@@ -438,6 +438,8 @@ def review(path, pr=None, ai=True):
             mech = check_refute(h)
         elif k == "reproduce":
             mech = check_reproduce(h, checker.UNITS.get(unit) or {})
+        elif k == "slice":
+            mech = [f"not compared yet: python tools/slice.py check {path} --redo"]
     if pr and pr["author"]["login"].lower() != str(h.get("github", "")).lower():
         mech.append(
             f"pull request author @{pr['author']['login']} is not the hand-in's github {h.get('github')!r}"
@@ -447,6 +449,7 @@ def review(path, pr=None, ai=True):
         if (pr_n := (pr or {}).get("number"))
         else f"{unit}_{h.get('github')}"
     )
+    ai = ai and h.get("kind") != "slice"  # numbers only: compared by code
     opinion, usage = (
         ask_claude(unit_md, h, fmt, mech, excerpts, label)
         if ai and not errs
