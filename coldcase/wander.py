@@ -213,11 +213,18 @@ def _work(cid):
     return cid, rec
 
 
+# the ledger table that holds the cases of each set apart from the 771
+TABLE = {"second": "s3_pilot", "third": "s3_pilot", "missed": "missed"}
+
+
 def published(only_open=False):
     """{case id: set} of the published cases, with the status the site shows."""
     out = {}
-    for name in ("ledger", "second", "third"):
-        cases = json.loads((ROOT / "site_data" / f"{name}.json").read_text())["cases"]
+    for name in ("ledger", *TABLE):
+        f = ROOT / "site_data" / f"{name}.json"
+        if not f.exists():
+            continue
+        cases = json.loads(f.read_text())["cases"]
         for c in cases:
             if c["status"] != "closed" or not only_open:
                 out[c["id"]] = name
@@ -262,8 +269,8 @@ def apply(ids, say=print):
             runner.log(f"{cid} closed: rfi_probable (wandering line)")
         else:
             led.execute(
-                "update s3_pilot set status='closed', verdict='rfi_probable', why=?, "
-                "updated=? where case_id=?",
+                f"update {TABLE[tables[cid]]} set status='closed', "
+                "verdict='rfi_probable', why=?, updated=? where case_id=?",
                 (
                     json.dumps([text]),
                     time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()),

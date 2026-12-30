@@ -5,15 +5,15 @@
   "pool": 108,
   "done": 92,
   "examined": 92,
-  "open": 21,
-  "closed": 71,
-  "local": 12,
+  "open": 16,
+  "closed": 76,
+  "local": 17,
   "burst": 46,
   "none": 13,
   "no_data": 0,
   "unread": 0,
   "open_all_three": 0,
-  "open_unseen": 5,
+  "open_unseen": 4,
   "read": 0,
   "checked": {
    "repeat": 0,
@@ -4123,33 +4123,13 @@
    "others_1khz": 3914,
    "others_10khz": 4970,
    "set": "missed",
-   "status": "open",
-   "flags": [
-    "a line +396 Hz from the predicted place in OFF scan 5 (S/N 41.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 19.2 at +7.9 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.057"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; followed from scan to scan (the comb moves up to 6 Hz from the place the line's drift predicts), its tooth is at most 1.07 times as bright as the other teeth on the star and 1.06 times off it"
    ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "share_of_full_snr": 0.85,
-    "controls": [
-     46,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_05102_HIP41130_0024.gpuspec.0000.h5",
-     "scan": 5,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1921.512992,
-     "catalogue_drift": -0.019133,
-     "ra_deg": 125.878799,
-     "dec_deg": 21.849357,
-     "header_dec_deg": 21.848
-    }
-   },
+   "rule": "D18",
    "repeat": null,
    "session": null,
    "satellites": null,
@@ -4221,34 +4201,13 @@
    "others_1khz": 1973,
    "others_10khz": 3520,
    "set": "missed",
-   "status": "open",
-   "flags": [
-    "a line +192 Hz from the predicted place in OFF scan 5 (S/N 84.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 68.3 at -8.9 Hz, where 23 of 46 control windows hold one as strong); chance of an unrelated line that close 0.117"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; followed from scan to scan (the comb moves up to 7 Hz from the place the line's drift predicts), its tooth is at most 1.12 times as bright as the other teeth on the star and 1.02 times off it"
    ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "share_of_full_snr": 0.94,
-    "controls": [
-     46,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_60624_HIP63762_0017.gpuspec.0000.h5",
-     "scan": 3,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1921.389158,
-     "catalogue_drift": -0.009566,
-     "ra_deg": 196.030595,
-     "dec_deg": 87.115427,
-     "header_dec_deg": 87.1161,
-     "hit_snr": 90.3
-    }
-   },
+   "rule": "D18",
    "repeat": null,
    "session": null,
    "satellites": null,
@@ -4398,34 +4357,13 @@
    "others_1khz": 1518,
    "others_10khz": 3191,
    "set": "missed",
-   "status": "open",
-   "flags": [
-    "a line +192 Hz from the predicted place in OFF scan 5 (S/N 85.9) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 70.6 at -8.9 Hz, where 16 of 46 control windows hold one as strong); chance of an unrelated line that close 0.083"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; followed from scan to scan (the comb moves up to 7 Hz from the place the line's drift predicts), its tooth is at most 1.10 times as bright as the other teeth on the star and 1.06 times off it"
    ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "share_of_full_snr": 0.95,
-    "controls": [
-     46,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_60624_HIP63762_0017.gpuspec.0000.h5",
-     "scan": 3,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1921.375258,
-     "catalogue_drift": -0.009566,
-     "ra_deg": 196.030595,
-     "dec_deg": 87.115427,
-     "header_dec_deg": 87.1161,
-     "hit_snr": 59.55
-    }
-   },
+   "rule": "D18",
    "repeat": null,
    "session": null,
    "satellites": null,
@@ -4497,34 +4435,13 @@
    "others_1khz": 887,
    "others_10khz": 1100,
    "set": "missed",
-   "status": "open",
-   "flags": [
-    "a line +784 Hz from the predicted place in OFF scan 3 (S/N 67.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 60.1 at -18.2 Hz, where 20 of 46 control windows hold one as strong); chance of an unrelated line that close 0.183"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; followed from scan to scan (the comb moves up to 17 Hz from the place the line's drift predicts), its tooth is at most 1.06 times as bright as the other teeth on the star and 1.04 times off it"
    ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "share_of_full_snr": 0.96,
-    "controls": [
-     46,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_25689_HIP34017_0045.gpuspec.0000.h5",
-     "scan": 1,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1922.683561,
-     "catalogue_drift": 0.019133,
-     "ra_deg": 105.876913,
-     "dec_deg": 29.337081,
-     "header_dec_deg": 29.3333,
-     "hit_snr": 29.02
-    }
-   },
+   "rule": "D18",
    "repeat": null,
    "session": null,
    "satellites": null,
@@ -4675,34 +4592,13 @@
    "others_1khz": 1067,
    "others_10khz": 2015,
    "set": "missed",
-   "status": "open",
-   "flags": [
-    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line -257 Hz from the predicted place in OFF scan 1 (S/N 14.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 12.8 at -50.1 Hz, where 7 of 46 control windows hold one as strong); chance of an unrelated line that close 0.346"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 200 Hz apart that stands in all 3 on-star scans and in 2 of the 3 off-star scans; followed from scan to scan (the comb moves up to 65 Hz from the place the line's drift predicts), its tooth is at most 1.35 times as bright as the other teeth on the star and 1.32 times off it"
    ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "share_of_full_snr": 0.98,
-    "controls": [
-     46,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_71654_HIP75458_0049.gpuspec.0000.h5",
-     "scan": 5,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1928.480561,
-     "catalogue_drift": 0.047832,
-     "ra_deg": 231.232391,
-     "dec_deg": 58.966066,
-     "header_dec_deg": 58.9661
-    }
-   },
+   "rule": "D18",
    "repeat": null,
    "session": null,
    "satellites": null,

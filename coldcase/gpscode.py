@@ -291,8 +291,8 @@ def apply(ids, say=print, rule=None):
             runner.log(f"{cid} closed: rfi_probable ({rule.LABEL})")
         else:
             led.execute(
-                "update s3_pilot set status='closed', verdict='rfi_probable', why=?, "
-                "updated=? where case_id=?",
+                f"update {wander.TABLE[tables[cid]]} set status='closed', "
+                "verdict='rfi_probable', why=?, updated=? where case_id=?",
                 (
                     json.dumps([text]),
                     time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()),

@@ -3006,3 +3006,16 @@ ones was looked for on other days, toward other stars or against satellite
 orbits, and the AI readers have not read them; the page says so. The Desk's
 counts (`tools/desk_check.py`) and the dataset exporter do not know the set
 yet.
+
+The same day Luiz had the five signals of the set that meet D18 closed: ms049,
+ms050, ms052 and ms053 (100 Hz combs at 1921.4 to 1922.7 MHz) and ms055 (a
+200 Hz comb at 1928.48 MHz). All five measured again before closing. In ms055
+the place the line's drift predicts is off the comb in the first scans (the
+comb is 65 Hz away), so the count "2 of the 3 off-star scans" is of that
+place; followed, its tooth is 1.21 to 1.36 times the others on the star and
+1.26 to 1.38 off it, in all six scans. ms059 does not meet the rule (1.78 and
+1.20) and stays open. The set now has 76 closed and 16 open, the site 305
+open. The commands that close by hand (`teeth`, `wander`, `gpscode` and with it
+`hitcomb`) write to the table of the set a case belongs to (`wander.TABLE`);
+until now they wrote to `s3_pilot` whatever the case. Ledger before:
+`cases/d18_2026-12-30/ledger_before_ms.sqlite`.

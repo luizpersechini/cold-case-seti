@@ -439,8 +439,8 @@ def apply(ids, say=print):
             runner.log(f"{cid} closed: rfi_probable (comb tooth)")
         else:
             led.execute(
-                "update s3_pilot set status='closed', verdict='rfi_probable', why=?, "
-                "updated=? where case_id=?",
+                f"update {wander.TABLE[tables[cid]]} set status='closed', "
+                "verdict='rfi_probable', why=?, updated=? where case_id=?",
                 (
                     json.dumps([text]),
                     time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()),
@@ -459,11 +459,12 @@ def reword(ids, say=print):
 
     led = ledger.connect()
     for cid in ids:
+        table = "missed" if cid.startswith("ms") else "s3_pilot"
         row = led.execute(
-            "select why from s3_pilot where case_id=? and status='closed'", (cid,)
+            f"select why from {table} where case_id=? and status='closed'", (cid,)
         ).fetchone()
         if not row or not json.loads(row[0] or "[]")[0].startswith("D18:"):
-            say(f"{cid}: not a D18 closure of the second or third set")
+            say(f"{cid}: not a D18 closure of a set apart from the 771")
             continue
         path = ROOT / "cases" / "evidence" / cid / "evidence.json"
         rec = measure(json.loads(path.read_text()))
@@ -473,7 +474,7 @@ def reword(ids, say=print):
             continue
         (path.parent / NAME).write_text(json.dumps(rec, indent=1))
         led.execute(
-            "update s3_pilot set why=? where case_id=?", (json.dumps([text]), cid)
+            f"update {table} set why=? where case_id=?", (json.dumps([text]), cid)
         )
         led.commit()
         say(f"{cid}: {text}")
