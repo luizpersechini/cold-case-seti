@@ -1098,6 +1098,17 @@
    "handed_in": "2026-12-30",
    "accepted": "2026-12-30",
    "note": "Accepted. Measured in the data: the comb moves at -0.032 Hz/s in row 1 and turns round, and the nearest tooth is 37 Hz above the prediction in row 1 and 19 Hz in row 2, so D18's numbers for those two rows (0.60 and 0.43) were taken off the tooth, as you say. Along the line's own tooth it is at most 1.02 times its neighbours on the star and 1.02 off it. The closure holds; the rule's path and the printed reason need a fix."
+  },
+  {
+   "pr": 267,
+   "unit": "refute-43",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-30",
+   "note": "Accepted. Measured in the data: the comb slows from +0.076 to about +0.02 Hz/s and the line's own tooth falls 7, 23, 37, 55 and 72 Hz behind the prediction in rows 2 to 6, so D18 measured other places there (0.03 in row 3). Along the line's own tooth it is at most 1.15 times its neighbours on the star and 1.06 off it: 1.09 against the limit of 1.15. The closure holds, by a thin margin; the rule's path and the printed reason need a fix."
   }
  ]
 }
