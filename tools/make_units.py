@@ -1296,6 +1296,23 @@ RULE_REFUTE = [
     ),
     (["q00707"], "spur"),
     (["s4a314"], "spur"),
+    # Added 2026-12-30: rules no unit had challenged (D18, D17, D8) and the
+    # closures by D14 that no unit covers
+    (["s3r102"], "teeth"),
+    (["s3r112"], "teeth"),
+    (["s3r143"], "teeth"),
+    (["s3r205"], "teeth"),
+    (["s4a364"], "teeth"),
+    (["q00416"], "wander"),
+    (["q00495"], "wander"),
+    (["q00576"], "wander"),
+    (["q00688"], "wander"),
+    (["s3r220"], "wander"),
+    (["s3r219"], "finecomb"),
+    (["s4a243"], "finecomb"),
+    (["s4a274"], "finecomb"),
+    (["q00064"], "companion"),
+    (["q00767"], "companion"),
 ]
 RULE_ASK = {
     "session": "D7 closes a line found again at the same telescope frequency (within "
@@ -1329,6 +1346,46 @@ RULE_ASK = {
     "that scan would fit such a grid by chance? Do the stronger lines drift and "
     "vary as this line does? Is this line itself there off the star, as the "
     "stronger ones are?",
+    "teeth": "D18 closes a line that is one tooth of a comb of evenly spaced lines "
+    "100 Hz apart or closer, where D14 has too few places to count. The comb must "
+    "stand in the three on-star scans and in at least two off-star scans; the line "
+    "must sit on a tooth; and beside the other teeth of its scan it may be at most "
+    "1.15 times as bright on the star as the tooth at the predicted place is off "
+    "the star, on a comb whose other teeth keep within half of that. The rule dates "
+    "from 30 December 2026 and no unit has challenged it. Its own test names what "
+    "it cannot see: a signal from the star fainter than a quarter of a tooth, on a "
+    "tooth, closes with it (27 of 320 planted tones of our usual test strength "
+    "did). Is there a comb at this spacing in all six scans, and does it keep its "
+    "spacing and its place from scan to scan? Is the line on a tooth or between "
+    "two? Beside its neighbours, is it as bright off the star as on it? Is there "
+    "anything at the line's place that the comb does not explain: another width, "
+    "another drift, a tooth that comes and goes with the pointing?",
+    "wander": "D17 closes a line whose drift changes by itself when, followed from "
+    "one time sample to the next, it runs on into a scan pointed away from the "
+    "star, and the same walk started from 120 random places meets a line as good "
+    "in under 5% of them, the off-star scans reached counted together. The rule "
+    "dates from 28 December 2026, grew out of hand-ins refute-26 to 29, and no "
+    "unit has challenged it. Is the line in the off-star scan the same line: does "
+    "it join the on-star track in frequency and in drift at the gap between "
+    "scans, or does the walk step over to a neighbour? Is the band so crowded "
+    "that random starts understate the chance of that? Is the off-star line as "
+    "strong as the reason says, and does the line go on in the next on-star scan?",
+    "finecomb": "D14 closes a line that is one tooth of a comb of evenly spaced "
+    "lines filling its few kilohertz: folded at the comb's spacing, at most 2% of "
+    "the places are as bright as the line's place, and the predicted place is on a "
+    "tooth of the same comb in at least half of the off-star scans that hold the "
+    "comb. No unit has challenged these three closures. Is the comb there off the "
+    "star at the same spacing, or only on it? Is the line on a tooth, and no "
+    "brighter than its neighbours? With one off-star scan that does not agree, or "
+    "does not hold the comb, what does that scan show at the predicted place?",
+    "companion": "D8 closes a line when another line of the same scans and drift "
+    "rises and falls with it from one time sample to the next (correlation 0.5 or "
+    "more), so that both are one emitter, and that companion, measured as a case "
+    "of its own, is closed by another rule. No unit has challenged a closure by D8 "
+    "before. Do the two lines really vary together, or do both only follow the "
+    "receiver's gain, as every line of the scan would? Does the companion's own "
+    "closure hold? Is a correlation of 0.5 over these few samples more than "
+    "unrelated lines of this band give?",
 }
 
 
@@ -1443,6 +1500,134 @@ def identify_units(d2, pos, units):
                 + f"  the set as one file: {WEB}/data/second.json\n"
                 + "\n## What to do\n\n"
                 + IDENTIFY_ASK,
+            }
+        )
+    return units
+
+
+# Added 2026-12-30. Open signals of the second and third sets that the comb
+# check (D13) flags since it was run on every open signal, and that no unit
+# covers. One scout unit each, numbered after all the others.
+SET_COMB = [
+    "s3r171",
+    "s3r050",
+    "s3r020",
+    "s3r073",
+    "s3r054",
+    "s3r233",
+    "s3r172",
+    "s3r110",
+    "s4a283",
+    "s4a345",
+    "s4a205",
+    "s4a218",
+    "s4a235",
+]
+
+
+def set_comb_units(d2, d4, pos, units):
+    by = {c["id"]: c for c in d2["cases"] + d4["cases"]}
+    seen = {r for u in units for r in u["ref"]}
+    for i in SET_COMB:
+        if i in seen:
+            continue
+        c, r = by[i], _comb(i)
+        assert c["status"] == "open" and r and r.get("flag"), i
+        name = "third" if c["set"] == "third" else "second"
+        units.append(
+            {
+                "kind": "scout",
+                "id": f"scout-{len(units) + 1:02d}",
+                "ref": [i],
+                "title": f"{c['freq']:.3f} MHz toward {c['star']} (comb of lines "
+                f"toward other stars, {name} set)",
+                "body": "## Inputs\n\n"
+                + signal_block(c, pos, f"{WEB}/{name[0]}/{i}/")
+                + set_context(c)
+                + comb_line(r)
+                + f"  the set as one file: {WEB}/data/{name}.json\n"
+                + COMB_NOTE
+                + "\n## What to do\n\n"
+                + SCOUT_ASK
+                + COMB_ASK,
+            }
+        )
+    return units
+
+
+# Added 2026-12-30. Closed lines that are teeth of one comb of evenly spaced
+# lines (D18, and the four closures of D7 that rest on the same comb): local,
+# with no emitter named. One scout unit per comb.
+COMB_IDENTIFY = [
+    (
+        [
+            "s3r205",
+            "s3r139",
+            "s3r203",
+            "s3r093",
+            "s3r206",
+            "s3r143",
+            "s3r112",
+            "s4a364",
+        ],
+        100,
+    ),
+    (["s3r102"], 38),
+]
+COMB_IDENTIFY_ASK = """\
+Each line above is closed as one tooth of a comb: a row of lines about {step} Hz
+apart that fills the few kilohertz around it, in the scans on the star and off
+it. So it is interference at or near the telescope. What emits it is not
+known. The even spacing is the clue: a transmitter that repeats a frame, a
+burst or a pulse {step} times a second lays lines that far apart. Questions, in
+this order; stop when one is answered with a source:
+1. Which radio systems allocated or licensed at these frequencies in the
+   United States repeat something at this rate? Allocation tables, the
+   systems' own standards.
+2. Could such a transmitter be seen from the Green Bank Telescope (38.433 N,
+   79.840 W, inside the US National Radio Quiet Zone) on these dates? Licence
+   databases, published interference surveys and RFI reports at Green Bank.
+3. Is there a satellite or spacecraft downlink at these frequencies whose
+   signal repeats at this rate? Published frequency lists and signal
+   descriptions of missions and satellite systems.
+4. Is there a known artefact of the telescope's receivers or of the
+   Breakthrough Listen backend with lines this far apart (for example a
+   switching power supply or a mains harmonic)? Published instrument papers
+   and RFI reports.
+"""
+
+
+def comb_identify_units(d2, d4, pos, units):
+    by = {c["id"]: c for c in d2["cases"] + d4["cases"]}
+    for ids, step in COMB_IDENTIFY:
+        if any(u["ref"] == ids and "name the emitter" in u["title"] for u in units):
+            continue
+        cs = [by[i] for i in ids]
+        assert all(c["status"] == "closed" and len(c["why"]) == 1 for c in cs), ids
+        f0, f1 = min(c["freq"] for c in cs), max(c["freq"] for c in cs)
+        fr = f"{f0:.3f}" if f1 - f0 < 0.0015 else f"{f0:.3f} to {f1:.3f}"
+        stars = len({c["star"].upper() for c in cs})
+        toward = f" toward {stars} stars" if stars > 1 else ""
+        units.append(
+            {
+                "kind": "scout",
+                "id": f"scout-{len(units) + 1:02d}",
+                "ref": list(ids),
+                "title": f"{fr} MHz, a comb of lines {step} Hz apart{toward}: "
+                "name the emitter",
+                "body": "## Inputs\n\n"
+                + "".join(
+                    signal_block(
+                        c, pos, f"{WEB}/{'t' if c['set'] == 'third' else 's'}/{c['id']}/"
+                    )
+                    + f"  closed by {c['rule']}: "
+                    f"{c['why'][0].removeprefix(c['rule'] + ': ')}\n"
+                    for c in cs
+                )
+                + f"  the sets as files: {WEB}/data/second.json, "
+                f"{WEB}/data/third.json\n"
+                + "\n## What to do\n\n"
+                + COMB_IDENTIFY_ASK.format(step=step),
             }
         )
     return units
@@ -1773,6 +1958,8 @@ def main():
         )
     more_scout_units(d, pos, units)
     identify_units(d2, pos, units)
+    set_comb_units(d2, d4, pos, units)
+    comb_identify_units(d2, d4, pos, units)
     if not private.get("labels"):
         reads, labels = read_units(d, rng)
         private = {"seed": seed, "labels": labels}

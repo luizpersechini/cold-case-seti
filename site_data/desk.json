@@ -829,6 +829,148 @@
    "issue": 211
   },
   {
+   "id": "scout-86",
+   "kind": "scout",
+   "title": "1180.077 MHz toward HIP9153 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r171"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-87",
+   "kind": "scout",
+   "title": "1575.183 MHz toward HIP114570 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r050"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-88",
+   "kind": "scout",
+   "title": "1575.664 MHz toward HIP71395 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r020"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-89",
+   "kind": "scout",
+   "title": "1598.285 MHz toward HIP111169 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r073"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-90",
+   "kind": "scout",
+   "title": "1601.766 MHz toward HIP40910 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r054"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-91",
+   "kind": "scout",
+   "title": "1679.959 MHz toward HIP43790 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r233"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-92",
+   "kind": "scout",
+   "title": "1681.493 MHz toward HIP70956 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r172"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-93",
+   "kind": "scout",
+   "title": "1685.287 MHz toward HIP12530 (comb of lines toward other stars, second set)",
+   "ref": [
+    "s3r110"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-94",
+   "kind": "scout",
+   "title": "1700.139 MHz toward Hip544 (comb of lines toward other stars, third set)",
+   "ref": [
+    "s4a283"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-95",
+   "kind": "scout",
+   "title": "1722.044 MHz toward HIP113421 (comb of lines toward other stars, third set)",
+   "ref": [
+    "s4a345"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-96",
+   "kind": "scout",
+   "title": "1880.501 MHz toward HIP85365 (comb of lines toward other stars, third set)",
+   "ref": [
+    "s4a205"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-97",
+   "kind": "scout",
+   "title": "2228.455 MHz toward HIP65420 (comb of lines toward other stars, third set)",
+   "ref": [
+    "s4a218"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-98",
+   "kind": "scout",
+   "title": "2737.089 MHz toward Hip14954 (comb of lines toward other stars, third set)",
+   "ref": [
+    "s4a235"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-99",
+   "kind": "scout",
+   "title": "1921.353 to 1928.905 MHz, a comb of lines 100 Hz apart toward 7 stars: name the emitter",
+   "ref": [
+    "s3r205",
+    "s3r139",
+    "s3r203",
+    "s3r093",
+    "s3r206",
+    "s3r143",
+    "s3r112",
+    "s4a364"
+   ],
+   "issue": null
+  },
+  {
+   "id": "scout-100",
+   "kind": "scout",
+   "title": "1548.663 MHz, a comb of lines 38 Hz apart: name the emitter",
+   "ref": [
+    "s3r102"
+   ],
+   "issue": null
+  },
+  {
    "id": "read-01",
    "kind": "read",
    "title": "Read ten blinded briefs (batch 1)",
@@ -1217,6 +1359,141 @@
     "s4a314"
    ],
    "issue": 198
+  },
+  {
+   "id": "refute-40",
+   "kind": "refute",
+   "title": "Does the closure of s3r102 by D18 hold? (Hip31167, 1548.663 MHz)",
+   "ref": [
+    "s3r102"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-41",
+   "kind": "refute",
+   "title": "Does the closure of s3r112 by D18 hold? (HIP66249, 1923.302 MHz)",
+   "ref": [
+    "s3r112"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-42",
+   "kind": "refute",
+   "title": "Does the closure of s3r143 by D18 hold? (HIP81833, 1923.216 MHz)",
+   "ref": [
+    "s3r143"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-43",
+   "kind": "refute",
+   "title": "Does the closure of s3r205 by D18 hold? (HIP98416, 1921.353 MHz)",
+   "ref": [
+    "s3r205"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-44",
+   "kind": "refute",
+   "title": "Does the closure of s4a364 by D18 hold? (HIP108782, 1928.905 MHz)",
+   "ref": [
+    "s4a364"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-45",
+   "kind": "refute",
+   "title": "Does the closure of q00416 by D17 hold? (GJ166, 1487.986 MHz)",
+   "ref": [
+    "q00416"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-46",
+   "kind": "refute",
+   "title": "Does the closure of q00495 by D17 hold? (HIP75761, 2282.562 MHz)",
+   "ref": [
+    "q00495"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-47",
+   "kind": "refute",
+   "title": "Does the closure of q00576 by D17 hold? (HIP86620, 1640.962 MHz)",
+   "ref": [
+    "q00576"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-48",
+   "kind": "refute",
+   "title": "Does the closure of q00688 by D17 hold? (HIP24874, 2173.234 MHz)",
+   "ref": [
+    "q00688"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-49",
+   "kind": "refute",
+   "title": "Does the closure of s3r220 by D17 hold? (HIP82588, 2209.006 MHz)",
+   "ref": [
+    "s3r220"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-50",
+   "kind": "refute",
+   "title": "Does the closure of s3r219 by D14 hold? (HIP10416, 1861.582 MHz)",
+   "ref": [
+    "s3r219"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-51",
+   "kind": "refute",
+   "title": "Does the closure of s4a243 by D14 hold? (HIP32851, 1981.224 MHz)",
+   "ref": [
+    "s4a243"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-52",
+   "kind": "refute",
+   "title": "Does the closure of s4a274 by D14 hold? (HIP21932, 2447.958 MHz)",
+   "ref": [
+    "s4a274"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-53",
+   "kind": "refute",
+   "title": "Does the closure of q00064 by D8 hold? (HIP49973, 1637.562 MHz)",
+   "ref": [
+    "q00064"
+   ],
+   "issue": null
+  },
+  {
+   "id": "refute-54",
+   "kind": "refute",
+   "title": "Does the closure of q00767 by D8 hold? (HIP93805, 1974.325 MHz)",
+   "ref": [
+    "q00767"
+   ],
+   "issue": null
   },
   {
    "id": "reproduce-01",
