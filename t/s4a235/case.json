@@ -65,8 +65,12 @@
  "others_10khz": 5,
  "set": "third",
  "status": "open",
- "flags": [],
- "rfi_signs": [],
+ "flags": [
+  "9 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (-0.0383 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.6% of drifts match as many; not enough to close a case"
+ ],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
  "members": [],
  "readers": [
   {

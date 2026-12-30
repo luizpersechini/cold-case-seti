@@ -67,9 +67,12 @@
  "status": "open",
  "flags": [
   "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 8 more such lines in one of them put the chance of an unrelated line at 1.00",
-  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 806.2 at -95.6 Hz, where 1 of 35 control windows hold one as strong); chance of an unrelated line that close 0.141"
+  "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 806.2 at -95.6 Hz, where 1 of 35 control windows hold one as strong); chance of an unrelated line that close 0.141",
+  "7 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.3350 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 2.8% of drifts match as many; not enough to close a case"
  ],
- "rfi_signs": [],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
  "members": [],
  "readers": [
   {

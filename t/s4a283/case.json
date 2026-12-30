@@ -66,9 +66,11 @@
  "set": "third",
  "status": "open",
  "flags": [
+  "2 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (+3.5874 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.1% of drifts match as many; not enough to close a case",
   "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
  ],
  "rfi_signs": [
+  "comb toward other stars (D13)",
   "satellite band"
  ],
  "members": [],

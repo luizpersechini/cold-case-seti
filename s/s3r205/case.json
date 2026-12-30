@@ -67,9 +67,12 @@
  "status": "open",
  "flags": [
   "a line +234 Hz from the predicted place in OFF scan 5 (S/N 19.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 16.5 at -62.1 Hz, where 20 of 46 control windows hold one as strong); chance of an unrelated line that close 0.783"
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 16.5 at -62.1 Hz, where 20 of 46 control windows hold one as strong); chance of an unrelated line that close 0.783",
+  "5 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (+0.0765 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.5% of drifts match as many; not enough to close a case"
  ],
- "rfi_signs": [],
+ "rfi_signs": [
+  "comb toward other stars (D13)"
+ ],
  "members": [],
  "readers": [],
  "detail": {
