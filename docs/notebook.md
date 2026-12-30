@@ -2977,3 +2977,16 @@ four, s3r160, s3r251 and s3r287, are at 2200.92 MHz toward three stars on
 three dates, so the transmitter does this by itself. s3r219, at 1861.58 MHz
 with the same step of 499.8 Hz, is the one that rests on D14 alone. Nothing
 was changed in D14 or in its closures.
+
+Later the same day, a correction to the last lines. s3r219 does not rest on
+D14 alone. The survey's own list holds lines within 30 kHz of 1861.57 MHz in
+5,197 of its 6,743 S-band scans (77%), toward 3,259 different targets, and
+within 30 kHz of 2200.93 MHz in 4,506 (67%), toward 2,879; 4,312 scans hold
+both. Each is a crowd about 30 kHz wide of some ten listed lines a scan, on a
+grid of 500 Hz (in 99% of the scans that hold six or more, at least four in
+five of them share one phase). No single place reaches the 75% of the usual
+suspects, which is why neither was on that list. Fourteen signals of the
+second set are lines of the two crowds, seven at each, toward thirteen stars:
+ten closed by D1 and the four closed by D14. So the on-star brightness of the
+four is something this emitter does toward any star. It is on the usual
+suspects page now, without a name, and the four pages carry a note.
