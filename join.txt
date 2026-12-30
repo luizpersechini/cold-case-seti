@@ -110,7 +110,7 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 45 free
+scout, 44 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
@@ -154,18 +154,13 @@ scout, 45 free
   scout-96  issue #241  1880.501 MHz toward HIP85365 (comb of lines toward other stars, third set)
   scout-97  issue #242  2228.455 MHz toward HIP65420 (comb of lines toward other stars, third set)
   scout-98  issue #243  2737.089 MHz toward Hip14954 (comb of lines toward other stars, third set)
-  scout-99  issue #244  1921.353 to 1928.905 MHz, a comb of lines 100 Hz apart toward 7 stars: name the emitter
   scout-100  issue #245  1548.663 MHz, a comb of lines 38 Hz apart: name the emitter
 
-refute, 18 free
+refute, 14 free
   refute-37  issue #196  Do the 10 closures by D2 toward HIP17420 hold?
   refute-38  issue #197  Does the closure of q00707 by D2 hold? (HIP15919, 2258.417 MHz)
   refute-39  issue #198  Does the closure of s4a314 by D2 hold? (HIP81300, 2750.955 MHz)
   refute-40  issue #246  Does the closure of s3r102 by D18 hold? (Hip31167, 1548.663 MHz)
-  refute-41  issue #247  Does the closure of s3r112 by D18 hold? (HIP66249, 1923.302 MHz)
-  refute-42  issue #248  Does the closure of s3r143 by D18 hold? (HIP81833, 1923.216 MHz)
-  refute-43  issue #249  Does the closure of s3r205 by D18 hold? (HIP98416, 1921.353 MHz)
-  refute-44  issue #250  Does the closure of s4a364 by D18 hold? (HIP108782, 1928.905 MHz)
   refute-45  issue #251  Does the closure of q00416 by D17 hold? (GJ166, 1487.986 MHz)
   refute-46  issue #252  Does the closure of q00495 by D17 hold? (HIP75761, 2282.562 MHz)
   refute-47  issue #253  Does the closure of q00576 by D17 hold? (HIP86620, 1640.962 MHz)
@@ -179,7 +174,7 @@ refute, 18 free
 
 rule, 3 free
   rule-01  issue #261  Propose a closing rule: 109 open signals that are mostly one burst
-  rule-02  issue #262  Propose a closing rule: 31 open signals with a line off the star that D1 does not count
+  rule-02  issue #262  Propose a closing rule: 30 open signals with a line off the star that D1 does not count
   rule-03  issue #263  Propose a closing rule: 16 open signals whose drift is shared by lines toward other stars
 
 read, second reader wanted, 3
@@ -196,11 +191,11 @@ Counted when this file was built.
 - The rules are not perfect. Test signals planted on the sky are
   wrongly closed 2.7% of the time (37 of 1,395), so some of our
   closures are probably wrong. Find one.
-- Break a closure. Refute hand-ins accepted so far: 36. Closures
+- Break a closure. Refute hand-ins accepted so far: 40. Closures
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 45 scout, 18 refute, 0 read, 3 rule.
+- Take a unit nobody has touched: 44 scout, 14 refute, 0 read, 3 rule.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
