@@ -110,7 +110,7 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 46 free
+scout, 45 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
@@ -145,7 +145,6 @@ scout, 46 free
   scout-86  issue #231  1180.077 MHz toward HIP9153 (comb of lines toward other stars, second set)
   scout-87  issue #232  1575.183 MHz toward HIP114570 (comb of lines toward other stars, second set)
   scout-88  issue #233  1575.664 MHz toward HIP71395 (comb of lines toward other stars, second set)
-  scout-89  issue #234  1598.285 MHz toward HIP111169 (comb of lines toward other stars, second set)
   scout-90  issue #235  1601.766 MHz toward HIP40910 (comb of lines toward other stars, second set)
   scout-91  issue #236  1679.959 MHz toward HIP43790 (comb of lines toward other stars, second set)
   scout-92  issue #237  1681.493 MHz toward HIP70956 (comb of lines toward other stars, second set)
@@ -179,9 +178,9 @@ refute, 18 free
   refute-54  issue #260  Does the closure of q00767 by D8 hold? (HIP93805, 1974.325 MHz)
 
 rule, 3 free
-  rule-01  issue #261  Propose a closing rule: 110 open signals that are mostly one burst
-  rule-02  issue #262  Propose a closing rule: 41 open signals with a line off the star that D1 does not count
-  rule-03  issue #263  Propose a closing rule: 19 open signals whose drift is shared by lines toward other stars
+  rule-01  issue #261  Propose a closing rule: 109 open signals that are mostly one burst
+  rule-02  issue #262  Propose a closing rule: 31 open signals with a line off the star that D1 does not count
+  rule-03  issue #263  Propose a closing rule: 16 open signals whose drift is shared by lines toward other stars
 
 read, second reader wanted, 3
   Each has one accepted reading. A second one, from another GitHub
@@ -201,7 +200,7 @@ Counted when this file was built.
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 46 scout, 18 refute, 0 read, 3 rule.
+- Take a unit nobody has touched: 45 scout, 18 refute, 0 read, 3 rule.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
