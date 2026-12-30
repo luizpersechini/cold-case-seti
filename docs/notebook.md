@@ -2644,3 +2644,64 @@ s3r143 and s3r205 in the second set (now 31 open of 287) and s4a364 in the
 third (102 open of 399). The five of the `ms` set stay open: Luiz was asked
 about the published five only. Ledger as it was before:
 `ledger_before_d18.sqlite`, kept in `cases/d18_2026-12-30/`.
+
+## What others published about the open signals (30 December)
+
+Luiz asked whether other papers or repositories mention the open signals, or
+have closed them. Searched: about 30 papers on the Green Bank nearby-star data
+or re-analyses of it, and the public code and data that go with them (GitHub,
+Zenodo, Kaggle, Hugging Face, Zooniverse, the tables of the 2017 paper on
+Berkeley's site). The lists and the comparisons are in
+`cases/literature_2026-12-30/`.
+
+No open signal is published anywhere. The papers give 64 entries with a star
+and a frequency (Enriquez 2017 eleven; Price 2020 five; Ma 2023 eight, five of
+them again in Margot 2023 with corrected frequencies; Painter 2025 thirteen in
+the text and 21 in figures; Sheikh 2022 one). None is toward the star of an
+open signal within 0.1 MHz. Against the survey's own
+6,094 inspected events (`*_events.csv`): none on the same star and observation
+within 1 kHz, two between 1 and 10 kHz (s3r020, s3r172, both unlabelled
+events), and 244 of the 262 open entries have no event within 10 kHz toward
+any star. The raw hit tables of the 2017 search and a Zooniverse project built
+from them hold the same detections as some open signals, with no label. The
+raw output of Ma's network marks the window of 36 open signals, as it marks
+thousands of windows in each observation; only s3r073 is above the paper's cut
+of 0.9, and it is not one of the eight the paper names. (The last two
+sentences are the search agents' reading of those files, not rechecked here.)
+
+Two leads, both checked here, neither a closure.
+
+1381 MHz. Five open signals lie between 1380.50 and 1381.07 MHz: s3r029,
+s3r092, s3r128, s3r133, s3r166. Enriquez 2017 discarded eight of its eleven
+events, 1379.3 to 1384.2 MHz, as radar or GPS, on their look and their
+frequency; one of the eight is toward HIP74981 in the observation of s3r166,
+at 1384.208 MHz. Jacobson-Bell 2024 call a comb near 1381 MHz consistent with
+GPS L3 (1381.05 MHz). The survey's hit table agrees that the band holds one
+wide source: 314,214 hits between 1380.4 and 1381.2 MHz in 1,695 of 6,532
+L-band scans (458 hits in 67 scans at 1390.4 to 1391.2), and in bins of 20 kHz
+the count falls from thousands to under 20 near 1379.03, 1380.03, 1382.08 and
+1383.09 MHz. A code of 1.023 MHz chip rate centred on 1381.05 has nulls at
+1379.004, 1380.027, 1382.073 and 1383.096. The next null, 1384.119, is not
+there: the count rises to 1384.27 and stops dead at 1384.28, which looks like
+an edge of the instrument and was not looked into. The allocation table
+already named L3 for 1350 to 1390 MHz. What is new is the shape. It names a
+likely source for the band and measures nothing about the five lines.
+
+Scans set aside in 2017. `data_logs/bad_data.lst` in the 2017 paper's code
+(github.com/jeenriquez/Lband_seti, committed 12 April 2017) lists 130 scans of
+28 April to 3 May 2016 (132 lines, two scans twice), and
+`processing/remove_bad_data.sh` removes their files. No reason is given, in
+the repository or in the paper. The 2019 tables hold 91 of the 130. Beside the
+53 other scans of the same nights in those tables they show no difference:
+same resolution, 3,640 hits a scan at the median against 3,908, header
+positions as close to the catalogue. Nineteen published cases use listed
+scans; sixteen are closed, and three are open: q00720 (all six scans listed),
+q00667 and s3r172 (five of six, the three on the star among them).
+
+Each of the eight pages got a note (`site_templates/notes/`). Nothing was
+closed or reopened.
+
+Not seen: the full 2017 hit table (10.8 GB), the list of Painter's 75
+candidates (the paper shows 24), the figures of Price's appendix, one paper
+behind a paywall (Houston 2025), and most of seti.berkeley.edu, which stopped
+answering.
