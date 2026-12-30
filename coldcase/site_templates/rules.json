@@ -98,11 +98,11 @@
  },
  {
   "id": "D19",
-  "name": "A line of the code at 1381.05 MHz",
-  "plain": "In the scan it was found in, the line is one of at least 100 lines at whole kilohertz from one another around 1381.05 MHz, the comb of a coded signal on a GPS frequency (L3), at the same drift and no brighter than the brightest of them.",
+  "name": "A line of a navigation satellite's code",
+  "plain": "In the scan it was found in, the line is one of at least 100 lines at whole kilohertz from one another, the comb of a navigation satellite's code (GPS L3 at 1381.05 MHz, GPS L1 at 1575.42 MHz, or a channel of GLONASS near 1602 MHz), at the same drift and no brighter than the brightest of them.",
   "closed": 0,
-  "closed_note": "4 in the second set",
-  "tested": "a line unrelated to the comb would meet the rule at 1.6% of all frequencies on average, and at 3.6% in the worst scan, over the 1,147 scans of the survey that hold the comb; drift and brightness were counted as met, so the true shares are lower"
+  "closed_note": "10 in the second set",
+  "tested": "a line unrelated to the comb would meet the rule at 1.6% of all frequencies on average at GPS L3, 1.5% at GPS L1 and 1.2% in the GLONASS channels, and at 3.6%, 4.6% and 4.3% in the worst scan, over the 1,147, 6,427 and 4,136 scans of the survey that hold each comb; drift and brightness were counted as met, so the true shares are lower"
  },
  {
   "id": "R1",

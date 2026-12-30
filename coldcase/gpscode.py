@@ -1,35 +1,42 @@
-"""Code-line rule (D19): is the line one tooth of the 1 kHz comb of the code
-centred on 1381.05 MHz (GPS L3)?
+"""Code-line rule (D19): is the line one tooth of the 1 kHz comb of a
+navigation satellite's code?
 
-The survey's hit tables hold 314,214 hits between 1380.4 and 1381.2 MHz, in
-1,695 of 6,532 L-band scans, and the counts fall to almost nothing near
-1379.03, 1380.03, 1382.08 and 1383.09 MHz: the nulls of a code of 1.023
-million chips a second centred on 1381.05 MHz. Such a code repeats every
-millisecond, so its spectrum is a comb of lines at multiples of 1 kHz, all
-moved together by the transmitter's motion. In a scan that holds it, hundreds
-of hits between the two inner nulls share one frequency modulo 1 kHz to a few
-hertz (docs/notebook.md, D19).
+A satellite navigation signal is a carrier spread by a code that repeats
+every millisecond, so its spectrum is a comb of lines at multiples of 1 kHz,
+all moved together by the transmitter's motion, between the nulls the chip
+rate sets either side of the centre. The survey's hit tables show it. Around
+1381.05 MHz (GPS L3) they hold 314,214 hits between 1380.4 and 1381.2 MHz, in
+1,695 of 6,532 L-band scans, the counts fall to almost nothing near 1379.03,
+1380.03, 1382.08 and 1383.09 MHz, and in a scan that holds the comb hundreds
+of hits between the two inner nulls share one frequency modulo 1 kHz to a
+few hertz (docs/notebook.md, D19). The same comb stands around 1575.42 MHz
+(GPS L1), in the channels of GLONASS L1 and around 1176.45 MHz (GPS L5 and
+Galileo E5a).
 
 The comb comes and goes from scan to scan with the telescope's pointing, so
 it can stand in the on-star scans and miss the off-star ones. D14 and D18
 ask for the comb off the star and do not see these. This rule asks only
-about the scan the line was found in, in the survey's own hit table:
+about the scan the line was found in, in the survey's own hit table, for
+each code of CODES whose band holds the line, and keeps the code that gives
+the most teeth:
 
-  1. the line is between BAND[0] and BAND[1] MHz, the main lobe of the code
-     and the lobe either side of it;
+  1. the line is in the code's band: its main lobe and the lobe either side;
   2. a hit of the table stands within NEAR_HZ of the line: that hit is the
      line, and its frequency is the one compared;
   3. at least TEETH_MIN other hits of the main lobe have the line's frequency
-     modulo 1 kHz, within TOL_HZ;
+     modulo 1 kHz, within TOL_HZ, and at least DENSE times what the hits of
+     the lobe would give if spread evenly (a wide lobe holds thousands);
   4. the line's drift is within the drifts of those teeth (their 5th to 95th
      percentile, DRIFT_SLACK either side);
   5. the line is no brighter than the brightest of those teeth.
 
 A line from the sky would have to land on the comb's phase by chance. Asked
 of every frequency modulo 1 kHz in every scan that holds the comb, 3 alone is
-met by the share that tools/d19_rule.py prints. A tone fainter than the tooth
-it sits on cannot be told from that tooth: a closure says the line found is
-a tooth like the others, not that nothing hides under it.
+met by the share that tools/d19_rule.py prints for each band; a code closes
+only if it is named in IN_USE, which is where a band goes once that share
+is known. A tone fainter than the tooth it sits on cannot be told from that
+tooth: a closure says the line found is a tooth like the others, not that
+nothing hides under it. The rule names the band, not the satellite.
 
 Nothing is downloaded: it reads data/derived/work/hits.duckdb, read only.
 Writes cases/evidence/<id>/gpscode.json.
@@ -41,21 +48,46 @@ usage: python -m coldcase.gpscode ID...          measure, close nothing
 import json
 import re
 import sys
+from collections import namedtuple
 
 import numpy as np
 
 from .remote import ROOT
 
 NAME = "gpscode.json"
-CENTRE_MHZ = 1381.05
-CHIP_MHZ = 1.023
-LINE_HZ = 1000.0  # the code repeats every millisecond
-LOBE = (CENTRE_MHZ - CHIP_MHZ, CENTRE_MHZ + CHIP_MHZ)
-BAND = (CENTRE_MHZ - 2 * CHIP_MHZ, CENTRE_MHZ + 2 * CHIP_MHZ)
+LINE_HZ = 1000.0  # the codes repeat every millisecond
 NEAR_HZ = 10.0
 TOL_HZ = 5.0
 TEETH_MIN = 100
+DENSE = 5.0
 DRIFT_SLACK = 0.02  # Hz/s, two steps of the table's drift
+
+Code = namedtuple("Code", "group name centre chip")
+CODES = (
+    Code("L3", "GPS L3", 1381.05, 1.023),
+    Code("L1", "GPS L1", 1575.42, 1.023),
+    *(
+        Code("GLONASS", f"GLONASS L1, channel {k:+d}", 1602.0 + 0.5625 * k, 0.511)
+        for k in range(-7, 7)
+    ),
+    Code("L5", "GPS L5 and Galileo E5a", 1176.45, 10.23),
+)
+# Groups whose chance test is under the bar of 0.02 at the mean
+# (docs/notebook.md, D19). L5 gave 0.027 and is not in use.
+IN_USE = ("L3", "L1", "GLONASS")
+
+
+def lobe(code):
+    return code.centre - code.chip, code.centre + code.chip
+
+
+def band(code):
+    return code.centre - 2 * code.chip, code.centre + 2 * code.chip
+
+
+def codes_for(line_mhz):
+    """The codes whose band holds the line."""
+    return [c for c in CODES if band(c)[0] <= line_mhz <= band(c)[1]]
 
 
 def phase(freq_mhz):
@@ -68,25 +100,46 @@ def apart(a, b):
     return np.abs((np.asarray(a, float) - b + LINE_HZ / 2) % LINE_HZ - LINE_HZ / 2)
 
 
-def chance(freq, step_hz=0.5):
-    """Share of all frequencies modulo 1 kHz at which a line would find
-    TEETH_MIN teeth among these hits: what condition 3 gives a line that has
-    nothing to do with the comb."""
+def needed(lobe_hits):
+    """Teeth that condition 3 asks for in a lobe of that many hits."""
+    return max(TEETH_MIN, int(np.ceil(DENSE * lobe_hits * 2 * TOL_HZ / LINE_HZ)))
+
+
+def met_phases(freq, code, step_hz=0.5):
+    """For every frequency modulo 1 kHz, in steps: would a line there find
+    the teeth condition 3 asks for among these hits?"""
     freq = np.asarray(freq, float)
-    ph = np.sort(phase(freq[(freq >= LOBE[0]) & (freq <= LOBE[1])]))
+    lo, hi = lobe(code)
+    ph = np.sort(phase(freq[(freq >= lo) & (freq <= hi)]))
+    n_lobe = len(ph)
     ph = np.r_[ph - LINE_HZ, ph, ph + LINE_HZ]
     p = np.arange(0, LINE_HZ, step_hz)
     n = np.searchsorted(ph, p + TOL_HZ, "right") - np.searchsorted(ph, p - TOL_HZ)
-    return float((n >= TEETH_MIN).mean())
+    return n >= needed(n_lobe)
 
 
-def measure_hits(freq, drift, snr, line_mhz):
+def chance(freq, codes, step_hz=0.5):
+    """Share of all frequencies modulo 1 kHz at which a line would meet
+    condition 3 in any of these codes: what the rule gives a line that has
+    nothing to do with the comb."""
+    met = np.zeros(int(LINE_HZ / step_hz), bool)
+    for c in codes:
+        met |= met_phases(freq, c, step_hz)
+    return float(met.mean())
+
+
+def measure_code(freq, drift, snr, line_mhz, code):
     """The record for a line at line_mhz among the hits of its scan (arrays
-    of MHz, Hz/s and S/N)."""
+    of MHz, Hz/s and S/N), against one code."""
     freq, drift, snr = (np.asarray(x, float) for x in (freq, drift, snr))
+    lo, hi = lobe(code)
     rec = {
         "line_mhz": line_mhz,
-        "in_band": bool(BAND[0] <= line_mhz <= BAND[1]),
+        "group": code.group,
+        "code": code.name,
+        "centre_mhz": code.centre,
+        "lobe_mhz": [round(lo, 4), round(hi, 4)],
+        "in_band": bool(band(code)[0] <= line_mhz <= band(code)[1]),
         "found": False,
     }
     if not len(freq):
@@ -94,34 +147,47 @@ def measure_hits(freq, drift, snr, line_mhz):
     i = int(np.argmin(np.abs(freq - line_mhz)))
     if abs(freq[i] - line_mhz) * 1e6 > NEAR_HZ:
         return rec
-    lobe = (freq >= LOBE[0]) & (freq <= LOBE[1])
-    lobe[i] = False
-    teeth = lobe & (apart(phase(freq), phase(freq[i])) <= TOL_HZ)
+    in_lobe = (freq >= lo) & (freq <= hi)
+    in_lobe[i] = False
+    teeth = in_lobe & (apart(phase(freq), phase(freq[i])) <= TOL_HZ)
     rec.update(
         found=True,
         hit_mhz=float(freq[i]),
         phase_hz=round(float(phase(freq[i])), 1),
         drift=float(drift[i]),
         snr=float(snr[i]),
-        lobe_hits=int(lobe.sum()),
+        lobe_hits=int(in_lobe.sum()),
         teeth=int(teeth.sum()),
-        chance=round(chance(freq), 4),
+        teeth_needed=needed(int(in_lobe.sum())),
     )
     if teeth.any():
-        lo, hi = np.percentile(drift[teeth], [5, 95])
+        d_lo, d_hi = np.percentile(drift[teeth], [5, 95])
         rec.update(
-            teeth_drift=[round(float(lo), 4), round(float(hi), 4)],
+            teeth_drift=[round(float(d_lo), 4), round(float(d_hi), 4)],
             teeth_snr_max=float(snr[teeth].max()),
             teeth_snr_median=float(np.median(snr[teeth])),
         )
     return rec
 
 
-def decide(rec):
-    """Does a record meet rule D19?"""
+def measure_hits(freq, drift, snr, line_mhz, codes=None):
+    """The record against the code, of those whose band holds the line, that
+    gives the most teeth; with the chance of the scan over all of them."""
+    codes = codes_for(line_mhz) if codes is None else codes
+    if not codes:
+        return {"line_mhz": line_mhz, "in_band": False, "found": False}
+    recs = [measure_code(freq, drift, snr, line_mhz, c) for c in codes]
+    best = max(recs, key=lambda r: r.get("teeth", -1))
+    if best["found"]:
+        best["chance"] = round(chance(freq, codes), 4)
+    return best
+
+
+def decide(rec, in_use=IN_USE):
+    """Does a record meet rule D19, for a band in use?"""
     if not rec or not rec.get("found") or not rec["in_band"]:
         return False
-    if rec["teeth"] < TEETH_MIN:
+    if rec["group"] not in in_use or rec["teeth"] < rec["teeth_needed"]:
         return False
     lo, hi = rec["teeth_drift"]
     if not lo - DRIFT_SLACK <= rec["drift"] <= hi + DRIFT_SLACK:
@@ -129,16 +195,17 @@ def decide(rec):
     return rec["snr"] <= rec["teeth_snr_max"]
 
 
-def closure(rec):
+def closure(rec, in_use=IN_USE):
     """Text of rule D19 for a record that meets it, or None."""
-    if not decide(rec):
+    if not decide(rec, in_use):
         return None
+    lo, hi = rec["lobe_mhz"]
     return (
         f"D19: in the scan it was found in, the line is one tooth of a comb of "
         f"{rec['teeth'] + 1} lines at multiples of 1 kHz from one another between "
-        f"{LOBE[0]:.2f} and {LOBE[1]:.2f} MHz, the pattern of a code centred on "
-        f"{CENTRE_MHZ} MHz (GPS L3); the brightest of the other teeth is "
-        f"{rec['teeth_snr_max'] / rec['snr']:.1f} times as bright as it"
+        f"{lo:.2f} and {hi:.2f} MHz, the band of the code centred on "
+        f"{rec['centre_mhz']:g} MHz ({rec['code']}); the brightest of the other "
+        f"teeth is {rec['teeth_snr_max'] / rec['snr']:.1f} times as bright as it"
     )
 
 
@@ -148,13 +215,13 @@ def scan_key(name):
     return m.group(0) if m else None
 
 
-def scan_hits(con, key):
-    """freq, drift, snr of one scan's hits in the band, from the table that
-    holds every scan once."""
+def scan_hits(con, key, lo_mhz, hi_mhz):
+    """freq, drift, snr of one scan's hits between two frequencies, from the
+    table that holds every scan once."""
     rows = con.execute(
         "select h.freq, h.drift, h.snr from hits_u h join scans s using (file_id) "
         "where s.name like ? and h.freq between ? and ?",
-        (f"%{key}.%", BAND[0], BAND[1]),
+        (f"%{key}.%", lo_mhz, hi_mhz),
     ).fetchall()
     a = np.array(rows, float).reshape(-1, 3)
     return a[:, 0], a[:, 1], a[:, 2]
@@ -174,8 +241,14 @@ def measure(bundle, con=None):
     if key is None:
         return None
     line = seed.get("catalogue_freq_mhz") or bundle["case"]["freq_mhz"]
-    con = con or db.connect()
-    rec = measure_hits(*scan_hits(con, key), line)
+    codes = codes_for(line)
+    if codes:
+        con = con or db.connect()
+        lo = min(band(c)[0] for c in codes)
+        hi = max(band(c)[1] for c in codes)
+        rec = measure_hits(*scan_hits(con, key, lo, hi), line, codes)
+    else:
+        rec = measure_hits([], [], [], line, codes)
     return {"case": bundle["case"]["id"], "scan": key, **rec, "closes": decide(rec)}
 
 

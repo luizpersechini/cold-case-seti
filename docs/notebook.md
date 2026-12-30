@@ -2770,3 +2770,63 @@ apply`), and the recheck in `runner.py` leaves a closure that starts with
 30 December, with Luiz's ok: s3r029, s3r128, s3r133 and s3r166 closed (the
 second set now has 27 open of 287). s3r092 stays open. Ledger as it was
 before: `ledger_before_d19.sqlite`, kept in `cases/d19_2026-12-30/`.
+
+## D19 for other navigation codes (30 December)
+
+The comb of D19 is not special to 1381.05 MHz. Asked around each of the 258
+open signals, in the scan it was found in (1 kHz, 5 Hz, 1.023 MHz either side
+of the line; `cases/d19_2026-12-30/count.py`, read only), eight more share
+their phase with 100 hits or more, and three with 72 to 94. All eleven are of
+the second set, and they sit where navigation satellites transmit: 1181 to
+1183 MHz (GPS L5 and Galileo E5a are centred on 1176.45), 1575.85 (GPS L1,
+1575.42) and 1597.9 to 1604.1 (GLONASS L1, channels 562.5 kHz apart from
+1598.0625). The teeth of the GLONASS combs have their median within 0.1 MHz
+of a channel centre and span about 0.7 MHz.
+
+`gpscode.py` now holds a table of codes (centre and chip rate): GPS L3, GPS
+L1, the 14 channels of GLONASS L1, and GPS L5 with Galileo E5a. A line is
+measured against each code whose band holds it, and the one with most teeth
+is kept (the GLONASS channels overlap). One condition is new: the teeth must
+also be 5 times what the hits of the lobe would give spread evenly, since the
+lobe at 1176.45 is 20 MHz wide and holds thousands of hits. Under 2,000 hits
+in the lobe that asks nothing more than the 100, and the cases at 1381 MHz
+come out to the digit as before (s3r029, s3r128, s3r133, s3r166 closed,
+s3r092 not).
+
+The chance test, one band at a time (`tools/d19_rule.py share`): the share of
+all phases that find the teeth, in the scans that hold the comb, with a phase
+counted as met if any channel of the group meets it.
+
+    band      scans with the comb   mean     median   highest   over 0.02
+    GPS L3          1,147           0.0158   0.0145   0.0355       256
+    GPS L1          6,427           0.0146   0.0125   0.0460       905
+    GLONASS L1      4,136           0.0117   0.0105   0.0425       303
+    L5 / E5a        3,448           0.0269   0.0250   0.0900     2,200
+
+The bar written in the spec was 0.02 at the mean. L5 is over it and is not in
+use (`IN_USE`): the lobe is too crowded for a count of phases to mean much,
+and the 5 times did not mend that. So s3r109 (2,171 teeth of 4,176 hits, all
+at zero drift) and s3r190 (403 teeth, lines 10 kHz apart, not centred on
+1176.45) stay open, measured and unexplained by this rule. GPS L1 holds the
+comb in 6,427 of 6,743 L-band scans. Of real hits of the lobes in scans with
+the comb, the whole rule is met by 83% at L1, 54% in the GLONASS channels and
+89% at L5.
+
+Six open signals meet the rule in the two new bands:
+
+    s3r038  1575.8458  GPS L1               143 lines  brightest other 4.0 times  chance 0.0210
+    s3r073  1598.2850  GLONASS channel -7   234 lines  2.5 times                  chance 0.0105
+    s3r045  1599.5526  GLONASS channel -4   142 lines  1.9 times                  chance 0.0180
+    s3r014  1599.6566  GLONASS channel -4   126 lines  1.2 times                  chance 0.0055
+    s3r062  1599.7306  GLONASS channel -4   129 lines  1.1 times                  chance 0.0055
+    s3r011  1600.4266  GLONASS channel -3   127 lines  1.6 times                  chance 0.0085
+
+s3r014 and s3r062 are of one scan. s3r017 (93 teeth), s3r066 (75) and s3r028
+(72) are under the 100 and stay open; the 100 was not lowered for them. The
+eleven had been seen by the count before the rule was widened, so they are no
+test of it; the test is the table above. Only 1 kHz was asked: codes with
+other periods (250, 100, 50 Hz) were not looked for.
+
+30 December, with Luiz's ok: the six closed (the second set now has 21 open of
+287). s3r109, s3r190, s3r017, s3r066 and s3r028 stay open. Ledger as it was
+before: `ledger_before_d19_other_codes.sqlite`, kept in `cases/d19_2026-12-30/`.

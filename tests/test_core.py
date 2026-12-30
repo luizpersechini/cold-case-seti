@@ -1035,6 +1035,31 @@ def test_gpscode_closes_a_tooth_of_the_1_khz_code_comb_and_nothing_beside_it():
     assert not g.decide(g.measure_hits(freq[:60], drift[:60], snr[:60], float(freq[30])))
 
 
+def test_gpscode_names_the_glonass_channel_and_leaves_a_band_not_in_use():
+    """D19 over other codes: the channel with most teeth is kept; a band whose
+    chance test failed closes nothing; a wide lobe asks for more teeth."""
+    from coldcase import gpscode as g
+
+    rng = np.random.default_rng(5)
+    k = np.arange(-340, 340, 3)  # channel -4, centred on 1599.75 MHz
+    freq = (1599.75e6 + 120.0 + 1000.0 * k + rng.normal(0, 1.5, len(k))) / 1e6
+    drift = np.full(len(k), 0.74) + rng.normal(0, 0.004, len(k))
+    snr = rng.uniform(20, 900, len(k))
+    i = 100
+    snr[i] = 300.0
+    snr[5] = 2000.0
+    rec = g.measure_hits(freq, drift, snr, float(freq[i]))
+    assert len(g.codes_for(float(freq[i]))) > 1
+    assert rec["code"] == "GLONASS L1, channel -4" and g.decide(rec)
+    assert "centred on 1599.75 MHz (GLONASS L1, channel -4)" in g.closure(rec)
+    # the same comb around 1176.45 MHz: measured, but the band is not in use
+    f5 = freq - 1599.75 + 1176.45
+    r5 = g.measure_hits(f5, drift, snr, float(f5[i]))
+    assert r5["group"] == "L5" and r5["teeth"] > 150 and not g.decide(r5)
+    assert g.decide(r5, in_use=("L5",))
+    assert g.needed(600) == 100 and g.needed(4000) == 200
+
+
 
 def test_teeth_leaves_a_tone_of_the_star_that_sits_on_a_tooth():
     from coldcase import teeth
