@@ -94,6 +94,47 @@ which counts from 1 like the table.
 number counted by your program from the file. `agrees` is true only if every
 one of them equals the number in the unit.
 
+## rule
+
+By invitation. Either a proposal:
+
+```json
+"outcome": "proposal",
+"about": "own idea",
+"name": "a short name for the rule",
+"pattern": "what the rule measures, in at least 30 words, so that a program can decide it from the public recordings",
+"closes_when": "the condition, with every limit as a number",
+"sky_risk": "which signal from the star this would wrongly close, and why the limits keep it out, in at least 30 words",
+"test": {
+  "planted": "which test signals to plant, where and how many, in at least 20 words",
+  "bar": "the result that passes, as numbers, written before any result"
+},
+"tried_on": [
+  {"case": "s3r093", "meets": true, "measured": "the rule's numbers on this case"}
+]
+```
+
+or the finding that an idea does not work, yours or an accepted proposal's:
+
+```json
+"outcome": "does_not_work",
+"about": "own idea, or the proposal's file: desk/handins/rule-01/<github-name>.json",
+"pattern": "the rule that was tried, in at least 30 words",
+"why_not": "what goes wrong, with the numbers, in at least 30 words",
+"tried_on": [
+  {"case": "q00544", "meets": false, "measured": "the numbers"}
+]
+```
+
+Every `tried_on.case` is a published case that another rule closed, never
+one of the unit's open signals: those are not a test. A proposal lists at
+least three, a `does_not_work` at least one. `closes_when` and `test.bar`
+each hold at least one number.
+
+ACCEPTED means the proposal is well formed and can be tested. It closes no
+signal and changes no rule: the maintainer's code tests it with planted
+signals, and the result is published whichever way it goes.
+
 ## slice
 
 A trial, by invitation. The file is written by `tools/slice.py`; you fill in
@@ -130,7 +171,9 @@ be handed in. Say what happened in `notes`.
    fetched and the quote looked for on the page; for a read hand-in the test
    signals are scored; for a refute hand-in the code measures again where
    `look_at` points; for a reproduce hand-in your numbers are set beside the
-   published ones and a count made again. A Claude model may give the maintainer an opinion; the
+   published ones and a count made again; for a rule hand-in each case in
+   `tried_on` is looked up and the proposal read for whether a program
+   could decide it. A Claude model may give the maintainer an opinion; the
    verdict is the maintainer's.
 3. The answer is a comment on the pull request: ACCEPTED, REJECTED with the
    reason, or a QUESTION. An accepted hand-in is merged and credited on

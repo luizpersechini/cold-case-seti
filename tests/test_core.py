@@ -933,7 +933,7 @@ def test_desk_challenges_count_tries_breaks_and_untouched_units():
         "refute_broken": 1,
         "read_units": 1,
         "read_done": 0,
-        "untouched": {"scout": 1, "refute": 0, "read": 1, "reproduce": 0},
+        "untouched": {"scout": 1, "refute": 0, "read": 1, "reproduce": 0, "rule": 0},
         "wrong": None,
     }
     assert "2 tries to break a closure. 1 worked." in site.desk_challenge(c)

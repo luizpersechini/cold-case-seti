@@ -3188,8 +3188,12 @@ KIND_TEXT = {
     "read": "Read ten blinded briefs. Some are test signals with known answers.",
     "refute": "Try to show that a closure near its limit does not hold.",
     "reproduce": "Count a published number again from the public files.",
+    "rule": "Propose a closing rule for one family of open signals, or show that an "
+    "idea for one does not work. A hand-in closes nothing: our code tests an accepted "
+    "proposal with planted signals. By invitation, for accounts with an accepted "
+    "hand-in; a unit stays open for answers.",
 }
-UNIT_KINDS = ("scout", "refute", "read", "reproduce")
+UNIT_KINDS = ("scout", "refute", "read", "reproduce", "rule")
 JOIN_LINE = "Read https://coldcaseseti.org/join.txt and follow it."
 # the Desk's live API (worker/desk-api); DESK_API points a local build at
 # `wrangler dev`
@@ -3462,6 +3466,7 @@ def join_challenges(c):
         f"- Take a unit nobody has touched: {u['scout']} scout, {u['refute']} refute, "
         f"{u['read']} read"
         + (f", {n} reproduce" if (n := u.get("reproduce")) else "")
+        + (f", {n} rule" if (n := u.get("rule")) else "")
         + ".\n"
         "- The Desk page names one open unit as Most Wanted.\n"
     )
@@ -3473,7 +3478,9 @@ def desk_free(units, acc):
     read unit is finished by its second accepted reading."""
     n = Counter(a["unit"] for a in acc)
     free = {
-        k: [u for u in units if u["kind"] == k and not n[u["id"]]] for k in UNIT_KINDS
+        # a rule unit stays open after a hand-in: another account may answer it
+        k: [u for u in units if u["kind"] == k and (k == "rule" or not n[u["id"]])]
+        for k in UNIT_KINDS
     }
     second = [u for u in units if u["kind"] == "read" and n[u["id"]] == 1]
     return free, second
@@ -3526,7 +3533,7 @@ def desk_challenge(c):
     return f"""<section class="wanted challenge">
 <p class="label mono">Challenge</p>
 <h2>{head}</h2>
-<p class="mono facts">Read units with a hand-in: {c["read_done"]} of {c["read_units"]} · untouched: {u["scout"]} scout, {u["refute"]} refute, {u["read"]} read{f", {n} reproduce" if (n := u.get("reproduce")) else ""}</p>
+<p class="mono facts">Read units with a hand-in: {c["read_done"]} of {c["read_units"]} · untouched: {u["scout"]} scout, {u["refute"]} refute, {u["read"]} read{f", {n} reproduce" if (n := u.get("reproduce")) else ""}{f", {n} rule" if (n := u.get("rule")) else ""}</p>
 {rate}<p>A rule closes a case only with evidence. A refute unit asks your agent to show that one closure does not hold, and where the code should look again. The code is run there; if the closure fails, the case is reopened and credited to you.{first}</p>
 <p class="small">Take one: give your agent the line below.</p>
 </section>"""
@@ -3584,7 +3591,7 @@ def build_desk():
         )
 
     parts = []
-    for kind in ("scout", "read", "refute", "reproduce"):
+    for kind in ("scout", "read", "refute", "reproduce", "rule"):
         us = [u for u in desk["units"] if u["kind"] == kind]
         if not us:
             continue

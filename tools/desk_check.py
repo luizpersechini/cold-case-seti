@@ -70,6 +70,67 @@ def counted_now(name):
     )
 
 
+def closed_cases():
+    """{id: rule} of the published cases that a rule closed."""
+    out = {}
+    for name in SETS:
+        p = ROOT / "site_data" / f"{name}.json"
+        for c in json.loads(p.read_text())["cases"] if p.exists() else []:
+            if c["status"] == "closed" and c.get("rule"):
+                out[c["id"]] = c["rule"]
+    return out
+
+
+def rule_problems(h, u):
+    """What is wrong with a rule hand-in's form (desk/HANDIN.md, rule)."""
+    errs = []
+    words = lambda k, d=h: len(str(d.get(k) or "").split())  # noqa: E731
+    digit = lambda t: any(ch.isdigit() for ch in str(t or ""))  # noqa: E731
+    out = h.get("outcome")
+    if out not in ("proposal", "does_not_work"):
+        return [f"outcome {out!r}: proposal or does_not_work"]
+    if not isinstance(h.get("about"), str) or not h["about"]:
+        errs.append("about missing: own idea, or the file of the proposal answered")
+    if words("pattern") < 30:
+        errs.append("pattern missing or under 30 words")
+    tried, closed = h.get("tried_on"), closed_cases()
+    if not isinstance(tried, list):
+        errs.append("tried_on must be a list")
+        tried = []
+    for i, t in enumerate(tried):
+        if not isinstance(t, dict):
+            errs.append(f"tried_on[{i}] not an object")
+            continue
+        c = t.get("case")
+        if c in (u.get("ref") or []):
+            errs.append(f"tried_on[{i}].case {c!r} is one of the unit's open signals")
+        elif c not in closed:
+            errs.append(f"tried_on[{i}].case {c!r} is not a published closed case")
+        if not isinstance(t.get("meets"), bool):
+            errs.append(f"tried_on[{i}].meets must be true or false")
+        if not str(t.get("measured") or "").strip():
+            errs.append(f"tried_on[{i}].measured missing")
+    need = 3 if out == "proposal" else 1
+    if len({t.get("case") for t in tried if isinstance(t, dict)}) < need:
+        errs.append(f"tried_on names fewer than {need} closed case(s)")
+    if out == "does_not_work":
+        if words("why_not") < 30:
+            errs.append("why_not missing or under 30 words")
+        return errs
+    if not str(h.get("name") or "").strip():
+        errs.append("name missing")
+    if not digit(h.get("closes_when")):
+        errs.append("closes_when missing or without a number")
+    if words("sky_risk") < 30:
+        errs.append("sky_risk missing or under 30 words")
+    test = h.get("test") if isinstance(h.get("test"), dict) else {}
+    if words("planted", test) < 20:
+        errs.append("test.planted missing or under 20 words")
+    if not digit(test.get("bar")):
+        errs.append("test.bar missing or without a number")
+    return errs
+
+
 BANNED = ("candidate", "detection", "technosignature", "alien", "extraterrestrial")
 
 
@@ -207,6 +268,9 @@ def _check(path):
         if not isinstance(h.get("agrees"), bool):
             errs.append("agrees must be true or false")
         notes.append("to do: compare the values with the published ones")
+    elif k == "rule":
+        errs += rule_problems(h, u)
+        notes.append("to do: read whether a program could decide the rule as written")
     elif k == "slice":
         sys.path.insert(0, str(ROOT / "tools"))
         from slice import problems

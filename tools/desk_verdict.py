@@ -211,7 +211,8 @@ def main():
             check=False,
             capture_output=True,
         )
-        if h.get("kind") != "read":  # a read unit stays open for a second reader
+        # a read unit stays open for a second reader, a rule unit for answers
+        if h.get("kind") not in ("read", "rule"):
             for lab in ("help wanted", "good first issue"):
                 subprocess.run(
                     ["gh", "issue", "edit", str(unit["issue"]), "-R", REPO]

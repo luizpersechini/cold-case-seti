@@ -6,6 +6,8 @@ Three kinds:
   read    ten blinded briefs, three of them test signals placed on the star only
   refute  one closed case whose closure rests on one reason near its limit
   reproduce  the counts the site gives for one set, counted again from its file
+  rule    a closing rule proposed for one family of open signals (by
+          invitation; a hand-in closes nothing)
 
 Scout units also cover open events the drift check (D12) flags as drifting
 like a ground source, and those the comb check (D13) flags.
@@ -1706,6 +1708,127 @@ def reproduce_units():
     return sorted(units, key=lambda u: u["id"])
 
 
+# Added 2026-12-30. Rule units: propose a closing rule for one family of open
+# signals. A hand-in closes nothing: an accepted proposal becomes a plan of
+# ours, and the code tests it with planted signals as D17 and D18 were. By
+# invitation: the accounts with an accepted hand-in. A rule unit stays open
+# after a hand-in is accepted, so that another account can answer it.
+RULE_INVITED = ["ivolunu-rgb", "hunterooc", "marbelous-hub"]
+RULE_FAMILIES = [
+    (
+        "open signals that are mostly one burst",
+        r"of the track's power is in one time sample, but",
+        "Rule D4 closes a line as a burst when half or more of its track's power "
+        "sits in one time sample and nothing of the track stands above its "
+        "control windows without that sample. In each signal below half or more "
+        "of the power is in one sample, and what is left still stands above its "
+        "controls, in some by very little: the note gives both numbers. So D4 "
+        "leaves them open.",
+    ),
+    (
+        "open signals with a line off the star that D1 does not count",
+        r"^a line of S/N .* at the predicted place in \d of \d OFF scans|"
+        r"^a line at the signal's drift within \d+ Hz of the predicted place",
+        "Rule D1 closes a line that is there off the star too: at the place its "
+        "drift predicts in an off-star scan, when an unrelated line that close is "
+        "unlikely (a chance under 0.05). In each signal below a line is at the "
+        "predicted place off the star, but the band is crowded there: control "
+        "windows hold lines as strong, or several lines share the drift. The "
+        "chance of an unrelated line is then too high, and D1 leaves them open.",
+    ),
+    (
+        "open signals whose drift is shared by lines toward other stars",
+        r"lines toward \d+ other stars? within",
+        "The comb check (D13) looks toward the other stars observed within 30 "
+        "minutes, in the same band, for lines within 30 kHz of this one that "
+        "share its drift to 0.02 Hz/s. A satellite downlink with several carriers "
+        "looks like this. D13 flags and closes nothing: as it stands it flags 4 "
+        "of 1,386 test signals, and 43 of 5,840 times (0.7%) when an event closed "
+        "as local is moved to another day.",
+    ),
+]
+PROPOSE_ASK = (
+    "Propose one rule that would close some of these signals as local "
+    "interference, or show with measurements that an idea for one does not "
+    "work. Both are accepted and credited alike.\n\n"
+    "What a proposal must hold (the fields are in desk/HANDIN.md, `rule`):\n"
+    "1. The pattern: what the rule measures and every limit as a number, so "
+    "that a program can decide it from the public recordings with no judgement "
+    "left to a reader.\n"
+    "2. The risk: which signal from the star the rule would wrongly close, and "
+    "why its limits keep that out. A rule is only as good as this answer.\n"
+    "3. The test: which test signals to plant, where and how many, and the "
+    "result that passes, as numbers. Write the bar before you look at any "
+    "result.\n"
+    "4. What you tried: the rule's measurement on at least three cases that "
+    "other rules closed, by id, with the numbers. Cases of this unit do not "
+    "count here.\n\n"
+    "The open signals above are not a test. Whoever writes a rule while "
+    "looking at them already knows them, so a rule that closes them proves "
+    "nothing; only planted signals judge it. Do not tune limits until the "
+    "list closes.\n\n"
+    "What happens to a hand-in: ACCEPTED means the proposal is well formed and "
+    "can be tested, nothing more. It closes no signal and changes no rule. We "
+    "then write the rule as code, run the test with planted signals as we did "
+    "for D17 and D18 (docs/notebook.md), and publish the result whichever way "
+    "it goes; a rule that passes is credited to you on the rules page. We test "
+    "one accepted proposal at a time, so a result can take days. This "
+    "unit stays open after a hand-in is accepted: another account may hand in "
+    "measurements showing that an accepted proposal does not work (`about` "
+    "names its file), and that is credited like a proposal.\n"
+)
+
+
+def rule_units(d, d2, d4):
+    units = handed_out("rule") if (SITE / "desk.json").exists() else []
+    have = {u["id"] for u in units}
+    sets = (
+        ("first set", "e", "ledger", d),
+        ("second set", "s", "second", d2),
+        ("third set", "t", "third", d4),
+    )
+    for n, (name, rx, why) in enumerate(RULE_FAMILIES, 1):
+        uid = f"rule-{n:02d}"
+        if uid in have:
+            continue
+        rows, ids = "", []
+        for label, page, _, data in sets:
+            for c in data["cases"]:
+                notes = [
+                    f
+                    for f in (c.get("flags") or [])
+                    if c["status"] == "open" and re.search(rx, f)
+                ]
+                if notes:
+                    ids.append(c["id"])
+                    rows += (
+                        f"- {c['id']} ({label}, {c['star']}, {c['freq']:.3f} MHz, "
+                        f"{WEB}/{page}/{c['id']}/): {notes[0]}\n"
+                    )
+        units.append(
+            {
+                "kind": "rule",
+                "id": uid,
+                "ref": ids,
+                "invited": RULE_INVITED,
+                "title": f"Propose a closing rule: {len(ids)} {name}",
+                "body": "## Inputs\n\n"
+                + why
+                + "\n\n"
+                + rows
+                + "\nThe sets as files: "
+                + ", ".join(f"{WEB}/data/{f}.json" for _, _, f, _ in sets)
+                + f"\nWhat the fields mean: {BLOB}/docs/dataset.md\n"
+                f"The rules in use and their error rates: {WEB}/rules/\n"
+                f"The rules as code: {BLOB}/coldcase/triage.py; how test signals "
+                f"are planted: {BLOB}/coldcase/controls.py\n"
+                f"How D17 and D18 were tested: {BLOB}/docs/notebook.md\n"
+                "\n## What to do\n\n" + PROPOSE_ASK,
+            }
+        )
+    return units
+
+
 # Added 2026-12-28. Slice units: one observation of the blind search, searched
 # on a helper's machine (tools/slice.py). A trial, by invitation: they are not
 # on the Desk page's lists. The private plan says which observations; some
@@ -1909,7 +2032,7 @@ def open_issues(units):
                 # which is how agents looking for work find the issue
                 "--label",
                 "desk"
-                if u["kind"] == "slice"  # by invitation
+                if u.get("invited")  # by invitation
                 else "desk,help wanted,good first issue",
                 "--body",
                 body,
@@ -1965,7 +2088,13 @@ def main():
         private = {"seed": seed, "labels": labels}
     else:
         reads = handed_out("read")
-    units += reads + refutes(d, d2, d4) + reproduce_units() + slice_units()
+    units += (
+        reads
+        + refutes(d, d2, d4)
+        + reproduce_units()
+        + rule_units(d, d2, d4)
+        + slice_units()
+    )
     for u in units:
         u["issue"] = old.get(u["id"])
     if "--issues" in sys.argv:

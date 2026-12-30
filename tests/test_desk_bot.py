@@ -288,3 +288,39 @@ def test_notification_title_cannot_leave_its_quotes(monkeypatch):
     monkeypatch.setattr(a.subprocess, "run", lambda cmd, **kw: ran.append(cmd))
     a.notify('Desk #1: " & (do shell script "x") & "', "text")
     assert ran[0][2].count('"') == 4  # the two strings' own quotes, no more
+
+
+def test_a_rule_handin_needs_its_risk_its_bar_and_closed_cases():
+    checker = tool("desk_check")
+    closed = sorted(checker.closed_cases())[:3]
+    unit = {"ref": ["open-1"]}
+    long = " ".join(["word"] * 30)
+    good = {
+        "outcome": "proposal",
+        "about": "own idea",
+        "name": "n",
+        "pattern": long,
+        "closes_when": "the share is under 0.02",
+        "sky_risk": long,
+        "test": {"planted": long, "bar": "0 of 300 closed"},
+        "tried_on": [{"case": c, "meets": True, "measured": "1.2"} for c in closed],
+    }
+    assert checker.rule_problems(good, unit) == []
+    for change in (
+        {"sky_risk": "short"},
+        {"test": {"planted": long, "bar": "none closed"}},  # a bar with no number
+        {"closes_when": "when it looks local"},
+        {"tried_on": good["tried_on"][:2]},
+        {"tried_on": good["tried_on"][:2] + [{"case": "open-1", "meets": True, "measured": "1"}]},
+        {"outcome": "close them"},
+    ):  # fmt: skip
+        assert checker.rule_problems({**good, **change}, unit), change
+    fails = {
+        "outcome": "does_not_work",
+        "about": "desk/handins/rule-01/someone.json",
+        "pattern": long,
+        "why_not": long,
+        "tried_on": good["tried_on"][:1],
+    }
+    assert checker.rule_problems(fails, unit) == []
+    assert checker.rule_problems({**fails, "why_not": "it fails"}, unit)
