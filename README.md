@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 465 shown to be local, 521 bursts, 158 not found again, 311 still open."></a>
+  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 487 shown to be local, 521 bursts, 158 not found again, 289 still open."></a>
 </p>
 
 <p align="center">
@@ -26,9 +26,9 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,457                                     | 1,148                           | 307                                       | 5                                                                                       |
+| 1,457                                     | 1,166                           | 289                                       | 4                                                                                       |
 | :---------------------------------------- | :------------------------------ | :---------------------------------------- | :-------------------------------------------------------------------------------------- |
-| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our stricter written test; we read all five as most likely local        |
+| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our stricter written test; we read all four as most likely local        |
 
 <sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 30 December 2026. The site always has the current ones.</sub>
 
@@ -93,17 +93,17 @@ five other lines exactly where harmonics of one oscillator would sit.
 ## What it has found
 
 - Most discarded signals were discarded for good reasons, and now each reason
-  is written down: 124 of the first 771 are shown to be local, 363 are a
+  is written down: 125 of the first 771 are shown to be local, 363 are a
   short burst reported as a drifting tone, 113 are not there when measured
   again.
 - None of the 771 passes our stricter written test: a line 1.5 above its
   strongest control in all three on-star scans and in no off-star scan,
-  which the way they were picked largely rules out. Fourteen other signals
-  do pass it: five in the [second set](https://coldcaseseti.org/second/),
+  which the way they were picked largely rules out. Thirteen other signals
+  do pass it: four in the [second set](https://coldcaseseti.org/second/),
   and nine among the survey's own follow-up list, another search's signals
   and a small extra draw. They stay open and listed; none is put forward as
-  a transmitter. Four of the five of the second set show a line at the
-  predicted place off the star, and we read all five as most likely local.
+  a transmitter. Three of the four of the second set show a line at the
+  predicted place off the star, and we read all four as most likely local.
 - Of the 771, the hardest one to explain is toward HIP36357 at
   2051.617 MHz; its frequency times 240/221 lands on 2228.00007 MHz, a lead
   toward a spacecraft uplink.
