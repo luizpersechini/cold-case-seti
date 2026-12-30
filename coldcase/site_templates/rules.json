@@ -97,6 +97,14 @@
   "tested": "none of 320 tones planted only toward the star on the combs of open signals wrongly closed at half a tooth's brightness, nor at one, two or four teeth; 2 of 320 at a quarter. Of 320 tones of the usual test strength 27 were closed, each fainter than a quarter of a tooth; 0 of 2,215 test signals away from combs"
  },
  {
+  "id": "D19",
+  "name": "A line of the code at 1381.05 MHz",
+  "plain": "In the scan it was found in, the line is one of at least 100 lines at whole kilohertz from one another around 1381.05 MHz, the comb of a coded signal on a GPS frequency (L3), at the same drift and no brighter than the brightest of them.",
+  "closed": 0,
+  "closed_note": "4 in the second set",
+  "tested": "a line unrelated to the comb would meet the rule at 1.6% of all frequencies on average, and at 3.6% in the worst scan, over the 1,147 scans of the survey that hold the comb; drift and brightness were counted as met, so the true shares are lower"
+ },
+ {
   "id": "R1",
   "name": "Back where the sky would put it",
   "plain": "On another day the line is back at the frequency the Earth's motion moved it to, on the star only. It flags a case; it never closes one.",

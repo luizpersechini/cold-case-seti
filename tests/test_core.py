@@ -1003,6 +1003,39 @@ def test_teeth_closes_a_bare_tooth_of_a_close_comb():
     assert not finecomb.strict(finecomb.measure_cuts(*cuts))
 
 
+def test_gpscode_closes_a_tooth_of_the_1_khz_code_comb_and_nothing_beside_it():
+    """D19: hundreds of hits at multiples of 1 kHz, in the scan the line was
+    found in."""
+    from coldcase import gpscode as g
+
+    rng = np.random.default_rng(3)
+    k = np.arange(-900, 900, 3)
+    freq = (1381.05e6 + 370.0 + 1000.0 * k + rng.normal(0, 1.5, len(k))) / 1e6
+    drift = np.full(len(k), 0.38) + rng.normal(0, 0.005, len(k))
+    snr = rng.uniform(50, 5000, len(k))
+    snr[10] = 9000.0
+    i = 300
+    snr[i] = 1200.0
+    rec = g.measure_hits(freq, drift, snr, float(freq[i]))
+    assert rec["teeth"] > 500 and g.decide(rec)
+    assert g.closure(rec).startswith("D19: in the scan it was found in")
+    assert 0.005 < rec["chance"] < 0.03
+    # a line between the teeth, though a hit of the table
+    f2 = np.r_[freq, freq[i] + 400e-6]
+    off = g.measure_hits(f2, np.r_[drift, 0.38], np.r_[snr, 1200.0], float(f2[-1]))
+    assert off["found"] and off["teeth"] == 0 and not g.decide(off)
+    # brighter than every tooth, another drift, no hit there, out of the band
+    assert not g.decide(g.measure_hits(freq, drift, np.where(k == k[i], 1e5, snr), float(freq[i])))
+    d2 = drift.copy()
+    d2[i] = -0.2
+    assert not g.decide(g.measure_hits(freq, d2, snr, float(freq[i])))
+    assert not g.measure_hits(freq, drift, snr, float(freq[i]) + 50e-6)["found"]
+    assert not g.decide(g.measure_hits(freq + 10, drift, snr, float(freq[i]) + 10))
+    # few teeth are no comb
+    assert not g.decide(g.measure_hits(freq[:60], drift[:60], snr[:60], float(freq[30])))
+
+
+
 def test_teeth_leaves_a_tone_of_the_star_that_sits_on_a_tooth():
     from coldcase import teeth
 

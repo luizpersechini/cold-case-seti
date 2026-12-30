@@ -427,6 +427,7 @@ def recheck(apply=False, say=print):
             or "a tooth of a comb of stronger lines" in why  # spurs.py
             or why.startswith("D17:")  # a wandering line (wander.py)
             or why.startswith("D18:")  # a tooth of a close comb (teeth.py)
+            or why.startswith("D19:")  # a line of the 1381.05 MHz code (gpscode.py)
         ):
             continue
         dec = triage.decide_case(case_id)

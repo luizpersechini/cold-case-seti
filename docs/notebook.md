@@ -2705,3 +2705,64 @@ Not seen: the full 2017 hit table (10.8 GB), the list of Painter's 75
 candidates (the paper shows 24), the figures of Price's appendix, one paper
 behind a paywall (Houston 2025), and most of seti.berkeley.edu, which stopped
 answering.
+
+## A rule for the code at 1381.05 MHz (30 December)
+
+The literature check left five open signals between 1380.50 and 1381.07 MHz
+in a band whose hit counts have the nulls of a code of 1.023 MHz chip rate
+centred on 1381.05 MHz (GPS L3). A code that repeats every millisecond has a
+spectrum of lines at multiples of 1 kHz. The hit table shows them: in the
+scans of the five signals, 500 to 670 hits between the two inner nulls
+(1380.027 and 1382.073 MHz) stand 2, 3, 4 kHz from one another and share one
+frequency modulo 1 kHz to a few hertz. Between the on-star scans of HIP74981
+that phase moves 200 Hz in 700 s, the drift of s3r166. The comb is not tied
+to the star: in these observations it is missing from some off-star scans and
+strong in others (555 hits in the last off-star scan of HIP116106), so it
+goes with where the telescope points. D14 and D18 want the comb off the star
+and never saw these.
+
+D19 (`coldcase/gpscode.py`) asks, in the survey's hit table and only of the
+scan the line was found in: the line between 1379.004 and 1383.096 MHz; a
+hit within 10 Hz of it; 100 other hits of the main lobe within 5 Hz of its
+frequency modulo 1 kHz; its drift within the 5th to 95th percentile of those
+teeth's drifts, 0.02 Hz/s either side; and no brighter than the brightest of
+them. The 5 Hz and the 100 were written in the spec after looking at the
+scans of the five open signals, so those five are no test of it.
+
+The test is what chance gives (`tools/d19_rule.py share`). A line from the sky
+has no reason to share the comb's phase. Of 6,743 L-band scans in the table,
+1,313 have 100 hits or more in the main lobe, and in 1,147 some phase finds
+100 teeth. In those, the share of all phases (steps of 0.5 Hz) that meet the
+teeth condition is 0.0158 at the mean, 0.0145 at the median and 0.0355 at
+most; it is over 0.02 in 256 scans, where two combs of different phase stand
+together. The drift and the brightness were taken as met, so this is an upper
+bound: under the bar of 0.02 set in the spec at the mean, over it in the
+worst scans. Over every L-band scan the share is 0.0027. The other way round
+(`teeth`): of 48,450 real hits of the main lobe in those scans, 40,745 (84%)
+meet the whole rule.
+
+On the cases of the band. Closed already, and met by D19 too: s3r125 (D1, the
+scan of s3r128), s3r076 (D7), s3r097 (D1, 1382.469 MHz, in the next lobe).
+s3r118 and s3r138 have no hit within 10 Hz in the scan they are filed under,
+so nothing is measured. Of the five open ones four meet it, each with the
+chance of its own scan:
+
+    s3r029  1381.0514  653 lines  brightest other tooth 2.0 times  chance 0.0165
+    s3r128  1380.7497  672 lines  3.1 times                        chance 0.0135
+    s3r133  1380.7594  653 lines  4.2 times                        chance 0.0165
+    s3r166  1381.0693  406 lines  1.5 times                        chance 0.0165
+
+s3r092 (1380.5013 MHz) does not: 34 of the 548 hits of its scan share its
+phase. Its scan holds the comb at another phase, and a second, fainter set of
+lines at this one. It stays open.
+
+The rule does not name the satellite. That would take the GPS almanac of the
+day: a satellite near where the telescope pointed, with the Doppler shift the
+comb's phase shows. Not done. Nor does it say why the hits stop at 1384.28
+MHz. As with D18, a tone fainter than the tooth it sits on cannot be told
+from the tooth.
+
+Like D17 and D18 the rule is not part of `triage.py` while the blind search
+runs; it is applied by hand to cases Luiz names (`python -m coldcase.gpscode
+apply`), and the recheck in `runner.py` leaves a closure that starts with
+"D19:" alone. Nothing is closed yet.
