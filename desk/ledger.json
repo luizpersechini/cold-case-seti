@@ -1065,6 +1065,17 @@
    "handed_in": "2026-12-30",
    "accepted": "2026-12-29",
    "note": "Three sourced findings for SGLS channel 9 and the SDS relay satellites; we read the Orbital Focus row ourselves and it matches. Your tests, run on the survey tables: 5,612 of 6,720 scans hold two or three lines within 10 kHz of 2242.5 MHz. Each line has a daily wave, about 0.2, 0.8 and 0.7 kHz peak to peak from scan-to-scan slopes; the upper one keeps its phase in sidereal time over seven months, the other two we could not decide. The upper line is in all 36 scans of February and April 2016 at +4.0 kHz, absent on 8 and 27 August 2016, comes and goes from 28 August and is steady from 28 October 2016 at +3.2 kHz, which fits the return of USA 227. Which line is which satellite stays open, as you say."
+  },
+  {
+   "pr": 264,
+   "unit": "scout-99",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-30",
+   "note": "Accepted. The quote is in ETSI TS 102 497 V1.2.1 word for word, and your first prediction holds in the survey's own tables: the hits that sit in 100 Hz combs between 1920 and 1930 MHz stand in five clumps, one by each of the five carriers, with 28, 6, 0 and 0 of them in the 100 kHz bins at the four midpoints. The kind of system is named; no device is."
   }
  ]
 }
