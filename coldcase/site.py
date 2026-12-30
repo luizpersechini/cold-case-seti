@@ -3434,7 +3434,9 @@ def desk_challenges(units, acc, handed, wrong=None):
     hand-ins and the set of unit ids that have any hand-in file. A refute
     that broke a closure carries outcome "reopened" in its ledger entry."""
     ref = [a for a in acc if a.get("kind") == "refute"]
-    untouched = Counter(u["kind"] for u in units if u["id"] not in handed)
+    untouched = Counter(
+        u["kind"] for u in units if u["id"] not in handed and not u.get("withdrawn")
+    )
     return {
         "refute_tries": len(ref),
         "refute_broken": sum(a.get("outcome") == "reopened" for a in ref),
@@ -3479,7 +3481,13 @@ def desk_free(units, acc):
     n = Counter(a["unit"] for a in acc)
     free = {
         # a rule unit stays open after a hand-in: another account may answer it
-        k: [u for u in units if u["kind"] == k and (k == "rule" or not n[u["id"]])]
+        k: [
+            u
+            for u in units
+            if u["kind"] == k
+            and not u.get("withdrawn")
+            and (k == "rule" or not n[u["id"]])
+        ]
         for k in UNIT_KINDS
     }
     second = [u for u in units if u["kind"] == "read" and n[u["id"]] == 1]
@@ -3575,7 +3583,7 @@ def build_desk():
                 f'(<a href="{REPO}/pull/{a["pr"]}">pull request #{a["pr"]}</a>)'
                 for a in by.get(u["id"], [])
             )
-            if credit
+            if credit and by.get(u["id"])
             else ""
         )
         return (
@@ -3587,6 +3595,7 @@ def build_desk():
                 else ""
             )
             + who
+            + (f" · withdrawn: {esc(u['withdrawn'])}" if u.get("withdrawn") else "")
             + "</li>"
         )
 

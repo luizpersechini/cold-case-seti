@@ -1,4 +1,4 @@
-# rule-03: Propose a closing rule: 19 open signals whose drift is shared by lines toward other stars
+# rule-03: Propose a closing rule: 16 open signals whose drift is shared by lines toward other stars
 
 Kind: rule. Status: open. Issue: #263.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -12,13 +12,10 @@ The comb check (D13) looks toward the other stars observed within 30 minutes, in
 - q00192 (first set, HIP41307, 2751.366 MHz, https://coldcaseseti.org/e/q00192/): 1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0478 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case
 - q00766 (first set, HIP93805, 1974.317 MHz, https://coldcaseseti.org/e/q00766/): 11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (+0.0887 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case
 - s3r020 (second set, HIP71395, 1575.664 MHz, https://coldcaseseti.org/s/s3r020/): 11 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (-0.5616 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case
-- s3r045 (second set, Hip61174, 1599.553 MHz, https://coldcaseseti.org/s/s3r045/): 15 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.3348 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 3.5% of drifts match as many; not enough to close a case
 - s3r050 (second set, HIP114570, 1575.183 MHz, https://coldcaseseti.org/s/s3r050/): 1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.4828 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 5.2% of drifts match as many; not enough to close a case
 - s3r054 (second set, HIP40910, 1601.766 MHz, https://coldcaseseti.org/s/s3r054/): 48 lines toward 3 other stars within 30 kHz and 30 min share the line's drift (-0.6897 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case
-- s3r073 (second set, HIP111169, 1598.285 MHz, https://coldcaseseti.org/s/s3r073/): 68 lines toward 5 other stars within 30 kHz and 30 min share the line's drift (-0.6996 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.5% of drifts match as many; not enough to close a case
 - s3r092 (second set, HIP21402, 1380.501 MHz, https://coldcaseseti.org/s/s3r092/): 41 lines toward 5 other stars within 30 kHz and 30 min share the line's drift (-0.5644 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.5% of drifts match as many; not enough to close a case
 - s3r110 (second set, HIP12530, 1685.287 MHz, https://coldcaseseti.org/s/s3r110/): 11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0493 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.0% of drifts match as many; not enough to close a case
-- s3r128 (second set, HIP116106, 1380.750 MHz, https://coldcaseseti.org/s/s3r128/): 7 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.3350 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 2.8% of drifts match as many; not enough to close a case
 - s3r171 (second set, HIP9153, 1180.077 MHz, https://coldcaseseti.org/s/s3r171/): 11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.3157 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 2.0% of drifts match as many; not enough to close a case
 - s3r172 (second set, HIP70956, 1681.493 MHz, https://coldcaseseti.org/s/s3r172/): 34 lines toward 4 other stars within 30 kHz and 30 min share the line's drift (+0.0296 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case
 - s3r233 (second set, HIP43790, 1679.959 MHz, https://coldcaseseti.org/s/s3r233/): 3 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (+0.0478 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 2.5% of drifts match as many; not enough to close a case
@@ -32,7 +29,7 @@ The sets as files: https://coldcaseseti.org/data/ledger.json, https://coldcasese
 What the fields mean: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/dataset.md
 The rules in use and their error rates: https://coldcaseseti.org/rules/
 The rules as code: https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py; how test signals are planted: https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/controls.py
-How D17 and D18 were tested: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
+How D17, D18 and D19 were tested: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
 
 ## What to do
 

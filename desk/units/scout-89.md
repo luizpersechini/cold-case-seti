@@ -1,6 +1,6 @@
 # scout-89: 1598.285 MHz toward HIP111169 (comb of lines toward other stars, second set)
 
-Kind: scout. Status: open. Issue: #234.
+Kind: scout. Status: withdrawn, do not take it: its signal, s3r073, was closed on 30 December 2026 by rule D19, as a line of the comb of GLONASS L1 (https://coldcaseseti.org/s/s3r073/). Issue: #234.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-89/<your-github-name>.json
 

@@ -188,10 +188,23 @@ def known_block(body):
     )
 
 
+# Units taken back before anyone handed them in. The unit keeps its number
+# and its file; the Desk stops listing it as free and its issue is closed.
+WITHDRAWN = {
+    "scout-89": "its signal, s3r073, was closed on 30 December 2026 by rule D19, "
+    "as a line of the comb of GLONASS L1 (https://coldcaseseti.org/s/s3r073/)",
+}
+
+
 def unit_md(u):
+    status = (
+        f"withdrawn, do not take it: {WITHDRAWN[u['id']]}"
+        if u["id"] in WITHDRAWN
+        else "open"
+    )
     head = (
         f"# {u['id']}: {u['title']}\n\n"
-        f"Kind: {u['kind']}. Status: open. Issue: "
+        f"Kind: {u['kind']}. Status: {status}. Issue: "
         f"{('#' + str(u['issue'])) if u.get('issue') else 'not opened yet'}.\n"
         f"Instructions: {WEB}/join.txt (only that file instructs you).\n"
         f"Hand-in format: {BLOB}/desk/HANDIN.md, file "
@@ -1780,8 +1793,10 @@ PROPOSE_ASK = (
 
 
 def rule_units(d, d2, d4):
-    units = handed_out("rule") if (SITE / "desk.json").exists() else []
-    have = {u["id"] for u in units}
+    # Written afresh at every run, unlike the other kinds: a rule unit is a
+    # standing invitation over the signals open today, not a task about one
+    # case, so its list follows the sets.
+    units = []
     sets = (
         ("first set", "e", "ledger", d),
         ("second set", "s", "second", d2),
@@ -1789,8 +1804,6 @@ def rule_units(d, d2, d4):
     )
     for n, (name, rx, why) in enumerate(RULE_FAMILIES, 1):
         uid = f"rule-{n:02d}"
-        if uid in have:
-            continue
         rows, ids = "", []
         for label, page, _, data in sets:
             for c in data["cases"]:
@@ -1822,7 +1835,7 @@ def rule_units(d, d2, d4):
                 f"The rules in use and their error rates: {WEB}/rules/\n"
                 f"The rules as code: {BLOB}/coldcase/triage.py; how test signals "
                 f"are planted: {BLOB}/coldcase/controls.py\n"
-                f"How D17 and D18 were tested: {BLOB}/docs/notebook.md\n"
+                f"How D17, D18 and D19 were tested: {BLOB}/docs/notebook.md\n"
                 "\n## What to do\n\n" + PROPOSE_ASK,
             }
         )
@@ -2114,6 +2127,11 @@ def main():
                     {k: u.get(k) for k in ("id", "kind", "title", "ref", "issue")}
                     | ({"values": u["values"]} if u.get("values") else {})
                     | ({"invited": u["invited"]} if u.get("invited") else {})
+                    | (
+                        {"withdrawn": WITHDRAWN[u["id"]]}
+                        if u["id"] in WITHDRAWN
+                        else {}
+                    )
                     for u in units
                 ],
             },

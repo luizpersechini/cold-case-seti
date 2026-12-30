@@ -1,4 +1,4 @@
-# rule-01: Propose a closing rule: 110 open signals that are mostly one burst
+# rule-01: Propose a closing rule: 109 open signals that are mostly one burst
 
 Kind: rule. Status: open. Issue: #261.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -79,7 +79,6 @@ Rule D4 closes a line as a burst when half or more of its track's power sits in 
 - q00733 (first set, HIP114622, 1345.805 MHz, https://coldcaseseti.org/e/q00733/): 96% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.42 against 3.63)
 - q00745 (first set, Hip54426, 1489.731 MHz, https://coldcaseseti.org/e/q00745/): 55% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 113.1 against 77.0)
 - q00753 (first set, HIP21029, 2500.147 MHz, https://coldcaseseti.org/e/q00753/): 75% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 32.6 against 6.92)
-- s3r166 (second set, HIP74981, 1381.069 MHz, https://coldcaseseti.org/s/s3r166/): 50% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 2351.06 against 898.07)
 - s4a006 (third set, HIP51547, 1402.303 MHz, https://coldcaseseti.org/t/s4a006/): 53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.1 against 10.46)
 - s4a015 (third set, HIP111170, 1452.786 MHz, https://coldcaseseti.org/t/s4a015/): 51% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 24.53 against 9.11)
 - s4a024 (third set, HIP39157, 1140.373 MHz, https://coldcaseseti.org/t/s4a024/): 52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 5.67 against 5.43)
@@ -123,7 +122,7 @@ The sets as files: https://coldcaseseti.org/data/ledger.json, https://coldcasese
 What the fields mean: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/dataset.md
 The rules in use and their error rates: https://coldcaseseti.org/rules/
 The rules as code: https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/triage.py; how test signals are planted: https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/controls.py
-How D17 and D18 were tested: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
+How D17, D18 and D19 were tested: https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
 
 ## What to do
 
