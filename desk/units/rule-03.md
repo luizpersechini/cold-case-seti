@@ -1,6 +1,6 @@
 # rule-03: Propose a closing rule: 19 open signals whose drift is shared by lines toward other stars
 
-Kind: rule. Status: open. Issue: not opened yet.
+Kind: rule. Status: open. Issue: #263.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/rule-03/<your-github-name>.json
 

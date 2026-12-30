@@ -1,6 +1,6 @@
 # rule-01: Propose a closing rule: 110 open signals that are mostly one burst
 
-Kind: rule. Status: open. Issue: not opened yet.
+Kind: rule. Status: open. Issue: #261.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/rule-01/<your-github-name>.json
 
