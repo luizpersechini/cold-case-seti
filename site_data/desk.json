@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "lease_hours": 72,
  "units": [
   {
@@ -1279,7 +1279,10 @@
    "ref": [
     "AGBT18B_999_80/blc47_blp07/58467.0583"
    ],
-   "issue": 226
+   "issue": 226,
+   "invited": [
+    "hunterooc"
+   ]
   },
   {
    "id": "slice-02",
@@ -1288,7 +1291,10 @@
    "ref": [
     "AGBT19B_999_129/blc77_blp07/58847.4723"
    ],
-   "issue": 227
+   "issue": 227,
+   "invited": [
+    "hunterooc"
+   ]
   },
   {
    "id": "slice-03",
@@ -1297,7 +1303,10 @@
    "ref": [
     "AGBT18B_999_80/blc46_blp06/58467.0346"
    ],
-   "issue": 228
+   "issue": 228,
+   "invited": [
+    "hunterooc"
+   ]
   }
  ]
 }
