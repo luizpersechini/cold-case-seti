@@ -55,6 +55,8 @@ import numpy as np
 from .remote import ROOT
 
 NAME = "gpscode.json"
+RULE = "D19"
+LABEL = "code line"
 LINE_HZ = 1000.0  # the codes repeat every millisecond
 NEAR_HZ = 10.0
 TOL_HZ = 5.0
@@ -252,22 +254,25 @@ def measure(bundle, con=None):
     return {"case": bundle["case"]["id"], "scan": key, **rec, "closes": decide(rec)}
 
 
-def apply(ids, say=print):
+def apply(ids, say=print, rule=None):
     """Close the named open cases that the rule closes now. By hand, as D17
-    and D18 are, until the blind search ends and the rule can enter triage."""
+    and D18 are, until the blind search ends and the rule can enter triage.
+    `rule` is the module of another rule read from the hit table (hitcomb,
+    D20), with its own measure, closure, NAME, RULE and LABEL."""
     import time
 
     from . import ledger, runner, wander
 
+    rule = rule or sys.modules[__name__]
     tables = wander.published(only_open=True)
     for cid in ids:
         path = ROOT / "cases" / "evidence" / cid / "evidence.json"
-        rec = measure(json.loads(path.read_text())) if cid in tables else None
-        text = closure(rec)
+        rec = rule.measure(json.loads(path.read_text())) if cid in tables else None
+        text = rule.closure(rec)
         if not text:
-            say(f"{cid}: not closed by D19 (or not open)")
+            say(f"{cid}: not closed by {rule.RULE} (or not open)")
             continue
-        (path.parent / NAME).write_text(json.dumps(rec, indent=1))
+        (path.parent / rule.NAME).write_text(json.dumps(rec, indent=1))
         led = ledger.connect()
         if tables[cid] == "ledger":
             ledger.add_verdict(
@@ -283,7 +288,7 @@ def apply(ids, say=print):
                 },
             )
             runner.set_status(runner.queue_db(), cid, "closed", "rfi_probable")
-            runner.log(f"{cid} closed: rfi_probable (code line)")
+            runner.log(f"{cid} closed: rfi_probable ({rule.LABEL})")
         else:
             led.execute(
                 "update s3_pilot set status='closed', verdict='rfi_probable', why=?, "

@@ -1675,7 +1675,7 @@
   {
    "id": "rule-02",
    "kind": "rule",
-   "title": "Propose a closing rule: 31 open signals with a line off the star that D1 does not count",
+   "title": "Propose a closing rule: 30 open signals with a line off the star that D1 does not count",
    "ref": [
     "q00192",
     "q00575",
@@ -1693,7 +1693,6 @@
     "s3r092",
     "s3r109",
     "s3r110",
-    "s3r116",
     "s3r136",
     "s3r171",
     "s3r172",

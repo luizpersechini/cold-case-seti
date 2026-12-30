@@ -1,4 +1,4 @@
-# rule-02: Propose a closing rule: 31 open signals with a line off the star that D1 does not count
+# rule-02: Propose a closing rule: 30 open signals with a line off the star that D1 does not count
 
 Kind: rule. Status: open. Issue: #262.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -24,7 +24,6 @@ Rule D1 closes a line that is there off the star too: at the place its drift pre
 - s3r092 (second set, HIP21402, 1380.501 MHz, https://coldcaseseti.org/s/s3r092/): a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.77
 - s3r109 (second set, HIP12530, 1181.179 MHz, https://coldcaseseti.org/s/s3r109/): a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 9 more such lines in one of them put the chance of an unrelated line at 1.00
 - s3r110 (second set, HIP12530, 1685.287 MHz, https://coldcaseseti.org/s/s3r110/): a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 101 more such lines in one of them put the chance of an unrelated line at 1.00
-- s3r116 (second set, HIP26624, 2188.393 MHz, https://coldcaseseti.org/s/s3r116/): a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 79.1 at -17.5 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059
 - s3r136 (second set, HIP60759, 1681.425 MHz, https://coldcaseseti.org/s/s3r136/): a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 13 more such lines in one of them put the chance of an unrelated line at 0.83
 - s3r171 (second set, HIP9153, 1180.077 MHz, https://coldcaseseti.org/s/s3r171/): a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 35 more such lines in one of them put the chance of an unrelated line at 1.00
 - s3r172 (second set, HIP70956, 1681.493 MHz, https://coldcaseseti.org/s/s3r172/): a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 27 more such lines in one of them put the chance of an unrelated line at 1.00

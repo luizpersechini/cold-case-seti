@@ -105,6 +105,14 @@
   "tested": "a line unrelated to the comb would meet the rule at 1.6% of all frequencies on average at GPS L3, 1.5% at GPS L1 and 1.2% in the GLONASS channels, and at 3.6%, 4.6% and 4.3% in the worst scan, over the 1,147, 6,427 and 4,136 scans of the survey that hold each comb; drift and brightness were counted as met, so the true shares are lower"
  },
  {
+  "id": "D20",
+  "name": "A tooth of a comb in the survey's own list",
+  "plain": "In the scan it was found in, at least 20 other lines the survey listed within 100 kHz of the line stand at whole multiples of 500 Hz from it, at the same drift, and one of them is at least as bright. Not used in the bands of the navigation codes, which are D19's.",
+  "closed": 1,
+  "closed_note": "2 more in the second and third sets",
+  "tested": "a line unrelated to the comb would meet the rule at 1.6% of all frequencies on average, and at 8.5% in the worst window, over the 99,866 windows of the survey that hold such a comb, in 6,346 of 13,284 scans; drift and brightness were counted as met, so the true share is lower"
+ },
+ {
   "id": "R1",
   "name": "Back where the sky would put it",
   "plain": "On another day the line is back at the frequency the Earth's motion moved it to, on the star only. It flags a case; it never closes one.",

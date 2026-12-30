@@ -1060,6 +1060,55 @@ def test_gpscode_names_the_glonass_channel_and_leaves_a_band_not_in_use():
     assert g.needed(600) == 100 and g.needed(4000) == 200
 
 
+def test_hitcomb_closes_a_tooth_of_a_500_hz_comb_and_nothing_beside_it():
+    """D20: every hit near the line at multiples of 500 Hz, in the scan the
+    line was found in."""
+    from coldcase import hitcomb as h
+
+    rng = np.random.default_rng(7)
+    k = np.arange(-150, 150, 7)
+    freq = (2188.4e6 + 130.0 + 500.0 * k + rng.normal(0, 0.8, len(k))) / 1e6
+    drift = np.full(len(k), 0.01) + rng.normal(0, 0.003, len(k))
+    snr = rng.uniform(20, 4000, len(k))
+    i = 20
+    snr[i] = 300.0
+    snr[3] = 9000.0
+    rec = h.measure_hits(freq, drift, snr, float(freq[i]))
+    assert rec["teeth"] == len(k) - 1 and h.decide(rec)
+    assert h.closure(rec).startswith("D20: in the scan it was found in")
+    assert "multiples of 500 Hz" in h.closure(rec)
+    assert 0.005 < rec["chance"] < 0.02
+    # a line between the teeth, though a hit of the table
+    f2 = np.r_[freq, freq[i] + 200e-6]
+    off = h.measure_hits(f2, np.r_[drift, 0.01], np.r_[snr, 300.0], float(f2[-1]))
+    assert off["found"] and off["teeth"] == 0 and not h.decide(off)
+    # brighter than every tooth, another drift, no hit there
+    assert not h.decide(h.measure_hits(freq, drift, np.where(k == k[i], 1e5, snr), float(freq[i])))
+    d2 = drift.copy()
+    d2[i] = -0.3
+    assert not h.decide(h.measure_hits(freq, d2, snr, float(freq[i])))
+    assert not h.measure_hits(freq, drift, snr, float(freq[i]) + 50e-6)["found"]
+    # few teeth are no comb; hits spread evenly are no comb
+    assert not h.decide(h.measure_hits(freq[:15], drift[:15], snr[:15], float(freq[7])))
+    spread = np.sort(rng.uniform(2188.3, 2188.5, 400))
+    r = h.measure_hits(spread, np.zeros(400), np.full(400, 50.0), float(spread[200]))
+    assert r["teeth"] < r["teeth_needed"] and r["chance"] == 0.0
+
+
+def test_hitcomb_leaves_the_bands_of_the_navigation_codes_to_d19():
+    """D20 does not measure a line in a band D19 covers, the band where D19
+    failed its test among them."""
+    from coldcase import hitcomb as h
+
+    k = np.arange(-150, 150, 7)
+    for centre in (1176.45, 1381.05, 1599.75):
+        freq = (centre * 1e6 + 130.0 + 500.0 * k) / 1e6
+        rec = h.measure_hits(freq, np.zeros(len(k)), np.full(len(k), 50.0), float(freq[20]))
+        assert rec["code_band"] and not rec["found"] and not h.decide(rec)
+        assert h.closure(rec) is None
+    assert h.needed(100) == 20 and h.needed(500) == 40
+
+
 
 def test_teeth_leaves_a_tone_of_the_star_that_sits_on_a_tooth():
     from coldcase import teeth

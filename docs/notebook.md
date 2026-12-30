@@ -2830,3 +2830,66 @@ other periods (250, 100, 50 Hz) were not looked for.
 30 December, with Luiz's ok: the six closed (the second set now has 21 open of
 287). s3r109, s3r190, s3r017, s3r066 and s3r028 stay open. Ledger as it was
 before: `ledger_before_d19_other_codes.sqlite`, kept in `cases/d19_2026-12-30/`.
+
+## Combs of other spacings, and D20 (30 December)
+
+D19 asked only for lines 1 kHz apart. The same count was made for eleven
+spacings from 10 kHz to 50 Hz, around each of the 252 signals open after D19
+(239 with their hit found), in the scan each was found in, among the survey's
+hits within 1.023 MHz, 100 kHz and 10 kHz of the line
+(`cases/d19_2026-12-30/count2.py`, read only). Besides the 1 kHz combs
+already known, these stand out:
+
+    s3r116  2188.3925  500 Hz  31 of 31 hits within 100 kHz; the comb is in all six scans, on and off the star
+    q00706  2612.0904  500 Hz  30 of 30; the other five scans hold no hit within 100 kHz
+    s4a286  2612.1034  500 Hz  25 of 25; same scan as q00706, 13 kHz away
+    s4a342  1925.2687  100 Hz  45 of 46 hits within 1.023 MHz; also off the star
+    s4a340  1926.8956  100 Hz  49 of 56; also off the star
+    s4a392  1927.3227  100 Hz  37 of 39
+    s4a385  1559.0639  200 Hz  23 of 23 within 100 kHz; also in two off-star scans
+    q00567  1558.5703  100 Hz  20 of 33 within 100 kHz
+
+The three near 1926 MHz are of three stars on three days, so the source is
+at or near the telescope. s3r190, left open by D19 in the band of 1176.45
+MHz, is a comb of 500 Hz (367 of 403 hits), not of 1 kHz. s3r066 and s3r028,
+with 75 and 72 teeth at 1 kHz, have 125 and 92 at 100 Hz; D19 was not changed
+to reach them.
+
+A finer comb covers more of the frequency axis, so a line unrelated to it
+lands on it more often: with a tolerance of 4 Hz, about 1.5 to 2.5% of all
+phases for 500 Hz in these scans, 4% for 200 Hz, 8.5% for 100 Hz. Only 500 Hz
+can pass the bar D19 was held to. The combs of 100 and 200 Hz are left
+without a rule.
+
+D20 (`coldcase/hitcomb.py`) is D19 without a code: among the hits within 100
+kHz of the line, in the scan it was found in, at least 20 others share its
+frequency modulo 500 Hz to within 4 Hz, and at least 5 times what the hits of
+the window would give spread evenly; its drift is within theirs; one of them
+is at least as bright. It does not measure a line in the band of any code of
+D19, the band of 1176.45 MHz among them: without that, it would close s3r109,
+s3r190, s3r017 and s3r066, which D19 left open by a failed test or by a count
+under 100.
+
+The chance test (`tools/d20_rule.py share`): every scan of the table cut in
+windows of 200 kHz laid every 100 kHz, those centred in a code band left out.
+Of 1,013,311 windows with 20 hits or more, 99,866 hold such a comb (some
+phase finds the teeth), in 6,346 of 13,284 scans. The share of all phases
+that find the teeth in those windows: mean 0.0158, median 0.0150, highest
+0.0850; 13,668 windows are over 0.02. By band the mean runs from 0.0145 (1500
+to 1700 MHz) to 0.0171 (2000 to 2400 MHz). Under the bar of 0.02 at the mean,
+set in the spec before the run. Of 592,353 real hits of those windows the
+whole rule is met by 74%.
+
+Three open signals meet it:
+
+    s3r116  2188.3925  32 lines of 32  brightest other 395.5 times  chance 0.017
+    q00706  2612.0904  31 of 31        125.2 times                  chance 0.015
+    s4a286  2612.1034  26 of 26        110.8 times                  chance 0.015
+
+They had been seen by the count before the rule was written, so they are no
+test of it; the test is the paragraph above. Under the 20: s4a160 (14 teeth
+of 26, same scan as q00706), q00177 and q00766 (11 of 11 each).
+
+30 December, with Luiz's ok: the three closed. The first set now has 168 open
+signals of 771, the second 20 of 287, the third 101 of 399. Ledger as it was
+before: `ledger_before_d20.sqlite`, kept in `cases/d19_2026-12-30/`.
