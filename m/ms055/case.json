@@ -1,0 +1,99 @@
+{
+ "id": "ms055",
+ "star": "HIP75458",
+ "freq": 1928.480547,
+ "drift": -0.0574,
+ "found_again": true,
+ "mjd": 57684.8293287037,
+ "band": "S",
+ "strongest": 14.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75458",
+   "snr": 12.9,
+   "ctrl": 13.8,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP74368",
+   "snr": 12.8,
+   "ctrl": 14.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75458",
+   "snr": 12.6,
+   "ctrl": 13.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP74370",
+   "snr": 15.4,
+   "ctrl": 15.3,
+   "above": true
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75458",
+   "snr": 14.8,
+   "ctrl": 14.3,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP74976",
+   "snr": 13.6,
+   "ctrl": 14.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  41.8,
+  42.8
+ ],
+ "others_1khz": 1067,
+ "others_10khz": 2015,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line -257 Hz from the predicted place in OFF scan 1 (S/N 14.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 12.8 at -50.1 Hz, where 7 of 46 control windows hold one as strong); chance of an unrelated line that close 0.346"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "share_of_full_snr": 0.98,
+  "controls": [
+   46,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_71654_HIP75458_0049.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1928.480561,
+   "catalogue_drift": 0.047832,
+   "ra_deg": 231.232391,
+   "dec_deg": 58.966066,
+   "header_dec_deg": 58.9661
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

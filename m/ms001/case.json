@@ -1,0 +1,109 @@
+{
+ "id": "ms001",
+ "star": "Hip109176",
+ "freq": 2250.139872,
+ "drift": -3.2717,
+ "found_again": true,
+ "mjd": 57628.387604166666,
+ "band": "S",
+ "strongest": 16.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "Hip109176",
+   "snr": 4.0,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "Hip108084",
+   "snr": 4.6,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "Hip109176",
+   "snr": 4.5,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "Hip108097",
+   "snr": 3.7,
+   "ctrl": 5.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "Hip109176",
+   "snr": 16.2,
+   "ctrl": 11.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "Hip108175",
+   "snr": 4.0,
+   "ctrl": 5.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.3,
+  13.5
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3489,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.8 against 13.77)",
+  "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2200.0,
+    "hi": 2290.0,
+    "kind": "sat_down",
+    "service": "Space operation / space research / Earth exploration downlink"
+   }
+  ],
+  "share_of_full_snr": 0.91,
+  "controls": [
+   15,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_33489_Hip109176_0031.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2250.139875,
+   "catalogue_drift": 3.300439,
+   "ra_deg": 331.752773,
+   "dec_deg": 25.345099,
+   "header_dec_deg": 25.345,
+   "hit_snr": 25.43
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

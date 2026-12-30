@@ -1,0 +1,104 @@
+{
+ "id": "ms081",
+ "star": "HIP70857",
+ "freq": 2414.024497,
+ "drift": -2.2003,
+ "found_again": true,
+ "mjd": 57691.772361111114,
+ "band": "S",
+ "strongest": 27.3,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP70857",
+   "snr": 4.1,
+   "ctrl": 4.9,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP69665",
+   "snr": 4.3,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP70857",
+   "snr": 27.3,
+   "ctrl": 15.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP70485",
+   "snr": 3.8,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP70857",
+   "snr": 3.9,
+   "ctrl": 4.7,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP70618",
+   "snr": 4.4,
+   "ctrl": 4.5,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  12.4,
+  12.8
+ ],
+ "others_1khz": 0,
+ "others_10khz": 3,
+ "set": "missed",
+ "status": "open",
+ "flags": [],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.71,
+  "controls": [
+   23,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_66732_HIP70857_0011.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2414.024497,
+   "catalogue_drift": 2.200293,
+   "ra_deg": 217.342972,
+   "dec_deg": 80.809846,
+   "header_dec_deg": 80.8092,
+   "hit_snr": 15.67
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

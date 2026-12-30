@@ -1,0 +1,107 @@
+{
+ "id": "ms066",
+ "star": "HIP57274",
+ "freq": 2424.005673,
+ "drift": 0.5644,
+ "found_again": true,
+ "mjd": 57829.21505787037,
+ "band": "S",
+ "strongest": 74.1,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP57274",
+   "snr": 3.2,
+   "ctrl": 59.5,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP56186",
+   "snr": 3.1,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP57274",
+   "snr": 74.1,
+   "ctrl": 3.7,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP56356",
+   "snr": 3.6,
+   "ctrl": 4.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP57274",
+   "snr": 3.7,
+   "ctrl": 4.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP56359",
+   "snr": 3.3,
+   "ctrl": 5.0,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  10.1,
+  11.6
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "93% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.26 against 3.93)",
+  "the track keeps 6% of its S/N without its strongest time sample (S/N 74.07 on the whole scan, 4.26 without it); steady test signals kept 74% or more"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2400.0,
+    "hi": 2483.5,
+    "kind": "ism",
+    "service": "ISM band"
+   }
+  ],
+  "share_of_full_snr": 0.06,
+  "controls": [
+   36,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_26/holding/spliced_blc0001020304050607_guppi_57829_18581_HIP57274_0052.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2424.005676,
+   "catalogue_drift": -0.526157,
+   "ra_deg": 176.170685,
+   "dec_deg": 30.959291,
+   "header_dec_deg": 30.9575,
+   "hit_snr": 18.09
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

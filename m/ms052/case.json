@@ -1,0 +1,99 @@
+{
+ "id": "ms052",
+ "star": "HIP63762",
+ "freq": 1921.375258,
+ "drift": 0.0,
+ "found_again": true,
+ "mjd": 57684.70166666667,
+ "band": "S",
+ "strongest": 106.6,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP63762",
+   "snr": 59.1,
+   "ctrl": 67.3,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP62908",
+   "snr": 35.3,
+   "ctrl": 41.2,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP63762",
+   "snr": 106.6,
+   "ctrl": 107.1,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP63163",
+   "snr": 38.0,
+   "ctrl": 46.7,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP63762",
+   "snr": 77.2,
+   "ctrl": 76.9,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP63245",
+   "snr": 70.6,
+   "ctrl": 85.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  144.0,
+  162.7
+ ],
+ "others_1khz": 1518,
+ "others_10khz": 3191,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "a line +192 Hz from the predicted place in OFF scan 5 (S/N 85.9) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 70.6 at -8.9 Hz, where 16 of 46 control windows hold one as strong); chance of an unrelated line that close 0.083"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "share_of_full_snr": 0.95,
+  "controls": [
+   46,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_60624_HIP63762_0017.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1921.375258,
+   "catalogue_drift": -0.009566,
+   "ra_deg": 196.030595,
+   "dec_deg": 87.115427,
+   "header_dec_deg": 87.1161,
+   "hit_snr": 59.55
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

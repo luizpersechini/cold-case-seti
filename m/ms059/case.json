@@ -1,0 +1,98 @@
+{
+ "id": "ms059",
+ "star": "HIP75458",
+ "freq": 1928.611095,
+ "drift": -0.0574,
+ "found_again": true,
+ "mjd": 57684.8293287037,
+ "band": "S",
+ "strongest": 8.0,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP75458",
+   "snr": 7.2,
+   "ctrl": 7.6,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP74368",
+   "snr": 7.9,
+   "ctrl": 9.1,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP75458",
+   "snr": 7.4,
+   "ctrl": 7.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP74370",
+   "snr": 7.9,
+   "ctrl": 8.2,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP75458",
+   "snr": 8.0,
+   "ctrl": 8.2,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP74976",
+   "snr": 7.3,
+   "ctrl": 7.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  23.0,
+  24.7
+ ],
+ "others_1khz": 700,
+ "others_10khz": 1416,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+  "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "share_of_full_snr": 0.94,
+  "controls": [
+   46,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_71654_HIP75458_0049.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1928.611097,
+   "catalogue_drift": 0.028699,
+   "ra_deg": 231.232391,
+   "dec_deg": 58.966066,
+   "header_dec_deg": 58.9661
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

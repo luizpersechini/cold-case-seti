@@ -1,0 +1,110 @@
+{
+ "id": "ms013",
+ "star": "HIP70952",
+ "freq": 2494.582812,
+ "drift": 2.2099,
+ "found_again": true,
+ "mjd": 57691.7959837963,
+ "band": "S",
+ "strongest": 53.7,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP70952",
+   "snr": 4.3,
+   "ctrl": 5.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP69827",
+   "snr": 3.1,
+   "ctrl": 34.0,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP70952",
+   "snr": 53.7,
+   "ctrl": 118.4,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP70144",
+   "snr": 4.0,
+   "ctrl": 5.1,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP70952",
+   "snr": 3.8,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP70255",
+   "snr": 4.8,
+   "ctrl": 4.9,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.9,
+  41.8
+ ],
+ "others_1khz": 1,
+ "others_10khz": 6,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 222.41 against 205.45)",
+  "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 22%, scan 2: S/N 53.7, 11%, scan 4: S/N 3.8, 70%)",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "allocation": [
+   {
+    "lo": 2483.5,
+    "hi": 2500.0,
+    "kind": "sat_down",
+    "service": "Mobile satellite downlink"
+   }
+  ],
+  "share_of_full_snr": 4.14,
+  "controls": [
+   23,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_68773_HIP70952_0017.gpuspec.0000.h5",
+   "scan": 3,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 2494.582812,
+   "catalogue_drift": -2.209859,
+   "ra_deg": 217.691959,
+   "dec_deg": 63.185786,
+   "header_dec_deg": 63.1856,
+   "hit_snr": 260.4
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}

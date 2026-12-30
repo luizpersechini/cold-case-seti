@@ -1,0 +1,98 @@
+{
+ "id": "ms049",
+ "star": "HIP41130",
+ "freq": 1921.512995,
+ "drift": 0.0,
+ "found_again": true,
+ "mjd": 57838.05905092593,
+ "band": "S",
+ "strongest": 41.2,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP41130",
+   "snr": 28.8,
+   "ctrl": 29.2,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP40102",
+   "snr": 30.5,
+   "ctrl": 34.5,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP41130",
+   "snr": 12.6,
+   "ctrl": 12.6,
+   "above": true
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP40120",
+   "snr": 19.2,
+   "ctrl": 19.9,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP41130",
+   "snr": 41.2,
+   "ctrl": 41.8,
+   "above": false
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP40157",
+   "snr": 40.5,
+   "ctrl": 42.1,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  90.3,
+  95.6
+ ],
+ "others_1khz": 3914,
+ "others_10khz": 4970,
+ "set": "missed",
+ "status": "open",
+ "flags": [
+  "a line +396 Hz from the predicted place in OFF scan 5 (S/N 41.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+  "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 19.2 at +7.9 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.057"
+ ],
+ "rfi_signs": [],
+ "members": [],
+ "readers": [],
+ "detail": {
+  "share_of_full_snr": 0.85,
+  "controls": [
+   46,
+   46
+  ],
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_05102_HIP41130_0024.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1921.512992,
+   "catalogue_drift": -0.019133,
+   "ra_deg": 125.878799,
+   "dec_deg": 21.849357,
+   "header_dec_deg": 21.848
+  }
+ },
+ "repeat": null,
+ "session": null,
+ "satellites": null,
+ "sat_doppler": null
+}
