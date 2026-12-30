@@ -2511,3 +2511,136 @@ fixed that says no flag where the check now says flag.
 
 No case opened or closed. s3r112 and s3r143, the two open signals in combs of
 100 Hz, are among the flagged.
+
+## The 96 observations the wrong labels hid (30 December)
+
+The 96 on/off observations that a wrong band label kept out of the search
+(28 December) were searched with the selections already in use, unchanged and
+written down before anything was measured (`tools/missed.py`): the rule of the
+771 (47 signals), "seen three times" (14) and S/N 15 to 25 (31). 92 signals
+toward 36 stars, a set of their own (ms001 to ms092), each run through the
+first pass with three hidden test signals. It used a corrected copy of the hit
+tables (`COLDCASE_DATA=data/fixed`); the tables of the blind search were not
+touched.
+
+| | signals | closed | open |
+|---|---|---|---|
+| rule of the 771 | 47 | 38 (35 a burst, 1 off the star, 2 not found again) | 9 |
+| seen three times | 14 | 8 (off the star) | 6 |
+| S/N 15 to 25 | 31 | 25 (20 a burst, 3 off the star, 2 not found again) | 6 |
+| all | 92 | 71 | 21 |
+
+The test signals: of 92 planted on the sky in all three on-star scans, none was
+closed. Of 92 planted in one or two, 90 were found and 9 closed, all as a burst
+(D4), the known weakness for a signal seen in one scan. Of 92 leaks, 75 were
+closed.
+
+The 21 open ones, looked at one by one (plots, and the numbers in
+`cases/missed_96_2026-12-28/open_look.json`): none is a steady tone on the star
+only. Six are teeth of combs at 1921 to 1929 MHz that stand in all six scans
+(ms049, ms050, ms052, ms053, ms055, ms059), the place of s3r112, s3r143 and
+s3r205. Fourteen are wide bursts or steps that hop in frequency within one
+scan: ms001, ms002, ms028, ms035 and ms073 at 2200 to 2290 MHz; ms003, ms011,
+ms012, ms013, ms077 and ms088 at 2483.5 to 2500 MHz; ms066 and ms081 in the
+2.4 GHz band; ms040 at 2500.47 MHz. One, ms067 at 2282.06 MHz, is a curved line
+that runs on into an off-star scan, the kind D17 was written for; D17 has not
+been run on it. Nothing was closed by hand, and the set is not on the site.
+
+The cases already published were checked again with the right labels, without
+changing anything stored. The session check (D7) gains scans for 12 cases; 11
+were measured again and none changed its outcome, and the twelfth, s4a274,
+cannot be finished because one scan has no public file (the two that could be
+read are also empty). The repeat check gains one observation for s4a122 and
+still finds nothing. D9 touches no closed case; five open ones gain scans
+(q00671, s3r160, s3r219, s3r251, s3r287) and were not run again. So among all
+cases checked again the wrong labels changed no verdict.
+
+The observation of HIP86087 that the first corrected rule had dropped (30
+December, above) is back in the copy, which now holds 2,087 observations, and
+no label in it differs from the folder rule. The query in `tools/missed.py`
+follows the same rule.
+
+## A rule for combs too close for D14 (30 December)
+
+s3r112 and s3r143 sit in combs of lines 100 Hz apart in all six scans, and six
+signals of the missed observations do too. D14 cannot decide them. A new check,
+`coldcase/teeth.py` (D18), asks something that does not hang on the step. In
+each scan the line's brightness is set beside the middle one of the other teeth
+of its comb (three channels summed, so a tooth that falls between two channels
+keeps its brightness). The rule is met when:
+
+1. the comb stands in all three on-star scans and in at least two of the three
+   off-star scans, with teeth bright enough to measure;
+2. the line's place is on the comb's phase and holds a tooth;
+3. beside the other teeth, the line stands out in no on-star scan more than
+   1.15 times what the tooth at the predicted place does off the star;
+4. the comb is regular: the same question asked of the other places of the
+   comb (at least 8) comes out under half the limit, by the comb alone, for at
+   most 5% of them.
+
+Number 4 came from a first version that failed. That one compared the middle
+on-star scan with the off-star scans and had no number 4. Tones were planted on
+the star only, on real teeth, in the windows of events closed as local
+(`tools/d18_rule.py dev`), and it closed 84 of 709 tones as bright as their
+tooth. In many real combs a tooth changes several times in brightness from one
+scan to the next, so there a tone as bright as a tooth is within what teeth do
+by themselves. The rule now measures that on the comb's other places and
+closes nothing where they do it. Part of the first version's scatter was the
+channel grid alone: at 100 Hz the teeth fall on a different part of a channel
+every time, the pattern moves between scans, and one channel taken alone made
+teeth of s3r093 differ by a fifth between the star and off it.
+
+The limits (comb height 0.4, 1.15, 5%) were picked on the events closed as
+local, as the setting that closes the most bare places of the comb while
+wrongly closing at most 0.5% of the tones as bright as the middle tooth or
+brighter. No open signal had been read. Tones are planted at any place of the
+comb, 100 to 2,000 Hz from the event's line, drifting as it does, toward the
+star only; their brightness is counted in middle teeth of the scan the event
+was found in.
+
+| planted toward the star only | closed windows (limits picked here) | open windows (the test) |
+|---|---|---|
+| 4 times the middle tooth | 0 of 589 | 0 of 320 |
+| 2 times | 0 of 589 | 0 of 320 |
+| as bright as the tooth | 0 of 589 | 0 of 320 |
+| half as bright | 7 of 589 | 0 of 320 |
+| a quarter | 19 of 589 | 2 of 320 |
+| nothing planted (a right closure) | 111 of 589 | 147 of 320 |
+
+The open windows are those of the 25 open signals that hold a comb on and off
+the star; their own records were not read for the test. It was first run with
+100 tones of each brightness (none closed), then with 320, the same draw
+continued, with the limits as they were. The test signals planted anywhere on
+the sky: 0 of 1,110 closed in the half used for the limits, 0 of 1,105 in the
+other half.
+
+What the rule cannot see. The same tones planted at the strength of ordinary
+test signals (S/N 15 to 80) are mostly far fainter than these teeth: half of
+them under a third of the middle tooth. Of 320 in the open windows 27 were
+closed, every one under a quarter of the tooth (18 of the 49 under a tenth, 9
+of the 92 between a tenth and a quarter, none of the 179 above). In the closed
+windows 21 of 589, all but one under half. So D18 says that the line found is a
+tooth like the others, on the star and off it. It does not say that no fainter
+signal hides under that tooth, and no check of these six scans could.
+
+Of the four combs D7 had closed (29 December), the rule is met by s3r093 and
+s3r203. s3r206 misses the limit by 0.02 and s3r139 gives 1.39. Both stay closed
+by D7. Of the 469 events closed as local the rule is met by 31.
+
+Run on the 288 open signals (`cases/d18_2026-12-30/apply.py`, read only): 68
+hold a comb in the scan they were found in, and 10 meet the rule: s3r102
+(1548.663 MHz, 38 Hz apart, where the line is five times the middle tooth in
+all six scans alike), s3r112, s3r143, s3r205 and s4a364 (1921 to 1929 MHz, 100
+Hz apart), and ms049, ms050, ms052, ms053 (100 Hz) and ms055 (200 Hz). ms059
+does not (1.78). The eight signals this was written for had been seen before
+the rule existed, so they are not a test of it; the planted tones are.
+
+Like D17, the rule is not part of `triage.py` while the blind search runs; it
+is applied by hand to cases named by Luiz (`python -m coldcase.teeth apply`),
+and the recheck in `runner.py` leaves a closure that starts with "D18:" alone.
+
+30 December, with Luiz's ok: the five published ones closed, s3r102, s3r112,
+s3r143 and s3r205 in the second set (now 31 open of 287) and s4a364 in the
+third (102 open of 399). The five of the `ms` set stay open: Luiz was asked
+about the published five only. Ledger as it was before:
+`ledger_before_d18.sqlite`, kept in `cases/d18_2026-12-30/`.

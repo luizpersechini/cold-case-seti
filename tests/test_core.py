@@ -945,7 +945,7 @@ def test_desk_challenges_count_tries_breaks_and_untouched_units():
     assert w is None or (w[0] < w[1] and float(w[2]) < 100)
 
 
-def _comb_cuts(line_hz, off_comb=True, step_hz=500.0, comb=True):
+def _comb_cuts(line_hz, off_comb=True, step_hz=500.0, comb=True, star=0.4, tooth=0.3):
     """Six scans, ON and OFF in turn, with a comb of still lines and a line of
     the star at line_hz from a tooth."""
     rng = np.random.default_rng(3)
@@ -956,10 +956,10 @@ def _comb_cuts(line_hz, off_comb=True, step_hz=500.0, comb=True):
         data = 1 + 0.05 * rng.standard_normal((nt, nf))
         hz = (np.arange(nf) - nf // 2) * ch
         if comb and (on or off_comb):
-            for tooth in np.arange(-5000, 5001, step_hz):
-                data[:, np.argmin(np.abs(hz - tooth))] += 0.3
+            for place in np.arange(-5000, 5001, step_hz):
+                data[:, np.argmin(np.abs(hz - place))] += tooth
         if on:
-            data[:, np.argmin(np.abs(hz - line_hz))] += 0.4
+            data[:, np.argmin(np.abs(hz - line_hz))] += star
         scans.append({"pos": pos, "role": "ON" if on else "OFF"})
         cuts.append(
             {
@@ -989,6 +989,101 @@ def test_finecomb_leaves_a_line_between_teeth_and_a_comb_of_the_star_alone():
     assert not finecomb.decide(finecomb.measure_cuts(*_comb_cuts(0.0, off_comb=False)))
     # one line is not a comb
     assert not finecomb.measure_cuts(*_comb_cuts(0.0, comb=False))["step_hz"]
+
+
+def test_teeth_closes_a_bare_tooth_of_a_close_comb():
+    """D18: at 100 Hz D14 has too few places on the comb to decide."""
+    from coldcase import finecomb, teeth
+
+    cuts = _comb_cuts(0.0, step_hz=100.0, star=0.0, tooth=1.0)
+    rec = teeth.measure_cuts(*cuts)
+    assert abs(rec["step_hz"] - 100) < 2 and teeth.decide(rec)
+    assert teeth.closure(rec).startswith("D18: the line is one tooth of a regular comb")
+    assert 0.9 < teeth.excess(rec) < 1.1 and teeth.loose(rec)[0] == 0
+    assert not finecomb.strict(finecomb.measure_cuts(*cuts))
+
+
+def test_teeth_leaves_a_tone_of_the_star_that_sits_on_a_tooth():
+    from coldcase import teeth
+
+    # as bright as its tooth, on the star only
+    rec = teeth.measure_cuts(*_comb_cuts(0.0, step_hz=100.0, star=1.0, tooth=1.0))
+    assert rec["step_hz"] and teeth.excess(rec) > 1.8 and not teeth.decide(rec)
+    # half as bright as its tooth
+    rec = teeth.measure_cuts(*_comb_cuts(0.0, step_hz=100.0, star=0.5, tooth=1.0))
+    assert teeth.excess(rec) > 1.4 and not teeth.decide(rec)
+    assert teeth.closure(rec) is None
+    # a comb seen only on the star could come from the star
+    assert not teeth.decide(
+        teeth.measure_cuts(
+            *_comb_cuts(0.0, step_hz=100.0, star=0.0, tooth=1.0, off_comb=False)
+        )
+    )
+    # a line between two teeth is not a tooth
+    assert not teeth.decide(
+        teeth.measure_cuts(*_comb_cuts(42.0, step_hz=100.0, tooth=1.0))
+    )
+    # no comb, no record to decide on
+    assert not teeth.decide(teeth.measure_cuts(*_comb_cuts(0.0, comb=False)))
+
+
+def test_teeth_wants_the_comb_in_two_off_star_scans_and_every_on_star_scan():
+    from coldcase import teeth
+
+    scan = lambda pos, role, h: {  # noqa: E731
+        "pos": pos,
+        "role": role,
+        "height": h,
+        "line": 10.0,
+        "teeth": 10.0,
+        "contrast": 1.0,
+    }
+    kin = {str(m): [1.0] * 6 for m in range(1, 13)}
+    rec = {"seed_pos": 0, "step_hz": 100.0, "share": 1 / 36, "phases": 36, "kin": kin}
+    full = [scan(p, "ON" if p % 2 == 0 else "OFF", 0.9) for p in range(6)]
+    assert teeth.decide({**rec, "scans": full})
+    two = [dict(s, height=0.0) if s["pos"] == 5 else s for s in full]
+    assert teeth.decide({**rec, "scans": two})
+    one = [dict(s, height=0.0) if s["pos"] in (3, 5) else s for s in full]
+    assert not teeth.decide({**rec, "scans": one})
+    gap = [dict(s, height=0.0) if s["pos"] == 2 else s for s in full]
+    assert not teeth.decide({**rec, "scans": gap})
+    assert not teeth.decide({**rec, "scans": [s for s in full if s["pos"] != 4]})
+    # off the phase of the other teeth
+    assert not teeth.decide({**rec, "share": 0.5, "scans": full})
+    # brighter beside the teeth on the star than off it, in one scan
+    up = [dict(s, contrast=2.0) if s["pos"] == 4 else s for s in full]
+    assert not teeth.decide({**rec, "scans": up})
+    # off-star teeth too faint to measure hold no comb to compare with
+    dim = [dict(s, teeth=1.0) if s["pos"] in (3, 5) else s for s in full]
+    assert not teeth.decide({**rec, "scans": dim})
+
+
+def test_teeth_closes_nothing_on_a_comb_whose_teeth_change_by_themselves():
+    """Where other places of the comb are twice as bright off the star as on
+    it, a tone of the star as bright as a tooth would pass for a tooth."""
+    from coldcase import teeth
+
+    scans = [
+        {
+            "pos": p,
+            "role": "ON" if p % 2 == 0 else "OFF",
+            "height": 0.9,
+            "line": 10.0,
+            "teeth": 10.0,
+            "contrast": 1.0,
+        }
+        for p in range(6)
+    ]
+    rec = {"seed_pos": 0, "step_hz": 100.0, "share": 1 / 36, "phases": 36}
+    even = {str(m): [1.0] * 6 for m in range(1, 21)}
+    assert teeth.decide({**rec, "scans": scans, "kin": even})
+    wild = dict(even, **{str(m): [1.0, 2.0, 1.0, 2.0, 1.0, 2.0] for m in (1, 2, 3)})
+    assert teeth.loose({**rec, "scans": scans, "kin": wild}) == (0.15, 20)
+    assert not teeth.decide({**rec, "scans": scans, "kin": wild})
+    # too few other places to say the comb is regular
+    few = {m: v for m, v in even.items() if int(m) < 6}
+    assert not teeth.decide({**rec, "scans": scans, "kin": few})
 
 
 def test_finecomb_flag_alone_closes_nothing():

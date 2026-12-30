@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-30",
  "totals": {
   "drawn": 289,
   "pool": 8632,
   "done": 289,
   "examined": 287,
-  "open": 35,
-  "closed": 252,
-  "local": 252,
+  "open": 31,
+  "closed": 256,
+  "local": 256,
   "burst": 0,
   "none": 0,
   "no_data": 0,
   "unread": 2,
-  "open_all_three": 5,
-  "open_unseen": 8,
-  "read": 27,
+  "open_all_three": 4,
+  "open_unseen": 6,
+  "read": 24,
   "checked": {
-   "repeat": 35,
-   "session": 35,
-   "satellites": 35
+   "repeat": 31,
+   "session": 31,
+   "satellites": 31
   }
  },
  "test_signals": {
@@ -9055,82 +9055,13 @@
    "others_1khz": 1722,
    "others_10khz": 2233,
    "set": "second",
-   "status": "open",
-   "flags": [
-    "a line +497 Hz from the predicted place in OFF scan 1 (S/N 287.8) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 165.7 at -40.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074",
-    "the payload TELSTAR 12 (ORION 2) (catalogue number 25949) passed 0.003 deg from the line of sight -1 s from the signal's peak; a payload came that close in 0.0% of 200 other times that night. Not counted as evidence: the catalogue does not say whether it was still working",
-    "the line drifts -0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.107 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case",
-    "in a satellite downlink band (Mobile satellite downlink, 1525 to 1559 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 38 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; beside the other teeth it is at most 5.31 times as bright on the star and 5.04 times at the predicted place off it"
    ],
-   "rfi_signs": [
-    "ground-like drift (D12)",
-    "satellite band"
-   ],
-   "members": [],
-   "readers": [
-    {
-     "label": "Reader 1",
-     "says": "interference",
-     "open": false,
-     "text": "The candidate does not clearly meet the strict thresholds: none of the OFF scans exceeds its control maximum (scans[1] margin -83.0, scans[3] -73.2, scans[5] -139.2), and off_scans_stacked.margin_over_control_max is -49.9, so D1 by the margin tests fails. The closure rests on a different route, the OFF-scan blind-detection clause. In all three OFF scans, strongest_in_cutout lists a detection at the same frequency and the same drift (-0.0096 Hz/s), though the lists are crowded with other lines at +2.2 kHz, -2.7 kHz and elsewhere, so the 'no farther entries of that drift' condition is not met. Together with the OFF tracks at SNR 165-205, that is not clean D1 evidence. The strong context still points to local interference. The band 1525-1559 MHz is allocated to mobile satellite downlinks (allocation). The geostationary belt separation is 0.1 degrees (geometry.geo_belt_separation_deg). The measured drift of -0.0096 Hz/s is far from the expected barycentric drift of -0.1078 Hz/s, and the neighbourhood contains about 150 other hits within 50 kHz. The lookalikes_1khz entry HIP28696 at 1548.663173 MHz, drift -0.0096, has the same frequency and drift (one target, so context only for D3). The seed time profile is steady (largest_single_sample_share 0.09-0.12 against 0.06 for an even profile), and removing the strongest sample leaves share_of_full_snr at 0.95, so D4 does not apply. The line is clearly a real narrowband tone, present with SNR 165-290 in every scan, ON or OFF. A faint line that is present in OFF scans at similar strength to ON scans (ON 291, 291, 213 against OFF 205, 191, 166) is most consistent with sidelobe pickup of a local carrier, so I label it probable RFI rather than leaving it open, but this rests on a weak reading of D1."
-    },
-    {
-     "label": "Reader 2, checking the first",
-     "says": "low",
-     "open": true,
-     "text": "I checked each D1-D4 item against the brief and none qualifies. D1 margins: off_scans_stacked.margin_over_control_max is -49.9, which is not above 1.0. OFF scans[1], [3] and [5] have track_vs_controls.margin_over_control_max of -83.0, -73.2 and -139.2, all far below 1.5. track_exceeds_all_controls is false in all three OFF scans, so the 'two or more OFF scans' clause fails too. D1 blind-detection clause: no OFF strongest_in_cutout list holds an entry within 300 Hz of the prediction. The nearest entries are at +2176 Hz, -2671 Hz, +497 Hz and -40 Hz on the track in scans[5], and the 497 Hz line fails the 300 Hz limit. Lines of the same drift sit farther away in every OFF list, so the band is crowded and the clause cannot apply. D2: clock_probes.done is false, so it cannot be tested. D3: lookalikes_1khz.strongest_other has only one target, HIP28696 (1548.663173 MHz, drift -0.0096), near enough in frequency and drift. HIP69357 is 600 Hz away at drift +0.0099, and the zero-drift entries are 240-800 Hz away, so one target is context only. D4: largest_single_sample_share is 0.09-0.12 in the ON scans, and share_of_full_snr is 0.95 with track_without_strongest_sample snr 276.9 against a control max of 211.3. So the line is steady and exceeds its controls in all three ON scans (margins 69.6, 81.1 and 2.1), and the last margin is thin. The first verdict admits it rests 'on a weak reading of D1' and states that the OFF scans do not exceed their controls. That is a miscount: OFF tracks of SNR 165-205 below control maxima of 264-305 are consistent with the crowded noise floor and do not show the candidate itself in OFF. Closing on this basis is exactly the context-only closure the process forbids. The context is strongly suspicious: the band is an Inmarsat-type mobile satellite downlink band (allocation), geo_belt_separation_deg is 0.1, the drift of -0.0096 Hz/s is nowhere near the expected -0.1078 (context only), and there are 2,866 lookalike hits. Because of that, I would keep the case open but at low priority."
-    }
-   ],
-   "detail": {
-    "allocation": [
-     {
-      "lo": 1525.0,
-      "hi": 1559.0,
-      "kind": "sat_down",
-      "service": "Mobile satellite downlink"
-     }
-    ],
-    "share_of_full_snr": 0.95,
-    "satellite": {
-     "name": "TELSTAR 12 (ORION 2)",
-     "separation_deg": 0.003,
-     "seconds_from_peak": -1.0,
-     "in_window": true,
-     "share_this_close": 0.0,
-     "geo_belt_deg": 0.06
-    },
-    "controls": [
-     46,
-     46
-    ],
-    "repeat": {
-     "outcome": "no_other_day",
-     "days_counted": 0,
-     "days_matched": 0
-    },
-    "session": {
-     "outcome": "absent",
-     "scans_counted": 4,
-     "scans_matched": 0
-    },
-    "probe": {
-     "scans": 30,
-     "standing_out": 11
-    },
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_24/holding/spliced_blc0001020304050607_guppi_57645_51896_Hip31167_0023.gpuspec.0000.h5",
-     "scan": 3,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1548.663178,
-     "catalogue_drift": 0.009566,
-     "ra_deg": 98.096372,
-     "dec_deg": -5.868819,
-     "header_dec_deg": -5.869
-    }
-   },
+   "rule": "D18",
    "repeat": "no other observation in this band",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload TELSTAR 12 (ORION 2) at 0.003 deg, -1 s from the peak; a pass this close in 0% of other times that night",
@@ -10037,68 +9968,13 @@
    "others_1khz": 566,
    "others_10khz": 1913,
    "set": "second",
-   "status": "open",
-   "flags": [
-    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 77 more such lines in one of them put the chance of an unrelated line at 1.00",
-    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 59.7 at -6.7 Hz, where 10 of 46 control windows hold one as strong); chance of an unrelated line that close 0.056",
-    "20 lines toward 5 other stars within 30 kHz and 30 min share the line's drift (+0.0383 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.0% of drifts match as many; not enough to close a case",
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 72.6, 19%, scan 2: S/N 81.5, 11%, scan 4: S/N 58.3, 9%)"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; beside the other teeth it is at most 1.04 times as bright on the star and 1.01 times at the predicted place off it"
    ],
-   "rfi_signs": [
-    "comb toward other stars (D13)"
-   ],
-   "members": [],
-   "readers": [
-    {
-     "label": "Reader 1",
-     "says": "low",
-     "open": true,
-     "text": "The seed is recovered (seed.recovered true), but the track does not exceed its controls in any ON scan: scans[0], scans[2] and scans[4] have track_vs_controls.margin_over_control_max of -1.8, -1.6 and -2.8, so the 'signal' sits at the noise-floor level of this statistic. D1 does not apply: off_scans_stacked.margin_over_control_max is -3.0, and no OFF scan has a margin of 1.5 or more or has track_exceeds_all_controls true. The strongest_in_cutout entries in the OFF scans are crowded with many lines at the same drift and are not specific to the prediction, so they are context only. D2 cannot be tested because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other has HIP82020 at 1923.302388 MHz (drift 0.0478) and HIP77409 at 1923.302295 MHz (drift 0.0191), but these are 65 Hz and 158 Hz from the candidate and have different drifts, with only one near drift-match. D4 does not apply: largest_single_sample_share is 0.11 in the seed scan (well under 0.5) and track_without_strongest_sample keeps share_of_full_snr at 0.97. Context is very suspicious: the field is a dense comb of near-vertical lines in all panels, many same-drift twins that also appear in the OFF scan (same_drift_twins n_twins_also_in_off 60), 41 other hits per cadence, 722 lookalike hits toward other targets, and a measured drift of +0.0383 Hz/s that has the opposite sign from the catalogue drift (-0.067). The followed_line chance of 0.31 also shows nothing stands out. No direct evidence closes the case, but the candidate is indistinguishable from a noise-limited, RFI-crowded band, so follow-up priority is low."
-    },
-    {
-     "label": "Reader 2, checking the first",
-     "says": "interference",
-     "open": false,
-     "text": "D3 is met: three different targets (HIP82020, HIP77409, HIP45593) in lookalikes_1khz.strongest_other each lie within 300 Hz of the seed frequency 1923.302453 MHz, with drift differences of 0.0095, 0.0192 and 0.0383 Hz/s, all under the 0.0596 tolerance. D1 does not apply: off_scans_stacked.margin_over_control_max is -3.0, the OFF-scan track_vs_controls margins are -4.2, -4.3 and -1.3, and no OFF scan has track_exceeds_all_controls true. The near-prediction OFF entries in strongest_in_cutout sit among many same-drift lines farther away, so they are context only. D2 cannot be tested because clock_probes.done is false. D4 does not apply: largest_single_sample_share is 0.11 and track_without_strongest_sample.share_of_full_snr is 0.97. Context supports a local emitter: same_drift_twins.n_twins_also_in_off is 60, lookalikes_1khz reports 722 hits toward other targets, and the waterfall shows a dense comb of lines in every panel. The mechanism is not established, so rfi_probable rather than rfi_identified."
-    }
-   ],
-   "detail": {
-    "share_of_full_snr": 0.97,
-    "satellite": {
-     "name": "SATCOM C1",
-     "separation_deg": 2.955,
-     "seconds_from_peak": 39.0,
-     "in_window": false,
-     "share_this_close": 0.845,
-     "geo_belt_deg": 5.37
-    },
-    "controls": [
-     46,
-     46
-    ],
-    "repeat": {
-     "outcome": "absent",
-     "days_counted": 1,
-     "days_matched": 0
-    },
-    "session": {
-     "outcome": "absent",
-     "scans_counted": 5,
-     "scans_matched": 0
-    },
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_16/holding/spliced_blc0001020304050607_guppi_57812_30186_HIP66249_0016.gpuspec.0000.h5",
-     "scan": 3,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1923.302411,
-     "catalogue_drift": -0.066965,
-     "ra_deg": 203.673297,
-     "dec_deg": -0.595816,
-     "header_dec_deg": -0.5956
-    }
-   },
+   "rule": "D18",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload SATCOM C1 at 2.955 deg, +39 s from the peak; a pass this close in 84% of other times that night",
@@ -12796,68 +12672,13 @@
    "others_1khz": 626,
    "others_10khz": 2291,
    "set": "second",
-   "status": "open",
-   "flags": [
-    "a line -998 Hz from the predicted place in OFF scan 3 (S/N 9.4) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 8.2 at +2.1 Hz, where 18 of 46 control windows hold one as strong); chance of an unrelated line that close 0.135",
-    "4 lines toward 4 other stars within 30 kHz and 30 min share the line's drift (+0.0287 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.6% of drifts match as many; not enough to close a case",
-    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 11.6, 17%, scan 2: S/N 11.4, 47%, scan 4: S/N 21.8, 21%)"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; beside the other teeth it is at most 1.03 times as bright on the star and 1.00 times at the predicted place off it"
    ],
-   "rfi_signs": [
-    "comb toward other stars (D13)"
-   ],
-   "members": [],
-   "readers": [
-    {
-     "label": "Reader 1",
-     "says": "low",
-     "open": true,
-     "text": "The seed was recovered (seed.recovered true), but it does not exceed its controls in any ON scan: scans[4].track_vs_controls.margin_over_control_max is -1.9, scans[0] is -0.4 and scans[2] is -1.5, and track_exceeds_all_controls is false in all three. The comb of vertical lines visible in the plot is present at the same strength in the control windows, so the track statistic sits at the noise floor. Direct-evidence check: D1 does not apply. off_scans_stacked.margin_over_control_max is -0.7. The only OFF scan with track_exceeds_all_controls true is scans[5] (margin 0.0, below the 1.5 threshold, and no other OFF scan exceeds its controls). Its strongest_in_cutout entries have drift -0.2009 and sit about 2.5-3.4 kHz from the prediction, so they are not the candidate. D2 cannot be assessed, because clock_probes was not done. D3 does not apply: lookalikes_1khz.strongest_other has entries within 300 Hz, but none is within 0.05 Hz/s plus a quarter of the candidate's drift at two different targets (about 0.057 Hz/s) that fits closely. HIP110526 at 1923.21554 MHz has drift 0.0096, only one target. D4 does not apply: largest_single_sample_share is 0.15 and share_of_full_snr is 0.80. Context is heavily suspicious: the band is crowded (824 lookalike hits within 1 kHz, same_drift_twins with 18 also in the OFF scan, neighbourhood of 24 other hits), and the measured drift of +0.0287 Hz/s differs from the expected -0.0763 Hz/s. With no direct evidence the case stays open, but since the track never exceeds its controls, priority is low."
-    },
-    {
-     "label": "Reader 2, checking the first",
-     "says": "a burst",
-     "open": false,
-     "text": "The first verdict gets the D1-D4 tests right and reaches the wrong label. The label should still be 'unresolved', not 'not_a_tone'; my verdict field above is therefore an error that I correct here: the final verdict is `unresolved` (see below). Checking each test: D1 does not qualify. off_scans_stacked.margin_over_control_max is -0.7 (not above 1.0). The only OFF scan whose track exceeds all controls is scans[5], with track_vs_controls.margin_over_control_max of 0.0 (under the 1.5 threshold), and scans[1] (-0.5) and scans[3] (-1.2) do not exceed theirs, so fewer than two OFF scans qualify. scans[5].strongest_in_cutout entries all have drift -0.2009 at 2.4-3.4 kHz offset, so none matches the candidate's drift. D2 cannot be assessed because clock_probes.done is false. D3 does not qualify: no two different targets in lookalikes_1khz.strongest_other sit within 300 Hz of 1923.215543 MHz with drift within about 0.05 Hz/s plus a quarter of 0.0287. HIP110526 (1923.21554 MHz, drift 0.0096) is one target, and HIP109820 at 1923.214965 is 578 Hz away. D4 does not qualify: scans[4].track_time_profile.largest_single_sample_share is 0.15 (under 0.5) and track_without_strongest_sample.share_of_full_snr is 0.80 (above 0.70). The first verdict's closing logic is sound. Where it errs is the premise for 'unresolved': that verdict requires the candidate to exceed its controls in at least one ON scan, but scans[0], scans[2] and scans[4] all have track_exceeds_all_controls false (margins -0.4, -1.5, -1.9) and scans[4].track_vs_controls.margin_over_control_max is -1.9. With no ON scan above controls and no D1-D4 item, the definition of 'unresolved' is not strictly met, but no other verdict applies either (not_a_tone needs D4, not_recovered needs seed.recovered false, and seed.recovered is true), so 'unresolved' at the lowest priority is the only defensible default. The first verdict's context reading is also slightly low: the band is very crowded (lookalikes_1khz.hits_other_targets 824, same_drift_twins n_twins_also_in_off 18, neighbourhood other_hits_in_cadence 24) and the plot shows the same comb in ON and OFF panels."
-    }
-   ],
-   "detail": {
-    "share_of_full_snr": 0.8,
-    "satellite": {
-     "name": "COSMOS 382",
-     "separation_deg": 3.565,
-     "seconds_from_peak": -39.0,
-     "in_window": true,
-     "share_this_close": 0.71,
-     "geo_belt_deg": 44.75
-    },
-    "controls": [
-     46,
-     46
-    ],
-    "repeat": {
-     "outcome": "absent",
-     "days_counted": 1,
-     "days_matched": 0
-    },
-    "session": {
-     "outcome": "absent",
-     "scans_counted": 4,
-     "scans_matched": 0
-    },
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_75/holding/spliced_blc0001020304050607_guppi_57715_74672_HIP81833_0037.gpuspec.0000.h5",
-     "scan": 5,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1923.215451,
-     "catalogue_drift": 0.038266,
-     "ra_deg": 250.724021,
-     "dec_deg": 38.922255,
-     "header_dec_deg": 38.9217
-    }
-   },
+   "rule": "D18",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 4 scans within 30 minutes",
    "satellites": "closest payload COSMOS 382 at 3.565 deg, -39 s from the peak; a pass this close in 71% of other times that night",
@@ -17939,55 +17760,13 @@
    "others_1khz": 1304,
    "others_10khz": 4163,
    "set": "second",
-   "status": "open",
-   "flags": [
-    "a line +234 Hz from the predicted place in OFF scan 5 (S/N 19.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
-    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 16.5 at -62.1 Hz, where 20 of 46 control windows hold one as strong); chance of an unrelated line that close 0.783",
-    "5 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (+0.0765 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.5% of drifts match as many; not enough to close a case"
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; beside the other teeth it is at most 1.18 times as bright on the star and 1.04 times at the predicted place off it"
    ],
-   "rfi_signs": [
-    "comb toward other stars (D13)"
-   ],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "share_of_full_snr": 0.95,
-    "satellite": {
-     "name": "CTS",
-     "separation_deg": 1.257,
-     "seconds_from_peak": -39.0,
-     "in_window": true,
-     "share_this_close": 0.485,
-     "geo_belt_deg": 3.87
-    },
-    "controls": [
-     46,
-     46
-    ],
-    "repeat": {
-     "outcome": "absent",
-     "days_counted": 1,
-     "days_matched": 0
-    },
-    "session": {
-     "outcome": "absent",
-     "scans_counted": 5,
-     "scans_matched": 0
-    },
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_87/holding/spliced_blc1011121314151617_guppi_57929_22369_HIP98416_0014.gpuspec.0000.h5",
-     "scan": 1,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 1921.35348,
-     "catalogue_drift": -0.066965,
-     "ra_deg": 299.947001,
-     "dec_deg": -9.958232,
-     "header_dec_deg": -9.9597,
-     "hit_snr": 49.04
-    }
-   },
+   "rule": "D18",
    "repeat": "absent in 1 other observation (1 with on-star scans only)",
    "session": "absent toward other stars in 5 scans within 30 minutes",
    "satellites": "closest payload CTS at 1.257 deg, -39 s from the peak; a pass this close in 48% of other times that night",
