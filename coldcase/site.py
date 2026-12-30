@@ -45,6 +45,7 @@ SECTION = {  # the page's key -> its section in the menu
     "closed": "signals",
     "second": "signals",
     "third": "signals",
+    "missed": "signals",
     "blind": "signals",
     "case": "signals",
     "rules": "decide",
@@ -64,6 +65,7 @@ SUBNAV = {
         ("closed", "/closed/", "The 771, closed"),
         ("second", "/second/", "Seen three times"),
         ("third", "/third/", "Just below the cut"),
+        ("missed", "/missed/", "Hidden by a wrong label"),
         ("blind", "/blind/", "Galaxies, searched blind"),
     ),
     "decide": (
@@ -106,6 +108,18 @@ SETS = {
         "report": "s4_round4.json",
         "pool_key": "the queue's filters, S/N 15 to under 25",
         "pages": "t",
+    },
+    # tools/missed.py: the signals of 96 observations a wrong band label hid
+    # until 2026-12-28, drawn with the three selections above, unchanged
+    # (47, 14 and 31 of pools of 47, 22 and 39); a table and a report of its own
+    "missed": {
+        "prefix": "ms",
+        "table": "missed",
+        "pool": 108,
+        "drawn": 92,
+        "day": "2026-12-30",
+        "report": "missed_96_2026-12-28/report.json",
+        "pages": "m",
     },
 }
 # The blind search of galaxies (tools/bl_extra.py): not drawn from the survey's
@@ -801,7 +815,7 @@ def export_set(led, band_of, name, hits=None):
     try:
         rows = led.execute(
             "select case_id, target, freq_mhz, mjd, status, verdict, why from "
-            "s3_pilot where case_id like ? order by case_id",
+            f"{st.get('table', 's3_pilot')} where case_id like ? order by case_id",
             (st["prefix"] + "%",),
         ).fetchall()
     except sqlite3.OperationalError:
@@ -891,10 +905,29 @@ def export_set(led, band_of, name, hits=None):
     tot = Counter(c["status"] if c["status"] != "closed" else c["kind"] for c in cases)
     opens = [c for c in cases if c["status"] == "open"]
     rp = ROOT / "cases" / st["report"]
-    summ = json.loads(rp.read_text())["summary"] if rp.exists() else {}
+    rep = json.loads(rp.read_text()) if rp.exists() else {}
+    summ = rep.get("summary") or {}
     if summ:
         assert summ["drawn"] >= st["drawn"] == summ["done"], summ
         assert summ["pool"][st["pool_key"]] == st["pool"], summ
+    elif "planned" in rep:
+        # the report of tools/missed.py: test signals on the sky in all three
+        # on-star scans and in one or two, told apart there, one count here
+        assert sum(rep["planned"].values()) == st["drawn"], rep["planned"]
+        ts = rep["test_signals"]
+        sky = [ts["sky_persistent"], ts["sky_intermittent"]]
+        summ = {
+            "test_signals": {
+                "sky": {
+                    "planted_line_found": sum(x["found"] for x in sky),
+                    "closed": sum(x["closed"] for x in sky),
+                },
+                "leak": {
+                    "planted_line_found": ts["leak"]["found"],
+                    "closed": ts["leak"]["closed"],
+                },
+            }
+        }
     out = {
         "generated": datetime.now(UTC).strftime("%Y-%m-%d"),
         "totals": {
@@ -1434,7 +1467,7 @@ def build_sky(stars, by, sets=None):
     if sets:
         a, b, c3 = sky_elsewhere(stars, by, sets)
         elsewhere = (
-            '<p class="small sub">The second and third sets are not on this map. '
+            '<p class="small sub">The other sets are not on this map. '
             f"{a:,} of the stars without a mark have signals there, {b:,} of them an "
             f"open one; {c3:,} teal stars have an open signal there too.</p>"
         )
@@ -2632,6 +2665,24 @@ SET_TEXT = {
         "apart from the 771.",
         "reviewed": "",
     },
+    "missed": {
+        "note": 'A <a href="/missed/">fourth set</a> of {drawn} discarded signals, '
+        "from 96 observations that a wrong band label had hidden from our search,",
+        "h1": "A fourth set: the observations a wrong label hid",
+        "hero": "Until 28 December 2026 our code took the band of a scan from the "
+        "middle frequency of its catalogued hits, and called 203 S-band scans "
+        "L-band. The search asks for six scans of one band in a row, so 96 whole "
+        "observations, toward 36 stars, were never searched. Their signals were "
+        "then drawn with the three selections already in use, unchanged and "
+        "written down before any was measured: 47 by the rule of the 771, 14 "
+        "listed in all three scans on the star, and 31 at S/N 15 to under 25. "
+        "{closed} are closed and {open} are open. They are counted apart from "
+        "the 771.",
+        "desc": "A fourth set of discarded signals, from 96 observations a wrong "
+        "band label hid from our search, measured with the same rules and counted "
+        "apart from the 771.",
+        "reviewed": "",
+    },
 }
 
 
@@ -2697,7 +2748,11 @@ def home_totals(t, names):
         if with_cand
         else "no set"
     )
-    names_open = {"second": "the second set", "third": "the third"}
+    names_open = {
+        "second": "the second set",
+        "third": "the third",
+        "missed": "the fourth",
+    }
     split = [f"{t['open_signals']} in the 771 ({t['open_events']} events)"] + [
         f"{x['open']} in {names_open.get(n, f'the {n} set')}" for n, x in sets.items()
     ]
@@ -3045,16 +3100,31 @@ def build_set(name, d2):
             "other stars in the same half hour and against satellite orbits, and "
             "was read by the two AI readers (one model in two roles)."
         )
+    elif not (ck["repeat"] or ck["session"] or ck["satellites"] or t["read"]):
+        checked = (
+            "The open ones have not yet been looked for on the star's other days, "
+            "toward other stars in the same half hour or against satellite orbits, "
+            "and the AI readers have not read them."
+        )
     else:
         checked = (
             f"Checks on the open ones so far: another day for {ck['repeat']}, other "
             f"stars in the same half hour for {ck['session']}, satellites for "
             f"{ck['satellites']}. Read by the two AI readers: {t['read']}."
         )
+    if "hero" in tx:
+        hero = tx["hero"].format(closed=t["closed"], open=t["open"]) + left
+    else:
+        hero = (
+            f"{tx['intro'].format(pool=t['pool'])} {t['drawn']} were drawn at random "
+            "by a rule written before any was measured: at most two per star and ten "
+            f"in any 10 MHz. {t['closed']} are closed and {t['open']} are open.{left} "
+            "They are counted apart from the 771."
+        )
     body = f"""
 <section class="hero">
 <h1>{tx["h1"]}</h1>
-<p>{tx["intro"].format(pool=t["pool"])} {t["drawn"]} were drawn at random by a rule written before any was measured: at most two per star and ten in any 10 MHz. {t["closed"]} are closed and {t["open"]} are open.{left} They are counted apart from the 771.</p>
+<p>{hero}</p>
 <p>{cand} {t["open_unseen"]} do not stand above their controls in any scan.{tested}</p>
 <p class="sub">{checked}</p>
 {f'<p class="sub">{tx["reviewed"]}</p>' if tx["reviewed"] else ""}
@@ -3336,7 +3406,7 @@ def badge_svg(n):
 
 
 def _find_case(cid):
-    for f in ("ledger", "second", "third", "blind"):
+    for f in ("ledger", *SETS, "blind"):
         p = DATA / f"{f}.json"
         if not p.exists():
             continue

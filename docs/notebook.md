@@ -2990,3 +2990,19 @@ second set are lines of the two crowds, seven at each, toward thirteen stars:
 ten closed by D1 and the four closed by D14. So the on-star brightness of the
 four is something this emitter does toward any star. It is on the usual
 suspects page now, without a name, and the four pages carry a note.
+
+## The missed set on the site (30 December)
+
+The 92 signals of the 96 missed observations are a fourth set of the site:
+`SETS["missed"]` in `coldcase/site.py`, read from the table `missed`, list at
+/missed/, case pages under /m/. Luiz chose to count them with the others, so
+the home page now says 1,549 signals examined, 1,237 closed (499 local, 567
+bursts, 171 not found again) and 310 open. The site files a D4 closure with no
+tone at the catalogued place under "not found again", which is why the set
+shows 46 bursts and 13 not found again where the table above says 55 and 4.
+The page gives the test signals as one count on the star (9 of 182 closed,
+the 0 of 92 and 9 of 90 above) and 75 of 92 leaks caught. None of the 21 open
+ones was looked for on other days, toward other stars or against satellite
+orbits, and the AI readers have not read them; the page says so. The Desk's
+counts (`tools/desk_check.py`) and the dataset exporter do not know the set
+yet.

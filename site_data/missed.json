@@ -1,0 +1,7802 @@
+{
+ "generated": "2026-12-30",
+ "totals": {
+  "drawn": 92,
+  "pool": 108,
+  "done": 92,
+  "examined": 92,
+  "open": 21,
+  "closed": 71,
+  "local": 12,
+  "burst": 46,
+  "none": 13,
+  "no_data": 0,
+  "unread": 0,
+  "open_all_three": 0,
+  "open_unseen": 5,
+  "read": 0,
+  "checked": {
+   "repeat": 0,
+   "session": 0,
+   "satellites": 0
+  }
+ },
+ "test_signals": {
+  "sky": {
+   "planted_line_found": 182,
+   "closed": 9
+  },
+  "leak": {
+   "planted_line_found": 92,
+   "closed": 75
+  }
+ },
+ "cases": [
+  {
+   "id": "ms001",
+   "star": "Hip109176",
+   "freq": 2250.139872,
+   "drift": -3.2717,
+   "found_again": true,
+   "mjd": 57628.387604166666,
+   "band": "S",
+   "strongest": 16.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip108084",
+     "snr": 4.6,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 4.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip108097",
+     "snr": 3.7,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 16.2,
+     "ctrl": 11.7,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip108175",
+     "snr": 4.0,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.3,
+    13.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 3489,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.8 against 13.77)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.91,
+    "controls": [
+     15,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_33489_Hip109176_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2250.139875,
+     "catalogue_drift": 3.300439,
+     "ra_deg": 331.752773,
+     "dec_deg": 25.345099,
+     "header_dec_deg": 25.345,
+     "hit_snr": 25.43
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms002",
+   "star": "Hip106811",
+   "freq": 2203.753987,
+   "drift": -1.9229,
+   "found_again": true,
+   "mjd": 57634.19982638889,
+   "band": "S",
+   "strongest": 11.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip106811",
+     "snr": 5.0,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip105688",
+     "snr": 4.2,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip106811",
+     "snr": 3.8,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip105700",
+     "snr": 3.8,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip106811",
+     "snr": 11.0,
+     "ctrl": 6.8,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip106107",
+     "snr": 3.8,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    13.0
+   ],
+   "others_1khz": 0,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 17.87 against 16.31)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.62,
+    "controls": [
+     14,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_19/holding/spliced_blc0001020304050607_guppi_57634_17265_Hip106811_0007.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2203.753987,
+     "catalogue_drift": 1.913298,
+     "ra_deg": 324.501606,
+     "dec_deg": 27.723733,
+     "header_dec_deg": 27.7233,
+     "hit_snr": 25.24
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms003",
+   "star": "Hip29067",
+   "freq": 2491.825884,
+   "drift": -3.8649,
+   "found_again": true,
+   "mjd": 57655.532476851855,
+   "band": "S",
+   "strongest": 461.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip29067",
+     "snr": 4.2,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip28061",
+     "snr": 4.3,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip29067",
+     "snr": 4.1,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip28243",
+     "snr": 4.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip29067",
+     "snr": 461.6,
+     "ctrl": 465.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip28320",
+     "snr": 4.0,
+     "ctrl": 5.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.5,
+    13.9
+   ],
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "99% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 7.16 against 4.93)",
+    "the track keeps 2% of its S/N without its strongest time sample (S/N 461.58 on the whole scan, 7.16 without it); steady test signals kept 74% or more",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.2, 100%, scan 2: S/N 4.1, 69%, scan 4: S/N 461.6, 6%)",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.02,
+    "controls": [
+     13,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_27/holding/spliced_blc0001020304050607_guppi_57655_46006_Hip29067_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2491.825861,
+     "catalogue_drift": 3.75963,
+     "ra_deg": 91.980213,
+     "dec_deg": 67.976821,
+     "header_dec_deg": 67.9761,
+     "hit_snr": 134.64
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms004",
+   "star": "Hip29067",
+   "freq": 2491.830879,
+   "drift": -0.9088,
+   "found_again": true,
+   "mjd": 57655.532476851855,
+   "band": "S",
+   "strongest": 271.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip29067",
+     "snr": 3.7,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip28061",
+     "snr": 3.8,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip29067",
+     "snr": 4.4,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip28243",
+     "snr": 3.4,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip29067",
+     "snr": 271.1,
+     "ctrl": 238.9,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip28320",
+     "snr": 3.4,
+     "ctrl": 4.6,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.6,
+    12.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 51% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 271.14 on the whole scan, 141.69 without it, against 246.6 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms005",
+   "star": "HIP31703",
+   "freq": 2488.560968,
+   "drift": 3.0134,
+   "found_again": true,
+   "mjd": 57681.46166666667,
+   "band": "S",
+   "strongest": 135.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 3.9,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP30568",
+     "snr": 4.3,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.8,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP30892",
+     "snr": 4.3,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 135.9,
+     "ctrl": 135.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP31272",
+     "snr": 62.5,
+     "ctrl": 48.5,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    71.2,
+    38.5
+   ],
+   "others_1khz": 1,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: stacked OFF 71.2 above control maximum 38.5",
+    "D1: OFF scan margin over controls scan 5: +14.0",
+    "D1: the line followed from scan to scan reaches off-star scan 5 (S/N 90.8, drift +2.688 Hz/s, -257 Hz from where it was heading); chance of an unrelated line that close 0.030",
+    "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 62.5 at +2.5 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.002",
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 135.92 on the whole scan, 62.32 without it, against 63.29 in its control windows): a flash"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms006",
+   "star": "HIP31703",
+   "freq": 2492.141963,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57681.46166666667,
+   "band": "S",
+   "strongest": 6.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.8,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP30568",
+     "snr": 4.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP30892",
+     "snr": 3.7,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 6.5,
+     "ctrl": 6.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP31272",
+     "snr": 3.8,
+     "ctrl": 4.6,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 364 noise units at t = 273.8 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms007",
+   "star": "HIP31703",
+   "freq": 2492.146941,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57681.46166666667,
+   "band": "S",
+   "strongest": 6.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.2,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP30568",
+     "snr": 4.5,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.0,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP30892",
+     "snr": 3.9,
+     "ctrl": 6.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 6.1,
+     "ctrl": 10.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP31272",
+     "snr": 3.3,
+     "ctrl": 54.1,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 260 noise units at t = 273.8 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms008",
+   "star": "HIP65327",
+   "freq": 2254.228581,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57684.76552083333,
+   "band": "S",
+   "strongest": 7.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 7.6,
+     "ctrl": 9.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP64500",
+     "snr": 4.0,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 4.8,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP64605",
+     "snr": 4.4,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 4.7,
+     "ctrl": 6.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP64636",
+     "snr": 4.9,
+     "ctrl": 4.7,
+     "above": true
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_recovered",
+   "why": [],
+   "rule": null,
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms009",
+   "star": "HIP65327",
+   "freq": 2254.233979,
+   "drift": -2.6404,
+   "found_again": true,
+   "mjd": 57684.76552083333,
+   "band": "S",
+   "strongest": 10.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 10.2,
+     "ctrl": 9.6,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP64500",
+     "snr": 3.9,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 4.3,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP64605",
+     "snr": 4.1,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 4.2,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP64636",
+     "snr": 4.1,
+     "ctrl": 5.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.0,
+    14.1
+   ],
+   "others_1khz": 0,
+   "others_10khz": 8,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 58% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms010",
+   "star": "HIP75809",
+   "freq": 2490.086773,
+   "drift": -1.0427,
+   "found_again": true,
+   "mjd": 57684.83756944445,
+   "band": "S",
+   "strongest": 7.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 7.7,
+     "ctrl": 11.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP74866",
+     "snr": 3.4,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 3.8,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP75407",
+     "snr": 4.1,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 3.9,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP75499",
+     "snr": 4.3,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    12.8
+   ],
+   "others_1khz": 1,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms011",
+   "star": "HIP70952",
+   "freq": 2488.982639,
+   "drift": 4.6684,
+   "found_again": true,
+   "mjd": 57691.7959837963,
+   "band": "S",
+   "strongest": 550.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.4,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69827",
+     "snr": 3.2,
+     "ctrl": 15.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 550.4,
+     "ctrl": 102.5,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70144",
+     "snr": 5.4,
+     "ctrl": 5.3,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 3.8,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70255",
+     "snr": 4.6,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    13.2,
+    23.6
+   ],
+   "others_1khz": 2,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "80% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 202.07 against 119.84)",
+    "the track keeps 37% of its S/N without its strongest time sample (S/N 550.38 on the whole scan, 202.07 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.37,
+    "controls": [
+     15,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_68773_HIP70952_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2488.982672,
+     "catalogue_drift": -3.711798,
+     "ra_deg": 217.691959,
+     "dec_deg": 63.185786,
+     "header_dec_deg": 63.1856,
+     "hit_snr": 461.85
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms012",
+   "star": "HIP70952",
+   "freq": 2489.219531,
+   "drift": 0.8897,
+   "found_again": true,
+   "mjd": 57691.7959837963,
+   "band": "S",
+   "strongest": 263.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 2.9,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69827",
+     "snr": 2.9,
+     "ctrl": 8.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 263.7,
+     "ctrl": 90.4,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70144",
+     "snr": 3.6,
+     "ctrl": 138.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 3.1,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70255",
+     "snr": 4.1,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.6,
+    144.9
+   ],
+   "others_1khz": 1,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "the track keeps 60% of its S/N without its strongest time sample (S/N 263.73 on the whole scan, 157.19 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.6,
+    "controls": [
+     30,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_68773_HIP70952_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2489.219537,
+     "catalogue_drift": -0.860984,
+     "ra_deg": 217.691959,
+     "dec_deg": 63.185786,
+     "header_dec_deg": 63.1856,
+     "hit_snr": 83.66
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms013",
+   "star": "HIP70952",
+   "freq": 2494.582812,
+   "drift": 2.2099,
+   "found_again": true,
+   "mjd": 57691.7959837963,
+   "band": "S",
+   "strongest": 53.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.3,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69827",
+     "snr": 3.1,
+     "ctrl": 34.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 53.7,
+     "ctrl": 118.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70144",
+     "snr": 4.0,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 3.8,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70255",
+     "snr": 4.8,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.9,
+    41.8
+   ],
+   "others_1khz": 1,
+   "others_10khz": 6,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "52% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 222.41 against 205.45)",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 4.3, 22%, scan 2: S/N 53.7, 11%, scan 4: S/N 3.8, 70%)",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 4.14,
+    "controls": [
+     23,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_68773_HIP70952_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2494.582812,
+     "catalogue_drift": -2.209859,
+     "ra_deg": 217.691959,
+     "dec_deg": 63.185786,
+     "header_dec_deg": 63.1856,
+     "hit_snr": 260.4
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms014",
+   "star": "HIP70952",
+   "freq": 2495.322828,
+   "drift": 1.1288,
+   "found_again": true,
+   "mjd": 57691.7959837963,
+   "band": "S",
+   "strongest": 87.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.2,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69827",
+     "snr": 3.2,
+     "ctrl": 3.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 87.6,
+     "ctrl": 92.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70144",
+     "snr": 3.9,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.2,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70255",
+     "snr": 3.2,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.3,
+    11.4
+   ],
+   "others_1khz": 1,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 52% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms015",
+   "star": "HIP70952",
+   "freq": 2495.822546,
+   "drift": 2.4777,
+   "found_again": true,
+   "mjd": 57691.7959837963,
+   "band": "S",
+   "strongest": 122.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69827",
+     "snr": 2.7,
+     "ctrl": 30.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 122.8,
+     "ctrl": 100.8,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70144",
+     "snr": 4.1,
+     "ctrl": 6.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.4,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70255",
+     "snr": 4.0,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.8,
+    20.1
+   ],
+   "others_1khz": 1,
+   "others_10khz": 7,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 52% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms016",
+   "star": "GJ725",
+   "freq": 2256.220228,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57697.941875,
+   "band": "S",
+   "strongest": 3.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "GJ725",
+     "snr": 3.8,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP90833",
+     "snr": 4.3,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "GJ725",
+     "snr": 3.4,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP90998",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "GJ725",
+     "snr": 2.8,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP91203",
+     "snr": 3.4,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 1,
+   "others_10khz": 13,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_recovered",
+   "why": [],
+   "rule": null,
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms017",
+   "star": "HIP17496",
+   "freq": 2490.577953,
+   "drift": -3.664,
+   "found_again": true,
+   "mjd": 57699.27556712963,
+   "band": "S",
+   "strongest": 130.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 4.4,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP16359",
+     "snr": 4.0,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 130.5,
+     "ctrl": 125.8,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP16399",
+     "snr": 3.7,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 4.4,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP16445",
+     "snr": 4.9,
+     "ctrl": 4.9,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    12.6,
+    13.1
+   ],
+   "others_1khz": 0,
+   "others_10khz": 6,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 75% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 130.47 on the whole scan, 58.45 without it, against 59.78 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms018",
+   "star": "HIP17496",
+   "freq": 2493.634187,
+   "drift": 1.9898,
+   "found_again": true,
+   "mjd": 57699.27556712963,
+   "band": "S",
+   "strongest": 22.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 4.5,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP16359",
+     "snr": 3.5,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 22.6,
+     "ctrl": 16.9,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP16399",
+     "snr": 3.8,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 4.3,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP16445",
+     "snr": 4.5,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    13.8
+   ],
+   "others_1khz": 1,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 50% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms019",
+   "star": "HIP17496",
+   "freq": 2494.58854,
+   "drift": -3.7883,
+   "found_again": true,
+   "mjd": 57699.27556712963,
+   "band": "S",
+   "strongest": 170.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 3.8,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP16359",
+     "snr": 4.2,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 170.5,
+     "ctrl": 159.2,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP16399",
+     "snr": 3.8,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 4.4,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP16445",
+     "snr": 4.4,
+     "ctrl": 5.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.4,
+    14.4
+   ],
+   "others_1khz": 0,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 83% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 170.53 on the whole scan, 27.58 without it, against 42.46 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms020",
+   "star": "HIP86456",
+   "freq": 2286.457982,
+   "drift": 1.4445,
+   "found_again": true,
+   "mjd": 57746.66284722222,
+   "band": "S",
+   "strongest": 6.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.5,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85330",
+     "snr": 3.6,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 6.1,
+     "ctrl": 14.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP85483",
+     "snr": 3.7,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.4,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP85643",
+     "snr": 4.3,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.6,
+    12.8
+   ],
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 98% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms021",
+   "star": "HIP86456",
+   "freq": 2286.467692,
+   "drift": -0.2774,
+   "found_again": true,
+   "mjd": 57746.66284722222,
+   "band": "S",
+   "strongest": 10.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.1,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85330",
+     "snr": 2.8,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 10.4,
+     "ctrl": 8.5,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP85483",
+     "snr": 2.7,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.1,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP85643",
+     "snr": 4.2,
+     "ctrl": 4.2,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    9.7,
+    11.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 92% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 10.45 on the whole scan, 2.18 without it, against 4.54 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms022",
+   "star": "HIP86456",
+   "freq": 2287.742026,
+   "drift": -3.8936,
+   "found_again": true,
+   "mjd": 57746.66284722222,
+   "band": "S",
+   "strongest": 7.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 4.3,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85330",
+     "snr": 3.8,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 7.0,
+     "ctrl": 5.7,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP85483",
+     "snr": 4.9,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 4.1,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP85643",
+     "snr": 4.3,
+     "ctrl": 5.3,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    13.0,
+    13.7
+   ],
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 91% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 6.96 on the whole scan, 3.36 without it, against 5.31 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms023",
+   "star": "HIP91128",
+   "freq": 2248.560867,
+   "drift": 1.2532,
+   "found_again": true,
+   "mjd": 57748.66719907407,
+   "band": "S",
+   "strongest": 13.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 13.2,
+     "ctrl": 10.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP90060",
+     "snr": 3.5,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 3.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP90722",
+     "snr": 3.4,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 3.7,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP91022",
+     "snr": 4.0,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.9,
+    12.8
+   ],
+   "others_1khz": 1,
+   "others_10khz": 13,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 13.19 on the whole scan, 1.21 without it, against 23.81 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms024",
+   "star": "HIP91128",
+   "freq": 2248.611522,
+   "drift": -0.1435,
+   "found_again": true,
+   "mjd": 57748.66719907407,
+   "band": "S",
+   "strongest": 7.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 7.6,
+     "ctrl": 4.1,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP90060",
+     "snr": 2.9,
+     "ctrl": 4.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 3.5,
+     "ctrl": 4.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP90722",
+     "snr": 3.2,
+     "ctrl": 4.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 3.2,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP91022",
+     "snr": 3.0,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    9.0,
+    11.3
+   ],
+   "others_1khz": 0,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 64% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 7.65 on the whole scan, 4.59 without it, against 6.97 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms025",
+   "star": "HIP91128",
+   "freq": 2248.613583,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57748.66719907407,
+   "band": "S",
+   "strongest": 4.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 3.2,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP90060",
+     "snr": 3.7,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 4.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP90722",
+     "snr": 4.0,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 3.3,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP91022",
+     "snr": 3.7,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 6,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 304 noise units at t = 91.3 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms026",
+   "star": "HIP91128",
+   "freq": 2248.624435,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57748.66719907407,
+   "band": "S",
+   "strongest": 4.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 4.1,
+     "ctrl": 7.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP90060",
+     "snr": 4.0,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 4.3,
+     "ctrl": 6.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP90722",
+     "snr": 4.2,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP91128",
+     "snr": 4.4,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP91022",
+     "snr": 4.4,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 122 noise units at t = 91.3 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms027",
+   "star": "HIP13665",
+   "freq": 2225.421735,
+   "drift": -1.0523,
+   "found_again": true,
+   "mjd": 57760.12181712963,
+   "band": "S",
+   "strongest": 11.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 4.0,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP12597",
+     "snr": 4.1,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 11.0,
+     "ctrl": 8.4,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP12636",
+     "snr": 3.8,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 3.7,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP12679",
+     "snr": 3.8,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    12.6
+   ],
+   "others_1khz": 0,
+   "others_10khz": 6,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 54% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 10.98 on the whole scan, 5.77 without it, against 10.97 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms028",
+   "star": "HIP13665",
+   "freq": 2225.423679,
+   "drift": 2.9082,
+   "found_again": true,
+   "mjd": 57760.12181712963,
+   "band": "S",
+   "strongest": 19.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 4.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP12597",
+     "snr": 4.3,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 19.3,
+     "ctrl": 13.8,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP12636",
+     "snr": 3.6,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 3.7,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP12679",
+     "snr": 4.2,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.1,
+    14.3
+   ],
+   "others_1khz": 1,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "77% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 15.95 against 14.22)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.83,
+    "controls": [
+     21,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_113/holding/spliced_blc0001020304050607_guppi_57760_10525_HIP13665_0004.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2225.423688,
+     "catalogue_drift": -2.841247,
+     "ra_deg": 43.98717,
+     "dec_deg": 61.521137,
+     "header_dec_deg": 61.5211,
+     "hit_snr": 34.46
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms029",
+   "star": "HIP113357",
+   "freq": 2205.26951,
+   "drift": 0.9375,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 254.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.6,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 4.1,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.3,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 3.7,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 254.5,
+     "ctrl": 199.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 4.0,
+     "ctrl": 5.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    12.7
+   ],
+   "others_1khz": 1,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 254.46 on the whole scan, 3.11 without it, against 4.51 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms030",
+   "star": "HIP113357",
+   "freq": 2205.27257,
+   "drift": -2.2386,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 215.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.8,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 4.3,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.4,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 215.9,
+     "ctrl": 140.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 3.4,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.7,
+    13.4
+   ],
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 215.91 on the whole scan, 3.03 without it, against 4.56 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms031",
+   "star": "HIP113357",
+   "freq": 2205.400601,
+   "drift": -1.5211,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 196.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.7,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 3.9,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.8,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 196.1,
+     "ctrl": 39.2,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.6,
+    12.6
+   ],
+   "others_1khz": 0,
+   "others_10khz": 0,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 196.06 on the whole scan, 3.48 without it, against 4.65 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms032",
+   "star": "HIP113357",
+   "freq": 2205.403615,
+   "drift": -1.5019,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 167.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 3.7,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 167.5,
+     "ctrl": 86.2,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 4.1,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.7,
+    12.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 0,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 167.52 on the whole scan, 4.63 without it, against 4.76 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms033",
+   "star": "HIP113357",
+   "freq": 2205.531532,
+   "drift": 2.229,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 269.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 4.8,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.9,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 3.7,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 269.9,
+     "ctrl": 59.8,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 4.0,
+     "ctrl": 4.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.4,
+    13.1
+   ],
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 269.88 on the whole scan, 3.34 without it, against 4.57 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms034",
+   "star": "HIP113357",
+   "freq": 2205.944494,
+   "drift": -1.0427,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 23.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.8,
+     "ctrl": 6.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 3.6,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 4.4,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 23.6,
+     "ctrl": 28.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 3.9,
+     "ctrl": 4.3,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    12.5
+   ],
+   "others_1khz": 1,
+   "others_10khz": 8,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms035",
+   "star": "HIP113357",
+   "freq": 2206.022074,
+   "drift": -1.5402,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 6.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.8,
+     "ctrl": 4.6,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 3.7,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 3.6,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 6.0,
+     "ctrl": 5.2,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 4.3,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.6,
+    13.1
+   ],
+   "others_1khz": 0,
+   "others_10khz": 12,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "63% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 11.53 against 9.14)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.91,
+    "controls": [
+     18,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_114/holding/spliced_blc0001020304050607_guppi_57761_02680_HIP113357_0025.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2206.022074,
+     "catalogue_drift": 1.540205,
+     "ra_deg": 344.366585,
+     "dec_deg": 20.768833,
+     "header_dec_deg": 20.7689,
+     "hit_snr": 25.03
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms036",
+   "star": "HIP113357",
+   "freq": 2206.206521,
+   "drift": 2.162,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 40.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.0,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 3.7,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 40.3,
+     "ctrl": 44.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 3.9,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.8,
+    13.6
+   ],
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms037",
+   "star": "HIP113357",
+   "freq": 2206.48661,
+   "drift": -2.0759,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 94.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.3,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 3.9,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 3.7,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 94.7,
+     "ctrl": 85.1,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 3.8,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.4,
+    13.6
+   ],
+   "others_1khz": 0,
+   "others_10khz": 15,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 98% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 94.66 on the whole scan, 3.54 without it, against 5.21 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms038",
+   "star": "HIP114570",
+   "freq": 2246.925759,
+   "drift": -3.7022,
+   "found_again": true,
+   "mjd": 57805.77150462963,
+   "band": "S",
+   "strongest": 118.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP114570",
+     "snr": 4.6,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP113446",
+     "snr": 4.6,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP114570",
+     "snr": 3.6,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP113819",
+     "snr": 5.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP114570",
+     "snr": 118.3,
+     "ctrl": 71.9,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP113934",
+     "snr": 4.2,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    13.8,
+    14.0
+   ],
+   "others_1khz": 1,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 50% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 118.34 on the whole scan, 68.04 without it, against 74.69 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms039",
+   "star": "HIP114570",
+   "freq": 2247.974254,
+   "drift": -3.3196,
+   "found_again": true,
+   "mjd": 57805.77150462963,
+   "band": "S",
+   "strongest": 120.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP114570",
+     "snr": 4.6,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP113446",
+     "snr": 4.2,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP114570",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP113819",
+     "snr": 3.8,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP114570",
+     "snr": 120.0,
+     "ctrl": 66.7,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP113934",
+     "snr": 4.5,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.5,
+    13.0
+   ],
+   "others_1khz": 0,
+   "others_10khz": 0,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: nothing is left of the track without its strongest time sample (S/N 119.98 on the whole scan, 66.6 without it, against 68.37 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms040",
+   "star": "HIP48833",
+   "freq": 2500.469001,
+   "drift": -0.1531,
+   "found_again": true,
+   "mjd": 57835.157222222224,
+   "band": "S",
+   "strongest": 213.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP48833",
+     "snr": 3.4,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP47690",
+     "snr": 3.4,
+     "ctrl": 4.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP48833",
+     "snr": 213.6,
+     "ctrl": 15.7,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP47772",
+     "snr": 2.4,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP48833",
+     "snr": 2.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP47775",
+     "snr": 3.0,
+     "ctrl": 4.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    8.8,
+    11.2
+   ],
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "77% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 49.44 against 16.27)",
+    "the track keeps 23% of its S/N without its strongest time sample (S/N 213.61 on the whole scan, 49.44 without it); steady test signals kept 74% or more"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2496.0,
+      "hi": 2690.0,
+      "kind": "terrestrial",
+      "service": "Broadband radio / educational broadband"
+     }
+    ],
+    "share_of_full_snr": 0.23,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_29/holding/spliced_blc0001020304050607_guppi_57835_13584_HIP48833_0046.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2500.468992,
+     "catalogue_drift": 0.086098,
+     "ra_deg": 149.42106,
+     "dec_deg": 41.055632,
+     "header_dec_deg": 41.0553,
+     "hit_snr": 47.46
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms041",
+   "star": "HIP95319",
+   "freq": 2288.681665,
+   "drift": 0.4114,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 63.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 3.0,
+     "ctrl": 4.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.6,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 3.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 63.6,
+     "ctrl": 28.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 3.6,
+     "ctrl": 4.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    9.8,
+    11.8
+   ],
+   "others_1khz": 0,
+   "others_10khz": 868,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 63.58 on the whole scan, 3.15 without it, against 4.41 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms042",
+   "star": "HIP95319",
+   "freq": 2288.748399,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 149.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 4.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 4.4,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 4.7,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 149.1,
+     "ctrl": 158.5,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 4.7,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 680 noise units at t = 219.0 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms043",
+   "star": "HIP95319",
+   "freq": 2288.813104,
+   "drift": -1.2819,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 117.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 4.1,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 4.1,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 4.1,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 117.3,
+     "ctrl": 90.4,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.2,
+    12.3
+   ],
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 117.33 on the whole scan, 2.63 without it, against 8.82 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms044",
+   "star": "HIP95319",
+   "freq": 2289.010051,
+   "drift": -0.5357,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 90.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.9,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 3.4,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.1,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 3.5,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 90.7,
+     "ctrl": 135.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 3.3,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.3,
+    11.6
+   ],
+   "others_1khz": 1,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms045",
+   "star": "HIP95319",
+   "freq": 2289.074709,
+   "drift": 1.1767,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 79.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 3.8,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 3.4,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 79.4,
+     "ctrl": 44.8,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 3.5,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.7,
+    12.2
+   ],
+   "others_1khz": 0,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 79.44 on the whole scan, 3.13 without it, against 5.77 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms046",
+   "star": "HIP95319",
+   "freq": 2289.514013,
+   "drift": 0.3348,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 29.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.5,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 3.3,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 3.9,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 3.1,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 29.0,
+     "ctrl": 27.4,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 2.4,
+     "ctrl": 4.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    8.8,
+    11.3
+   ],
+   "others_1khz": 1,
+   "others_10khz": 7,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 97% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 28.96 on the whole scan, 10.05 without it, against 109.15 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms047",
+   "star": "HIP95319",
+   "freq": 2289.596866,
+   "drift": 1.8368,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 15.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 5.1,
+     "ctrl": 4.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 4.1,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 3.6,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 15.0,
+     "ctrl": 14.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.5,
+    12.8
+   ],
+   "others_1khz": 1,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 15.02 on the whole scan, 2.48 without it, against 3.69 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms048",
+   "star": "HIP21988",
+   "freq": 1861.55942,
+   "drift": 0.0096,
+   "found_again": true,
+   "mjd": 57804.0184375,
+   "band": "S",
+   "strongest": 115.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP21988",
+     "snr": 115.9,
+     "ctrl": 53.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP20989",
+     "snr": 32.4,
+     "ctrl": 52.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP21988",
+     "snr": 83.5,
+     "ctrl": 106.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP21105",
+     "snr": 12.8,
+     "ctrl": 73.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP21988",
+     "snr": 83.3,
+     "ctrl": 110.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP21122",
+     "snr": 24.1,
+     "ctrl": 37.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    69.3,
+    81.3
+   ],
+   "others_1khz": 1643,
+   "others_10khz": 3111,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 24.1 at +19.3 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.043"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms049",
+   "star": "HIP41130",
+   "freq": 1921.512995,
+   "drift": 0.0,
+   "found_again": true,
+   "mjd": 57838.05905092593,
+   "band": "S",
+   "strongest": 41.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP41130",
+     "snr": 28.8,
+     "ctrl": 29.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP40102",
+     "snr": 30.5,
+     "ctrl": 34.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP41130",
+     "snr": 12.6,
+     "ctrl": 12.6,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP40120",
+     "snr": 19.2,
+     "ctrl": 19.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP41130",
+     "snr": 41.2,
+     "ctrl": 41.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP40157",
+     "snr": 40.5,
+     "ctrl": 42.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    90.3,
+    95.6
+   ],
+   "others_1khz": 3914,
+   "others_10khz": 4970,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "a line +396 Hz from the predicted place in OFF scan 5 (S/N 41.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 19.2 at +7.9 Hz, where 8 of 46 control windows hold one as strong); chance of an unrelated line that close 0.057"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "share_of_full_snr": 0.85,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_05102_HIP41130_0024.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1921.512992,
+     "catalogue_drift": -0.019133,
+     "ra_deg": 125.878799,
+     "dec_deg": 21.849357,
+     "header_dec_deg": 21.848
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms050",
+   "star": "HIP63762",
+   "freq": 1921.389158,
+   "drift": 0.0,
+   "found_again": true,
+   "mjd": 57684.70166666667,
+   "band": "S",
+   "strongest": 120.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP63762",
+     "snr": 106.6,
+     "ctrl": 107.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP62908",
+     "snr": 45.6,
+     "ctrl": 50.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP63762",
+     "snr": 120.4,
+     "ctrl": 120.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP63163",
+     "snr": 54.7,
+     "ctrl": 64.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP63762",
+     "snr": 72.9,
+     "ctrl": 84.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP63245",
+     "snr": 68.3,
+     "ctrl": 84.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    168.6,
+    195.5
+   ],
+   "others_1khz": 1973,
+   "others_10khz": 3520,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "a line +192 Hz from the predicted place in OFF scan 5 (S/N 84.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 68.3 at -8.9 Hz, where 23 of 46 control windows hold one as strong); chance of an unrelated line that close 0.117"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "share_of_full_snr": 0.94,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_60624_HIP63762_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1921.389158,
+     "catalogue_drift": -0.009566,
+     "ra_deg": 196.030595,
+     "dec_deg": 87.115427,
+     "header_dec_deg": 87.1161,
+     "hit_snr": 90.3
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms051",
+   "star": "HIP21988",
+   "freq": 2188.414582,
+   "drift": -0.0191,
+   "found_again": true,
+   "mjd": 57804.0184375,
+   "band": "S",
+   "strongest": 24508.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP21988",
+     "snr": 24508.8,
+     "ctrl": 19667.0,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP20989",
+     "snr": 2588.3,
+     "ctrl": 34890.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP21988",
+     "snr": 19388.3,
+     "ctrl": 13218.2,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP21105",
+     "snr": 3780.3,
+     "ctrl": 39830.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP21988",
+     "snr": 17358.6,
+     "ctrl": 12948.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP21122",
+     "snr": 8250.0,
+     "ctrl": 23151.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    14618.6,
+    39832.6
+   ],
+   "others_1khz": 1700,
+   "others_10khz": 4009,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 2588.3 at -1.8 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.012"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms052",
+   "star": "HIP63762",
+   "freq": 1921.375258,
+   "drift": 0.0,
+   "found_again": true,
+   "mjd": 57684.70166666667,
+   "band": "S",
+   "strongest": 106.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP63762",
+     "snr": 59.1,
+     "ctrl": 67.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP62908",
+     "snr": 35.3,
+     "ctrl": 41.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP63762",
+     "snr": 106.6,
+     "ctrl": 107.1,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP63163",
+     "snr": 38.0,
+     "ctrl": 46.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP63762",
+     "snr": 77.2,
+     "ctrl": 76.9,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP63245",
+     "snr": 70.6,
+     "ctrl": 85.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    144.0,
+    162.7
+   ],
+   "others_1khz": 1518,
+   "others_10khz": 3191,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "a line +192 Hz from the predicted place in OFF scan 5 (S/N 85.9) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 70.6 at -8.9 Hz, where 16 of 46 control windows hold one as strong); chance of an unrelated line that close 0.083"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "share_of_full_snr": 0.95,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_60624_HIP63762_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1921.375258,
+     "catalogue_drift": -0.009566,
+     "ra_deg": 196.030595,
+     "dec_deg": 87.115427,
+     "header_dec_deg": 87.1161,
+     "hit_snr": 59.55
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms053",
+   "star": "HIP34017",
+   "freq": 1922.683561,
+   "drift": -0.0191,
+   "found_again": true,
+   "mjd": 57740.297326388885,
+   "band": "S",
+   "strongest": 83.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP34017",
+     "snr": 83.0,
+     "ctrl": 84.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP32752",
+     "snr": 42.2,
+     "ctrl": 43.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP34017",
+     "snr": 59.1,
+     "ctrl": 58.7,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP32857",
+     "snr": 60.1,
+     "ctrl": 67.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP34017",
+     "snr": 24.3,
+     "ctrl": 23.7,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP32903",
+     "snr": 37.6,
+     "ctrl": 39.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    140.0,
+    146.4
+   ],
+   "others_1khz": 887,
+   "others_10khz": 1100,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "a line +784 Hz from the predicted place in OFF scan 3 (S/N 67.2) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 60.1 at -18.2 Hz, where 20 of 46 control windows hold one as strong); chance of an unrelated line that close 0.183"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "share_of_full_snr": 0.96,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_93/holding/spliced_blc0001020304050607_guppi_57740_25689_HIP34017_0045.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1922.683561,
+     "catalogue_drift": 0.019133,
+     "ra_deg": 105.876913,
+     "dec_deg": 29.337081,
+     "header_dec_deg": 29.3333,
+     "hit_snr": 29.02
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms054",
+   "star": "HIP81813",
+   "freq": 2190.618916,
+   "drift": 0.0478,
+   "found_again": true,
+   "mjd": 57697.85193287037,
+   "band": "S",
+   "strongest": 7.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP81813",
+     "snr": 7.8,
+     "ctrl": 6.2,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP80946",
+     "snr": 7.1,
+     "ctrl": 6.2,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP81813",
+     "snr": 7.6,
+     "ctrl": 6.5,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP81332",
+     "snr": 6.9,
+     "ctrl": 6.5,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP81813",
+     "snr": 7.4,
+     "ctrl": 6.1,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP81363",
+     "snr": 6.9,
+     "ctrl": 6.5,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    21.0,
+    14.2
+   ],
+   "others_1khz": 3163,
+   "others_10khz": 3971,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: stacked OFF 21.0 above control maximum 14.2",
+    "D1: two or more OFF scans above their controls"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms055",
+   "star": "HIP75458",
+   "freq": 1928.480547,
+   "drift": -0.0574,
+   "found_again": true,
+   "mjd": 57684.8293287037,
+   "band": "S",
+   "strongest": 14.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP75458",
+     "snr": 12.9,
+     "ctrl": 13.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP74368",
+     "snr": 12.8,
+     "ctrl": 14.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP75458",
+     "snr": 12.6,
+     "ctrl": 13.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP74370",
+     "snr": 15.4,
+     "ctrl": 15.3,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP75458",
+     "snr": 14.8,
+     "ctrl": 14.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP74976",
+     "snr": 13.6,
+     "ctrl": 14.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    41.8,
+    42.8
+   ],
+   "others_1khz": 1067,
+   "others_10khz": 2015,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line -257 Hz from the predicted place in OFF scan 1 (S/N 14.7) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
+    "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 12.8 at -50.1 Hz, where 7 of 46 control windows hold one as strong); chance of an unrelated line that close 0.346"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "share_of_full_snr": 0.98,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_71654_HIP75458_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1928.480561,
+     "catalogue_drift": 0.047832,
+     "ra_deg": 231.232391,
+     "dec_deg": 58.966066,
+     "header_dec_deg": 58.9661
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms056",
+   "star": "HIP93408",
+   "freq": 2450.987461,
+   "drift": 0.0383,
+   "found_again": true,
+   "mjd": 57748.724756944444,
+   "band": "S",
+   "strongest": 220.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP93408",
+     "snr": 220.7,
+     "ctrl": 5.0,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP92219",
+     "snr": 193.4,
+     "ctrl": 5.4,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP93408",
+     "snr": 197.1,
+     "ctrl": 16.6,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP92247",
+     "snr": 274.8,
+     "ctrl": 8.0,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP93408",
+     "snr": 186.8,
+     "ctrl": 5.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP92269",
+     "snr": 270.3,
+     "ctrl": 7.6,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    738.6,
+    14.2
+   ],
+   "others_1khz": 2149,
+   "others_10khz": 2861,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: OFF scan margin over controls scan 1: +188.0, scan 5: +262.7",
+    "D1: two or more OFF scans above their controls",
+    "D1: a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 5: S/N 330.1 at -90 Hz); chance of an unrelated line 0.030",
+    "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 270.3 at -47.8 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.041"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms057",
+   "star": "HIP86456",
+   "freq": 2226.384296,
+   "drift": -0.641,
+   "found_again": true,
+   "mjd": 57746.67072916667,
+   "band": "S",
+   "strongest": 163.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 103.9,
+     "ctrl": 16.4,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85330",
+     "snr": 29.6,
+     "ctrl": 23.2,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 34.6,
+     "ctrl": 18.8,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP85483",
+     "snr": 20.4,
+     "ctrl": 24.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 163.8,
+     "ctrl": 162.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP85643",
+     "snr": 8.7,
+     "ctrl": 14.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    58.7,
+    31.1
+   ],
+   "others_1khz": 921,
+   "others_10khz": 2769,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: OFF scan margin over controls scan 1: +6.4"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms058",
+   "star": "HIP23783",
+   "freq": 2226.385042,
+   "drift": -0.7079,
+   "found_again": true,
+   "mjd": 57760.19546296296,
+   "band": "S",
+   "strongest": 379.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 292.7,
+     "ctrl": 127.8,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP22709",
+     "snr": 479.5,
+     "ctrl": 275.8,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 379.6,
+     "ctrl": 326.9,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP22720",
+     "snr": 136.0,
+     "ctrl": 144.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 141.2,
+     "ctrl": 93.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP22936",
+     "snr": 163.3,
+     "ctrl": 21.6,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    778.8,
+    442.2
+   ],
+   "others_1khz": 1038,
+   "others_10khz": 2817,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: OFF scan margin over controls scan 1: +203.7",
+    "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 136.0 at +4.2 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.009"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms059",
+   "star": "HIP75458",
+   "freq": 1928.611095,
+   "drift": -0.0574,
+   "found_again": true,
+   "mjd": 57684.8293287037,
+   "band": "S",
+   "strongest": 8.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP75458",
+     "snr": 7.2,
+     "ctrl": 7.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP74368",
+     "snr": 7.9,
+     "ctrl": 9.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP75458",
+     "snr": 7.4,
+     "ctrl": 7.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP74370",
+     "snr": 7.9,
+     "ctrl": 8.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP75458",
+     "snr": 8.0,
+     "ctrl": 8.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP74976",
+     "snr": 7.3,
+     "ctrl": 7.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    23.0,
+    24.7
+   ],
+   "others_1khz": 700,
+   "others_10khz": 1416,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 1.00"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "share_of_full_snr": 0.94,
+    "controls": [
+     46,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_71654_HIP75458_0049.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1928.611097,
+     "catalogue_drift": 0.028699,
+     "ra_deg": 231.232391,
+     "dec_deg": 58.966066,
+     "header_dec_deg": 58.9661
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms060",
+   "star": "HIP81813",
+   "freq": 2193.548604,
+   "drift": 0.0478,
+   "found_again": true,
+   "mjd": 57697.85193287037,
+   "band": "S",
+   "strongest": 8.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP81813",
+     "snr": 8.0,
+     "ctrl": 6.1,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP80946",
+     "snr": 7.1,
+     "ctrl": 6.3,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP81813",
+     "snr": 7.7,
+     "ctrl": 6.2,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP81332",
+     "snr": 7.2,
+     "ctrl": 6.8,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP81813",
+     "snr": 7.5,
+     "ctrl": 6.3,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP81363",
+     "snr": 7.1,
+     "ctrl": 6.8,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    21.5,
+    15.4
+   ],
+   "others_1khz": 3135,
+   "others_10khz": 3993,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: stacked OFF 21.5 above control maximum 15.4",
+    "D1: two or more OFF scans above their controls"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms061",
+   "star": "HIP18774",
+   "freq": 2226.386003,
+   "drift": -0.6984,
+   "found_again": true,
+   "mjd": 57707.32797453704,
+   "band": "S",
+   "strongest": 148.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP18774",
+     "snr": 148.7,
+     "ctrl": 133.0,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP17810",
+     "snr": 95.2,
+     "ctrl": 124.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP18774",
+     "snr": 140.3,
+     "ctrl": 135.1,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP18064",
+     "snr": 27.5,
+     "ctrl": 25.8,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP18774",
+     "snr": 52.4,
+     "ctrl": 13.7,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP19289",
+     "snr": 4.5,
+     "ctrl": 11.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    127.1,
+    132.3
+   ],
+   "others_1khz": 1190,
+   "others_10khz": 2908,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: OFF scan margin over controls scan 3: +1.7",
+    "D1: a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 95.2 at +8.2 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.023"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms062",
+   "star": "HIP17496",
+   "freq": 2493.628102,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57699.27556712963,
+   "band": "S",
+   "strongest": 4.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 3.7,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP16359",
+     "snr": 4.0,
+     "ctrl": 5.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 3.0,
+     "ctrl": 13.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP16399",
+     "snr": 4.5,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP17496",
+     "snr": 4.6,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP16445",
+     "snr": 4.0,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 176 noise units at t = 109.5 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms063",
+   "star": "HIP86456",
+   "freq": 2288.507408,
+   "drift": 1.8463,
+   "found_again": true,
+   "mjd": 57746.66284722222,
+   "band": "S",
+   "strongest": 15.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 4.9,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85330",
+     "snr": 3.6,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 15.5,
+     "ctrl": 7.4,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP85483",
+     "snr": 4.3,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.9,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP85643",
+     "snr": 4.2,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.2,
+    13.2
+   ],
+   "others_1khz": 0,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 98% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 15.49 on the whole scan, 2.3 without it, against 3.25 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms064",
+   "star": "HIP95319",
+   "freq": 2289.662591,
+   "drift": 2.2003,
+   "found_again": true,
+   "mjd": 57852.54417824074,
+   "band": "S",
+   "strongest": 27.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 4.2,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP94177",
+     "snr": 3.8,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 4.3,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP94342",
+     "snr": 4.2,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP95319",
+     "snr": 27.6,
+     "ctrl": 19.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP94366",
+     "snr": 4.0,
+     "ctrl": 5.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.0,
+    13.0
+   ],
+   "others_1khz": 0,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 27.63 on the whole scan, 3.15 without it, against 4.22 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms065",
+   "star": "HIP86456",
+   "freq": 2286.496894,
+   "drift": -1.4732,
+   "found_again": true,
+   "mjd": 57746.66284722222,
+   "band": "S",
+   "strongest": 19.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.5,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85330",
+     "snr": 3.9,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 19.2,
+     "ctrl": 19.0,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP85483",
+     "snr": 4.0,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86456",
+     "snr": 3.6,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP85643",
+     "snr": 3.7,
+     "ctrl": 4.6,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.7,
+    12.3
+   ],
+   "others_1khz": 0,
+   "others_10khz": 0,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 93% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 19.15 on the whole scan, 5.55 without it, against 5.58 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms066",
+   "star": "HIP57274",
+   "freq": 2424.005673,
+   "drift": 0.5644,
+   "found_again": true,
+   "mjd": 57829.21505787037,
+   "band": "S",
+   "strongest": 74.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP57274",
+     "snr": 3.2,
+     "ctrl": 59.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP56186",
+     "snr": 3.1,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP57274",
+     "snr": 74.1,
+     "ctrl": 3.7,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP56356",
+     "snr": 3.6,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP57274",
+     "snr": 3.7,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP56359",
+     "snr": 3.3,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.1,
+    11.6
+   ],
+   "others_1khz": 0,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "93% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.26 against 3.93)",
+    "the track keeps 6% of its S/N without its strongest time sample (S/N 74.07 on the whole scan, 4.26 without it); steady test signals kept 74% or more"
+   ],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.06,
+    "controls": [
+     36,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_26/holding/spliced_blc0001020304050607_guppi_57829_18581_HIP57274_0052.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2424.005676,
+     "catalogue_drift": -0.526157,
+     "ra_deg": 176.170685,
+     "dec_deg": 30.959291,
+     "header_dec_deg": 30.9575,
+     "hit_snr": 18.09
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms067",
+   "star": "HIP109926",
+   "freq": 2282.063468,
+   "drift": 0.2774,
+   "found_again": true,
+   "mjd": 57798.75650462963,
+   "band": "S",
+   "strongest": 73.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP109926",
+     "snr": 73.7,
+     "ctrl": 25.5,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP108749",
+     "snr": 3.4,
+     "ctrl": 14.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP109926",
+     "snr": 2.9,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP108794",
+     "snr": 3.6,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP109926",
+     "snr": 4.2,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP109063",
+     "snr": 3.2,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.1,
+    21.9
+   ],
+   "others_1khz": 0,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "the track keeps 58% of its S/N without its strongest time sample (S/N 73.68 on the whole scan, 42.89 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 0.58,
+    "controls": [
+     40,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_05/holding/spliced_blc0001020304050607_guppi_57798_65362_HIP109926_0176.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2282.063468,
+     "catalogue_drift": -0.267862,
+     "ra_deg": 333.975577,
+     "dec_deg": 54.672891,
+     "header_dec_deg": 54.6731,
+     "hit_snr": 19.58
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms068",
+   "star": "HIP113357",
+   "freq": 2205.665586,
+   "drift": 3.2526,
+   "found_again": true,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 60.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.3,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 4.5,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 5.0,
+     "ctrl": 4.9,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 60.5,
+     "ctrl": 47.2,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 4.0,
+     "ctrl": 5.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.6,
+    14.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 96% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 60.49 on the whole scan, 3.69 without it, against 4.63 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms069",
+   "star": "HIP23783",
+   "freq": 2491.608139,
+   "drift": -1.1575,
+   "found_again": true,
+   "mjd": 57760.203194444446,
+   "band": "S",
+   "strongest": 15.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 4.0,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP22709",
+     "snr": 4.1,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 4.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP22720",
+     "snr": 4.3,
+     "ctrl": 4.2,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 15.2,
+     "ctrl": 5.7,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP22936",
+     "snr": 3.6,
+     "ctrl": 4.4,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.0,
+    12.2
+   ],
+   "others_1khz": 0,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 96% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 15.16 on the whole scan, 1.63 without it, against 1.94 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms070",
+   "star": "Hip109176",
+   "freq": 2210.165908,
+   "drift": 1.9516,
+   "found_again": true,
+   "mjd": 57628.379641203705,
+   "band": "S",
+   "strongest": 6.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 3.9,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip108084",
+     "snr": 4.5,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 6.5,
+     "ctrl": 6.2,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip108097",
+     "snr": 3.5,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 4.1,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip108175",
+     "snr": 3.5,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.5,
+    12.8
+   ],
+   "others_1khz": 1,
+   "others_10khz": 6,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 6.55 on the whole scan, 2.17 without it, against 18.25 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms071",
+   "star": "HIP31703",
+   "freq": 2492.138129,
+   "drift": 3.3004,
+   "found_again": true,
+   "mjd": 57681.46166666667,
+   "band": "S",
+   "strongest": 9.1,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.6,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP30568",
+     "snr": 4.5,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.2,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP30892",
+     "snr": 5.1,
+     "ctrl": 5.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 9.1,
+     "ctrl": 7.4,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP31272",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    13.7,
+    14.3
+   ],
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 95% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 9.06 on the whole scan, 0.45 without it, against 6.39 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms072",
+   "star": "HIP31703",
+   "freq": 2495.351966,
+   "drift": 2.8891,
+   "found_again": true,
+   "mjd": 57681.46166666667,
+   "band": "S",
+   "strongest": 61.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 4.6,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP30568",
+     "snr": 4.3,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 3.7,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP30892",
+     "snr": 4.4,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP31703",
+     "snr": 61.4,
+     "ctrl": 60.8,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP31272",
+     "snr": 64.3,
+     "ctrl": 33.6,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    72.9,
+    41.6
+   ],
+   "others_1khz": 1,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: stacked OFF 72.9 above control maximum 41.6",
+    "D1: OFF scan margin over controls scan 5: +30.7",
+    "D1: a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 5: S/N 77.7 at -129 Hz); chance of an unrelated line 0.030",
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 61.37 on the whole scan, -2.71 without it, against 39.28 in its control windows): a flash"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms073",
+   "star": "Hip109176",
+   "freq": 2250.164342,
+   "drift": -3.1856,
+   "found_again": true,
+   "mjd": 57628.387604166666,
+   "band": "S",
+   "strongest": 15.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 4.1,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip108084",
+     "snr": 4.5,
+     "ctrl": 5.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 4.6,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip108097",
+     "snr": 3.7,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip109176",
+     "snr": 15.7,
+     "ctrl": 10.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip108175",
+     "snr": 3.7,
+     "ctrl": 4.9,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.9,
+    14.0
+   ],
+   "others_1khz": 0,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "51% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 15.96 against 14.92)",
+    "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2200.0,
+      "hi": 2290.0,
+      "kind": "sat_down",
+      "service": "Space operation / space research / Earth exploration downlink"
+     }
+    ],
+    "share_of_full_snr": 1.01,
+    "controls": [
+     14,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_18/holding/spliced_blc0001020304050607_guppi_57628_33489_Hip109176_0031.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2250.164342,
+     "catalogue_drift": 3.176075,
+     "ra_deg": 331.752773,
+     "dec_deg": 25.345099,
+     "header_dec_deg": 25.345,
+     "hit_snr": 20.18
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms074",
+   "star": "HIP65327",
+   "freq": 2254.237349,
+   "drift": -3.3865,
+   "found_again": true,
+   "mjd": 57684.76552083333,
+   "band": "S",
+   "strongest": 12.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 12.2,
+     "ctrl": 11.7,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP64500",
+     "snr": 4.1,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 4.5,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP64605",
+     "snr": 4.3,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP65327",
+     "snr": 4.6,
+     "ctrl": 6.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP64636",
+     "snr": 4.5,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.8,
+    14.6
+   ],
+   "others_1khz": 0,
+   "others_10khz": 7,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 91% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 12.22 on the whole scan, 3.01 without it, against 4.98 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms075",
+   "star": "HIP92549",
+   "freq": 2273.468027,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57748.6996875,
+   "band": "S",
+   "strongest": 3.9,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP92549",
+     "snr": 3.9,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP91407",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP92549",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP91611",
+     "snr": 3.8,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP92549",
+     "snr": 3.8,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP91755",
+     "snr": 4.0,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_recovered",
+   "why": [],
+   "rule": null,
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms076",
+   "star": "HIP74926",
+   "freq": 1937.57471,
+   "drift": -0.287,
+   "found_again": true,
+   "mjd": 57738.79150462963,
+   "band": "S",
+   "strongest": 74.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP74926",
+     "snr": 2.8,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP73953",
+     "snr": 3.2,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP74926",
+     "snr": 3.2,
+     "ctrl": 3.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP74007",
+     "snr": 5.6,
+     "ctrl": 4.5,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP74926",
+     "snr": 74.8,
+     "ctrl": 4.6,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP74209",
+     "snr": 17.6,
+     "ctrl": 4.5,
+     "above": true
+    }
+   ],
+   "off_summed": [
+    26.4,
+    11.8
+   ],
+   "others_1khz": 0,
+   "others_10khz": 11,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: OFF scan margin over controls scan 5: +13.1",
+    "D1: a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 29.1 at -264 Hz); chance of an unrelated line 0.030",
+    "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 17.6 at -3.3 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.007"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms077",
+   "star": "HIP75809",
+   "freq": 2489.000654,
+   "drift": -2.7838,
+   "found_again": true,
+   "mjd": 57684.83756944445,
+   "band": "S",
+   "strongest": 35.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 35.3,
+     "ctrl": 37.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP74866",
+     "snr": 3.7,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP75407",
+     "snr": 4.7,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 4.0,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP75499",
+     "snr": 4.2,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.6,
+    13.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 1,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "51% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 29.49 against 23.95)",
+    "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 35.3, 9%, scan 2: S/N 4.1, 69%, scan 4: S/N 4.0, 100%)",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.84,
+    "controls": [
+     11,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_52/holding/spliced_blc0001020304050607_guppi_57684_72366_HIP75809_0051.gpuspec.0000.h5",
+     "scan": 1,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2489.000654,
+     "catalogue_drift": 2.783849,
+     "ra_deg": 232.2966,
+     "dec_deg": 80.448602,
+     "header_dec_deg": 80.4489,
+     "hit_snr": 21.74
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms078",
+   "star": "Hip106811",
+   "freq": 2203.748452,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57634.19982638889,
+   "band": "S",
+   "strongest": 4.7,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "Hip106811",
+     "snr": 4.1,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "Hip105688",
+     "snr": 3.9,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "Hip106811",
+     "snr": 4.7,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "Hip105700",
+     "snr": 4.3,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "Hip106811",
+     "snr": 3.2,
+     "ctrl": 4.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "Hip106107",
+     "snr": 3.8,
+     "ctrl": 4.7,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 5,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 127 noise units at t = 109.5 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms079",
+   "star": "HIP14286",
+   "freq": 2255.007428,
+   "drift": 0.7462,
+   "found_again": true,
+   "mjd": 57760.14502314815,
+   "band": "S",
+   "strongest": 9.8,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP14286",
+     "snr": 3.7,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP13394",
+     "snr": 3.9,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP14286",
+     "snr": 9.8,
+     "ctrl": 8.4,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP13437",
+     "snr": 3.8,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP14286",
+     "snr": 3.3,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP13487",
+     "snr": 4.0,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.7,
+    11.7
+   ],
+   "others_1khz": 1,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 9.77 on the whole scan, 1.76 without it, against 19.68 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms080",
+   "star": "HIP13665",
+   "freq": 2225.552995,
+   "drift": -2.5351,
+   "found_again": true,
+   "mjd": 57760.12181712963,
+   "band": "S",
+   "strongest": 19.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 3.9,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP12597",
+     "snr": 3.7,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 19.6,
+     "ctrl": 11.5,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP12636",
+     "snr": 4.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP13665",
+     "snr": 4.1,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP12679",
+     "snr": 4.3,
+     "ctrl": 5.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.1,
+    13.3
+   ],
+   "others_1khz": 0,
+   "others_10khz": 9,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 54% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 19.6 on the whole scan, 9.95 without it, against 14.98 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms081",
+   "star": "HIP70857",
+   "freq": 2414.024497,
+   "drift": -2.2003,
+   "found_again": true,
+   "mjd": 57691.772361111114,
+   "band": "S",
+   "strongest": 27.3,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70857",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69665",
+     "snr": 4.3,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70857",
+     "snr": 27.3,
+     "ctrl": 15.6,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70485",
+     "snr": 3.8,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70857",
+     "snr": 3.9,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70618",
+     "snr": 4.4,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.4,
+    12.8
+   ],
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "open",
+   "flags": [],
+   "rfi_signs": [],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2400.0,
+      "hi": 2483.5,
+      "kind": "ism",
+      "service": "ISM band"
+     }
+    ],
+    "share_of_full_snr": 0.71,
+    "controls": [
+     23,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_66732_HIP70857_0011.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2414.024497,
+     "catalogue_drift": 2.200293,
+     "ra_deg": 217.342972,
+     "dec_deg": 80.809846,
+     "header_dec_deg": 80.8092,
+     "hit_snr": 15.67
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms082",
+   "star": "HIP23783",
+   "freq": 2489.205215,
+   "drift": -3.09,
+   "found_again": true,
+   "mjd": 57760.203194444446,
+   "band": "S",
+   "strongest": 13.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 4.5,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP22709",
+     "snr": 4.8,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 4.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP22720",
+     "snr": 4.1,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP23783",
+     "snr": 13.0,
+     "ctrl": 13.2,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP22936",
+     "snr": 3.8,
+     "ctrl": 4.5,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.8,
+    13.9
+   ],
+   "others_1khz": 0,
+   "others_10khz": 0,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms083",
+   "star": "HIP112724",
+   "freq": 2273.463915,
+   "drift": 1.5306,
+   "found_again": true,
+   "mjd": 57804.72574074074,
+   "band": "S",
+   "strongest": 7.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP112724",
+     "snr": 7.0,
+     "ctrl": 4.9,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP111569",
+     "snr": 3.7,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP112724",
+     "snr": 4.1,
+     "ctrl": 5.4,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP111670",
+     "snr": 4.0,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP112724",
+     "snr": 4.1,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112317",
+     "snr": 4.3,
+     "ctrl": 4.6,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.0,
+    13.4
+   ],
+   "others_1khz": 1,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 63% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 7.02 on the whole scan, 4.15 without it, against 5.18 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms084",
+   "star": "HIP110774",
+   "freq": 2250.95516,
+   "drift": -4.1614,
+   "found_again": true,
+   "mjd": 57793.165601851855,
+   "band": "S",
+   "strongest": 34.5,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP110774",
+     "snr": 34.5,
+     "ctrl": 33.6,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP109635",
+     "snr": 3.8,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP110774",
+     "snr": 4.1,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP109776",
+     "snr": 5.0,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP110774",
+     "snr": 4.7,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP109798",
+     "snr": 4.8,
+     "ctrl": 5.4,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 1,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 99% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 34.53 on the whole scan, 2.93 without it, against 26.02 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms085",
+   "star": "HIP90376",
+   "freq": 2245.754053,
+   "drift": 3.3196,
+   "found_again": true,
+   "mjd": 57748.634201388886,
+   "band": "S",
+   "strongest": 9.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP90376",
+     "snr": 4.4,
+     "ctrl": 5.0,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP89709",
+     "snr": 4.0,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP90376",
+     "snr": 4.0,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP89734",
+     "snr": 4.3,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP90376",
+     "snr": 9.6,
+     "ctrl": 13.0,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP90102",
+     "snr": 4.0,
+     "ctrl": 5.1,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    12.3,
+    13.5
+   ],
+   "others_1khz": 0,
+   "others_10khz": 10,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 62% of the track's power is in one time sample"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms086",
+   "star": "HIP48714",
+   "freq": 2255.009406,
+   "drift": -0.1722,
+   "found_again": true,
+   "mjd": 57835.140694444446,
+   "band": "S",
+   "strongest": 11.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP48714",
+     "snr": 3.2,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP47655",
+     "snr": 4.2,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP48714",
+     "snr": 3.4,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP47791",
+     "snr": 3.3,
+     "ctrl": 4.0,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP48714",
+     "snr": 11.0,
+     "ctrl": 9.1,
+     "above": true
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP48132",
+     "snr": 2.9,
+     "ctrl": 4.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    10.4,
+    11.3
+   ],
+   "others_1khz": 1,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 11.03 on the whole scan, 2.8 without it, against 21.48 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms087",
+   "star": "HIP14286",
+   "freq": 2255.010275,
+   "drift": -1.3202,
+   "found_again": true,
+   "mjd": 57760.14502314815,
+   "band": "S",
+   "strongest": 9.4,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP14286",
+     "snr": 3.9,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP13394",
+     "snr": 3.1,
+     "ctrl": 4.5,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP14286",
+     "snr": 9.4,
+     "ctrl": 6.3,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP13437",
+     "snr": 3.7,
+     "ctrl": 4.3,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP14286",
+     "snr": 3.4,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP13487",
+     "snr": 4.4,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    11.3,
+    12.2
+   ],
+   "others_1khz": 1,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: 100% of the track's power is in one time sample",
+    "D4: nothing is left of the track without its strongest time sample (S/N 9.41 on the whole scan, 2.57 without it, against 36.54 in its control windows): a flash"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms088",
+   "star": "HIP70952",
+   "freq": 2487.561658,
+   "drift": 3.4439,
+   "found_again": true,
+   "mjd": 57691.7959837963,
+   "band": "S",
+   "strongest": 25.6,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.1,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP69827",
+     "snr": 5.7,
+     "ctrl": 4.9,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 25.6,
+     "ctrl": 8.0,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP70144",
+     "snr": 4.0,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP70952",
+     "snr": 4.1,
+     "ctrl": 5.9,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP70255",
+     "snr": 4.8,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    14.4,
+    13.9
+   ],
+   "others_1khz": 0,
+   "others_10khz": 2,
+   "set": "missed",
+   "status": "open",
+   "flags": [
+    "59% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 14.54 against 10.56)",
+    "the track keeps 57% of its S/N without its strongest time sample (S/N 25.55 on the whole scan, 14.54 without it); steady test signals kept 74% or more",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [],
+   "readers": [],
+   "detail": {
+    "allocation": [
+     {
+      "lo": 2483.5,
+      "hi": 2500.0,
+      "kind": "sat_down",
+      "service": "Mobile satellite downlink"
+     }
+    ],
+    "share_of_full_snr": 0.57,
+    "controls": [
+     21,
+     46
+    ],
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_57/holding/spliced_blc0001020304050607_guppi_57691_68773_HIP70952_0017.gpuspec.0000.h5",
+     "scan": 3,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 2487.561658,
+     "catalogue_drift": -3.43437,
+     "ra_deg": 217.691959,
+     "dec_deg": 63.185786,
+     "header_dec_deg": 63.1856,
+     "hit_snr": 15.25
+    }
+   },
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms089",
+   "star": "HIP74926",
+   "freq": 2415.938197,
+   "drift": -0.4305,
+   "found_again": true,
+   "mjd": 57738.783634259256,
+   "band": "S",
+   "strongest": 62.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP74926",
+     "snr": 21.5,
+     "ctrl": 4.2,
+     "above": true
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP73953",
+     "snr": 42.3,
+     "ctrl": 10.2,
+     "above": true
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP74926",
+     "snr": 62.0,
+     "ctrl": 24.9,
+     "above": true
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP74007",
+     "snr": 6.5,
+     "ctrl": 16.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP74926",
+     "snr": 3.2,
+     "ctrl": 18.1,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP74209",
+     "snr": 2.9,
+     "ctrl": 37.2,
+     "above": false
+    }
+   ],
+   "off_summed": [
+    51.7,
+    52.0
+   ],
+   "others_1khz": 0,
+   "others_10khz": 24,
+   "set": "missed",
+   "status": "closed",
+   "kind": "local",
+   "verdict": "rfi_probable",
+   "why": [
+    "D1: OFF scan margin over controls scan 1: +32.1",
+    "D1: a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 42.3 at -17 Hz); chance of an unrelated line 0.030",
+    "D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 42.3 at -16.7 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.026"
+   ],
+   "rule": "D1",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms090",
+   "star": "HIP75809",
+   "freq": 2490.080791,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57684.83756944445,
+   "band": "S",
+   "strongest": 4.0,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 4.0,
+     "ctrl": 19.2,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP74866",
+     "snr": 3.9,
+     "ctrl": 5.2,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 4.0,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP75407",
+     "snr": 4.6,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP75809",
+     "snr": 4.0,
+     "ctrl": 5.3,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP75499",
+     "snr": 4.4,
+     "ctrl": 4.8,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 4,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 165 noise units at t = 0.0 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms091",
+   "star": "HIP86620",
+   "freq": 2201.467795,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57746.71729166667,
+   "band": "S",
+   "strongest": 4.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP86620",
+     "snr": 3.9,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP85585",
+     "snr": 4.0,
+     "ctrl": 5.6,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP86620",
+     "snr": 4.2,
+     "ctrl": 4.9,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP86525",
+     "snr": 4.1,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP86620",
+     "snr": 3.3,
+     "ctrl": 4.4,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP86630",
+     "snr": 3.9,
+     "ctrl": 5.0,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 0,
+   "others_10khz": 3,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_recovered",
+   "why": [],
+   "rule": null,
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  },
+  {
+   "id": "ms092",
+   "star": "HIP113357",
+   "freq": 2206.154463,
+   "drift": null,
+   "found_again": false,
+   "mjd": 57761.031018518515,
+   "band": "S",
+   "strongest": 4.2,
+   "scans": [
+    {
+     "n": 1,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 4.2,
+     "ctrl": 4.7,
+     "above": false
+    },
+    {
+     "n": 2,
+     "role": "OFF",
+     "source": "HIP112359",
+     "snr": 3.6,
+     "ctrl": 4.8,
+     "above": false
+    },
+    {
+     "n": 3,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 3.7,
+     "ctrl": 5.1,
+     "above": false
+    },
+    {
+     "n": 4,
+     "role": "OFF",
+     "source": "HIP112495",
+     "snr": 5.0,
+     "ctrl": 4.8,
+     "above": true
+    },
+    {
+     "n": 5,
+     "role": "ON",
+     "source": "HIP113357",
+     "snr": 1.7,
+     "ctrl": 4.6,
+     "above": false
+    },
+    {
+     "n": 6,
+     "role": "OFF",
+     "source": "HIP112918",
+     "snr": 3.2,
+     "ctrl": 5.6,
+     "above": false
+    }
+   ],
+   "off_summed": null,
+   "others_1khz": 1,
+   "others_10khz": 8,
+   "set": "missed",
+   "status": "closed",
+   "kind": "none",
+   "verdict": "not_a_tone",
+   "why": [
+    "D4: no tone at the catalogue position; the scan holds a burst of 148 noise units at t = 36.5 s"
+   ],
+   "rule": "D4",
+   "repeat": null,
+   "session": null,
+   "satellites": null,
+   "sat_doppler": null
+  }
+ ]
+}

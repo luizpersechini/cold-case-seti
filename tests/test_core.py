@@ -2009,3 +2009,24 @@ def test_reworded_reasons_are_the_published_ones():
         assert site._reworded(cid, two, {}) == (two, {})
         assert site._reworded(cid, ["D1: another"], {}) == (["D1: another"], {})
     assert site._reworded("q00001", ["D7: old"], {}) == (["D7: old"], {})
+
+
+def test_the_missed_set_is_a_set_of_the_site():
+    """The signals of the 96 observations a wrong band label hid have their
+    own table, their pages under /m/, and enter the totals of the home page."""
+    import json
+
+    from coldcase import site
+
+    st = site.SETS["missed"]
+    assert (st["table"], st["prefix"], st["pages"]) == ("missed", "ms", "m")
+    assert site.href({"set": "missed", "id": "ms001"}) == "/m/ms001/"
+    assert site.SET_CRUMB["missed"][0] == "/missed/"
+    d = json.loads((site.DATA / "missed.json").read_text())
+    t = d["totals"]
+    assert t["examined"] == len(d["cases"]) == st["drawn"]
+    assert t["open"] + t["closed"] == t["examined"]
+    assert all(c["id"].startswith("ms") and c["set"] == "missed" for c in d["cases"])
+    led = json.loads((site.DATA / "ledger.json").read_text())["totals"]
+    h = site.home_totals(led, site.SETS)
+    assert h["missed_open"] == t["open"] and h["all_sets"] == 4

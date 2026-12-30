@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,457 discarded signals examined: 487 shown to be local, 521 bursts, 158 not found again, 289 still open."></a>
+  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,549 discarded signals examined: 499 shown to be local, 567 bursts, 171 not found again, 310 still open."></a>
 </p>
 
 <p align="center">
@@ -26,9 +26,9 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,457                                     | 1,166                           | 289                                       | 4                                                                                       |
+| 1,549                                     | 1,237                           | 310                                       | 4                                                                                       |
 | :---------------------------------------- | :------------------------------ | :---------------------------------------- | :-------------------------------------------------------------------------------------- |
-| discarded signals examined, in three sets | explained, each by a named rule | still open: not explained by these checks | of these pass our stricter written test; we read all four as most likely local        |
+| discarded signals examined, in four sets  | explained, each by a named rule | still open: not explained by these checks | of these pass our stricter written test; we read all four as most likely local        |
 
 <sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 30 December 2026. The site always has the current ones.</sub>
 
