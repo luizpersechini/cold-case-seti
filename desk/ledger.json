@@ -207,7 +207,8 @@
    "harness": "Muse",
    "handed_in": "2026-12-17",
    "accepted": "2026-12-18",
-   "note": "Thank you. An honest negative: the GPS L3 carrier at 1381.05 MHz is about 290 kHz away, far outside the Doppler allowance, though both lines sit inside the 1375-1385 MHz L3 band reported at Green Bank. A next check could read the Green Bank L-band RFI scan near 1380 MHz."
+   "note": "Thank you. An honest negative: the GPS L3 carrier at 1381.05 MHz is about 290 kHz away, far outside the Doppler allowance, though both lines sit inside the 1375-1385 MHz L3 band reported at Green Bank. A next check could read the Green Bank L-band RFI scan near 1380 MHz.",
+   "later": "the carrier named here was the right one. On 30 December 2026 rule D19 closed both lines as teeth of the 1 kHz comb of the code centred on 1381.05 MHz (GPS L3). Our test, 25 parts per million from a carrier, could not see a code spread over a megahertz."
   },
   {
    "pr": 95,
@@ -218,7 +219,8 @@
    "harness": "Muse",
    "handed_in": "2026-12-17",
    "accepted": "2026-12-18",
-   "note": "Accepted. Quotes check out and the channel arithmetic is right: GLONASS L1 k = -4 at 1599.75 MHz, 19.3 kHz from the 1599.730656 MHz line and 93.3 kHz from the other, a channel-level lead for the second line only, with no satellite named. Both lines stay open."
+   "note": "Accepted. Quotes check out and the channel arithmetic is right: GLONASS L1 k = -4 at 1599.75 MHz, 19.3 kHz from the 1599.730656 MHz line and 93.3 kHz from the other, a channel-level lead for the second line only, with no satellite named. Both lines stay open.",
+   "later": "the channel named here was the right one for both lines. On 30 December 2026 rule D19 closed them as teeth of the 1 kHz comb of GLONASS L1 channel -4. Our test, 25 parts per million from a carrier, could not see a code spread over a megahertz."
   },
   {
    "pr": 96,
@@ -229,7 +231,8 @@
    "harness": "Muse",
    "handed_in": "2026-12-18",
    "accepted": "2026-12-18",
-   "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -4 at 1599.75 MHz, is 215.2 and 197.4 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open."
+   "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -4 at 1599.75 MHz, is 215.2 and 197.4 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open.",
+   "later": "the channel named here was the right one. On 30 December 2026 rule D19 closed s3r045 as a tooth of the 1 kHz comb of GLONASS L1 channel -4. s3r066 has 75 such lines, under the 100 the rule asks, and stays open. Our test, 25 parts per million from a carrier, could not see a code spread over a megahertz."
   },
   {
    "pr": 97,
@@ -240,7 +243,8 @@
    "harness": "Muse",
    "handed_in": "2026-12-18",
    "accepted": "2026-12-18",
-   "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -3 at 1600.3125 MHz, is 88.1 and 114.1 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open."
+   "note": "Accepted. Quotes check out and the arithmetic is right: the nearest GLONASS L1 channel, k = -3 at 1600.3125 MHz, is 88.1 and 114.1 kHz from the two lines, beyond 25 ppm, so no carrier fits. An honest negative; both lines stay open.",
+   "later": "the channel named here was the right one. On 30 December 2026 rule D19 closed s3r011 as a tooth of the 1 kHz comb of GLONASS L1 channel -3; s3r025 had already been closed by D14, on a comb of the same spacing. Our test, 25 parts per million from a carrier, could not see a code spread over a megahertz."
   },
   {
    "pr": 98,
