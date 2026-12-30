@@ -31,11 +31,12 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
+from . import db
 from . import dedoppler as dd
 from .curvature import ids_for
 from .remote import ROOT
 
-HITS = ROOT / "data" / "derived" / "work" / "hits.duckdb"
+HITS = db.DB_PATH
 WINDOW_MIN = 30.0
 GUARD_HZ = 300.0  # D3 and D7 look within this
 DELTA = 0.02  # Hz/s, about two search steps
@@ -56,10 +57,21 @@ def _db():
     return _con
 
 
-def other_hits(target, mjd, freq_mhz, w_hz):
+def band_of(target, mjd, freq_mhz):
+    """The band of the observation that holds the line, as its scans are
+    labelled. The two receivers overlap from 1.7 to 1.95 GHz, and until 30
+    December 2026 the band was guessed from the frequency (under 1950 MHz:
+    L), so an S-band line there was compared with L-band scans, which hold no
+    star observed with it. The guess is kept for a line with no observation
+    in the tables."""
+    cad = db.cadence_for(_db(), target, mjd)
+    return cad[0]["band"] if cad else ("L" if freq_mhz < 1950 else "S")
+
+
+def other_hits(target, mjd, freq_mhz, w_hz, band=None):
     """(source, offset Hz, drift) of catalogued lines toward other stars in the
     same band within WINDOW_MIN minutes, between GUARD_HZ and w_hz away."""
-    band = "L" if freq_mhz < 1950 else "S"
+    band = band or band_of(target, mjd, freq_mhz)
     return (
         _db()
         .execute(
@@ -96,16 +108,19 @@ def measure(cid, bundle, w_hz=W_HZ):
     )
 
 
-def measure_at(cid, target, mjd, freq_mhz, drift, step, w_hz=W_HZ):
-    """measure() for a line given directly; drift in the data's sign."""
+def measure_at(cid, target, mjd, freq_mhz, drift, step, w_hz=W_HZ, band=None):
+    """measure() for a line given directly; drift in the data's sign. `band`
+    is for a line moved to a scan that is not its own (tools/d13_null.py)."""
     d_cat = -drift  # the hit tables' sign
-    rows = other_hits(target, mjd, freq_mhz, w_hz)
+    band = band or band_of(target, mjd, freq_mhz)
+    rows = other_hits(target, mjd, freq_mhz, w_hz, band)
     n = stars(rows, d_cat)
     ties = int(sum(stars(rows, g) >= n for g in GRID)) if n else len(GRID)
     out = {
         "case": cid,
         "freq_mhz": freq_mhz,
         "drift_hz_s": drift,
+        "band": band,
         "w_hz": w_hz,
         "other_stars": len({r[0] for r in rows}),
         "stars_matched": n,

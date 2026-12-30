@@ -74,7 +74,7 @@ REACH_HZ = recur.REACH_HZ
 DRAWS = 5000
 D11_K = 200  # fixed factor: D11 may be run on at most this many events
 CHANCE_MAX = 0.05
-CACHE = remote.ROOT / "data" / "derived" / "work"
+CACHE = db.DB_PATH.parent  # beside the tables it was read from
 
 
 class Band:

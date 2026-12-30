@@ -126,9 +126,11 @@ def main():
             "order by file_id, freq"
         )
         con.execute(f"""create or replace table scans as
-            select s.*, h.fmed, case when h.fmed < 1950 then 'L' else 'S' end as band
+            select s.*, h.fmed,
+                coalesce({db.by_folder("s.dir")}, h.band, 'S') as band
             from '{pq_dir}/scans.parquet' s
-            left join (select file_id, median(freq) fmed from hits group by 1) h using (file_id)""")
+            left join (select file_id, median(freq) fmed, {db.LOWEST_SQL} band
+                from hits group by 1) h using (file_id)""")
     n_hits = con.execute("select count(*) from hits").fetchone()[0]
     scans = con.execute("select file_id from scans").fetchall()
     uniq = db.unique_scans(con)

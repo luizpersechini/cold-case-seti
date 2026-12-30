@@ -2446,3 +2446,68 @@ within the line's own scan. The stored number stays, with a note on the page.
 s3r112 and s3r143 are open and sit in combs of 100 Hz in all six scans. D14
 cannot decide them: it asks that 2% or less of the places on the comb be as
 bright as the line, and at 100 Hz one channel is already 2.8%.
+
+## The comb check had skipped most open signals (30 December)
+
+A review of the code found two faults; measuring them found a third, larger
+one. Scripts and outputs are in `cases/band_2026-12-30/` (private). Everything
+was measured on the corrected copy of the hit tables (`COLDCASE_DATA=data/fixed`).
+
+The band in the comb check (D13, `coldcase/comb.py`). It took the band from the
+frequency, L under 1950 MHz. The two receivers overlap from 1.7 to 1.95 GHz.
+Of the 1,457 published cases, 62 are S-band observations under 1950 MHz, and
+for 50 of them the check saw no other star at all, because it looked among
+L-band scans. The band is now that of the case's own observation
+(`comb.band_of`); the guess stays only for a line with no observation in the
+tables. `tools/d13_null.py` follows.
+
+The band label. The rule of 28 December (the lowest hit of the scan, not yet
+committed then) gets one scan wrong: `guppi_57683_75695_HIP86087_0029`, L band,
+in two copies (file ids 3847 and 11169), whose only hit is at 1926.0 MHz. That
+took the observation of HIP86087 it belongs to (cadence 938) out of the
+corrected copy. The folder the survey filed each scan in (`Lband_headquarters`,
+`Sband_headquarters`) agrees with the lowest hit on every other scan of the
+26,607, so the label now goes by the folder, and by the lowest hit where the
+folder says nothing (`db.by_folder`, `db.BAND_SQL`). No published case is toward
+HIP86087. Still to do: put that observation back in the copy, and the query in
+`tools/missed.py`, which is running and is not in this commit.
+
+The check had not been run. It was run by hand on 14 December on the open
+events of the 771 and never became part of a run. Of the 307 signals open
+today (members of events counted), 170 had a record: 165 of 169 in the 771,
+5 of 35 in the second set, none of 103 in the third.
+
+The calibration again, on the same 144 events closed as local and 1,386
+controls, with the right band: at one star, 3 kHz flags 8 events (was 7),
+10 kHz flags 10 (was 9), 30 kHz flags 14 (was 13). The controls and the cells
+for two and three stars are as they were. Eleven records changed, all S-band
+lines under 1950 MHz. The pair kept by the rule is the same, 30 kHz and one
+star.
+
+The chance figure was too low, for another reason. This notebook gave 1 flag
+in 720 moves to other days. The same test today gives 7 in 730 (146 events
+now), with the old band rule and with the new one alike. With 40 moves an
+event and not 5: 43 in 5,840, 0.7%, from 9 of the 146 events, and 36 of the 43
+from four of them: f025 (1595.883 MHz, 14 of 40), f011 (1437.505 MHz, 11),
+q00516 (1437.492 MHz, 6) and f033 (2257.477 MHz, 5). A rate carried by so few
+events cannot be read from five moves each. The units of the Desk still say 1
+of 720.
+
+Run on the 307 with the right band, the check flags 23; the site showed 3
+(q00192, q00766, s3r092). The 20 new ones: q00167 and its member q00168;
+s3r020, s3r045, s3r050, s3r054, s3r073, s3r110, s3r112, s3r128, s3r143, s3r171,
+s3r172, s3r205 and s3r233; s4a205, s4a218, s4a235, s4a283 and s4a345. Four of
+them needed the right band: s3r112, s3r143, s3r205 and s4a205. Three rest on
+one line toward one star: q00167, q00168 and s3r050. No published flag went
+away or changed its text.
+
+The 19 pages carry the flag now (q00168 has none of its own). The flags went
+into `site_data` by a script that adds what an export would write and nothing
+else; an export would also have taken the blind search's newer report. An
+export today would differ in one more place, q00613, which stays as it is. The
+records of closed cases were not written again: flags show only on open pages,
+and 12 closed cases of the 771 hold a record from before the parameters were
+fixed that says no flag where the check now says flag.
+
+No case opened or closed. s3r112 and s3r143, the two open signals in combs of
+100 Hz, are among the flagged.

@@ -6,6 +6,28 @@ from .remote import DATA
 
 DB_PATH = DATA / "derived" / "work" / "hits.duckdb"
 MAX_GAP_S = 15 * 60
+# A scan's band, from the folder the survey filed it in (Lband_headquarters,
+# Sband_headquarters). Where the folder says nothing, from the lowest frequency
+# the scan holds: the S-band receiver records nothing under 1.7 GHz. Until
+# 2026-12-28 the label went by the median of the hits (under 1950 MHz: L),
+# which called 203 S-band scans L and hid 96 observations: find_cadences wants
+# six scans of one band in a row. The lowest frequency alone gets one scan
+# wrong, an L-band scan whose only hit is at 1926 MHz, and loses its
+# observation.
+S_FROM_MHZ = 1700.0
+LOWEST_SQL = f"case when min(freq) < {S_FROM_MHZ} then 'L' else 'S' end"
+
+
+def by_folder(col):
+    """SQL for the band named in a scan's folder, null if it names none."""
+    return (
+        f"case when {col} ilike '%Lband%' then 'L' "
+        f"when {col} ilike '%Sband%' then 'S' end"
+    )
+
+
+# over the hits of one scan joined to `scans`
+BAND_SQL = f"coalesce({by_folder('any_value(dir)')}, {LOWEST_SQL})"
 SCAN_COLS = ("file_id", "name", "source", "mjd", "band", "n_hits", "ra", "dec")
 
 

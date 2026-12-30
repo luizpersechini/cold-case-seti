@@ -18501,9 +18501,12 @@
    "set": "third",
    "status": "open",
    "flags": [
-    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 40 more such lines in one of them put the chance of an unrelated line at 1.00"
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 40 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "10 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0383 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case"
    ],
-   "rfi_signs": [],
+   "rfi_signs": [
+    "comb toward other stars (D13)"
+   ],
    "members": [],
    "readers": [
     {
@@ -19745,9 +19748,11 @@
    "set": "third",
    "status": "open",
    "flags": [
+    "4 lines toward 3 other stars within 30 kHz and 30 min share the line's drift (+0.0670 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.6% of drifts match as many; not enough to close a case",
     "in a satellite downlink band (Space operation / space research / Earth exploration downlink, 2200 to 2290 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "rfi_signs": [
+    "comb toward other stars (D13)",
     "satellite band"
    ],
    "members": [],
@@ -21332,8 +21337,12 @@
    "others_10khz": 5,
    "set": "third",
    "status": "open",
-   "flags": [],
-   "rfi_signs": [],
+   "flags": [
+    "9 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (-0.0383 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.6% of drifts match as many; not enough to close a case"
+   ],
+   "rfi_signs": [
+    "comb toward other stars (D13)"
+   ],
    "members": [],
    "readers": [
     {
@@ -25909,9 +25918,11 @@
    "set": "third",
    "status": "open",
    "flags": [
+    "2 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (+3.5874 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.1% of drifts match as many; not enough to close a case",
     "in a satellite downlink band (Meteorological satellite downlink; mobile uplink, 1695 to 1710 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "rfi_signs": [
+    "comb toward other stars (D13)",
     "satellite band"
    ],
    "members": [],
@@ -32195,9 +32206,12 @@
     "a line -983 Hz from the predicted place in OFF scan 1 (S/N 159.8) stands at the same place in the on-star scan too: a neighbour of this line, not the line itself",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 90.1 at -13.1 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
     "58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.83 against 21.11)",
-    "the track keeps 51% of its S/N without its strongest time sample (S/N 46.98 on the whole scan, 23.83 without it); steady test signals kept 74% or more"
+    "the track keeps 51% of its S/N without its strongest time sample (S/N 46.98 on the whole scan, 23.83 without it); steady test signals kept 74% or more",
+    "9 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0296 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.2% of drifts match as many; not enough to close a case"
    ],
-   "rfi_signs": [],
+   "rfi_signs": [
+    "comb toward other stars (D13)"
+   ],
    "members": [],
    "readers": [
     {

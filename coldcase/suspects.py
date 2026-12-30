@@ -37,16 +37,15 @@ BESIDE_KHZ = (3.0, 30.0)  # where those places are, on both sides
 N_BESIDE = 40
 TOGETHER = 0.9  # correlation, scan by scan, of two lines of one family
 MONTH_MIN = 10  # a month with fewer scans is not shown
-S_FROM = 1700.0  # MHz: the S-band receiver records nothing lower
 DAY0 = "timestamp '1858-11-17'"
 
 
 def sort_scans(con):
-    """Band of each scan from the frequencies it holds. The `band` column of
-    `scans` goes by the middle of the hits, and calls 203 S-band scans L."""
+    """Band of each scan from the frequencies it holds (db.BAND_SQL). The
+    `band` column of a database built before 2026-12-28 is wrong for 203."""
     con.execute(
         "create or replace temp table sb as select file_id, any_value(mjd) mjd, "
-        f"case when min(freq) >= {S_FROM} then 'S' else 'L' end band "
+        f"{db.BAND_SQL} band "
         "from hits_u join scans using (file_id) group by file_id"
     )
 

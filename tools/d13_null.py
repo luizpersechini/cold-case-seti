@@ -121,10 +121,12 @@ def null():
             continue
         scan = next(x for x in b["scans"] if x["pos"] == s["seed_pos"])
         step = dd.drift_step(scan["chan_hz"], scan["tsamp_s"], scan["n_time"])
-        band = "L" if s["freq_mhz"] < 1950 else "S"
+        band = comb.band_of(b["case"]["target"], scan["mjd"], s["freq_mhz"])
         pool = [x for x in scans[band] if abs(x[1] - scan["mjd"]) > 1]
         for src, mjd in rng.sample(pool, PER_EVENT):
-            r = comb.measure_at(cid, src, mjd, s["freq_mhz"], s["drift"], step)
+            r = comb.measure_at(
+                cid, src, mjd, s["freq_mhz"], s["drift"], step, band=band
+            )
             n += 1
             flagged += r["flag"]
             out.append(

@@ -1548,13 +1548,13 @@ def test_suspects_centre_and_band():
     from coldcase import suspects
 
     con = duckdb.connect()
-    con.execute("create table scans (file_id int, mjd double, band text)")
+    con.execute("create table scans (file_id int, mjd double, band text, dir text)")
     con.execute("create table hits_u (file_id int, freq double)")
     rows = []
     for i in range(20):
-        con.execute("insert into scans values (?, ?, 'L')", [i, 57400.0 + i])
+        con.execute("insert into scans values (?, ?, 'L', null)", [i, 57400.0 + i])
         rows += [(i, 1500.0 + (i % 5) * 1e-4), (i, 1100.0)]
-    con.execute("insert into scans values (99, 57500, 'L')")
+    con.execute("insert into scans values (99, 57500, 'L', null)")
     rows += [(99, 1800.0), (99, 1900.0), (99, 2600.0)]
     con.executemany("insert into hits_u values (?, ?)", rows)
     suspects.sort_scans(con)
@@ -1577,6 +1577,67 @@ def test_suspects_peaks_and_families():
     table = [{"freq": 1694.2974, "tol": 400.0, "name": "pilot"}]
     assert suspects.name_of(1694.2972, table)["name"] == "pilot"
     assert suspects.name_of(1694.2968, table) is None
+
+
+def test_band_goes_by_the_folder_then_the_lowest_frequency():
+    """An S-band scan crowded near 1930 MHz was called L by its median. An
+    L-band scan whose one hit is at 1926 MHz is called S by its lowest hit."""
+    duckdb = pytest.importorskip("duckdb")
+    from coldcase import db
+
+    con = duckdb.connect()
+    con.execute("create table h (file_id int, freq double)")
+    con.execute("create table scans (file_id int, dir varchar)")
+    con.executemany(
+        "insert into h values (?, ?)",
+        [(1, 1100.0), (1, 1930.0), (1, 1931.0)]
+        + [(2, 1800.0), (2, 1930.0), (2, 1931.0), (2, 2600.0)]
+        + [(3, 1926.0), (4, 1926.0), (5, 1500.0)],
+    )
+    con.executemany(
+        "insert into scans values (?, ?)",
+        [
+            (1, "x/Lband_headquarters/all_dats"),
+            (2, "x/Sband_headquarters/all_dats/sg1_Sband"),
+            (3, "x/Lband_headquarters/all_dats"),
+            (4, "somewhere/else"),  # no folder to go by: the lowest hit
+            (5, "somewhere/else"),
+        ],
+    )
+    got = con.execute(
+        f"select file_id, {db.BAND_SQL} from h join scans using (file_id) "
+        "group by 1 order by 1"
+    )
+    assert got.fetchall() == [(1, "L"), (2, "S"), (3, "L"), (4, "S"), (5, "L")]
+    one = con.execute(f"select {db.by_folder('dir')} from scans order by file_id")
+    assert [r[0] for r in one.fetchall()] == ["L", "S", "L", None, None]
+
+
+def test_comb_check_asks_the_observation_for_its_band(monkeypatch):
+    """The receivers overlap from 1.7 to 1.95 GHz: an S-band line at 1923 MHz
+    was compared with L-band scans, which hold no star observed with it."""
+    pytest.importorskip("duckdb")
+    from coldcase import comb, db
+
+    asked = []
+
+    def rows(target, mjd, freq_mhz, w_hz, band=None):
+        asked.append(band)
+        return [("HIP2", 5_000.0, 0.5), ("HIP3", -8_000.0, 0.5)] if band == "S" else []
+
+    monkeypatch.setattr(comb, "_db", lambda: None)
+    monkeypatch.setattr(comb, "other_hits", rows)
+    monkeypatch.setattr(db, "cadence_for", lambda con, t, mjd: [{"band": "S"}] * 6)
+    r = comb.measure_at("x", "HIP1", 57900.0, 1923.3, -0.5, 0.0096)
+    assert asked == ["S"] and r["band"] == "S" and r["stars_matched"] == 2 and r["flag"]
+    # no observation in the tables: the old guess
+    monkeypatch.setattr(db, "cadence_for", lambda con, t, mjd: None)
+    assert comb.band_of("HIP1", 57900.0, 1923.3) == "L"
+    assert comb.band_of("HIP1", 57900.0, 2200.0) == "S"
+    # a line moved to another star's scan keeps its own band
+    asked.clear()
+    comb.measure_at("x", "HIP9", 57000.0, 1923.3, -0.5, 0.0096, band="S")
+    assert asked == ["S"]
 
 
 def _slice(**kw):
