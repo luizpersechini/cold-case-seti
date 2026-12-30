@@ -17,7 +17,9 @@ Comb check (D13): toward other stars observed within 30 minutes, in the same
 band, lines lie within 30 kHz of this one and share its drift (within
 0.02 Hz/s). A satellite downlink with several carriers looks like this. The
 code flags this and closes nothing: 4 of 1,386 test signals are flagged, and
-1 of 720 events moved to other days. Notebook, D13:
+43 of 5,840 times that an event closed as local is moved to another day
+(0.7%; until 30 December 2026 this said 1 of 720, from a draw too small).
+Notebook, D13:
 https://github.com/luizpersechini/cold-case-seti/blob/main/docs/notebook.md
 
 ## What to do
