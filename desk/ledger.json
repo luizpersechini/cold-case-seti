@@ -1076,6 +1076,17 @@
    "handed_in": "2026-12-30",
    "accepted": "2026-12-30",
    "note": "Accepted. The quote is in ETSI TS 102 497 V1.2.1 word for word, and your first prediction holds in the survey's own tables: the hits that sit in 100 Hz combs between 1920 and 1930 MHz stand in five clumps, one by each of the five carriers, with 28, 6, 0 and 0 of them in the 100 kHz bins at the four midpoints. The kind of system is named; no device is."
+  },
+  {
+   "pr": 265,
+   "unit": "refute-41",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-30",
+   "note": "Accepted. Measured in the data along the comb's own path: the comb slows from +0.076 to about +0.03 Hz/s, the line's tooth is 13.5 Hz below the prediction in row 1 and 8.8 Hz below in row 6, and beside the other teeth it is at most 1.02 times as bright on the star and 1.00 off it. The closure holds."
   }
  ]
 }
