@@ -47,7 +47,7 @@
   "id": "D7",
   "name": "The same half hour",
   "plain": "The line is there toward other stars within 30 minutes.",
-  "closed": 1,
+  "closed": 0,
   "tested": "0 of 92 pretend events wrongly closed; 78 of 92 added tones caught"
  },
  {

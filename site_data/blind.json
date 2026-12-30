@@ -41,14 +41,14 @@
    "star": "AND_I",
    "lines": 15,
    "freq": [
-    1712.479462,
+    1712.47961,
     1712.515839
    ],
    "drift": [
     -1.3202,
-    3.8649
+    4.3432
    ],
-   "strongest": 170.4,
+   "strongest": 147.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -73,14 +73,14 @@
    "star": "MESSIER59",
    "lines": 15,
    "freq": [
-    1774.969271,
+    1774.969283,
     1775.037025
    ],
    "drift": [
     -1.3489,
-    1.9324
+    1.875
    ],
-   "strongest": 51.9,
+   "strongest": 49.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -110,9 +110,9 @@
    ],
    "drift": [
     -0.1626,
-    0.0765
+    0.067
    ],
-   "strongest": 39.1,
+   "strongest": 37.3,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -129,14 +129,14 @@
    "star": "AND_XI",
    "lines": 7,
    "freq": [
-    1856.428859,
-    1856.451859
+    1856.428862,
+    1856.451862
    ],
    "drift": [
-    0.0096,
+    0.0,
     0.0096
    ],
-   "strongest": 30.7,
+   "strongest": 87.9,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -156,13 +156,13 @@
    "lines": 5,
    "freq": [
     1661.954565,
-    1661.957236
+    1661.957244
    ],
    "drift": [
-    -0.1339,
+    -0.2105,
     0.2105
    ],
-   "strongest": 35.5,
+   "strongest": 34.2,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -177,14 +177,14 @@
    "star": "NGC3226",
    "lines": 4,
    "freq": [
-    1889.97458,
-    1890.034977
+    1889.974591,
+    1890.034944
    ],
    "drift": [
-    -0.0478,
+    -0.0383,
     0.1148
    ],
-   "strongest": 100.9,
+   "strongest": 94.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -198,14 +198,14 @@
    "star": "SEXA",
    "lines": 4,
    "freq": [
-    1661.958507,
-    1661.966171
+    1661.958493,
+    1661.966185
    ],
    "drift": [
-    -0.0861,
-    0.1052
+    0.0287,
+    0.0383
    ],
-   "strongest": 39.9,
+   "strongest": 37.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -220,13 +220,13 @@
    "lines": 4,
    "freq": [
     1683.299358,
-    1683.34433
+    1683.344324
    ],
    "drift": [
     -0.0765,
-    0.0287
+    0.0096
    ],
-   "strongest": 38.1,
+   "strongest": 36.9,
    "rfi_signs": [
     "ground-like drift (D12)",
     "satellite band"
@@ -250,7 +250,7 @@
     -0.5644,
     0.1626
    ],
-   "strongest": 35.6,
+   "strongest": 34.2,
    "rfi_signs": [
     "satellite band"
    ],
@@ -267,13 +267,13 @@
    "lines": 3,
    "freq": [
     1121.982442,
-    1121.985538
+    1121.982708
    ],
    "drift": [
-    -0.0383,
-    3.7501
+    -4.5823,
+    -0.0383
    ],
-   "strongest": 65.7,
+   "strongest": 63.5,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -293,7 +293,7 @@
     -0.0861,
     0.067
    ],
-   "strongest": 55.7,
+   "strongest": 54.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -313,7 +313,7 @@
     0.0383,
     0.0574
    ],
-   "strongest": 46.5,
+   "strongest": 43.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -327,13 +327,13 @@
    "lines": 3,
    "freq": [
     1661.959285,
-    1661.959297
+    1661.959285
    ],
    "drift": [
-    -0.0383,
-    0.1339
+    0.0478,
+    0.0478
    ],
-   "strongest": 44.7,
+   "strongest": 42.0,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -347,13 +347,13 @@
    "lines": 3,
    "freq": [
     1120.015263,
-    1120.015316
+    1120.015263
    ],
    "drift": [
-    -0.0957,
+    0.0765,
     0.0765
    ],
-   "strongest": 19.9,
+   "strongest": 19.7,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -366,14 +366,14 @@
    "star": "WLM",
    "lines": 3,
    "freq": [
-    1855.991054,
-    1856.008491
+    1855.991001,
+    1856.008564
    ],
    "drift": [
-    -0.0096,
-    -0.0096
+    0.0,
+    0.0
    ],
-   "strongest": 19.0,
+   "strongest": 37.8,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -393,9 +393,9 @@
    ],
    "drift": [
     0.2679,
-    0.9184
+    0.9088
    ],
-   "strongest": 17.5,
+   "strongest": 16.7,
    "rfi_signs": [
     "satellite band"
    ],
@@ -410,14 +410,14 @@
    "star": "MAFFEI2",
    "lines": 3,
    "freq": [
-    1140.002025,
+    1140.00202,
     1140.002321
    ],
    "drift": [
     0.0096,
-    0.1148
+    0.1435
    ],
-   "strongest": 16.5,
+   "strongest": 16.0,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -432,14 +432,14 @@
    "star": "NGC0185",
    "lines": 2,
    "freq": [
-    1121.9817,
-    1121.981703
+    1121.981698,
+    1121.981698
    ],
    "drift": [
-    -0.0191,
-    0.067
+    0.0,
+    0.0
    ],
-   "strongest": 59.7,
+   "strongest": 56.3,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -453,14 +453,14 @@
    "star": "NGC0628",
    "lines": 2,
    "freq": [
-    1121.982297,
-    1121.982305
+    1121.9823,
+    1121.9823
    ],
    "drift": [
-    -0.0096,
-    0.0478
+    0.0287,
+    0.0287
    ],
-   "strongest": 58.4,
+   "strongest": 55.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -473,13 +473,13 @@
    "lines": 2,
    "freq": [
     1121.982314,
-    1121.982319
+    1121.982314
    ],
    "drift": [
-    -0.0096,
+    0.0191,
     0.0191
    ],
-   "strongest": 57.3,
+   "strongest": 57.0,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -500,7 +500,7 @@
     -0.22,
     0.0191
    ],
-   "strongest": 52.9,
+   "strongest": 53.4,
    "rfi_signs": [
     "satellite band"
    ],
@@ -514,14 +514,14 @@
    "star": "NGC4239",
    "lines": 2,
    "freq": [
-    1121.980517,
+    1121.98052,
     1121.98052
    ],
    "drift": [
-    -0.0383,
+    0.0287,
     0.0287
    ],
-   "strongest": 50.5,
+   "strongest": 49.7,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -533,14 +533,14 @@
    "star": "AND_I",
    "lines": 2,
    "freq": [
-    1680.984282,
+    1680.984316,
     1680.984316
    ],
    "drift": [
     -0.0191,
     -0.0191
    ],
-   "strongest": 41.1,
+   "strongest": 36.0,
    "rfi_signs": [
     "ground-like drift (D12)",
     "satellite band"
@@ -555,14 +555,14 @@
    "star": "NGC4489",
    "lines": 2,
    "freq": [
-    1121.979894,
-    1121.9799
+    1121.979919,
+    1121.979919
    ],
    "drift": [
-    -0.0383,
-    0.0383
+    0.0,
+    0.0
    ],
-   "strongest": 32.7,
+   "strongest": 34.6,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -575,13 +575,13 @@
    "lines": 2,
    "freq": [
     1121.976787,
-    1121.97974
+    1121.979743
    ],
    "drift": [
-    -0.0861,
+    -0.0957,
     0.0765
    ],
-   "strongest": 30.7,
+   "strongest": 30.0,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -593,14 +593,14 @@
    "star": "NGC1400",
    "lines": 2,
    "freq": [
-    1890.030909,
+    1890.030915,
     1890.030915
    ],
    "drift": [
     -0.0383,
-    0.0096
+    -0.0383
    ],
-   "strongest": 30.2,
+   "strongest": 29.9,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -613,13 +613,13 @@
    "lines": 2,
    "freq": [
     1599.968567,
-    1599.968576
+    1599.968567
    ],
    "drift": [
     0.1148,
-    0.1244
+    0.1148
    ],
-   "strongest": 25.2,
+   "strongest": 25.3,
    "rfi_signs": [
     "satellite band"
    ],
@@ -633,14 +633,14 @@
    "star": "NGC4486B",
    "lines": 2,
    "freq": [
-    1149.99588,
-    1149.995905
+    1149.994536,
+    1149.99571
    ],
    "drift": [
-    -0.7558,
-    -0.5549
+    0.354,
+    1.0236
    ],
-   "strongest": 23.7,
+   "strongest": 262.2,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -659,7 +659,7 @@
     -0.3635,
     -0.0861
    ],
-   "strongest": 23.3,
+   "strongest": 16.5,
    "rfi_signs": [
     "satellite band"
    ],
@@ -673,14 +673,14 @@
    "star": "IC0342",
    "lines": 2,
    "freq": [
-    1889.975798,
+    1889.975809,
     1889.975809
    ],
    "drift": [
-    0.0096,
-    0.0957
+    -0.0287,
+    -0.0287
    ],
-   "strongest": 23.2,
+   "strongest": 22.9,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -692,14 +692,14 @@
    "star": "NGC2787",
    "lines": 2,
    "freq": [
-    1715.980112,
-    1715.983756
+    1715.980109,
+    1715.983783
    ],
    "drift": [
-    -0.1531,
-    0.0191
+    -0.1339,
+    -0.0287
    ],
-   "strongest": 22.2,
+   "strongest": 22.3,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -711,14 +711,14 @@
    "star": "MAFFEI2",
    "lines": 2,
    "freq": [
-    1890.036346,
-    1890.036374
+    1890.036352,
+    1890.036352
    ],
    "drift": [
-    0.0383,
-    0.0574
+    0.0,
+    0.0
    ],
-   "strongest": 20.8,
+   "strongest": 20.0,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -733,13 +733,13 @@
    "lines": 2,
    "freq": [
     1897.071783,
-    1897.071809
+    1897.071783
    ],
    "drift": [
     -0.0574,
-    0.0478
+    -0.0574
    ],
-   "strongest": 18.3,
+   "strongest": 18.1,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -751,14 +751,14 @@
    "star": "NGC4473",
    "lines": 2,
    "freq": [
-    1146.635449,
+    1146.635452,
     1146.688418
    ],
    "drift": [
-    -1.6359,
+    -1.6646,
     -0.9949
    ],
-   "strongest": 18.2,
+   "strongest": 11.1,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -770,14 +770,14 @@
    "star": "NGC4473",
    "lines": 2,
    "freq": [
-    1191.306316,
-    1191.306568
+    1191.306327,
+    1191.306571
    ],
    "drift": [
-    -0.3635,
-    -0.3253
+    -0.4688,
+    -0.4018
    ],
-   "strongest": 17.0,
+   "strongest": 13.7,
    "rfi_signs": [
     "satellite band"
    ],
@@ -791,14 +791,14 @@
    "star": "NGC3344",
    "lines": 1,
    "freq": [
-    1149.995604,
-    1149.995604
+    1149.995676,
+    1149.995676
    ],
    "drift": [
-    -0.1244,
-    -0.1244
+    0.0478,
+    0.0478
    ],
-   "strongest": 368.4,
+   "strongest": 395.1,
    "rfi_signs": [
     "Green Bank RFI scan"
    ],
@@ -818,7 +818,7 @@
     0.0096,
     0.0096
    ],
-   "strongest": 273.8,
+   "strongest": 270.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -836,7 +836,7 @@
     -0.3348,
     -0.3348
    ],
-   "strongest": 143.6,
+   "strongest": 145.9,
    "rfi_signs": [
     "satellite band"
    ],
@@ -856,7 +856,7 @@
     -0.4592,
     -0.4592
    ],
-   "strongest": 83.5,
+   "strongest": 80.8,
    "rfi_signs": [
     "satellite band"
    ],
@@ -869,14 +869,14 @@
    "star": "NGC3344",
    "lines": 1,
    "freq": [
-    1147.065916,
-    1147.065916
+    1147.065989,
+    1147.065989
    ],
    "drift": [
-    -0.1244,
-    -0.1244
+    0.0478,
+    0.0478
    ],
-   "strongest": 74.8,
+   "strongest": 93.7,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -887,14 +887,14 @@
    "star": "NGC636",
    "lines": 1,
    "freq": [
-    1187.493824,
-    1187.493824
+    1187.49908,
+    1187.49908
    ],
    "drift": [
-    3.884,
-    3.884
+    -4.2188,
+    -4.2188
    ],
-   "strongest": 74.1,
+   "strongest": 17114.2,
    "rfi_signs": [
     "satellite band"
    ],
@@ -907,14 +907,14 @@
    "star": "NGC4136",
    "lines": 1,
    "freq": [
-    1149.996291,
-    1149.996291
+    1149.994489,
+    1149.994489
    ],
    "drift": [
-    -3.6066,
-    -3.6066
+    2.7169,
+    2.7169
    ],
-   "strongest": 74.1,
+   "strongest": 1457.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -925,14 +925,14 @@
    "star": "NGC4489",
    "lines": 1,
    "freq": [
-    1151.975806,
-    1151.975806
+    1151.97563,
+    1151.97563
    ],
    "drift": [
-    -0.4688,
-    -0.4688
+    0.287,
+    0.287
    ],
-   "strongest": 61.0,
+   "strongest": 202.1,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -950,7 +950,7 @@
     -0.3635,
     -0.3635
    ],
-   "strongest": 60.9,
+   "strongest": 61.3,
    "rfi_signs": [
     "satellite band"
    ],
@@ -970,7 +970,7 @@
     0.0383,
     0.0383
    ],
-   "strongest": 57.0,
+   "strongest": 54.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -988,7 +988,7 @@
     0.1148,
     0.1148
    ],
-   "strongest": 49.8,
+   "strongest": 48.0,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1006,7 +1006,7 @@
     0.0478,
     0.0478
    ],
-   "strongest": 32.3,
+   "strongest": 30.5,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1024,7 +1024,7 @@
     0.0191,
     0.0191
    ],
-   "strongest": 27.6,
+   "strongest": 27.5,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -1044,7 +1044,7 @@
     -0.3253,
     -0.3253
    ],
-   "strongest": 24.9,
+   "strongest": 86.2,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1064,7 +1064,7 @@
     -0.4879,
     -0.4879
    ],
-   "strongest": 24.4,
+   "strongest": 25.5,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1075,14 +1075,14 @@
    "star": "NGC821",
    "lines": 1,
    "freq": [
-    1108.897741,
-    1108.897741
+    1108.89783,
+    1108.89783
    ],
    "drift": [
-    3.664,
-    3.664
+    3.1761,
+    3.1761
    ],
-   "strongest": 23.9,
+   "strongest": 14.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1093,14 +1093,14 @@
    "star": "MESSIER031",
    "lines": 1,
    "freq": [
-    1116.676053,
-    1116.676053
+    1116.676056,
+    1116.676056
    ],
    "drift": [
-    -0.0096,
-    -0.0096
+    0.0383,
+    0.0383
    ],
-   "strongest": 23.5,
+   "strongest": 23.6,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1118,7 +1118,7 @@
     -0.0096,
     -0.0096
    ],
-   "strongest": 22.1,
+   "strongest": 21.9,
    "rfi_signs": [
     "Green Bank RFI scan"
    ],
@@ -1138,7 +1138,7 @@
     0.0957,
     0.0957
    ],
-   "strongest": 22.0,
+   "strongest": 22.3,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1156,7 +1156,7 @@
     -0.1626,
     -0.1626
    ],
-   "strongest": 21.6,
+   "strongest": 21.3,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1174,7 +1174,7 @@
     -0.0957,
     -0.0957
    ],
-   "strongest": 20.4,
+   "strongest": 19.1,
    "rfi_signs": [
     "Green Bank RFI scan"
    ],
@@ -1194,7 +1194,7 @@
     0.2105,
     0.2105
    ],
-   "strongest": 20.0,
+   "strongest": 19.9,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1212,7 +1212,7 @@
     2.3725,
     2.3725
    ],
-   "strongest": 19.6,
+   "strongest": 17.2,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1245,14 +1245,14 @@
    "star": "NGC1407",
    "lines": 1,
    "freq": [
-    1800.00108,
-    1800.00108
+    1799.999594,
+    1799.999594
    ],
    "drift": [
-    -3.5109,
-    -3.5109
+    2.4682,
+    2.4682
    ],
-   "strongest": 19.1,
+   "strongest": 1475.5,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1270,7 +1270,7 @@
     0.3731,
     0.3731
    ],
-   "strongest": 18.4,
+   "strongest": 18.1,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1288,7 +1288,7 @@
     -0.2774,
     -0.2774
    ],
-   "strongest": 18.4,
+   "strongest": 17.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1306,7 +1306,7 @@
     0.1244,
     0.1244
    ],
-   "strongest": 18.3,
+   "strongest": 17.7,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1326,7 +1326,7 @@
     0.1052,
     0.1052
    ],
-   "strongest": 18.3,
+   "strongest": 18.7,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1346,7 +1346,7 @@
     -0.0478,
     -0.0478
    ],
-   "strongest": 18.0,
+   "strongest": 18.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1357,14 +1357,14 @@
    "star": "MESSIER60",
    "lines": 1,
    "freq": [
-    1585.649961,
-    1585.649961
+    1585.65012,
+    1585.65012
    ],
    "drift": [
-    -0.2679,
-    -0.2679
+    -0.2487,
+    -0.2487
    ],
-   "strongest": 18.0,
+   "strongest": 38.0,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1377,14 +1377,14 @@
    "star": "NGC4473",
    "lines": 1,
    "freq": [
-    1145.76645,
-    1145.76645
+    1145.766453,
+    1145.766453
    ],
    "drift": [
-    -1.6359,
-    -1.6359
+    -1.6646,
+    -1.6646
    ],
-   "strongest": 17.8,
+   "strongest": 10.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1402,7 +1402,7 @@
     -0.067,
     -0.067
    ],
-   "strongest": 17.4,
+   "strongest": 17.1,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1413,14 +1413,14 @@
    "star": "WLM",
    "lines": 1,
    "freq": [
-    1854.004942,
-    1854.004942
+    1854.004889,
+    1854.004889
    ],
    "drift": [
-    -0.0096,
-    -0.0096
+    0.0,
+    0.0
    ],
-   "strongest": 17.0,
+   "strongest": 21.3,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1438,7 +1438,7 @@
     0.067,
     0.067
    ],
-   "strongest": 17.0,
+   "strongest": 17.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1456,7 +1456,7 @@
     -1.0332,
     -1.0332
    ],
-   "strongest": 16.9,
+   "strongest": 10.7,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1474,7 +1474,7 @@
     -0.4975,
     -0.4975
    ],
-   "strongest": 16.6,
+   "strongest": 15.1,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1492,7 +1492,7 @@
     -2.296,
     -2.296
    ],
-   "strongest": 16.5,
+   "strongest": 12.9,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1512,7 +1512,7 @@
     0.0096,
     0.0096
    ],
-   "strongest": 16.5,
+   "strongest": 17.3,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1530,7 +1530,7 @@
     0.1818,
     0.1818
    ],
-   "strongest": 16.5,
+   "strongest": 16.8,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1550,7 +1550,7 @@
     0.0383,
     0.0383
    ],
-   "strongest": 16.5,
+   "strongest": 15.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1568,7 +1568,7 @@
     -0.6027,
     -0.6027
    ],
-   "strongest": 16.4,
+   "strongest": 14.8,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1588,7 +1588,7 @@
     -0.0861,
     -0.0861
    ],
-   "strongest": 16.2,
+   "strongest": 15.6,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1599,14 +1599,14 @@
    "star": "AND_X",
    "lines": 1,
    "freq": [
-    1166.22069,
-    1166.22069
+    1166.21922,
+    1166.21922
    ],
    "drift": [
-    -2.7073,
-    -2.7073
+    2.3916,
+    2.3916
    ],
-   "strongest": 16.1,
+   "strongest": 769.4,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1626,7 +1626,7 @@
     -0.0383,
     -0.0383
    ],
-   "strongest": 16.0,
+   "strongest": 12.7,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1639,14 +1639,14 @@
    "star": "NGC7454",
    "lines": 1,
    "freq": [
-    1601.986189,
-    1601.986189
+    1601.986712,
+    1601.986712
    ],
    "drift": [
-    -0.4114,
-    -0.4114
+    -0.3731,
+    -0.3731
    ],
-   "strongest": 15.5,
+   "strongest": 18.3,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1659,14 +1659,14 @@
    "star": "NGC1407",
    "lines": 1,
    "freq": [
-    1890.031739,
-    1890.031739
+    1890.031742,
+    1890.031742
    ],
    "drift": [
-    -0.0096,
-    -0.0096
+    -0.0383,
+    -0.0383
    ],
-   "strongest": 15.5,
+   "strongest": 15.6,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1684,7 +1684,7 @@
     0.0765,
     0.0765
    ],
-   "strongest": 15.3,
+   "strongest": 15.4,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1702,7 +1702,7 @@
     0.0096,
     0.0096
    ],
-   "strongest": 15.3,
+   "strongest": 14.7,
    "rfi_signs": [
     "ground-like drift (D12)"
    ],
@@ -1722,7 +1722,7 @@
     0.9758,
     0.9758
    ],
-   "strongest": 15.3,
+   "strongest": 10.8,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1733,14 +1733,14 @@
    "star": "NGC4244",
    "lines": 1,
    "freq": [
-    1885.139731,
-    1885.139731
+    1885.137652,
+    1885.137652
    ],
    "drift": [
-    -3.597,
-    -3.597
+    -3.0995,
+    -3.0995
    ],
-   "strongest": 15.2,
+   "strongest": 11.6,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1758,7 +1758,7 @@
     -0.0861,
     -0.0861
    ],
-   "strongest": 15.1,
+   "strongest": 11.9,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1778,7 +1778,7 @@
     0.0096,
     0.0096
    ],
-   "strongest": 15.1,
+   "strongest": 15.3,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1798,7 +1798,7 @@
     -2.296,
     -2.296
    ],
-   "strongest": 15.0,
+   "strongest": 16.8,
    "rfi_signs": [
     "satellite band"
    ],
@@ -1818,7 +1818,7 @@
     -0.2774,
     -0.2774
    ],
-   "strongest": 15.0,
+   "strongest": 8.9,
    "rfi_signs": [],
    "satellite_band": null,
    "cases": [
@@ -1829,14 +1829,14 @@
    "star": "NGC4473",
    "lines": 1,
    "freq": [
-    1172.911257,
-    1172.911257
+    1172.911252,
+    1172.911252
    ],
    "drift": [
-    -0.0383,
-    -0.0383
+    0.0,
+    0.0
    ],
-   "strongest": 15.0,
+   "strongest": 11.6,
    "rfi_signs": [
     "satellite band"
    ],
@@ -2351,7 +2351,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 36.9 at +33.0 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.311"
    ],
    "rfi_signs": [],
@@ -2878,7 +2878,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 11.3 at +64.1 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.152",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 23.0, 13%, scan 2: S/N 15.5, 11%, scan 4: S/N 13.0, 15%)"
    ],
@@ -3672,7 +3672,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 16.0 at -33.8 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.170"
    ],
    "rfi_signs": [],
@@ -3761,7 +3761,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 12.1 at -33.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.159"
    ],
    "rfi_signs": [],
@@ -3934,7 +3934,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 8.4 at -42.2 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.104"
    ],
    "rfi_signs": [],
@@ -4023,7 +4023,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 14.6 at -35.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.170"
    ],
    "rfi_signs": [],
@@ -4112,7 +4112,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19"
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19"
    ],
    "rfi_signs": [],
    "members": [
@@ -4552,7 +4552,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 30.5 at -28.5 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.112"
    ],
    "rfi_signs": [],
@@ -4633,7 +4633,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.77",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.77",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 33.3 at -32.9 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.086"
    ],
    "rfi_signs": [],
@@ -4793,7 +4793,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 20.9 at -47.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 19.6, 9%, scan 2: S/N 18.4, 6%, scan 4: S/N 22.0, 6%)"
    ],
@@ -4954,7 +4954,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 20.9 at -47.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 19.6, 9%, scan 2: S/N 18.4, 6%, scan 4: S/N 21.9, 6%)"
    ],
@@ -5035,7 +5035,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.19",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 10.0 at -61.8 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.126",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 18.6, 6%, scan 2: S/N 16.9, 9%, scan 4: S/N 17.7, 13%)"
    ],
@@ -5196,7 +5196,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 47 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 47 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 14.9 at -2.9 Hz, where 25 of 46 control windows hold one as strong); chance of an unrelated line that close 0.158",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 3.8, 89%, scan 2: S/N 2.4, 89%, scan 4: S/N 37.5, 11%)"
    ],
@@ -5519,7 +5519,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 50 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 50 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 10.8 at +2.4 Hz, where 22 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059",
     "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.138 Hz/s here (14 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -5684,7 +5684,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 16.6 at -32.7 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.212"
    ],
    "rfi_signs": [],
@@ -5839,7 +5839,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.06",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.06",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 10.1 at -36.5 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.183",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.5, 94%, scan 2: S/N 3.9, 15%, scan 4: S/N 17.4, 6%)"
    ],
@@ -6151,7 +6151,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 18.0 at +41.6 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059"
    ],
    "rfi_signs": [],
@@ -6228,7 +6228,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 14.5 at +19.4 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.071"
    ],
    "rfi_signs": [],
@@ -6305,7 +6305,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 10.8 at +41.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.162",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 16.2, 11%, scan 2: S/N 13.6, 9%, scan 4: S/N 10.0, 11%)"
    ],
@@ -6384,7 +6384,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 34.6 at -22.9 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.099"
    ],
    "rfi_signs": [],
@@ -6462,7 +6462,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 15.3 at -29.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.189"
    ],
    "rfi_signs": [],
@@ -6540,7 +6540,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 15.3 at -29.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.189"
    ],
    "rfi_signs": [],
@@ -6618,7 +6618,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 15.3 at -29.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.189"
    ],
    "rfi_signs": [],
@@ -6695,7 +6695,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 21.1 at -43.0 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.084",
     "the line drifts +0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.118 Hz/s here (13 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
@@ -6777,7 +6777,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 21.1 at -43.0 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.084",
     "the line drifts +0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.118 Hz/s here (13 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
@@ -6859,7 +6859,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 21.2 at -43.0 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.084",
     "the line drifts +0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.118 Hz/s here (13 steps away): like a transmitter on the ground; not enough to close a case",
     "in a satellite downlink band (Meteorological satellite downlink, 1675 to 1695 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
@@ -7340,7 +7340,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 48.0 at +39.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.145",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 63.4, 6%, scan 2: S/N 56.7, 9%, scan 4: S/N 37.2, 11%)"
    ],
@@ -7417,7 +7417,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 48.0 at +39.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.145",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 63.5, 6%, scan 2: S/N 56.8, 9%, scan 4: S/N 37.2, 11%)"
    ],
@@ -7571,7 +7571,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 22.4 at +42.0 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.091"
    ],
    "rfi_signs": [],
@@ -7648,7 +7648,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 44.7 at +48.8 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.169"
    ],
    "rfi_signs": [],
@@ -7724,7 +7724,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.57",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 22.5 at +42.0 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.091"
    ],
    "rfi_signs": [],
@@ -7801,7 +7801,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 44.3 at -13.1 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.081",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 43.8, 6%, scan 2: S/N 40.9, 6%, scan 4: S/N 2.4, 91%)"
    ],
@@ -7879,7 +7879,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 32.6 at +29.3 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.124",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 6.1, 6%, scan 2: S/N 19.7, 6%, scan 4: S/N 42.6, 9%)"
    ],
@@ -7956,7 +7956,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.06",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.06",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 10.1 at -61.2 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.108"
    ],
    "rfi_signs": [],
@@ -8032,7 +8032,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 34.6 at -41.9 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058"
    ],
    "rfi_signs": [],
@@ -8108,7 +8108,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 34.6 at -41.9 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058"
    ],
    "rfi_signs": [],
@@ -8184,7 +8184,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 34.6 at -41.9 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058"
    ],
    "rfi_signs": [],
@@ -8261,7 +8261,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 17.8 at -42.7 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074"
    ],
    "rfi_signs": [],
@@ -8338,7 +8338,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 17.8 at -42.7 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074"
    ],
    "rfi_signs": [],
@@ -8415,7 +8415,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 17.8 at -42.7 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074"
    ],
    "rfi_signs": [],
@@ -8491,7 +8491,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 42 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 42 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 8.1 at +44.6 Hz, where 11 of 46 control windows hold one as strong); chance of an unrelated line that close 0.260",
     "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.139 Hz/s here (14 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -8647,7 +8647,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 34 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 34 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 19.3 at -8.6 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.057",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 37.8, 11%, scan 2: S/N 10.7, 17%, scan 4: S/N 13.6, 11%)"
    ],
@@ -8959,7 +8959,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 13.4 at -35.2 Hz, where 0 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063"
    ],
    "rfi_signs": [],
@@ -9112,7 +9112,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1, 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 11.2 at +24.7 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074",
     "the line drifts +0.0096 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.059 Hz/s here (7 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -9191,7 +9191,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 48.9 at +27.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059",
     "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.059 Hz/s here (6 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -9269,7 +9269,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 48.9 at +27.6 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.059",
     "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.059 Hz/s here (6 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -9347,7 +9347,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 59.5 at +17.3 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.088",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 54.8, 13%, scan 2: S/N 55.3, 11%, scan 4: S/N 55.3, 13%)"
    ],
@@ -9423,7 +9423,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 59.4 at +17.3 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.088",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 54.8, 13%, scan 2: S/N 55.4, 11%, scan 4: S/N 55.2, 13%)"
    ],
@@ -9499,7 +9499,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 57.6 at +11.4 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.052",
     "the line drifts +0.0191 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.080 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 55.2, 11%, scan 2: S/N 57.0, 9%, scan 4: S/N 53.4, 13%)"
@@ -9578,7 +9578,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 57.7 at +11.4 Hz, where 5 of 46 control windows hold one as strong); chance of an unrelated line that close 0.052",
     "the line drifts +0.0191 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.080 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 55.1, 11%, scan 2: S/N 57.0, 9%, scan 4: S/N 53.5, 13%)"
@@ -9736,7 +9736,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 13.6 at -18.3 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.093",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
@@ -9814,7 +9814,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 54.3 at -41.5 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.076"
    ],
    "rfi_signs": [],
@@ -9889,7 +9889,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 54.3 at -41.5 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.076"
    ],
    "rfi_signs": [],
@@ -10125,7 +10125,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 29.7 at -33.3 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.104",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 34.6, 11%, scan 2: S/N 21.6, 6%, scan 4: S/N 32.5, 9%)"
    ],
@@ -10202,7 +10202,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.32",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 29.7 at -33.3 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.104",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 34.6, 11%, scan 2: S/N 21.6, 6%, scan 4: S/N 32.5, 9%)"
    ],
@@ -10279,7 +10279,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 27.4 at +7.9 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 30.0, 6%, scan 2: S/N 21.6, 9%, scan 4: S/N 2.8, 83%)"
    ],
@@ -10355,7 +10355,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 14.5 at -9.8 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063"
    ],
    "rfi_signs": [],
@@ -10431,7 +10431,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 20.1 at -45.4 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.083"
    ],
    "rfi_signs": [],
@@ -10507,7 +10507,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 20.1 at -45.4 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.083"
    ],
    "rfi_signs": [],
@@ -10583,7 +10583,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "rfi_signs": [
@@ -10661,7 +10661,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "rfi_signs": [
@@ -11047,7 +11047,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 20.5 at +6.9 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.056",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 17.7, 6%, scan 2: S/N 17.5, 9%, scan 4: S/N 22.8, 11%)"
    ],
@@ -11123,7 +11123,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 20.5 at +6.9 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.056",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 17.7, 6%, scan 2: S/N 17.5, 9%, scan 4: S/N 22.9, 11%)"
    ],
@@ -11350,7 +11350,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 20.5 at +44.7 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.065",
     "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.100 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -11428,7 +11428,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 20.5 at +44.7 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.065",
     "the line drifts +0.0000 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.100 Hz/s here (10 steps away): like a transmitter on the ground; not enough to close a case"
    ],
@@ -11507,7 +11507,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19"
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19"
    ],
    "rfi_signs": [],
    "members": [
@@ -11582,7 +11582,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19"
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19"
    ],
    "rfi_signs": [],
    "members": [
@@ -11954,7 +11954,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 267.6 at -23.7 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.068",
     "Green Bank's own RFI scan TRFI_070421_L1 (5.1 days before) shows a line -0.6 kHz from this frequency, 13.7 dB above its surroundings; chance of an unrelated line that close and strong under 0.001"
    ],
@@ -12179,7 +12179,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 3 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 1: S/N 13.2 at +29.8 Hz, where 3 of 45 control windows hold one as strong); chance of an unrelated line that close 0.063",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
@@ -12255,7 +12255,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 58.1 at -24.2 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.069"
    ],
    "rfi_signs": [],
@@ -12552,7 +12552,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 10.1 at -45.5 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.051",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
@@ -12628,7 +12628,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.64",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 5 more such lines in one of them put the chance of an unrelated line at 0.64",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 52.8 at -24.8 Hz, where 4 of 46 control windows hold one as strong); chance of an unrelated line that close 0.058",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 47.3, 13%, scan 2: S/N 54.4, 9%, scan 4: S/N 53.8, 13%)"
    ],
@@ -12774,7 +12774,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 32.5 at -38.0 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.052"
    ],
    "rfi_signs": [],
@@ -12847,7 +12847,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 3 more such lines in one of them put the chance of an unrelated line at 0.38",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 19.8 at -47.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070",
     "the line drifts +0.0191 Hz/s, within 2 search steps of zero, while a source on the sky would drift -0.092 Hz/s here (12 steps away): like a transmitter on the ground; not enough to close a case",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 27.5, 11%, scan 2: S/N 22.7, 9%, scan 4: S/N 22.6, 6%)"
@@ -12925,7 +12925,7 @@
    "status": "open",
    "flags": [
     "off-star scan(s) 1, 5 hold a stronger line of another drift beside the predicted place, so their tracks are not counted",
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 3: S/N 30.0 at +34.5 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.091",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
@@ -13146,7 +13146,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.13",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.13",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 21.0 at -60.7 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.064",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 23.6, 6%, scan 2: S/N 22.3, 9%, scan 4: S/N 22.8, 6%)"
    ],
@@ -13220,7 +13220,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 19.3 at +42.5 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.083",
     "Green Bank's own RFI scan TRFI_070421_L1 (5.1 days before) shows a line -2.0 kHz from this frequency, 13.7 dB above its surroundings; chance of an unrelated line that close and strong under 0.001"
    ],
@@ -13296,7 +13296,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 2 more such lines in one of them put the chance of an unrelated line at 0.26",
     "a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 20.4 at -16.5 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.100"
    ],
    "rfi_signs": [],
@@ -14325,7 +14325,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.06",
+    "a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.06",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 18.1 at +39.9 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 17.1, 6%, scan 2: S/N 15.6, 9%, scan 4: S/N 7.3, 11%)"
    ],
@@ -14399,7 +14399,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 41 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 41 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 5: S/N 9.0 at +50.6 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.276",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 21.3, 28%, scan 2: S/N 3.8, 47%, scan 4: S/N 10.7, 13%)"
    ],
@@ -15215,7 +15215,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 14 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 14 more such lines in one of them put the chance of an unrelated line at 1.00",
     "in a satellite downlink band (Radionavigation satellite, 1164 to 1215 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
    "rfi_signs": [
@@ -15290,7 +15290,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 18 more such lines in one of them put the chance of an unrelated line at 1.00",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 18 more such lines in one of them put the chance of an unrelated line at 1.00",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 3: S/N 10.6 at -22.0 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.064",
     "in a satellite downlink band (Radionavigation satellite, 1559 to 1610 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
    ],
@@ -15366,7 +15366,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
+    "a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 4 more such lines in one of them put the chance of an unrelated line at 0.51",
     "a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 13.4 at -34.2 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.063",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 12.5, 13%, scan 2: S/N 12.9, 6%, scan 4: S/N 15.6, 6%)"
    ],
@@ -15440,7 +15440,7 @@
    "set": "blind",
    "status": "open",
    "flags": [
-    "a line at the candidate's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
+    "a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 1 more such lines in one of them put the chance of an unrelated line at 0.19",
     "a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 13.7 at +32.4 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.168",
     "not distinct from its surroundings: in every on-star scan the comparison windows hold a line as strong as its track at least 5% of the time (scan 0: S/N 2.6, 87%, scan 2: S/N 8.6, 9%, scan 4: S/N 15.4, 6%)"
    ],

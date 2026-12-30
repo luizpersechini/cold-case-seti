@@ -74,7 +74,7 @@ up to it.
 | `status` | `open`, `closed` or `no_data` |
 | `event_id` | open signals only: lines within 100 kHz of each other in one observation are one event, named after its strongest line |
 | `closed_as` | `local` (shown to be local interference), `burst` (a flash, not a steady tone) or `none` (not found again) |
-| `rule` | the rule that closed it, see `rules.csv`; empty if it closed because no line was found |
+| `rule` | the rule that closed it, see `rules.csv`; empty if it closed because no line was found, or `D4` with `kind` `none` when the scan holds a burst and no tone at the catalogued place |
 | `reasons` | the measurements behind the closure |
 | `closed_with` | the signal whose evidence closed this one, when it closed as part of an event |
 | `flags`, `interference_signs` | warnings on an open signal; they never close one |

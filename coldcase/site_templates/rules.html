@@ -309,11 +309,11 @@
           text-align: right;
         "
       >
-        1
+        {{d7_closed}}
       </div>
       <div style="color: #5a5f6b">
         Wrongly closed 0 of 92 pretend events. Caught 78 of 92 added
-        tones.
+        tones. It closes {{d7_sets}} in the second and third sets.
       </div>
       <div style="color: #0f6e6a; font-weight: 600">In use</div>
     </div>
@@ -545,6 +545,74 @@
           font-weight: 500;
         "
       >
+        D12
+      </div>
+      <div>
+        <strong>Ground-like drift.</strong> The line does not drift, while a source at rest on the sky would drift clearly at that star and time. A transmitter on the ground does that. A line that drifts like neither says nothing.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        &ndash;
+      </div>
+      <div style="color: #5a5f6b">
+        Flags only. It never closes a case.
+      </div>
+      <div style="color: #a86b00; font-weight: 600">Flag</div>
+    </div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
+        D13
+      </div>
+      <div>
+        <strong>A comb toward other stars.</strong> Toward other stars observed within 30 minutes, lines within 30 kHz of this one share its drift: a satellite or a wideband transmitter laying many lines at once.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        &ndash;
+      </div>
+      <div style="color: #5a5f6b">
+        Flags only. It never closes a case: about 1% of all drifts would match such a comb by chance.
+      </div>
+      <div style="color: #a86b00; font-weight: 600">Flag</div>
+    </div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
         R1
       </div>
       <div>
@@ -604,7 +672,9 @@
     <p style="margin: 0; font-size: 16px">
       {{none}} of the {{closed}} were closed because no line was found at the
       catalogued place. That is common: the same search finds only 74%
-      of ordinary catalogued signals.
+      of ordinary catalogued signals. In {{none_d4}} of them the scan holds a
+      short burst and no steady tone; their pages name rule D4, but they
+      are counted here, not in D4's {{burst_d4}}.
     </p>
   </div>
   

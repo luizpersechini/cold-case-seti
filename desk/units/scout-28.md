@@ -10,6 +10,7 @@ Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/
   frequency 1989.829515 MHz (topocentric, as measured), drift +0.0287 Hz/s, start of scan 2016-11-30 09:17 UTC, Green Bank Telescope, band S
   S/N on the star 20 (not above), 65, 24 (not above); off the star 57 (not above), 47 (not above), 12 (not above)
   page: https://coldcaseseti.org/e/q00684/
+  closed since this unit was written, by rule D14: the line is one tooth of a comb of lines about 868 Hz apart that is there off the star too. The emitter is still not named.
   comb check (D13): 19 lines toward 3 of 6 other stars observed within 30 min share its drift within 30 kHz
 
 Comb check (D13): toward other stars observed within 30 minutes, in the same

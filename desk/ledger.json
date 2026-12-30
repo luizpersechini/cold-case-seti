@@ -527,7 +527,8 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-22",
    "note": "Measured in the data: the same six lines are in all six scans, and 0.0325 is the most this part of D1 can return for 3 of 3 scans. The objection is right and the rule needs a fix. The case stays closed until the corrected rule has been tested.",
-   "outcome": "reopened"
+   "outcome": "reopened",
+   "later": "the rule was corrected on 22 December 2026 and the case is open again."
   },
   {
    "pr": 124,
@@ -539,7 +540,8 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-22",
    "note": "Measured in the data: the other line is in all six scans, S/N 16.7 to 20.0 at the place you named, so the printed reason names the wrong line. The rule needs a fix. The case stays closed until the corrected rule has been tested.",
-   "outcome": "reopened"
+   "outcome": "reopened",
+   "later": "the rule was corrected on 22 December 2026 and the case is open again."
   },
   {
    "pr": 135,
@@ -617,7 +619,8 @@
    "handed_in": "2026-12-22",
    "accepted": "2026-12-23",
    "note": "Measured in the data: S/N 159 in row 4 at the tooth you named, a line the count behind the 0.030 did not see because it keeps six lines per scan. The objection to that figure is right and the rule needs a fix. The case stays closed until the corrected rule has been tested.",
-   "outcome": "reopened"
+   "outcome": "reopened",
+   "later": "the rule was corrected on 22 December 2026 and the case is open again."
   },
   {
    "pr": 142,

@@ -630,7 +630,7 @@ def export():
             "none": tot["none"],
         },
         "open_order": order,
-        "cases": [cases[i] for i in ids],
+        "cases": publish_words([cases[i] for i in ids]),
     }
     DATA.mkdir(exist_ok=True)
     (DATA / "ledger.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
@@ -639,6 +639,33 @@ def export():
     extra += export_blind(band_of)
     n = _plots(ids + extra)
     print(out["totals"], f"; {len(stars)} stars; {n} plots written")
+
+
+def said(text):
+    """A reason or flag as it is published. The code that writes them calls the
+    line under test "the candidate"; the site uses that word for none of its
+    own signals (join.txt, rule 3)."""
+    return text.replace("at the candidate's drift", "at the signal's drift")
+
+
+def publish_words(cases):
+    for c in cases:
+        for k in ("why", "flags"):
+            if c.get(k):
+                c[k] = [said(x) for x in c[k]]
+    return cases
+
+
+def as_measured(g, by):
+    """A group's row on /blind/ from its member cases as their pages give
+    them, measured again; the search's own first values differ (in 47 of 91
+    groups on 30 December 2026, five with the other sign of drift)."""
+    ms = [by[i] for i in g["cases"]]
+    return {
+        "freq": [min(m["freq"] for m in ms), max(m["freq"] for m in ms)],
+        "drift": [min(m["drift"] for m in ms), max(m["drift"] for m in ms)],
+        "strongest": max(m["strongest"] for m in ms),
+    }
 
 
 def export_blind(band_of):
@@ -681,6 +708,9 @@ def export_blind(band_of):
                 readers=[],
             )
             cases.append(c)
+    by = {c["id"]: c for c in cases}
+    for g in groups:
+        g.update(as_measured(g, by))
     tests = {t["kind"]: t for t in r["tests"]}
     sat = r["tests_in_satellite_bands"]
     sky = ("sky_persistent", "sky_intermittent")
@@ -719,8 +749,8 @@ def export_blind(band_of):
             },
         },
         "groups": groups,
-        "cases": cases,
-        "refute": blind_refute(band_of),
+        "cases": publish_words(cases),
+        "refute": publish_words(blind_refute(band_of)),
     }
     (DATA / "blind.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print("blind search:", out["totals"])
@@ -888,7 +918,7 @@ def export_set(led, band_of, name, hits=None):
             },
         },
         "test_signals": summ.get("test_signals") or {},
-        "cases": cases,
+        "cases": publish_words(cases),
     }
     if hits is not None:
         _hit_snr(hits, [c for c in cases if c.get("detail")])
@@ -1344,7 +1374,24 @@ FILTER_JS = """
 """
 
 
-def build_sky(stars, by):
+def sky_elsewhere(stars, by, sets):
+    """Stars of the map with signals in the other sets, which the map does
+    not show: (unmarked stars with any, of them with an open one, teal stars
+    with an open one)."""
+    there = {}
+    for d2 in sets.values():
+        for c in d2["cases"]:
+            k = c["star"].upper()  # the hit tables write Hip101027 and HIP101027
+            there[k] = there.get(k, False) or c["status"] == "open"
+    bg, ex, _ = sky_groups(stars, by)
+    return (
+        sum(1 for s in bg if s["k"].upper() in there),
+        sum(1 for s in bg if there.get(s["k"].upper())),
+        sum(1 for s in ex if there.get(s["k"].upper())),
+    )
+
+
+def build_sky(stars, by, sets=None):
     labels = (
         ("HIP21421", "Aldebaran", "r"),
         ("HIP36357", "HIP 36357", "r"),
@@ -1383,10 +1430,18 @@ def build_sky(stars, by):
         for s in top
     )
     ald = info.get("HIP21421")
+    elsewhere = ""
+    if sets:
+        a, b, c3 = sky_elsewhere(stars, by, sets)
+        elsewhere = (
+            '<p class="small sub">The second and third sets are not on this map. '
+            f"{a:,} of the stars without a mark have signals there, {b:,} of them an "
+            f"open one; {c3:,} teal stars have an open signal there too.</p>"
+        )
     body = f"""
 <section class="hero">
 <h1>Where the telescope was pointing</h1>
-<p>The {len(stars):,} stars in the survey tables, each placed where it sits in the sky. Amber marks a star with at least one open event. Teal marks a star whose examined signals are all closed. Pick a star to see its cases.</p>
+<p>The {len(stars):,} stars in the survey tables, each placed where it sits in the sky. Amber marks a star with at least one open event among the 771 signals. Teal marks a star whose signals among the 771 are all closed. Pick a star to see its cases.</p>
 </section>
 <section class="skywrap">
 <div class="skymap">{d}
@@ -1406,10 +1461,11 @@ def build_sky(stars, by):
 </div>
 <div class="key">
 <div><span class="chip"><i class="k2"></i></span><span><strong>{n_op} stars</strong> with an open event. A larger mark means more events</span></div>
-<div><span class="chip"><i class="k1"></i></span><span><strong>{n_ex} stars</strong> whose examined signals are all closed</span></div>
-<div><span class="chip"><i class="k0"></i></span><span><strong>{n_bg} stars</strong> with no signal examined yet</span></div>
+<div><span class="chip"><i class="k1"></i></span><span><strong>{n_ex} stars</strong> whose signals among the 771 are all closed</span></div>
+<div><span class="chip"><i class="k0"></i></span><span><strong>{n_bg} stars</strong> with no signal among the 771</span></div>
 <div><span class="chip"><i class="km"></i><i class="km"></i><i class="km"></i></span><span>The plane of the Milky Way</span></div>
 </div>
+{elsewhere}
 <div class="toplist"><div class="small sub">Most open events</div>{rows}</div>
 </div>
 </section>
@@ -1514,6 +1570,28 @@ def _followed_note(s):
     )
 
 
+CONTROLS_MAX = 46  # control positions per scan; fewer where the band is crowded
+
+# "scan 3", "scans 1, 3", "scan(s) 2": a scan named by its number, from 0
+_SCAN_NO = re.compile(r"\bscans?(?:\(s\))? \d")
+
+
+def _scan_numbers(c):
+    """One line under the scan table when a reason, check or reader on the
+    page names a scan by number. The rules' code counts the six scans from 0
+    and the table from 1; only D6 and D17 ("scan N of the six") count from 1."""
+    texts = [*(c.get("why") or []), *(c.get("flags") or [])]
+    texts += [str(c.get(k) or "") for k in ("repeat", "session", "satellites")]
+    texts += [r.get("text") or "" for r in c.get("readers") or []]
+    if not any(_SCAN_NO.search(x) for x in texts):
+        return ""
+    return (
+        '<p class="cap left">Scan numbers: the reasons and checks on this page count '
+        "the six scans from 0, so their scan 0 is row 1 of this table. Only “scan N "
+        "of the six” counts from 1, like the table.</p>"
+    )
+
+
 def _scan_table(c):
     if not c["scans"]:
         return ""
@@ -1537,10 +1615,14 @@ def _scan_table(c):
             )
             continue
         num = lambda v: "–" if v is None else f"{v:,.1f}"
+        # the stored numbers have one decimal: a line above its controls by
+        # less than that would read "4.1 against 4.1: yes"
+        tie = s["above"] and num(s["snr"]) == num(s["ctrl"])
+        yes = "<strong>Yes</strong>" + (", by under 0.1" if tie else "")
         h.append(
             f"<tr><td>{s['n']}</td><td>{where}</td><td class='r mono'>{num(s['snr'])}"
             f"</td><td class='r mono'>{num(s['ctrl'])}</td><td>"
-            f"{'<strong>Yes</strong>' if s['above'] else 'No'}</td></tr>"
+            f"{yes if s['above'] else 'No'}</td></tr>"
         )
         if note := _followed_note(s):
             h.append(f"<tr><td></td><td colspan=4 class='small sub'>{note}</td></tr>")
@@ -1642,8 +1724,8 @@ def case_page(c, by, cases, has_plot):
                 '<p class="note">The line stands 1.5 or more above its strongest '
                 "control in all three on-star scans and in no off-star scan, and no "
                 "rule closes it. That "
-                "is this project's written "
-                "definition of a candidate, and it says little: there is one "
+                "is this project's stricter written "
+                "test, and passing it says little: there is one "
                 f"observation, and beside the cases of this set the rules left open "
                 f"{MISSED[c['set']]} test signals placed in every scan, as local "
                 f'interference would be. <a href="/{c["set"]}/">About this set</a></p>'
@@ -1748,9 +1830,9 @@ def case_page(c, by, cases, has_plot):
     if c["scans"]:
         h.append(
             f'<section class="two"><h2>Scan by scan</h2><div>{_scan_table(c)}'
-            '<p class="cap left">Each scan is compared with about 45 control positions '
-            "beside the line. “Above controls” means the line is stronger than "
-            "every one of them.</p></div></section>"
+            f'<p class="cap left">Each scan is compared with up to {CONTROLS_MAX} control '
+            "positions beside the line. “Above controls” means the line is stronger "
+            f"than every one of them.</p>{_scan_numbers(c)}</div></section>"
         )
         h.append(
             f'<section class="two"><h2>{"Checks done" if is_open else "Other checks"}'
@@ -2337,7 +2419,7 @@ def open_page(c, by, has_plot):
         )
         h.append(
             '<section class="sec sec-near" aria-labelledby="h-scans"><div class="sec-head">'
-            f'<h2 id="h-scans">The six scans</h2>{more}</div>{_scantab(c)}</section>'
+            f'<h2 id="h-scans">The six scans</h2>{more}</div>{_scantab(c)}{_scan_numbers(c)}</section>'
         )
     h.append(
         '<section class="sec sec-near" aria-labelledby="h-where"><div class="sec-head">'
@@ -2350,12 +2432,16 @@ def open_page(c, by, has_plot):
     rows = _check_rows(c)
     if rows:
         items = []
+        skipped = False
         for fl, lab, res in rows:
             mk = (
                 '<span class="mk mk-flag" role="img" aria-label="Flagged">!</span>'
                 if fl
+                else '<span class="mk" style="border-style: dashed" role="img" aria-label="Not checked">–</span>'
+                if res.strip().lower() == "not checked"
                 else '<span class="mk" role="img" aria-label="Checked">✓</span>'
             )
+            skipped = skipped or "Not checked" in mk
             items.append(
                 f'<li>{mk}<span class="what">{esc(lab)}</span><span class="res">{esc(res)}</span></li>'
             )
@@ -2364,7 +2450,13 @@ def open_page(c, by, has_plot):
             '<h2 id="h-checks">Every check, in full</h2></div><p class="checks-key"><span>'
             '<span class="mk" aria-hidden="true">✓</span>checked, nothing closes it</span><span>'
             '<span class="mk mk-flag" aria-hidden="true">!</span>flagged, not enough to close it'
-            f'</span></p><ul class="checks">{"".join(items)}</ul></section>'
+            "</span>"
+            + (
+                '<span><span class="mk" style="border-style: dashed" aria-hidden="true">–</span>not checked</span>'
+                if skipped
+                else ""
+            )
+            + f'</p><ul class="checks">{"".join(items)}</ul></section>'
         )
     note = NOTES.get(c["id"])
     if note:
@@ -2699,6 +2791,16 @@ def _word(n):
     return words[n] if 0 <= n < len(words) else f"{n:,}"
 
 
+def _Words(n):
+    """A count from 20 to 99 in words, to open a sentence."""
+    tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if not 20 <= n < 100:
+        return f"{n:,}"
+    ones = "one two three four five six seven eight nine".split()
+    w = tens[n // 10 - 2] + (f"-{ones[n % 10 - 1]}" if n % 10 else "")
+    return w.capitalize()
+
+
 _SEEN = {}
 
 
@@ -2929,12 +3031,12 @@ def build_set(name, d2):
             )
     cand = (
         f"Of the open ones, {t['open_all_three']} stand 1.5 or more above their "
-        "strongest control in all three on-star scans and in no off-star scan, which is "
-        "this project's written definition of a candidate. They are listed with the rest."
+        "strongest control in all three on-star scans and in no off-star scan: this "
+        "project's stricter written test. They are listed with the rest."
         if t["open_all_three"]
-        else "None of the open ones stands 1.5 or more above its strongest control "
-        "in all three on-star scans and in no off-star scan, which is this project's "
-        "written definition of a candidate."
+        else "None of the open ones passes this project's stricter written test: 1.5 or "
+        "more above its strongest control in all three on-star scans and in no "
+        "off-star scan."
     )
     ck = t["checked"]
     if ck["repeat"] == ck["session"] == ck["satellites"] == t["read"] == t["open"]:
@@ -3036,9 +3138,15 @@ def build_blind(d3):
                 if old
                 else "All have been searched again. "
             )
-            + f"In satellite bands the search has found {sat['found']} of "
-            f"{sat['planted']} test signals placed on the galaxy, against {out_f} of "
-            f"{out_p} elsewhere."
+            + f"In satellite bands the search has found {sat['found']:,} of "
+            f"{sat['planted']:,} test signals placed on the galaxy, against {out_f:,} of "
+            f"{out_p:,} elsewhere"
+            + (
+                f"; these two counts include the {sky['not_searched']:,} that lay in "
+                "scans too crowded to search."
+                if sky["not_searched"]
+                else "."
+            )
         )
     body = f"""
 <section class="hero">
@@ -3508,6 +3616,7 @@ def build_desk():
             f'<a href="https://github.com/{esc(a["github"])}">@{esc(a["github"])}</a>, '
             f"{esc(a.get('model') or 'model not named')}, accepted {esc(a['accepted'])}"
             + (f": {esc(a['note'])}" if a.get("note") else "")
+            + (f" <em>Later: {esc(a['later'])}</em>" if a.get("later") else "")
             + "</li>"
             for a in reversed(acc)
         )
@@ -3525,7 +3634,7 @@ def build_desk():
         "by itself: for now a person checks every hand-in, and the code, not an argument, "
         "decides a closure. Hand-ins are public under the contributor's GitHub name. "
         f"A lease lapses after {desk['lease_hours']} hours.</p>"
-        f'<p class="sub">First version, {esc(desk["generated"])}. No unit listed here '
+        f'<p class="sub">Units listed as of {esc(desk["generated"])}. No unit listed here '
         "needs data from Breakthrough Listen's servers. "
         f'<a href="{REPO}/blob/main/desk/HANDIN.md">The hand-in format</a>.</p></section>'
         + desk_wanted(desk)
@@ -3748,6 +3857,15 @@ def build():
         n_rules_Word=_word(len(CLOSING)).capitalize(),
         n_stars=f"{len(stars):,}",
         d1_closed=sum(1 for c in cases if c.get("rule") == "D1"),
+        d7_closed=sum(1 for c in cases if c.get("rule") == "D7"),
+        d7_sets=sum(c.get("rule") == "D7" for d2 in sets.values() for c in d2["cases"]),
+        # no tone at the catalogued place, a burst elsewhere in the scan: the
+        # page names D4, the counts put them under "not found again"
+        none_d4=sum(1 for c in cases if c.get("rule") == "D4" and c["kind"] == "none"),
+        burst_d4=sum(
+            1 for c in cases if c.get("rule") == "D4" and c["kind"] == "burst"
+        ),
+        errors_n=_Words((TPL / "errors.html").read_text().count("<article")),
         open_unseen=sum(1 for c in cases if c["status"] == "open" and not on_above(c)),
     )
     nums.update(home_totals(t, SETS))
@@ -3785,7 +3903,7 @@ def build():
     build_closed(d, by)
     build_suspects()
     build_desk()
-    build_sky(stars, by)
+    build_sky(stars, by, sets)
     for c in cases:
         write(*moved(c))
         write(

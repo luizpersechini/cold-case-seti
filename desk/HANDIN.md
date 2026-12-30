@@ -73,10 +73,12 @@ All ten briefs of the unit, each read on its own, in any order.
 ```
 
 `disputes` is the 0-based index of the closure reason on the case's page
-(the list under "Why"). `look_at` says where the code should measure again;
+(the list under "The evidence that closed it"). `look_at` says where the code should measure again;
 leave a field null if it does not apply. `look_at.scan` is the row number in
 the page's scan table, 1 to 6 in time order. The closure reasons count scans
 differently, from 0 across all six: their "scan 1" is the table's scan 2.
+The one exception is the phrase "scan N of the six" (rules D6 and D17),
+which counts from 1 like the table.
 
 ## reproduce
 
