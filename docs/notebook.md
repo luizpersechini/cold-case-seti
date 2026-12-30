@@ -2765,4 +2765,8 @@ from the tooth.
 Like D17 and D18 the rule is not part of `triage.py` while the blind search
 runs; it is applied by hand to cases Luiz names (`python -m coldcase.gpscode
 apply`), and the recheck in `runner.py` leaves a closure that starts with
-"D19:" alone. Nothing is closed yet.
+"D19:" alone.
+
+30 December, with Luiz's ok: s3r029, s3r128, s3r133 and s3r166 closed (the
+second set now has 27 open of 287). s3r092 stays open. Ledger as it was
+before: `ledger_before_d19.sqlite`, kept in `cases/d19_2026-12-30/`.
