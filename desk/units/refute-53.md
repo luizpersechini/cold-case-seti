@@ -1,6 +1,6 @@
 # refute-53: Does the closure of q00064 by D8 hold? (HIP49973, 1637.562 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #259.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-53/<your-github-name>.json
 

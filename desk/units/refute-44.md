@@ -1,6 +1,6 @@
 # refute-44: Does the closure of s4a364 by D18 hold? (HIP108782, 1928.905 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #250.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-44/<your-github-name>.json
 

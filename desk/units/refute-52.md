@@ -1,6 +1,6 @@
 # refute-52: Does the closure of s4a274 by D14 hold? (HIP21932, 2447.958 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #258.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-52/<your-github-name>.json
 

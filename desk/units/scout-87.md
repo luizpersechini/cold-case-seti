@@ -1,6 +1,6 @@
 # scout-87: 1575.183 MHz toward HIP114570 (comb of lines toward other stars, second set)
 
-Kind: scout. Status: open. Issue: not opened yet.
+Kind: scout. Status: open. Issue: #232.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-87/<your-github-name>.json
 

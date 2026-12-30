@@ -1,6 +1,6 @@
 # refute-50: Does the closure of s3r219 by D14 hold? (HIP10416, 1861.582 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #256.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-50/<your-github-name>.json
 

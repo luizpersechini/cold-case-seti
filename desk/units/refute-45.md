@@ -1,6 +1,6 @@
 # refute-45: Does the closure of q00416 by D17 hold? (GJ166, 1487.986 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #251.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-45/<your-github-name>.json
 

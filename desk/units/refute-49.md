@@ -1,6 +1,6 @@
 # refute-49: Does the closure of s3r220 by D17 hold? (HIP82588, 2209.006 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #255.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-49/<your-github-name>.json
 

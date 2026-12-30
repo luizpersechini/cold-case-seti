@@ -1,6 +1,6 @@
 # scout-100: 1548.663 MHz, a comb of lines 38 Hz apart: name the emitter
 
-Kind: scout. Status: open. Issue: not opened yet.
+Kind: scout. Status: open. Issue: #245.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-100/<your-github-name>.json
 

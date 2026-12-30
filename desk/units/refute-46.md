@@ -1,6 +1,6 @@
 # refute-46: Does the closure of q00495 by D17 hold? (HIP75761, 2282.562 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #252.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-46/<your-github-name>.json
 

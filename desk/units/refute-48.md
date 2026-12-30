@@ -1,6 +1,6 @@
 # refute-48: Does the closure of q00688 by D17 hold? (HIP24874, 2173.234 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #254.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-48/<your-github-name>.json
 

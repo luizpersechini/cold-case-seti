@@ -1,6 +1,6 @@
 # refute-43: Does the closure of s3r205 by D18 hold? (HIP98416, 1921.353 MHz)
 
-Kind: refute. Status: open. Issue: not opened yet.
+Kind: refute. Status: open. Issue: #249.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/refute-43/<your-github-name>.json
 
