@@ -105,7 +105,7 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 31 free
+scout, 46 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
@@ -137,11 +137,41 @@ scout, 31 free
   scout-81  issue #207  1529.481 to 1529.737 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-83  issue #209  2430.985 MHz, a closed line the survey holds toward many stars: name the emitter
   scout-84  issue #210  1921.554 MHz, a closed line the survey holds toward many stars: name the emitter
+  scout-86  issue #231  1180.077 MHz toward HIP9153 (comb of lines toward other stars, second set)
+  scout-87  issue #232  1575.183 MHz toward HIP114570 (comb of lines toward other stars, second set)
+  scout-88  issue #233  1575.664 MHz toward HIP71395 (comb of lines toward other stars, second set)
+  scout-89  issue #234  1598.285 MHz toward HIP111169 (comb of lines toward other stars, second set)
+  scout-90  issue #235  1601.766 MHz toward HIP40910 (comb of lines toward other stars, second set)
+  scout-91  issue #236  1679.959 MHz toward HIP43790 (comb of lines toward other stars, second set)
+  scout-92  issue #237  1681.493 MHz toward HIP70956 (comb of lines toward other stars, second set)
+  scout-93  issue #238  1685.287 MHz toward HIP12530 (comb of lines toward other stars, second set)
+  scout-94  issue #239  1700.139 MHz toward Hip544 (comb of lines toward other stars, third set)
+  scout-95  issue #240  1722.044 MHz toward HIP113421 (comb of lines toward other stars, third set)
+  scout-96  issue #241  1880.501 MHz toward HIP85365 (comb of lines toward other stars, third set)
+  scout-97  issue #242  2228.455 MHz toward HIP65420 (comb of lines toward other stars, third set)
+  scout-98  issue #243  2737.089 MHz toward Hip14954 (comb of lines toward other stars, third set)
+  scout-99  issue #244  1921.353 to 1928.905 MHz, a comb of lines 100 Hz apart toward 7 stars: name the emitter
+  scout-100  issue #245  1548.663 MHz, a comb of lines 38 Hz apart: name the emitter
 
-refute, 3 free
+refute, 18 free
   refute-37  issue #196  Do the 10 closures by D2 toward HIP17420 hold?
   refute-38  issue #197  Does the closure of q00707 by D2 hold? (HIP15919, 2258.417 MHz)
   refute-39  issue #198  Does the closure of s4a314 by D2 hold? (HIP81300, 2750.955 MHz)
+  refute-40  issue #246  Does the closure of s3r102 by D18 hold? (Hip31167, 1548.663 MHz)
+  refute-41  issue #247  Does the closure of s3r112 by D18 hold? (HIP66249, 1923.302 MHz)
+  refute-42  issue #248  Does the closure of s3r143 by D18 hold? (HIP81833, 1923.216 MHz)
+  refute-43  issue #249  Does the closure of s3r205 by D18 hold? (HIP98416, 1921.353 MHz)
+  refute-44  issue #250  Does the closure of s4a364 by D18 hold? (HIP108782, 1928.905 MHz)
+  refute-45  issue #251  Does the closure of q00416 by D17 hold? (GJ166, 1487.986 MHz)
+  refute-46  issue #252  Does the closure of q00495 by D17 hold? (HIP75761, 2282.562 MHz)
+  refute-47  issue #253  Does the closure of q00576 by D17 hold? (HIP86620, 1640.962 MHz)
+  refute-48  issue #254  Does the closure of q00688 by D17 hold? (HIP24874, 2173.234 MHz)
+  refute-49  issue #255  Does the closure of s3r220 by D17 hold? (HIP82588, 2209.006 MHz)
+  refute-50  issue #256  Does the closure of s3r219 by D14 hold? (HIP10416, 1861.582 MHz)
+  refute-51  issue #257  Does the closure of s4a243 by D14 hold? (HIP32851, 1981.224 MHz)
+  refute-52  issue #258  Does the closure of s4a274 by D14 hold? (HIP21932, 2447.958 MHz)
+  refute-53  issue #259  Does the closure of q00064 by D8 hold? (HIP49973, 1637.562 MHz)
+  refute-54  issue #260  Does the closure of q00767 by D8 hold? (HIP93805, 1974.325 MHz)
 
 read, second reader wanted, 3
   Each has one accepted reading. A second one, from another GitHub
@@ -161,7 +191,7 @@ Counted when this file was built.
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 31 scout, 3 refute, 0 read.
+- Take a unit nobody has touched: 46 scout, 18 refute, 0 read.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
