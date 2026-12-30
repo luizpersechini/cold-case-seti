@@ -31,6 +31,7 @@ import re
 import socket
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import UTC, datetime
@@ -143,12 +144,23 @@ class _GuardedRedirect(urllib.request.HTTPRedirectHandler):
 _OPENER = urllib.request.build_opener(_GuardedRedirect)
 
 
+PAGE_S = 60  # the longest one page may take, however slowly it trickles
+MAX_SOURCES, SCOUT_S = 30, 300  # sources fetched for one hand-in, and seconds
+
+
 def page_text(url):
     public_https(url)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with _OPENER.open(req, timeout=20) as r:
         ctype = r.headers.get("Content-Type", "")
-        body = r.read(MAX_FETCH)
+        body, end = b"", time.monotonic() + PAGE_S
+        while len(body) < MAX_FETCH:
+            if time.monotonic() > end:
+                raise TimeoutError(f"page not read in {PAGE_S} s")
+            part = r.read1(min(65536, MAX_FETCH - len(body)))
+            if not part:
+                break
+            body += part
     if "pdf" in ctype or body[:5] == b"%PDF-":
         return None, "PDF: not read automatically, open it"
     t = body.decode("utf-8", "replace")
@@ -190,6 +202,7 @@ def unit_freqs(unit_md):
 
 def check_scout(h, unit_md):
     lines, excerpts = [], []
+    fetched, end = 0, time.monotonic() + SCOUT_S
     ufs = unit_freqs(unit_md)
     for i, f in enumerate(h.get("findings") or []):
         if not isinstance(f, dict):
@@ -207,6 +220,13 @@ def check_scout(h, unit_md):
         if not url.startswith("https://"):
             lines.append("  source not https: not fetched")
             continue
+        if fetched >= MAX_SOURCES or time.monotonic() > end:
+            lines.append(
+                f"  source {url}: not fetched (limit of {MAX_SOURCES} sources "
+                f"or {SCOUT_S} s for one hand-in); open it"
+            )
+            continue
+        fetched += 1
         try:
             text, why = page_text(url)
         except Exception as e:  # noqa: BLE001
@@ -420,7 +440,9 @@ def review(path, pr=None, ai=True):
         h = json.loads(path.read_text())
     except Exception:  # noqa: BLE001
         h = {}
-    unit = h.get("unit", "?")
+    if not isinstance(h, dict):
+        h = {}
+    unit = h.get("unit") if isinstance(h.get("unit"), str) else "?"
     unit_path = ROOT / "desk" / "units" / f"{unit}.md"
     unit_md = unit_path.read_text() if unit_path.exists() else ""
     fmt = ("FORMAT OK" if not errs else "RETURN") + "".join(
@@ -430,16 +452,19 @@ def review(path, pr=None, ai=True):
     mech, excerpts = [], []
     if not errs:
         k = h.get("kind")
-        if k == "scout":
-            mech, excerpts = check_scout(h, unit_md)
-        elif k == "read":
-            mech = check_read(h)
-        elif k == "refute":
-            mech = check_refute(h)
-        elif k == "reproduce":
-            mech = check_reproduce(h, checker.UNITS.get(unit) or {})
-        elif k == "slice":
-            mech = [f"not compared yet: python tools/slice.py check {path} --redo"]
+        try:
+            if k == "scout":
+                mech, excerpts = check_scout(h, unit_md)
+            elif k == "read":
+                mech = check_read(h)
+            elif k == "refute":
+                mech = check_refute(h)
+            elif k == "reproduce":
+                mech = check_reproduce(h, checker.UNITS.get(unit) or {})
+            elif k == "slice":
+                mech = [f"not compared yet: python tools/slice.py check {path} --redo"]
+        except Exception as e:  # noqa: BLE001  (a field of the wrong type)
+            mech = [f"the checks could not run ({type(e).__name__}: {str(e)[:120]})"]
     if pr and pr["author"]["login"].lower() != str(h.get("github", "")).lower():
         mech.append(
             f"pull request author @{pr['author']['login']} is not the hand-in's github {h.get('github')!r}"

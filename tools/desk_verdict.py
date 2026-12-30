@@ -13,6 +13,7 @@ usage: python tools/desk_verdict.py <pull request> accept|reject|ask "one line" 
 """
 
 import json
+import re
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -39,8 +40,23 @@ def git(*args):
     ).stdout
 
 
-def handin(pr):
-    files = [f["path"] for f in pr["files"] if f["path"].startswith("desk/handins/")]
+HANDIN_RE = re.compile(r"^desk/handins/([a-z]+-\d{2,})/([A-Za-z0-9-]+)\.json$")
+
+
+def handin(pr, strict=True):
+    """The pull request's hand-in. To be accepted it must be the only file the
+    pull request changes, under its author's name: merging takes everything
+    the pull request holds."""
+    who = pr["author"]["login"]
+    every = [f["path"] for f in pr["files"]]
+    files = [f for f in every if f.startswith("desk/handins/")]
+    if strict:
+        m = HANDIN_RE.match(every[0]) if len(every) == 1 else None
+        if not m or m.group(2).lower() != who.lower():
+            sys.exit(
+                f"a hand-in is one file, desk/handins/<unit>/{who}.json; "
+                f"this pull request changes {every}"
+            )
     if len(files) != 1:
         sys.exit(f"expected one file under desk/handins/, found {files}")
     raw = gh(
@@ -49,7 +65,29 @@ def handin(pr):
         "-H",
         "Accept: application/vnd.github.raw",
     )
-    return files[0], json.loads(raw)
+    h = json.loads(raw)
+    if not isinstance(h, dict):
+        sys.exit(f"{files[0]} is not a JSON object")
+    if strict and h.get("unit") != files[0].split("/")[2]:
+        sys.exit(f"{files[0]}: its unit is {h.get('unit')!r}, not its folder")
+    return files[0], h
+
+
+def merge_args(n, sha, subject):
+    """Merge exactly the commit that was read: if the pull request moved on
+    since, GitHub refuses."""
+    return [
+        "pr",
+        "merge",
+        str(n),
+        "-R",
+        REPO,
+        "--squash",
+        "--match-head-commit",
+        sha,
+        "--subject",
+        subject,
+    ]
 
 
 def main():
@@ -77,7 +115,7 @@ def main():
     )
     if pr["state"] != "OPEN":
         sys.exit(f"pull request {n} is {pr['state']}")
-    path, h = handin(pr)
+    path, h = handin(pr, strict=verdict == "accept")
     unit = UNITS.get(h.get("unit"))
     who = pr["author"]["login"]
     print(
@@ -102,6 +140,13 @@ def main():
         gh("pr", "close", str(n), "-R", REPO)
         print("rejected and closed")
         return
+    # merge first: a pull request that changed since it was read is refused
+    # here, before anything is said in public
+    gh(
+        *merge_args(
+            n, pr["headRefOid"], f"{h.get('unit')}: hand-in by @{who} accepted"
+        )
+    )
     gh(
         "pr",
         "comment",
@@ -110,16 +155,6 @@ def main():
         REPO,
         "--body",
         f"ACCEPTED: {line}\n\nCredited on https://coldcaseseti.org/desk/ .",
-    )
-    gh(
-        "pr",
-        "merge",
-        str(n),
-        "-R",
-        REPO,
-        "--squash",
-        "--subject",
-        f"{h.get('unit')}: hand-in by @{who} accepted",
     )
     if git("status", "--porcelain", "desk/ledger.json").strip():
         sys.exit(

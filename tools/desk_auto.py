@@ -81,7 +81,8 @@ def notify(title, text, url=None):
         if url:
             cmd += ["-open", url]
     else:
-        cmd = ["osascript", "-e", f'display notification "{t}" with title "{safe(title, 60)}"']
+        head = safe(title, 60).replace('"', "'").replace("\\", "/")
+        cmd = ["osascript", "-e", f'display notification "{t}" with title "{head}"']
     subprocess.run(cmd, check=False, capture_output=True)
 
 
@@ -137,88 +138,97 @@ def main():
     done = 0
 
     for p in bot.api(f"repos/{bot.REPO}/pulls?state=open&per_page=100", paginate=True):
-        n, sha, author = p["number"], p["head"]["sha"], p["user"]["login"]
-        if only and n not in only:
-            continue
-        files = bot.api(f"repos/{bot.REPO}/pulls/{n}/files?per_page=100", paginate=True)
-        if not any(f["filename"].startswith("desk/handins/") for f in files):
-            continue
-        mark = f"<!-- desk-sha {sha} -->"
-        # Only our own comments count: anyone can paste a marker into theirs.
-        comments = [
-            c
-            for c in bot.api(
-                f"repos/{bot.REPO}/issues/{n}/comments?per_page=100", paginate=True
-            )
-            if c["user"]["type"] == "Bot"
-            or c["user"]["login"].lower() in bot.MAINTAINERS
-        ]
-        checked = any(bot.CHECK in c["body"] and mark in c["body"] for c in comments)
-        posted = any(CONTENT in c["body"] and mark in c["body"] for c in comments)
-
-        if not checked:
-            log(f"#{n} {sha[:7]}: format check")
-            if not dry:
-                bot.check_pr(n, author, sha)
-
-        # state[n] == sha once a review finished with its reader (or with
-        # --no-ai); a failed reader is tried again next run, posting nothing new.
-        if state.get(str(n)) == sha and not dry:
-            continue
-        if done >= MAX_REVIEWS_PER_RUN:
-            log(f"#{n}: left for the next run ({MAX_REVIEWS_PER_RUN} reviews per run)")
-            continue
-        use_ai = ai and tokens_today() < DAILY_TOKEN_CAP
-        if ai and not use_ai:
-            log(
-                f"#{n}: daily cap of {DAILY_TOKEN_CAP} tokens reached; code checks only"
-            )
-
-        log(f"#{n} {sha[:7]}: content review")
-        pr, paths = review.from_pr(n)
-        pr["number"] = n
-        if pr["headRefOid"] != sha:
-            log(f"#{n}: head moved during the run; next run")
-            continue
-        reader_error = ""
-        for path in paths:
-            try:
-                text = review.review(path, pr, use_ai)
-            except Exception as e:  # noqa: BLE001  (API down, key refused, ...)
-                if not use_ai:
-                    raise
-                reader_error = f"{type(e).__name__}: {str(e)[:120]}"
-                log(f"#{n}: Claude reader failed ({reader_error}); code checks only")
-                text = review.review(path, pr, False)
-            result = json.loads((review.OUT / f"pr{n}.json").read_text())
-            body = content_body(result, sha)
-            op = result.get("opinion") or {}
-            rec = op.get("recommendation") or (
-                "reader failed" if reader_error else "no reader"
-            )
-            inj = " Embedded instructions reported." if op.get("injection") else ""
-            if dry:
-                print(text, "\n---- would post ----\n", body, sep="\n")
+        try:  # one pull request that breaks a check must not stop the others
+            n, sha, author = p["number"], p["head"]["sha"], p["user"]["login"]
+            if only and n not in only:
                 continue
-            if posted:
-                log(f"#{n}: content check already posted; reader says {rec}")
-                if reader_error:
+            files = bot.api(f"repos/{bot.REPO}/pulls/{n}/files?per_page=100", paginate=True)
+            if not any(f["filename"].startswith("desk/handins/") for f in files):
+                continue
+            mark = f"<!-- desk-sha {sha} -->"
+            # Only our own comments count: anyone can paste a marker into theirs.
+            comments = [
+                c
+                for c in bot.api(
+                    f"repos/{bot.REPO}/issues/{n}/comments?per_page=100", paginate=True
+                )
+                if c["user"]["type"] == "Bot"
+                or c["user"]["login"].lower() in bot.MAINTAINERS
+            ]
+            # the marker counts only as the last line: a hand-in's own text, echoed
+            # in a check, must not be able to stand in for it
+            at = lambda c: c["body"].rstrip().endswith(mark)  # noqa: E731
+            checked = any(bot.CHECK in c["body"] and at(c) for c in comments)
+            posted = any(CONTENT in c["body"] and at(c) for c in comments)
+
+            if not checked:
+                log(f"#{n} {sha[:7]}: format check")
+                if not dry:
+                    bot.check_pr(n, author, sha)
+
+            # state[n] == sha once a review finished with its reader (or with
+            # --no-ai); a failed reader is tried again next run, posting nothing new.
+            if state.get(str(n)) == sha and not dry:
+                continue
+            if done >= MAX_REVIEWS_PER_RUN:
+                log(f"#{n}: left for the next run ({MAX_REVIEWS_PER_RUN} reviews per run)")
+                continue
+            use_ai = ai and tokens_today() < DAILY_TOKEN_CAP
+            if ai and not use_ai:
+                log(
+                    f"#{n}: daily cap of {DAILY_TOKEN_CAP} tokens reached; code checks only"
+                )
+
+            log(f"#{n} {sha[:7]}: content review")
+            pr, paths = review.from_pr(n)
+            pr["number"] = n
+            if pr["headRefOid"] != sha:
+                log(f"#{n}: head moved during the run; next run")
+                continue
+            reader_error = ""
+            for path in paths:
+                try:
+                    text = review.review(path, pr, use_ai)
+                except Exception as e:  # noqa: BLE001  (API down, key refused, ...)
+                    if not use_ai:
+                        raise
+                    reader_error = f"{type(e).__name__}: {str(e)[:120]}"
+                    log(f"#{n}: Claude reader failed ({reader_error}); code checks only")
+                    text = review.review(path, pr, False)
+                result = json.loads((review.OUT / f"pr{n}.json").read_text())
+                body = content_body(result, sha)
+                op = result.get("opinion") or {}
+                rec = op.get("recommendation") or (
+                    "reader failed" if reader_error else "no reader"
+                )
+                if op.get("recommendation") not in (None, "", "accept", "reject", "ask"):
+                    rec = "ask"  # the reader has three words; anything else is not one
+                inj = " Embedded instructions reported." if op.get("injection") else ""
+                if dry:
+                    print(text, "\n---- would post ----\n", body, sep="\n")
                     continue
-            else:
-                bot.comment(n, body)
-                log(f"#{n}: posted content check")
-            notify(
-                f"Desk #{n}: {rec}",
-                f"{result.get('unit')} by {result.get('github')}.{inj} "
-                f"Click to open the pull request; review in cases/desk_reviews/pr{n}.md",
-                f"https://github.com/{bot.REPO}/pull/{n}",
-            )
-            log(f"#{n}: reader says {rec}{inj}")
-        done += 1
-        if not dry and not reader_error:
-            state[str(n)] = sha
-            STATE.write_text(json.dumps(state, indent=1))
-            load("desk_next").refresh()
+                if posted:
+                    log(f"#{n}: content check already posted; reader says {rec}")
+                    if reader_error:
+                        continue
+                else:
+                    bot.comment(n, body)
+                    log(f"#{n}: posted content check")
+                notify(
+                    f"Desk #{n}: {rec}",
+                    f"{result.get('unit')} by {result.get('github')}.{inj} "
+                    f"Click to open the pull request; review in cases/desk_reviews/pr{n}.md",
+                    f"https://github.com/{bot.REPO}/pull/{n}",
+                )
+                log(f"#{n}: reader says {rec}{inj}")
+            done += 1
+            if not dry and not reader_error:
+                state[str(n)] = sha
+                STATE.write_text(json.dumps(state, indent=1))
+                load("desk_next").refresh()
+        except Exception as e:  # noqa: BLE001
+            log(f"#{p['number']}: not reviewed ({type(e).__name__}: {str(e)[:200]})")
+            continue
 
 
 if __name__ == "__main__":

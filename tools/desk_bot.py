@@ -37,8 +37,22 @@ LEASE_RE = re.compile(r"<!-- desk-lease user=([A-Za-z0-9-]+) until=(\S+) -->")
 FREE = "<!-- desk-free -->"
 CHECK = "<!-- desk-check -->"
 SHA_MARK = "<!-- desk-sha {sha} -->"
-HANDIN_RE = re.compile(r"^desk/handins/([a-z]+-\d\d)/([A-Za-z0-9-]+)\.json$")
+HANDIN_RE = re.compile(r"^desk/handins/([a-z]+-\d{2,})/([A-Za-z0-9-]+)\.json$")
 MAX_BYTES = 200_000
+MAX_LEASES = DESK.get("max_leases", 8)  # live leases one account may hold
+PICK = "Pick a unit from https://coldcaseseti.org/desk/ ."
+
+
+def clean(text):
+    """Text from a hand-in, echoed in a comment of ours: it must not be able
+    to write one of our own markers."""
+    return str(text).replace("<!--", "<! --").replace("-->", "-- >")
+
+
+def checked_at(body, sha):
+    """Does this comment of ours say the pull request was checked at this
+    commit? The marker counts only as the comment's last line."""
+    return body.rstrip().endswith(SHA_MARK.format(sha=sha))
 
 
 RETRY_WAITS = (5, 20)  # seconds before the second and third try
@@ -176,6 +190,10 @@ def do_lease():
     if live:
         comment(issue, f"@{user}: you already hold {unit} until {stamp(live[1])}.")
         return
+    no = refusal(issue, user)
+    if no:
+        comment(issue, f"@{user}: {no}")
+        return
     until = now() + timedelta(hours=LEASE_H)
     labels(issue, add=["leased"])
     comment(
@@ -186,6 +204,35 @@ def do_lease():
         "every hand-in.\n\n"
         f"<!-- desk-lease user={user} until={until.isoformat(timespec='seconds')} -->",
     )
+
+
+def refusal(issue, user):
+    """Why this account may not lease this unit now, or None."""
+    u = BY_ISSUE[issue]
+    if api(f"repos/{REPO}/issues/{issue}")["state"] != "open":
+        return f"{u['id']} is finished and its issue is closed. {PICK}"
+    invited = u.get("invited")
+    if invited is not None and user.lower() not in {x.lower() for x in invited}:
+        return (
+            f"{u['id']} is by invitation only, and this account was not "
+            f"invited. {PICK}"
+        )
+    held = 0
+    for i in api(
+        f"repos/{REPO}/issues?labels=leased&state=open&per_page=100", paginate=True
+    ):
+        if i["number"] == issue or i["number"] not in BY_ISSUE:
+            continue
+        other = lease_of(i["number"])
+        held += bool(
+            other and other[0].lower() == user.lower() and other[1] > now()
+        )
+    if held >= MAX_LEASES:
+        return (
+            f"you hold {held} units, the most one account may hold at a time. "
+            'Hand one in, or comment "release" on one, and ask again.'
+        )
+    return None
 
 
 def load_checker():
@@ -258,11 +305,14 @@ def check_pr(pr, author, sha):
             local = Path(tmp) / path
             local.parent.mkdir(parents=True, exist_ok=True)
             local.write_text(raw)
-            errs, notes = checker.check(local)
+            try:
+                errs, notes = checker.check(local)
+            except Exception as e:  # noqa: BLE001
+                errs, notes = [f"could not be checked ({type(e).__name__})"], []
             ok &= not errs
             lines.append(f"- `{path}`: **{'FORMAT OK' if not errs else 'RETURN'}**")
-            lines += [f"  - error: {e}" for e in errs]
-            lines += [f"  - note: {n}" for n in notes]
+            lines += [f"  - error: {clean(e)}" for e in errs]
+            lines += [f"  - note: {clean(n)}" for n in notes]
             u = UNITS.get(unit)
             if u and u.get("issue"):
                 held = lease_of(u["issue"])
@@ -300,6 +350,7 @@ def do_sweep():
     repositories by default. Files are fetched as data; no pull request code
     is checked out or run.
     """
+    failed = []
     for p in api(f"repos/{REPO}/pulls?state=open&per_page=100", paginate=True):
         files = api(
             f"repos/{REPO}/pulls/{p['number']}/files?per_page=100", paginate=True
@@ -308,10 +359,16 @@ def do_sweep():
             continue
         sha = p["head"]["sha"]
         mine = check_comments(p["number"])
-        if mine and SHA_MARK.format(sha=sha) in mine[-1]["body"]:
+        if mine and checked_at(mine[-1]["body"], sha):
             continue
         print(f"checking #{p['number']} at {sha[:7]}")
-        check_pr(p["number"], p["user"]["login"], sha)
+        try:  # one pull request that cannot be checked must not stop the rest
+            check_pr(p["number"], p["user"]["login"], sha)
+        except Exception as e:  # noqa: BLE001
+            failed.append(p["number"])
+            print(f"#{p['number']}: not checked ({type(e).__name__}: {e})"[:300])
+    if failed:
+        raise SystemExit(f"not checked: {failed}")
 
 
 def open_handins():

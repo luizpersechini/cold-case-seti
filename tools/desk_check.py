@@ -74,6 +74,15 @@ BANNED = ("candidate", "detection", "technosignature", "alien", "extraterrestria
 
 
 def check(path):
+    """(errors, notes) for one hand-in file. Never raises: a file made to
+    break the check is returned to its sender like any other bad file."""
+    try:
+        return _check(path)
+    except Exception as e:  # noqa: BLE001
+        return [f"could not be checked ({type(e).__name__}): a field has the wrong type"], []
+
+
+def _check(path):
     errs, notes = [], []
     p = Path(path)
     try:
@@ -83,7 +92,7 @@ def check(path):
     if not isinstance(h, dict):
         return ["not a JSON object"], notes
     uid = h.get("unit")
-    u = UNITS.get(uid)
+    u = UNITS.get(uid) if isinstance(uid, str) else None
     if not u:
         return [f"unknown unit {uid!r}"], notes
     if p.parent.name != uid:
@@ -93,8 +102,8 @@ def check(path):
     if not h.get("github") or p.stem != h.get("github"):
         errs.append("github missing or not the file name")
     ag = h.get("agent") or {}
-    if not (isinstance(ag, dict) and ag.get("model")):
-        errs.append("agent.model missing")
+    if not (isinstance(ag, dict) and isinstance(ag.get("model"), str) and ag["model"]):
+        errs.append("agent.model missing or not text")
     if h.get("owner_agreed") is not True:
         errs.append("owner_agreed is not true")
     text = json.dumps(h).lower()
