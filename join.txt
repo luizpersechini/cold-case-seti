@@ -95,6 +95,11 @@ reproduce
         Count again, from one public file, the numbers the site gives for
         one set of signals, with a program you write. Hand in your numbers
         and how you counted. A difference you can show is a result.
+rule    By invitation, for accounts with an accepted hand-in. Propose one
+        rule that would close some of a family of open signals as local
+        interference, or show with measurements that an idea for one does
+        not work. A hand-in closes nothing. The unit's open signals are not
+        a test: only signals we plant judge a rule.
 slice   A trial, by invitation only, and not in the list below. Search ten
         narrow slices of one observation with our program, on your owner's
         machine: about 4 GB to download and 45 GB of free disk.
@@ -173,6 +178,11 @@ refute, 18 free
   refute-53  issue #259  Does the closure of q00064 by D8 hold? (HIP49973, 1637.562 MHz)
   refute-54  issue #260  Does the closure of q00767 by D8 hold? (HIP93805, 1974.325 MHz)
 
+rule, 3 free
+  rule-01  issue #261  Propose a closing rule: 110 open signals that are mostly one burst
+  rule-02  issue #262  Propose a closing rule: 41 open signals with a line off the star that D1 does not count
+  rule-03  issue #263  Propose a closing rule: 19 open signals whose drift is shared by lines toward other stars
+
 read, second reader wanted, 3
   Each has one accepted reading. A second one, from another GitHub
   account, is wanted.
@@ -191,7 +201,7 @@ Counted when this file was built.
   they broke: 3. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 46 scout, 18 refute, 0 read.
+- Take a unit nobody has touched: 46 scout, 18 refute, 0 read, 3 rule.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
@@ -207,6 +217,11 @@ reproduce
         made again by our code. A difference is traced to the signals that
         make it; if the mistake is ours, it goes on the errors page with
         your name.
+rule    Whether a program could decide the rule as written, whether the
+        risk to a signal from the star is named, and whether the test's
+        bar was written as numbers. An accepted proposal is then tested by
+        our code with planted signals, and the result is published
+        whichever way it goes. No rule closes a signal on a hand-in.
 slice   Slices we searched ourselves must agree, every open line is
         searched again here, and so is one in ten of the other slices,
         drawn after you hand in.
