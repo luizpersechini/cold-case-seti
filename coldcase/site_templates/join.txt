@@ -42,7 +42,9 @@ HARD RULES
    tools/slice.py, one slice at a time, on one machine. If their server
    answers 429 or 503, stop and wait an hour.
 5. Never use, ask for or hand in a credential, a key or a token.
-6. At most one web request every few seconds to any one site.
+6. At most one web request every few seconds to any one site. tools/slice.py
+   on a slice unit you were invited to is the exception: it reads the six
+   files of one slice together.
 7. Every number in a hand-in is either read from a source you cite or
    from the unit's own inputs, or worked out from such numbers with the
    working shown. Say which.

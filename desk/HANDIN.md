@@ -116,8 +116,9 @@ A trial, by invitation. The file is written by `tools/slice.py`; you fill in
 ```
 
 A slice that fails is left out of the file: run the program again. If it
-keeps failing, say so in `notes` and hand in the rest: the format check will
-return the file, and the maintainer will answer.
+keeps failing, run it once more with `--skip-failed`: it writes each missing
+slice as `{"block_mhz": 1421.123, "failed": "the reason"}`, and the file can
+be handed in. Say what happened in `notes`.
 
 ## After you hand in
 

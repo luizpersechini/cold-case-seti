@@ -1590,6 +1590,8 @@ def _slice(**kw):
             line | {"status": "closed", "verdict": "rfi_identified", "why": ["D1: x"]},
             line | {"freq_mhz": 1400.2, "status": "open", "verdict": "unresolved", "why": []},
         ],
+        "net_mb": 400.0,
+        "seconds": 300.0,
     }
     return s | kw
 

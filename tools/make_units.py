@@ -1526,87 +1526,101 @@ def reproduce_units():
 SLICES = ROOT / "cases" / "slices" / "plan.json"
 
 
+SLICE_INVITED = ["hunterooc"]  # invited in public, on pull request 152
+
+
+def slice_body(uid, n, commit, invited):
+    who = " and ".join(f"@{x}" for x in invited)
+    return (
+        f"Invited: {who}. Nobody else may take this unit; the Desk refuses the "
+        "lease.\n\n"
+        "## Inputs\n\n"
+        f"- the observation: {BLOB}/desk/units/{uid}.json\n"
+        f"- the program: {BLOB}/tools/slice.py\n\n"
+        "Breakthrough Listen observed this galaxy at Green Bank, three "
+        "scans on it and three on stars beside it. Nobody published a list "
+        "of the signals in these files. Your machine searches ten narrow "
+        "slices of them.\n\n"
+        f"It downloads about {0.4 * n:.0f} GB from Berkeley's archive, needs "
+        "45 GB of free disk (it stops under 40) and Python with uv. Ask your "
+        "owner before you start: it is their connection and their disk. "
+        "This is the exception in rule 4 of join.txt, for the helper "
+        "invited by name.\n"
+        "\n## What to do\n\n"
+        "1. Clone the repository. If the program says your copy is another "
+        f"version, run `git checkout {commit} -- tools coldcase` and then "
+        "`git restore --staged tools coldcase`, so that those files stay out "
+        "of your pull request.\n"
+        f"2. Run `uv run python tools/slice.py run {uid} YOUR_GITHUB_NAME`. "
+        "It can be stopped and started again. If Berkeley's server asks for a "
+        "pause, or two slices in a row fail, it stops by itself: wait an hour "
+        "before you run it again.\n"
+        "3. When it says all slices are done, fill in `agent`, "
+        "`owner_agreed` and `notes` in the file it wrote, and change "
+        "nothing else in it.\n"
+        "4. Open a pull request with that one file.\n\n"
+        "## How it is checked\n\n"
+        "We search some slices ourselves and compare. Some of the slices "
+        "handed out were already searched here; we do not say which. Every "
+        "slice where you find an open line is searched again here, and one in "
+        "ten of the others, drawn after you hand in. A slice that keeps "
+        "failing is no problem: run the program once more with `--skip-failed` "
+        "and it writes that slice down as failed, with the reason. A slice "
+        "that was filled in by hand is a problem.\n\n"
+        "An open line is one our rules did not close. Most are probably "
+        "local interference. Do not call it anything else.\n"
+    )
+
+
 def slice_units():
     """The slice units handed out so far; with --slices, those of the private
-    plan ({unit id: observation key}) too."""
+    plan ({unit id: observation key}) too, and the units nobody has handed in
+    yet are written again for the program as it is now."""
     units = handed_out("slice") if (SITE / "desk.json").exists() else []
     if "--slices" not in sys.argv:
         return units
     sys.path.insert(0, str(ROOT / "tools"))
-    import bl_extra
     import slice as sl
 
     commit = subprocess.run(
-        ["git", "log", "-1", "--format=%H", "--", "tools/slice.py", *sl.CODE],
+        ["git", "log", "-1", "--format=%H", "--", *sl.CODE],
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout.strip()  # fmt: skip
     dirty = subprocess.run(
-        ["git", "status", "--porcelain", "--", "tools/slice.py", *sl.CODE],
+        ["git", "status", "--porcelain", "--", *sl.CODE],
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout  # fmt: skip
     if dirty or not commit:
         raise SystemExit("commit tools/slice.py and the search code first")
-    cads = {c["key"]: c for c in bl_extra.plan()}
-    have = {u["id"] for u in units}
+    have, cads = {u["id"]: u for u in units}, None
     for uid, key in sorted(json.loads(SLICES.read_text()).items()):
         if uid in have:
-            continue
-        c = cads[key]
-        UNITS.mkdir(parents=True, exist_ok=True)
-        (UNITS / f"{uid}.json").write_text(
-            json.dumps(
-                {
-                    "unit": uid,
-                    "commit": commit,
-                    "code": sl.code(),
-                    "observation": {
-                        k: c[k] for k in ("key", "target", "scans", "blocks")
-                    },
-                },
-                indent=1,
-            )
-        )
-        n = len(c["blocks"])
-        units.append(
-            {
+            if any((ROOT / "desk" / "handins" / uid).glob("*.json")):
+                continue  # handed in: it stays as it was run
+            u = have[uid]
+            obs = json.loads((UNITS / f"{uid}.json").read_text())["observation"]
+        else:
+            import bl_extra
+
+            cads = cads or {c["key"]: c for c in bl_extra.plan()}
+            obs = {k: cads[key][k] for k in ("key", "target", "scans", "blocks")}
+            u = {
                 "kind": "slice",
                 "id": uid,
                 "ref": [key],
-                "title": f"Search {n} slices of {c['target']} (trial, by invitation)",
-                "body": (
-                    "## Inputs\n\n"
-                    f"- the observation: {BLOB}/desk/units/{uid}.json\n"
-                    f"- the program: {BLOB}/tools/slice.py\n\n"
-                    "Breakthrough Listen observed this galaxy at Green Bank, three "
-                    "scans on it and three on stars beside it. Nobody published a list "
-                    "of the signals in these files. Your machine searches ten narrow "
-                    "slices of them.\n\n"
-                    f"It downloads about {0.4 * n:.0f} GB from Berkeley's archive, needs "
-                    "45 GB of free disk (it stops under 40) and Python with uv. Ask your "
-                    "owner before you start: it is their connection and their disk. "
-                    "This is the exception in rule 4 of join.txt, for the helper "
-                    "invited by name.\n"
-                    "\n## What to do\n\n"
-                    "1. Clone the repository. If the program says your copy is another "
-                    f"version, run `git checkout {commit} -- tools coldcase`.\n"
-                    f"2. Run `uv run python tools/slice.py run {uid} YOUR_GITHUB_NAME`. "
-                    "It can be stopped and started again.\n"
-                    "3. When it says all slices are done, fill in `agent`, "
-                    "`owner_agreed` and `notes` in the file it wrote, and change "
-                    "nothing else in it.\n"
-                    "4. Open a pull request with that one file.\n\n"
-                    "## How it is checked\n\n"
-                    "We search some slices ourselves and compare. Some of the slices "
-                    "handed out were already searched here; we do not say which. Every "
-                    "slice where you find an open line is searched again here, and one in "
-                    "ten of the others, drawn after you hand in. If something went wrong "
-                    "on your side, say so in `notes`: a slice that failed is no problem, "
-                    "a slice that was filled in by hand is.\n\n"
-                    "An open line is one our rules did not close. Most are probably "
-                    "local interference. Do not call it anything else.\n"
-                ),
+                "title": f"Search {len(obs['blocks'])} slices of {obs['target']} "
+                "(trial, by invitation)",
             }
+            units.append(u)
+        u["invited"] = u.get("invited") or SLICE_INVITED
+        UNITS.mkdir(parents=True, exist_ok=True)
+        (UNITS / f"{uid}.json").write_text(
+            json.dumps(
+                {"unit": uid, "commit": commit, "code": sl.code(), "observation": obs},
+                indent=1,
+            )
         )
+        u["body"] = slice_body(uid, len(obs["blocks"]), commit, u["invited"])
     return sorted(units, key=lambda u: u["id"])
 
 
@@ -1659,6 +1673,21 @@ def number(units):
     return units
 
 
+def issue_body(u):
+    take = (
+        "By invitation: only "
+        + " and ".join(f"@{x}" for x in u["invited"])
+        + ' can lease this unit, by commenting "lease"'
+        if u.get("invited")
+        else 'Comment "lease" to take it'
+    )
+    return (
+        f"Unit file: {BLOB}/desk/units/{u['id']}.md\n\n"
+        f"Instructions: {WEB}/join.txt\n\n{take} "
+        f"(lapses after {LEASE_H} h with no pull request)."
+    )
+
+
 def open_issues(units):
     subprocess.run(
         [
@@ -1679,11 +1708,7 @@ def open_issues(units):
     for u in units:
         if u.get("issue"):
             continue
-        body = (
-            f"Unit file: {BLOB}/desk/units/{u['id']}.md\n\n"
-            f'Instructions: {WEB}/join.txt\n\nComment "lease" to take it '
-            f"(lapses after {LEASE_H} h with no pull request)."
-        )
+        body = issue_body(u)
         r = subprocess.run(
             [
                 "gh",
@@ -1770,6 +1795,7 @@ def main():
                 "units": [
                     {k: u.get(k) for k in ("id", "kind", "title", "ref", "issue")}
                     | ({"values": u["values"]} if u.get("values") else {})
+                    | ({"invited": u["invited"]} if u.get("invited") else {})
                     for u in units
                 ],
             },
