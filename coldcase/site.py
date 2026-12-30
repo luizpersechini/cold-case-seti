@@ -3789,6 +3789,9 @@ def build_suspects():
         for r in sat
     )
     unnamed = sum(1 for r in rest if not r["name"] and not r["round_mhz"])
+    # hand-written: bands where no single line stays put (site_templates)
+    bands = TPL / "suspects_bands.html"
+    bands = bands.read_text() if bands.exists() else ""
     body = f"""
 <section class="sec"><h1>The usual suspects</h1>
 <p class="lede">Point the Green Bank telescope at any star and these {len(d["lines"])} radio lines
@@ -3809,7 +3812,7 @@ probably send most of these. Which satellite sends which line is open work.</p>
 aria-label="{len(sat)} lines from {lo:.0f} to {hi:.0f} MHz, taller when heard in more scans">{bars}</svg>
 <div class="satends sub"><span>{lo:.0f} MHz</span><span>{hi:.0f} MHz</span></div>
 <details><summary>All {len(sat)} lines</summary>{_suspect_table(sat, months)}</details></section>
-<section class="sec"><h2>How they were counted</h2>
+{bands}<section class="sec"><h2>How they were counted</h2>
 <p>From the public hit tables of Price et al. 2020: {n["L"]:,} scans in L band and {n["S"]:,} in S
 band. A scan counts for a line when the tables list a hit within {d["half_hz"]:.0f} Hz of it. The
 tables can leave out a line that stands close to a stronger one, so a share can be too low. Lines
