@@ -1144,6 +1144,9 @@ def test_teeth_wants_the_comb_in_two_off_star_scans_and_every_on_star_scan():
         "line": 10.0,
         "teeth": 10.0,
         "contrast": 1.0,
+        "own": 1.0,
+        "own_teeth": 10.0,
+        "own_at": 0.0,
     }
     kin = {str(m): [1.0] * 6 for m in range(1, 13)}
     rec = {"seed_pos": 0, "step_hz": 100.0, "share": 1 / 36, "phases": 36, "kin": kin}
@@ -1164,6 +1167,17 @@ def test_teeth_wants_the_comb_in_two_off_star_scans_and_every_on_star_scan():
     # off-star teeth too faint to measure hold no comb to compare with
     dim = [dict(s, teeth=1.0) if s["pos"] in (3, 5) else s for s in full]
     assert not teeth.decide({**rec, "scans": dim})
+    # the line's own tooth, followed along the comb: brighter on the star
+    # in one scan, lost in an on-star scan, lost in two off-star scans
+    up = [dict(s, own=2.0) if s["pos"] == 2 else s for s in full]
+    assert teeth.excess({**rec, "scans": up}) == 1.0
+    assert teeth.own_excess({**rec, "scans": up}) == 2.0
+    assert not teeth.decide({**rec, "scans": up})
+    lost = [{k: v for k, v in s.items() if k != "own"} if s["pos"] == 4 else s for s in full]
+    assert not teeth.decide({**rec, "scans": lost})
+    lost = [dict(s, own=None) if s["pos"] in (1, 5) else s for s in full]
+    assert not teeth.decide({**rec, "scans": lost})
+    assert teeth.decide({**rec, "scans": [dict(s, own=None) if s["pos"] == 1 else s for s in full]})
 
 
 def test_teeth_closes_nothing_on_a_comb_whose_teeth_change_by_themselves():
@@ -1179,6 +1193,9 @@ def test_teeth_closes_nothing_on_a_comb_whose_teeth_change_by_themselves():
             "line": 10.0,
             "teeth": 10.0,
             "contrast": 1.0,
+            "own": 1.0,
+            "own_teeth": 10.0,
+            "own_at": 0.0,
         }
         for p in range(6)
     ]
@@ -1191,6 +1208,78 @@ def test_teeth_closes_nothing_on_a_comb_whose_teeth_change_by_themselves():
     # too few other places to say the comb is regular
     few = {m: v for m, v in even.items() if int(m) < 6}
     assert not teeth.decide({**rec, "scans": scans, "kin": few})
+
+
+def _moving_comb_cuts(comb_drift, star=0.0, tooth=1.0, step_hz=100.0, line_drift=0.0):
+    """Six scans with a comb that drifts comb_drift Hz/s faster than the line
+    is listed to (line_drift); a tone of the star, if any, keeps the listed
+    place."""
+    rng = np.random.default_rng(11)
+    ch, nf, nt, tsamp = 2.7939677, 4096, 16, 18.254
+    hz = (np.arange(nf) - nf // 2) * ch
+    scans, cuts = [], []
+    for pos in range(6):
+        on = pos % 2 == 0
+        data = 1 + 0.05 * rng.standard_normal((nt, nf))
+        for r in range(nt):
+            line = line_drift * (pos * 340 + (r + 0.5) * tsamp)
+            moved = line + comb_drift * (pos * 340 + (r + 0.5) * tsamp)
+            for place in np.arange(-6000, 6001, step_hz) + moved:
+                if abs(place) < 5600:
+                    data[r, np.argmin(np.abs(hz - place))] += tooth
+            if on and star:
+                data[r, np.argmin(np.abs(hz - line))] += star
+        scans.append({"pos": pos, "role": "ON" if on else "OFF"})
+        cuts.append(
+            {
+                "data": data,
+                "fch1": 1400.0 - nf // 2 * ch * 1e-6,
+                "foff": ch * 1e-6,
+                "tsamp": tsamp,
+                "tstart": 57000.0 + pos * 340 / 86400,
+            }
+        )
+    return scans, cuts, 0, 1400.0, line_drift
+
+
+def test_teeth_follows_a_comb_that_leaves_the_drift_of_the_line():
+    """D18: the comb moves away from the predicted place from scan to scan;
+    the line's own tooth is followed and is a tooth like the others."""
+    from coldcase import teeth
+
+    rec = teeth.measure_cuts(*_moving_comb_cuts(0.004))
+    by = {s["pos"]: s for s in rec["scans"]}
+    assert abs(by[0]["own_at"]) < 4 and 4 < by[5]["own_at"] < 11
+    assert all(abs(s["comb_drift"] - 0.004) < 0.015 for s in by.values())
+    assert all(0.9 < s["own"] < 1.1 for s in by.values())
+    assert 0.9 < teeth.own_excess(rec) < 1.1 and teeth.decide(rec)
+    assert "followed from scan to scan" in teeth.closure(rec)
+    # a still comb is followed in place
+    still = teeth.measure_cuts(*_moving_comb_cuts(0.0))
+    assert all(abs(s["own_at"]) < 3 for s in still["scans"]) and teeth.decide(still)
+    # 55 Hz away by the last scan: the tooth is followed and ordinary, where
+    # the predicted place holds a gap; both are asked, so nothing is closed
+    far = teeth.measure_cuts(*_moving_comb_cuts(-0.03))
+    by = {s["pos"]: s for s in far["scans"]}
+    assert -62 < by[5]["own_at"] < -49 and by[5]["contrast"] < 0.3
+    assert all(0.9 < s["own"] < 1.1 for s in by.values())
+    assert 0.9 < teeth.own_excess(far) < 1.1 and not teeth.decide(far)
+    # a comb that drifts fast, as the line does, is looked for about the
+    # line's drift
+    fast = teeth.measure_cuts(*_moving_comb_cuts(0.004, line_drift=-0.5))
+    assert all(abs(s["comb_drift"] + 0.496) < 0.015 for s in fast["scans"])
+    assert 0.9 < teeth.own_excess(fast) < 1.1 and teeth.decide(fast)
+
+
+def test_teeth_leaves_a_tone_that_keeps_its_drift_while_the_comb_moves():
+    """A tone of the star at the listed place, on a tooth in the scan it was
+    found in only: the comb moves on, the tone does not."""
+    from coldcase import teeth
+
+    for star in (0.5, 1.0, 2.0):
+        rec = teeth.measure_cuts(*_moving_comb_cuts(0.0096, star=star))
+        assert rec["step_hz"] and not teeth.decide(rec)
+        assert teeth.closure(rec) is None
 
 
 def test_finecomb_flag_alone_closes_nothing():

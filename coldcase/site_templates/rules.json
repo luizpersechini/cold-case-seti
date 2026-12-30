@@ -91,10 +91,10 @@
  {
   "id": "D18",
   "name": "One tooth of a close comb",
-  "plain": "The line is one tooth of a comb of evenly spaced lines that stands on the star and off it, and it is no brighter beside the other teeth on the star than off it.",
+  "plain": "The line is one tooth of a comb of evenly spaced lines that stands on the star and off it, and it is no brighter beside the other teeth on the star than off it, at the place its drift predicts and along the tooth itself.",
   "closed": 0,
   "closed_note": "5 in the second and third sets",
-  "tested": "none of 320 tones planted only toward the star on the combs of open signals wrongly closed at half a tooth's brightness, nor at one, two or four teeth; 2 of 320 at a quarter. Of 320 tones of the usual test strength 27 were closed, each fainter than a quarter of a tooth; 0 of 2,215 test signals away from combs"
+  "tested": "none of 320 tones planted only toward the star on the combs of open signals wrongly closed at half a tooth's brightness, nor at one, two or four teeth; 2 of 320 at a quarter. Of 320 tones of the usual test strength 25 were closed, each fainter than a quarter of a tooth; 0 of 2,215 test signals away from combs. Tested again on 30 December 2026, after the rule learnt to follow the tooth from scan to scan"
  },
  {
   "id": "D19",

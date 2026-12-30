@@ -33811,7 +33811,7 @@
    "kind": "local",
    "verdict": "rfi_probable",
    "why": [
-    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; beside the other teeth it is at most 1.08 times as bright on the star and 0.99 times at the predicted place off it"
+    "D18: the line is one tooth of a regular comb of lines about 100 Hz apart that stands in all 3 on-star scans and in 3 of the 3 off-star scans; followed from scan to scan (the comb moves up to 6 Hz from the place the line's drift predicts), its tooth is at most 1.07 times as bright as the other teeth on the star and 0.95 times off it"
    ],
    "rule": "D18",
    "repeat": "absent in 1 other observation",

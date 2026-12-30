@@ -2893,3 +2893,87 @@ of 26, same scan as q00706), q00177 and q00766 (11 of 11 each).
 30 December, with Luiz's ok: the three closed. The first set now has 168 open
 signals of 771, the second 20 of 287, the third 101 of 399. Ledger as it was
 before: `ledger_before_d20.sqlite`, kept in `cases/d19_2026-12-30/`.
+
+## D18 follows the tooth (30 December)
+
+Four refute hand-ins of @ivolunu-rgb (refute-41 to 44, pull requests 265 to
+268) said the same thing of four D18 closures: the rule measures the off-star
+scans at the place the line's drift predicts, and a comb does not have to
+drift as the line was listed to. They were right. In s3r143 the comb sits 38
+Hz from the predicted place in the first scan, and in s3r205 it walks 72 Hz
+away in six scans, with a step of 100 Hz. There the rule compared a gap of
+the comb with the gaps beside it and stored 0.6, 0.43 and 0.025 where a tooth
+gives 1.
+
+`teeth.py` now fits each scan's comb by itself: the drift, within 0.2 Hz/s of
+the line's, at which the spectrum folded at the step varies most from place
+to place, and the phase of its brightest fold. The line's own tooth is then
+followed from the scan it was found in: the tooth nearest where the last
+scan's tooth would be, if nearer than a quarter of a step. The contrast
+(line beside the middle of the other teeth) is taken on that tooth. To close,
+both must hold under the same limit, 1.15: at the predicted place as before,
+and along the tooth. So the rule can only close less than it did. A tone of
+the star that keeps its own drift while the comb moves shows at the first; a
+tone that sits on the tooth shows at the second. Where the tooth cannot be
+followed in every on-star scan and in two off-star scans, nothing is closed.
+That includes windows where a brighter comb of the same step stands beside
+the line's own (the fit takes the brighter).
+
+The limits were not picked again. The planted tones were run again with the
+same draw (`cases/d18_2026-12-30/rerun_follow.py`), each record scored with
+the rule as it was and as it is:
+
+| planted toward the star only | open windows, as it was | open windows, now | closed windows, as it was | closed windows, now |
+|---|---|---|---|---|
+| 4 times the middle tooth | 0 of 320 | 0 of 320 | 0 of 621 | 0 of 621 |
+| 2 times | 0 of 320 | 0 of 320 | 0 of 621 | 0 of 621 |
+| as bright as the tooth | 0 of 320 | 0 of 320 | 0 of 621 | 0 of 621 |
+| half as bright | 0 of 320 | 0 of 320 | 7 of 621 | 6 of 621 |
+| a quarter | 2 of 320 | 2 of 320 | 19 of 621 | 17 of 621 |
+| nothing planted (a right closure) | 147 of 320 | 143 of 320 | 123 of 621 | 108 of 621 |
+
+The open windows are the 25 of the first test, the five closed since among
+them. The closed windows are more than in the first test (163 against 155)
+because more events are closed as local now. Test signals anywhere on the
+sky: 0 of 1,110 and 0 of 1,105, as before. Tones at the strength of ordinary
+test signals in the open windows: 25 of 320 closed (27 before), every one
+under a quarter of the tooth (18 of the 49 under a tenth, 7 of the 92 between
+a tenth and a quarter, none of the 179 above). In 369 of the 2,240 records of
+the open windows the comb stands and the tooth could not be followed, most of
+them in three windows (q00749, s3r205, ms059). Of the events closed as local
+the rule is now met by 32 of 487 (36 as it was).
+
+The five closures hold, and their reasons were worded again
+(`python -m coldcase.teeth reword`); the ledger as it was before is
+`cases/d18_2026-12-30/ledger_before_reword.sqlite`:
+
+| signal | at the predicted place | along the tooth | the comb leaves the predicted place by |
+|---|---|---|---|
+| s3r112 | 1.03 | 1.05 | 12 Hz |
+| s3r143 | 1.03 | 0.99 | 38 Hz |
+| s3r205 | 1.13 | 1.08 | 72 Hz |
+| s4a364 | 1.09 | 1.12 | 6 Hz |
+| s3r102 | 1.05 | 1.05 | 4 Hz |
+
+(The numbers are the largest on-star contrast over the middle off-star one;
+the limit is 1.15.) The five of the `ms` set that met the rule meet it still
+and stay open.
+
+D14 asks its question at the predicted place too, so its nine closures were
+measured the same way (`cases/d14_2026-12-30/follow.py`, read only). In all
+nine the line is there off the star. In q00684 and s4a243 the comb leaves the
+predicted place by 44 and 83 Hz, and along the tooth the line is a tooth like
+the others in all six scans (0.6 to 0.7 of the middle tooth in one, 1.6 to
+1.8 in the other, on the star and off it alike). s4a274's comb stands in
+three scans only, off, on and off the star, the line equal in them. In
+s3r025 and s3p032 a brighter comb of the same step stands beside the line's
+and the tooth could not be followed; at the predicted place the line is
+within a tenth of the middle tooth on the star and off it. The four combs of
+500 Hz are another kind: the line is there off the star at tens to hundreds
+of noise units, but it stands 1.5 to 5.3 times over the other teeth on the
+star and 0.3 to 1.9 times off it. D14 sets no limit on brightness (none
+spared a planted tone when it was tested), so the rule is met. Three of the
+four, s3r160, s3r251 and s3r287, are at 2200.92 MHz toward three stars on
+three dates, so the transmitter does this by itself. s3r219, at 1861.58 MHz
+with the same step of 499.8 Hz, is the one that rests on D14 alone. Nothing
+was changed in D14 or in its closures.

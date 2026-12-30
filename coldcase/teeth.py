@@ -13,8 +13,9 @@ that does not depend on the step:
   2. the line's place is on the comb: within one channel of the phase the
      other teeth give, and at least TOOTH_MIN times as bright as they are;
   3. beside the other teeth of its scan, the line stands out in no on-star
-     scan more than EXCESS_MAX times what the tooth at the predicted place
-     does off the star;
+     scan more than EXCESS_MAX times what stands at the predicted place off
+     the star; and the same of the line's own tooth, followed from scan to
+     scan along the comb's own drift (see below);
   4. the comb is regular: asked the same of the other places of the comb, in
      the scan the line was found in, at most LOOSE_MAX of at least KIN_MIN
      come out under EXCESS_MAX / 2.
@@ -34,12 +35,28 @@ closed (0 of 320 each at a half, one, two and four teeth) and 2 of 320 at a
 quarter. A closure says the line found is a tooth like the others; it does
 not say nothing fainter hides under it.
 
+The comb does not have to move as the line was listed to. Where it does not,
+the place the line's drift predicts in another scan is off the tooth, and 3
+asked there alone compares a gap with gaps (refute-42 and refute-43, 30
+December 2026: s3r143, s3r205). So each scan's comb is fitted by itself, its
+drift within DRIFT_MAX of the line's and its phase, and the line's own tooth is followed
+from the scan it was found in: the tooth nearest where the last scan's tooth
+would be, if that is nearer than FOLLOW of a step. Both must hold, the
+predicted place and the tooth: a tone of the star that keeps its own drift
+shows at the first, one that sits on the tooth at the second. A scan where
+the tooth cannot be followed gives no number, and without one in every
+on-star scan and OFF_MIN off-star scans the rule closes nothing. So it closes
+nothing either where a brighter comb of the same step stands beside the
+line's own: the fit takes the brighter, which does not pass through the line
+(s3r025 and s3p032, closed by D14, 30 December 2026).
+
 The limits were fixed by tools/d18_rule.py dev on the events closed as local,
 before the rule read an open signal (docs/notebook.md, D18).
 Writes cases/evidence/<id>/teeth.json. Reads the cutout cache only.
 
 usage: python -m coldcase.teeth ID...          measure, close nothing
        python -m coldcase.teeth apply ID...    close the named open cases
+       python -m coldcase.teeth reword ID...   word again the reasons of its closures
 """
 
 import json
@@ -57,6 +74,8 @@ FLOOR = 1.5  # noise units: fainter teeth than this are no comb to compare with
 KIN_MIN = 8  # other places of the comb needed to say it is regular
 # fixed by tools/d18_rule.py dev
 HEIGHT, EXCESS_MAX, LOOSE_MAX, TOOTH_MIN = 0.4, 1.15, 0.05, 0.5
+DRIFT_MAX = 0.2  # Hz/s: how far from the line's drift the comb's own is looked for
+FOLLOW = 0.25  # of a step: a tooth farther than this from where it should be is lost
 
 
 def _sum3(x):
@@ -86,6 +105,102 @@ def contrast(off, x, place, step_hz, slack):
         return None
     teeth = max(float(np.median(kin)), FLOOR)
     return round(float(x3[j]), 3), round(teeth, 3), round(float(x3[j]) / teeth, 3)
+
+
+def comb_fit(cut, f_mhz, step_hz, near=0.0):
+    """(drift Hz/s, phase Hz) of the comb about f_mhz in one cutout: the
+    drift, within DRIFT_MAX of near (the line's), at which the spectrum folded
+    at step_hz is sharpest, and the offset from f_mhz modulo the step of its
+    brightest fold. None where the window does not fit."""
+    flat = dd.flatten(cut["data"])
+    med = np.median(flat)
+    mad = 1.4826 * np.median(np.abs(flat - med)) or 1.0
+    foff = cut["foff"] * 1e6
+    ch = abs(foff)
+    rows = flat.shape[0]
+    i0 = int(round((f_mhz - cut["fch1"]) * 1e6 / foff))
+    w = int(fc.W_HZ / ch)
+    pad = int((abs(near) + DRIFT_MAX) * rows * cut["tsamp"] / ch) + 2
+    a, b = i0 - w - pad, i0 + w + pad + 1
+    if a < 0 or b > flat.shape[1]:
+        return None
+    # clipped, so that one bright tooth is not the comb
+    z = np.clip((flat[:, a:b] - med) / mad, -2.0, fc.CLIP)
+    off = (np.arange(a, b) - i0) * foff
+    keep = slice(pad, len(off) - pad)
+    nb = max(fc.LAG_MIN, int(round(step_hz / ch)))
+    fold = np.floor((off[keep] % step_hz) / step_hz * nb).astype(int) % nb
+    count = np.maximum(np.bincount(fold, minlength=nb), 1)
+    half = 0.5 * dd.drift_step(ch, cut["tsamp"], rows)
+    best = None
+    n = int(DRIFT_MAX / half)
+    for d in near + np.arange(-n, n + 1) * half:
+        x = np.zeros(z.shape[1])
+        for i in range(rows):
+            x += np.roll(z[i], -int(round(d * (i + 0.5) * cut["tsamp"] / foff)))
+        m = np.bincount(fold, weights=x[keep] / rows, minlength=nb) / count
+        # the sharpest fold is the one that varies most from place to place
+        # (its brightest place alone can be one odd drift's doing: s3r143,
+        # last scan); equal drifts are settled by the one nearer the line's
+        h = round(float(m.std()), 3)
+        if best is None or (h, -abs(d - near)) > (best[0], -abs(best[1] - near)):
+            best = (h, float(d), (int(m.argmax()) + 0.5) * step_hz / nb)
+    return best[1], best[2]
+
+
+def _tooth(phase, step_hz, at):
+    """The place of the comb nearest to at (Hz)."""
+    return phase + step_hz * np.round((at - phase) / step_hz)
+
+
+def follow(scans, cuts, seed_pos, f0_mhz, drift, step_hz, at, usable):
+    """The line's own tooth in each scan of `usable` (positions), followed
+    from the scan it was found in: {pos: (comb drift, profile along it, the
+    tooth's offset from the predicted place at the start of the scan)}."""
+    i = next(n for n, s in enumerate(scans) if s["pos"] == seed_pos)
+    t0 = cuts[i]["tstart"]
+    fits = {}
+    for n, (s, c) in enumerate(zip(scans, cuts)):
+        if s["pos"] not in usable or "error" in c:
+            continue
+        dt = (c["tstart"] - t0) * 86400.0
+        fp = f0_mhz + drift * dt * 1e-6
+        got = comb_fit(c, fp, step_hz, drift)
+        if got is None:
+            continue
+        half_scan = 0.5 * c["tsamp"] * c["data"].shape[0]
+        fits[n] = dict(dt=dt, fp=fp, d=got[0], phase=got[1], half=half_scan)
+    if i not in fits:
+        return {}
+    a = fits[i]
+    ch = abs(cuts[i]["foff"]) * 1e6
+    # in its own scan the tooth is where the line is, mid-scan
+    shift = (a["d"] - drift) * a["half"]
+    a["own"] = _tooth(a["phase"], step_hz, at - shift)
+    if abs(a["own"] + shift - at) > 1.5 * ch:
+        return {}
+    for order in (range(i + 1, len(scans)), range(i - 1, -1, -1)):
+        prev = i
+        for n in order:
+            if n not in fits:
+                continue
+            a, b = fits[prev], fits[n]
+            # where the last tooth would be at the start of this scan (Hz)
+            hz = a["fp"] * 1e6 + a["own"] + 0.5 * (a["d"] + b["d"]) * (b["dt"] - a["dt"])
+            want = hz - b["fp"] * 1e6
+            b["own"] = _tooth(b["phase"], step_hz, want)
+            if abs(b["own"] - want) > FOLLOW * step_hz:
+                del b["own"]
+                break
+            prev = n
+    out = {}
+    for n, f in fits.items():
+        if "own" not in f:
+            continue
+        p = fc.profile(cuts[n], f["fp"], f["d"], np.inf)
+        if p is not None:
+            out[scans[n]["pos"]] = (f["d"], p, f["own"], (f["d"] - drift) * f["half"])
+    return out
 
 
 def measure_cuts(scans, cuts, seed_pos, f0_mhz, drift):
@@ -139,6 +254,20 @@ def measure_cuts(scans, cuts, seed_pos, f0_mhz, drift):
             g = contrast(*p, at + m * step, step, slack)
             kin[m].append(None if g is None else g[2])
     out["kin"] = {str(m): v for m, v in kin.items()}
+    # the line's own tooth, along the comb's own drift
+    own = follow(
+        scans, cuts, seed_pos, f0_mhz, drift, step, at, {s["pos"] for s in out["scans"]}
+    )
+    for s in out["scans"]:
+        if s["pos"] not in own:
+            continue
+        d, p, place, shift = own[s["pos"]]
+        got = contrast(*p, place, step, 1)
+        s["comb_drift"] = round(d, 4)
+        # where the tooth is from the predicted place, in the middle of the scan
+        s["own_at"] = round(float(place + shift), 1)
+        if got is not None:
+            s["own_line"], s["own_teeth"], s["own"] = got
     return out
 
 
@@ -162,6 +291,34 @@ def excess(rec, height=HEIGHT):
         return None
     b = float(np.median([s["contrast"] for s in off]))
     return max(s["contrast"] for s in on) / max(b, 1e-3)
+
+
+def own_sides(rec, height=HEIGHT, off_min=OFF_MIN):
+    """(the tooth's contrasts on the star, off it), followed along the comb,
+    or None where it could not be followed in every on-star scan and in
+    off_min off-star scans that hold the comb."""
+    on = sides(rec, height)[0]
+    if not on or any(s.get("own") is None for s in on):
+        return None
+    off = [
+        s["own"]
+        for s in rec["scans"]
+        if s["role"] == "OFF"
+        and s["height"] >= height
+        and s.get("own") is not None
+        and s["own_teeth"] > FLOOR
+    ]
+    if len(off) < off_min:
+        return None
+    return [s["own"] for s in on], off
+
+
+def own_excess(rec, height=HEIGHT, off_min=OFF_MIN):
+    """As excess, for the line's own tooth followed from scan to scan."""
+    got = own_sides(rec, height, off_min)
+    if got is None:
+        return None
+    return max(got[0]) / max(float(np.median(got[1])), 1e-3)
 
 
 def loose(rec, height=HEIGHT, excess_max=EXCESS_MAX):
@@ -206,6 +363,9 @@ def decide(
         return False
     if excess(rec, height) > excess_max:
         return False
+    own = own_excess(rec, height, off_min)
+    if own is None or own > excess_max:
+        return False
     share, n = loose(rec, height, excess_max)
     return n >= KIN_MIN and share <= loose_max
 
@@ -216,14 +376,16 @@ def closure(rec):
         return None
     on, off = sides(rec)
     n_off = sum(s["role"] == "OFF" for s in rec["scans"])
-    a = max(s["contrast"] for s in on)
-    b = float(np.median([s["contrast"] for s in off]))
+    own_on, own_off = own_sides(rec)
+    a, b = max(own_on), float(np.median(own_off))
+    far = max(abs(s["own_at"]) for s in rec["scans"] if "own_at" in s)
     return (
         f"D18: the line is one tooth of a regular comb of lines about "
         f"{rec['step_hz']:.0f} Hz apart that stands in all {len(on)} on-star scans and "
-        f"in {len(off)} of the {n_off} off-star scans; beside the other teeth it is at "
-        f"most {a:.2f} times as bright on the star and {b:.2f} times at the predicted "
-        f"place off it"
+        f"in {len(off)} of the {n_off} off-star scans; followed from scan to scan "
+        f"(the comb moves up to {far:.0f} Hz from the place the line's drift "
+        f"predicts), its tooth is at most {a:.2f} times as bright as the other teeth "
+        f"on the star and {b:.2f} times off it"
     )
 
 
@@ -289,10 +451,40 @@ def apply(ids, say=print):
         say(f"{cid}: closed, {text}")
 
 
+def reword(ids, say=print):
+    """Measure again the named cases that D18 closed and write the reason as
+    the rule words it now. One that no longer meets the rule is reported and
+    left as it is: nothing reopens here."""
+    from . import ledger
+
+    led = ledger.connect()
+    for cid in ids:
+        row = led.execute(
+            "select why from s3_pilot where case_id=? and status='closed'", (cid,)
+        ).fetchone()
+        if not row or not json.loads(row[0] or "[]")[0].startswith("D18:"):
+            say(f"{cid}: not a D18 closure of the second or third set")
+            continue
+        path = ROOT / "cases" / "evidence" / cid / "evidence.json"
+        rec = measure(json.loads(path.read_text()))
+        text = closure(rec)
+        if not text:
+            say(f"{cid}: NO LONGER MEETS D18, left as it is")
+            continue
+        (path.parent / NAME).write_text(json.dumps(rec, indent=1))
+        led.execute(
+            "update s3_pilot set why=? where case_id=?", (json.dumps([text]), cid)
+        )
+        led.commit()
+        say(f"{cid}: {text}")
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["apply"]:
         return apply(a[1:])
+    if a[:1] == ["reword"]:
+        return reword(a[1:])
     for cid in a:
         path = ROOT / "cases" / "evidence" / cid / "evidence.json"
         rec = measure(json.loads(path.read_text()))
