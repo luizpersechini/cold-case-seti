@@ -424,3 +424,83 @@ The project is built with AI help (Claude) and says so. Code and data are open. 
 
 Best regards,
 Luiz Persechini
+
+## 4. Wiki de identificação de sinais (sigidwiki.com)
+
+Lido em 30 de dezembro de 2026. Qualquer pessoa edita, com conta e e-mail
+confirmado (o Luiz cria a conta). Quem envia continua dono do material e
+declara que ele é seu. Não há regra sobre links nem sobre IA. A busca da wiki
+recusa leitura automática; vi as categorias Satellite e Military e as páginas
+diretas: não há verbete de SGLS, de SDS nem de 2242,5 MHz. Entre 2.200 e
+2.300 MHz há quatro verbetes, todos de dados em BPSK.
+
+O formulário de sinal não identificado exige um arquivo I/Q, que não temos (a
+busca guarda espectros). As cinco linhas sem nome não entram por ali.
+
+### 4a. Verbete novo: SGLS canal 9
+
+Texto e imagem aprovados pelo Luiz em 30 de dezembro de 2026. Ainda não enviado:
+falta o Luiz criar a conta na wiki e confirmar o e-mail.
+
+Imagem: docs/social/13-sigidwiki-sgls9.png (feita por
+docs/social/13-sigidwiki-waterfall.py a partir do gráfico do caso s3r280).
+
+Title: Space-Ground Link Subsystem Channel 9 Downlink (SGLS)
+Frequencies: 2242.5 MHz
+Mode: RAW
+Modulation: Carrier with sidebands
+Bandwidth: (em branco)
+Location: Worldwide
+Audio, I/Q: (não temos)
+Categories: Satellite, Military
+
+Short description:
+
+Carriers of US government satellites on channel 9 of the Space-Ground Link
+Subsystem, among them the SDS relay satellites. Each satellite sits within a
+few kHz of 2242.5 MHz as a narrow, nearly still line.
+
+Long description:
+
+SGLS is the US Air Force system for tracking and commanding satellites. Its
+channel 9 pairs an uplink at 1795.752 MHz with a downlink at 2242.5 MHz.
+Hobbyist lists put about twenty satellites on this channel, with carriers
+from 2242.485 to 2242.517 MHz. Several belong to the Satellite Data System
+(SDS), a family of relay satellites in geosynchronous and Molniya orbits.
+The operator publishes none of this: the frequencies come from amateur
+reception.
+
+What it looks like. From a geosynchronous satellite the carrier is a narrow
+line that moves by less than 1 kHz over a day, because the orbit is slightly
+inclined. Satellites in Molniya orbits draw long Doppler curves instead. One
+amateur report describes the carrier "with and without data on a
+sub-carrier".
+
+The waterfall shows five minutes of Green Bank Telescope data from
+22 November 2016, with three carriers at 2242.5012, 2242.5014 and
+2242.5033 MHz. The telescope was pointed at a star, not at the satellites.
+In the public tables of that survey (Breakthrough Listen, 2016 to 2018),
+5,612 of 6,720 S-band scans hold two or three such lines within 10 kHz of
+2242.5 MHz, wherever the telescope pointed. Which line belongs to which
+satellite is not known.
+
+Sources:
+- Orbital Focus, SGLS frequency list: https://www.orbitalfocus.uk/Frequencies/FrequenciesSGLS.php
+- Orbital Focus, USA 155: https://www.orbitalfocus.uk/Tracking/Misc/USA-155Eclipse.php
+- Monitoring Times help desk, September 2007 (channel table): https://web.archive.org/web/20130226214553/http://www.monitoringtimes.com/mthelpdesksep07.pdf
+- Reception from 9 W, June 2016: https://www.satellitescommunity.de/forum/index.php?thread/940-unidentified-signals-21e-to-12w/
+- Day-long scan with Molniya and GEO tracks, October 2020: https://community.libre.space/t/understanding-sds-3-f-5-polar-plots/6833
+- Reception in 2020: https://www.prutchi.com/2020/04/01/s-band-dsn-and-aerospace-l-band-telemetry-rx-lna-and-filter-front-end/
+- Green Bank data and the identification: https://coldcaseseti.org/s/s3r280/
+
+Waterfall made from Breakthrough Listen open data by the Cold Case project.
+Entry written with AI help.
+
+### 4b. Acréscimo ao verbete "GOES Data Collection System (DCS)" (guardado)
+
+O verbete existente só fala do GOES 16 e 17, em 1679,9 a 1680,2 MHz. O nosso
+acréscimo seria um parágrafo sobre a faixa antiga (GOES 13 a 15, 1694,3 a
+1694,7 MHz) e os dois pilotos em 1694,2974 e 1694,4474 MHz. Fica guardado até
+as citações da NOAA serem abertas: o site noaasis.noaa.gov não respondia em
+30 de dezembro de 2026, e as citações da entrega foram lidas por leitor
+automático.
