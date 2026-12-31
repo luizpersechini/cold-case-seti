@@ -265,7 +265,8 @@
    "ref": [
     "q00192"
    ],
-   "issue": 45
+   "issue": 45,
+   "withdrawn": "its signal, q00192, was closed on 31 December 2026 by rule D21, as a burst on two readings of one scan (https://coldcaseseti.org/c/q00192/)"
   },
   {
    "id": "scout-30",

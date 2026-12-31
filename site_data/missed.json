@@ -18,7 +18,7 @@
   "checked": {
    "repeat": 0,
    "session": 0,
-   "satellites": 0
+   "satellites": 15
   }
  },
  "test_signals": {
@@ -118,6 +118,14 @@
      }
     ],
     "share_of_full_snr": 0.91,
+    "satellite": {
+     "name": "POSAT 1",
+     "separation_deg": 0.922,
+     "seconds_from_peak": -7.0,
+     "in_window": true,
+     "share_this_close": 0.14,
+     "geo_belt_deg": 31.08
+    },
     "controls": [
      15,
      46
@@ -138,7 +146,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload POSAT 1 at 0.922 deg, -7 s from the peak; a pass this close in 14% of other times that night",
    "sat_doppler": null
   },
   {
@@ -227,6 +235,14 @@
      }
     ],
     "share_of_full_snr": 1.62,
+    "satellite": {
+     "name": "NAVSTAR 1 (OPS 5111)",
+     "separation_deg": 3.467,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.525,
+     "geo_belt_deg": 33.85
+    },
     "controls": [
      14,
      46
@@ -247,7 +263,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload NAVSTAR 1 (OPS 5111) at 3.467 deg, -39 s from the peak; a pass this close in 52% of other times that night",
    "sat_doppler": null
   },
   {
@@ -338,6 +354,14 @@
      }
     ],
     "share_of_full_snr": 0.02,
+    "satellite": {
+     "name": "MOLNIYA 1-71",
+     "separation_deg": 2.851,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.555,
+     "geo_belt_deg": 73.96
+    },
     "controls": [
      13,
      46
@@ -358,7 +382,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MOLNIYA 1-71 at 2.851 deg, +39 s from the peak; a pass this close in 56% of other times that night",
    "sat_doppler": null
   },
   {
@@ -989,6 +1013,14 @@
      }
     ],
     "share_of_full_snr": 0.37,
+    "satellite": {
+     "name": "MOLNIYA 2-14",
+     "separation_deg": 1.781,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.325,
+     "geo_belt_deg": 69.08
+    },
     "controls": [
      15,
      46
@@ -1009,7 +1041,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MOLNIYA 2-14 at 1.781 deg, -39 s from the peak; a pass this close in 32% of other times that night",
    "sat_doppler": null
   },
   {
@@ -1098,6 +1130,14 @@
      }
     ],
     "share_of_full_snr": 0.6,
+    "satellite": {
+     "name": "MOLNIYA 2-14",
+     "separation_deg": 2.007,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.38,
+     "geo_belt_deg": 69.08
+    },
     "controls": [
      30,
      46
@@ -1118,7 +1158,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MOLNIYA 2-14 at 2.007 deg, -39 s from the peak; a pass this close in 38% of other times that night",
    "sat_doppler": null
   },
   {
@@ -1208,6 +1248,14 @@
      }
     ],
     "share_of_full_snr": 4.14,
+    "satellite": {
+     "name": "MOLNIYA 2-14",
+     "separation_deg": 1.738,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.315,
+     "geo_belt_deg": 69.08
+    },
     "controls": [
      23,
      46
@@ -1228,7 +1276,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MOLNIYA 2-14 at 1.738 deg, -39 s from the peak; a pass this close in 32% of other times that night",
    "sat_doppler": null
   },
   {
@@ -2405,6 +2453,14 @@
      }
     ],
     "share_of_full_snr": 0.83,
+    "satellite": {
+     "name": "MOLNIYA 1-87",
+     "separation_deg": 3.125,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.595,
+     "geo_belt_deg": 67.57
+    },
     "controls": [
      21,
      46
@@ -2425,7 +2481,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MOLNIYA 1-87 at 3.125 deg, +39 s from the peak; a pass this close in 60% of other times that night",
    "sat_doppler": null
   },
   {
@@ -2987,6 +3043,14 @@
      }
     ],
     "share_of_full_snr": 1.91,
+    "satellite": {
+     "name": "XINYAN 1 (XY-1)",
+     "separation_deg": 0.595,
+     "seconds_from_peak": 21.0,
+     "in_window": true,
+     "share_this_close": 0.08,
+     "geo_belt_deg": 26.62
+    },
     "controls": [
      18,
      46
@@ -3007,7 +3071,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload XINYAN 1 (XY-1) at 0.595 deg, +21 s from the peak; a pass this close in 8% of other times that night",
    "sat_doppler": null
   },
   {
@@ -4889,6 +4953,14 @@
    "readers": [],
    "detail": {
     "share_of_full_snr": 0.94,
+    "satellite": {
+     "name": "MERIDIAN 3",
+     "separation_deg": 1.04,
+     "seconds_from_peak": 7.0,
+     "in_window": true,
+     "share_this_close": 0.105,
+     "geo_belt_deg": 64.93
+    },
     "controls": [
      46,
      46
@@ -4908,7 +4980,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MERIDIAN 3 at 1.04 deg, +7 s from the peak; a pass this close in 10% of other times that night",
    "sat_doppler": null
   },
   {
@@ -5465,6 +5537,14 @@
      }
     ],
     "share_of_full_snr": 0.06,
+    "satellite": {
+     "name": "COSMOS 1596",
+     "separation_deg": 5.132,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.305,
+     "geo_belt_deg": 36.92
+    },
     "controls": [
      36,
      46
@@ -5485,7 +5565,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload COSMOS 1596 at 5.132 deg, -39 s from the peak; a pass this close in 30% of other times that night",
    "sat_doppler": null
   },
   {
@@ -5574,6 +5654,14 @@
      }
     ],
     "share_of_full_snr": 0.58,
+    "satellite": {
+     "name": "GONETS-D1M 1",
+     "separation_deg": 4.41,
+     "seconds_from_peak": -33.0,
+     "in_window": true,
+     "share_this_close": 0.755,
+     "geo_belt_deg": 60.82
+    },
     "controls": [
      40,
      46
@@ -5594,7 +5682,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload GONETS-D1M 1 at 4.41 deg, -33 s from the peak; a pass this close in 76% of other times that night",
    "sat_doppler": null
   },
   {
@@ -6081,6 +6169,14 @@
      }
     ],
     "share_of_full_snr": 1.01,
+    "satellite": {
+     "name": "NOAA 19",
+     "separation_deg": 1.589,
+     "seconds_from_peak": 37.0,
+     "in_window": true,
+     "share_this_close": 0.22,
+     "geo_belt_deg": 31.09
+    },
     "controls": [
      14,
      46
@@ -6101,7 +6197,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload NOAA 19 at 1.589 deg, +37 s from the peak; a pass this close in 22% of other times that night",
    "sat_doppler": null
   },
   {
@@ -6423,6 +6519,14 @@
      }
     ],
     "share_of_full_snr": 0.84,
+    "satellite": {
+     "name": "COSMOS 1707",
+     "separation_deg": 3.832,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.405,
+     "geo_belt_deg": 86.39
+    },
     "controls": [
      11,
      46
@@ -6443,7 +6547,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload COSMOS 1707 at 3.832 deg, -39 s from the peak; a pass this close in 40% of other times that night",
    "sat_doppler": null
   },
   {
@@ -6760,6 +6864,14 @@
      }
     ],
     "share_of_full_snr": 0.71,
+    "satellite": {
+     "name": "COSMOS 1798",
+     "separation_deg": 7.816,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.795,
+     "geo_belt_deg": 86.74
+    },
     "controls": [
      23,
      46
@@ -6780,7 +6892,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload COSMOS 1798 at 7.816 deg, -39 s from the peak; a pass this close in 80% of other times that night",
    "sat_doppler": null
   },
   {
@@ -7339,6 +7451,14 @@
      }
     ],
     "share_of_full_snr": 0.57,
+    "satellite": {
+     "name": "MOLNIYA 2-14",
+     "separation_deg": 1.759,
+     "seconds_from_peak": -39.0,
+     "in_window": true,
+     "share_this_close": 0.32,
+     "geo_belt_deg": 69.08
+    },
     "controls": [
      21,
      46
@@ -7359,7 +7479,7 @@
    },
    "repeat": null,
    "session": null,
-   "satellites": null,
+   "satellites": "closest payload MOLNIYA 2-14 at 1.759 deg, -39 s from the peak; a pass this close in 32% of other times that night",
    "sat_doppler": null
   },
   {

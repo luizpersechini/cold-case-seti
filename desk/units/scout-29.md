@@ -1,6 +1,6 @@
 # scout-29: 2751.366 MHz toward HIP41307 (comb of lines toward other stars)
 
-Kind: scout. Status: open. Issue: #45.
+Kind: scout. Status: withdrawn, do not take it: its signal, q00192, was closed on 31 December 2026 by rule D21, as a burst on two readings of one scan (https://coldcaseseti.org/c/q00192/). Issue: #45.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-29/<your-github-name>.json
 

@@ -193,6 +193,8 @@ def known_block(body):
 WITHDRAWN = {
     "scout-89": "its signal, s3r073, was closed on 30 December 2026 by rule D19, "
     "as a line of the comb of GLONASS L1 (https://coldcaseseti.org/s/s3r073/)",
+    "scout-29": "its signal, q00192, was closed on 31 December 2026 by rule D21, "
+    "as a burst on two readings of one scan (https://coldcaseseti.org/c/q00192/)",
 }
 
 

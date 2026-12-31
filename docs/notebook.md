@@ -3388,3 +3388,98 @@ signals where it listed 109 (37 of the 41 were on its list), rule-02 lists
 29 and rule-03 lists 15. The titles of their GitHub issues still give the
 old counts. The rule is on the rules page as D21 and in the home page's
 list of changes.
+
+## D18's third measure: counted first, and not written (31 December)
+
+The spec for a third measure of D18 (compare the predicted place with the
+comb's own fold where the comb has left that place) began with a count, and
+said what the count had to show: more than one open signal that meets the
+rule along its own tooth and fails only at the predicted place. Counted on
+all 266 open signals (`cases/d18_2026-12-31/third_count.py`, private; every
+record measured again with `teeth.measure`): 60 have a comb step, 10 have
+the comb on the star and off it, 4 sit on a tooth of a regular comb.
+
+- s4a340 (100 Hz): predicted place 2.33 times and +0.62 middle teeth, its
+  own tooth 1.06 and +0.06; the tooth is up to 66 Hz from the predicted
+  place. The one case the measure was thought of for.
+- ms059 (200 Hz): fails at both, 1.78 / +1.18 and 1.20 / +0.22, tooth up to
+  71 Hz away.
+- s4a342 (100 Hz): fails at both by little, 1.19 / +0.18 and 1.16 / +0.15,
+  tooth within 5 Hz.
+- s3r102 (38 Hz): 1.05 / +0.27 at both; it fails on the difference, as on
+  the day it was opened again.
+
+One case. A measure written for one case is a fit to that case, so it is
+not written; s4a340 stays open with its note. s3r199, the second example
+named in the spec, is closed by D1 and was not counted.
+
+## Desk and pages after D21 (31 December)
+
+- The issues of rule-01, rule-02 and rule-03 carry the new counts in their
+  titles (72, 29, 15).
+- Of the four scout units whose signal D21 closed, three had been handed in
+  and accepted before (scout-26, scout-52, scout-55). scout-29 (q00192) had
+  no lease and no hand-in: withdrawn in `tools/make_units.py`, issue 45
+  closed with a comment.
+- scout-06 describes s3r102 as open, which it is again. scout-100 asked for
+  the emitter of its comb when the line was closed by D18, was handed in and
+  accepted, and keeps the text it was asked with: the page of s3r102 says
+  what happened since.
+- q00766 has a hand-written note: it is on the 499.9 Hz comb of q00767
+  (refute-54), 16 teeth below, and D18 does not close it.
+- Fourth set: the satellite check ran on its 15 open signals (element sets
+  of 2016 and 2017 already on disk): nothing unusual in any, the closest
+  pass 0.6 degrees from the beam at a place where 8% of other times that
+  night are as close. The other two checks, another day and other stars in
+  the same half hour, download through the folder and the lock the blind
+  search holds, so they wait for it to end. The AI readers were not run.
+
+## Bursts of three and four samples: a count (31 December)
+
+D21 takes out two samples side by side. Counted, with nothing closed and no
+rule written, what its conditions give when one to four samples side by
+side are taken out, the narrowest run that meets them counting
+(`cases/d21_2026-12-31/wide.py`, private). On the 266 open signals, at S/N
+20 or more:
+
+- two samples: 6, all seen in another scan as well, so none closes (the six
+  of the D21 dry run);
+- three samples: 7, none in another scan: ms012, ms067, ms081, q00184,
+  q00185, q00745, s4a156;
+- four samples: 10, of which 9 in no other scan: q00436, q00477, q00532,
+  q00613, s4a171, s4a280, s4a345, s4a381, s4a384.
+
+With the floor at S/N 15 instead of 20, 11 more two-sample bursts in no
+other scan: ms001, ms028, ms073, q00279, q00291, q00350, q00370, q00507,
+q00541, q00627, q00632. None more at three or four samples.
+
+The same tests D21 had, on the wider measure and at the floor of 15:
+
+- steady tones added in memory at 532 places (133 scans, four places each),
+  at S/N 0 (nothing added), 10, 15, 20, 30, 50 and 200: read as a burst of
+  any width in 0 places at every strength;
+- the stored test signals: of 4,155 measured (2,852 at S/N 15 or more), none
+  meets the conditions at two, three or four samples. One, c1487_190_b,
+  meets them with one sample taken out, which is D4's case and not a wider
+  rule's; it was not looked at;
+- tones on for three samples are recognised in 13% of places at S/N 20, 49%
+  at 50 and 77% at 200; on for four samples, 14%, 50% and 78%. Much as D21
+  on two.
+
+q00122 and q00124, which I had told Luiz missed D21 by their S/N alone
+(16.9 and 17.9), miss it by more than that: 48% and 50% of their power is
+in two samples side by side, where the rule asks nine tenths. Both are up
+in the same five samples of one scan (7, 9, 10, 12 and 13 of 16), the scan
+and the two minutes of q00123, q00125 and q00126, which D4 closed. A third
+variant was counted for them: every sample that stands at 3 or more taken
+out wherever it is, six at most. It reads no steady tone as a burst either
+(0 of 532 at every strength) and none of the stored test signals with two
+samples or more, and at a floor of 15 it takes these two. A line that is up
+in five samples over two minutes is not a burst of one event, though, and
+two cases are few to write a rule for.
+
+Nothing follows from the count by itself. Widening D21 to four samples side
+by side would be a change to a rule in use and needs Luiz's word, and each
+closure his ok; q00613 (opened again by hand on 25 December) and s4a280
+(on a channel of the GOES data collection system) are among the sixteen and
+need a look of their own first.
