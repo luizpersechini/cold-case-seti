@@ -15,6 +15,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
+from coldcase import positions
 from coldcase.site import href
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ SRC = ROOT / "site_data"
 RULES = ROOT / "coldcase" / "site_templates" / "rules.json"
 GUIDE = ROOT / "docs" / "dataset.md"
 LEDGER = ROOT / "cases" / "ledger.sqlite"
-SETS = {"first": "ledger", "second": "second", "third": "third"}
+SETS = {"first": "ledger", "second": "second", "third": "third", "fourth": "missed"}
 SEP = " | "
 
 
@@ -120,10 +121,11 @@ def test_rows(sets, blind):
         row("first", "star scans only", None, b, a),
         row("first", "all scans", None, d, c),
     ]
-    for s in ("second", "third"):
+    for s in [s for s in SETS if s != "first"]:
         for k, label in (("sky", "star scans only"), ("leak", "all scans")):
             t = sets[s]["test_signals"][k]
-            out.append(row(s, label, t["n"], t["planted_line_found"], t["closed"]))
+            # the fourth set's report keeps no count of those planted
+            out.append(row(s, label, t.get("n"), t["planted_line_found"], t["closed"]))
     for k, label in (("sky", "star scans only"), ("leak", "all scans")):
         t = blind["tests"][k]
         out.append(
@@ -188,6 +190,16 @@ def main(out):
     data = {s: load(f) for s, f in SETS.items()}
     blind, stars = load("blind"), load("stars")
     where = {s["k"]: (s["ra"], s["dec"]) for s in stars}
+    # stars.json holds the stars of the observations the first search read; a
+    # star only of the observations a wrong band label hid (the fourth set)
+    # takes its place from the catalogue, as the others do
+    for d in data.values():
+        for c in d["cases"]:
+            k = c["star"].upper()
+            if k not in where and (at := positions.at(c["star"], c.get("mjd"))):
+                where[k] = (round(at[0], 2), round(at[1], 2))
+                stars.append({"k": k, "ra": where[k][0], "dec": where[k][1], "cases": []})
+    stars.sort(key=lambda s: s["k"])
 
     signals, scans, readers = [], [], []
     for s, d in data.items():
@@ -211,7 +223,7 @@ def main(out):
     # the tables against the totals the site shows
     n = Counter(r["status"] for r in signals)
     t1 = data["first"]["totals"]
-    rest = [data[s]["totals"] for s in ("second", "third")]
+    rest = [data[s]["totals"] for s in SETS if s != "first"]
     assert len(signals) == t1["examined"] + sum(t["examined"] for t in rest)
     assert n["open"] == t1["open_signals"] + sum(t["open"] for t in rest)
     assert n["closed"] == t1["closed"] + sum(t["closed"] for t in rest)

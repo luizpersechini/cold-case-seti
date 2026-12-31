@@ -43,13 +43,16 @@ signal-to-noise ratio (S/N) is measured along the track the signal's frequency
 and drift predict, and again along about 46 control tracks nearby. Compare the
 two: in a crowded spectrum a high S/N means little if the controls are as high.
 
-The signals come in three sets, each drawn by a rule from the survey's hits:
+The signals come in four sets, each drawn by a rule from the survey's hits:
 
 - **first** (ids `q…`): hits listed in one or two of the three ON scans, or
   dropped because of an unrelated OFF hit nearby;
 - **second** (`s3r…`): hits listed in all three ON scans, S/N 25 or more, with
   an OFF hit within 1.2 kHz that is not on their track;
-- **third** (`s4a…`): the first set's filters, at S/N 15 to under 25.
+- **third** (`s4a…`): the first set's filters, at S/N 15 to under 25;
+- **fourth** (`ms…`): the same three selections, unchanged, in 96 observations
+  toward 36 stars that our first searches never read, because our code had
+  taken 203 S-band scans for L-band ones.
 
 The sets are not a random sample of the survey, so do not scale their fractions
 up to it.
@@ -61,7 +64,7 @@ up to it.
 | Column | Meaning |
 | --- | --- |
 | `signal_id` | the signal's name here and on the site |
-| `set` | `first`, `second` or `third` |
+| `set` | `first`, `second`, `third` or `fourth` |
 | `star`, `ra_deg`, `dec_deg` | target name and position in degrees (from the hit tables and SIMBAD) |
 | `band` | Green Bank receiver, `L` or `S` |
 | `mjd` | time of the observation, Modified Julian Date |
@@ -116,8 +119,8 @@ channel that is not in that file was not searched, so it says nothing either way
 Artificial signals are planted in the raw data before the measurement, which is
 not told where. `placed_on` is `star scans only` (like a signal from the star;
 the rules should keep it open) or `all scans` (like interference; the rules
-should close it). `planted` is empty for the first set, whose count is kept only
-for signals found. For the blind search, test signals planted only in crowded
+should close it). `planted` is empty for the first and fourth sets, whose counts
+are kept only for signals found. For the blind search, test signals planted only in crowded
 scans are left out.
 
 ### ai_readers.csv
