@@ -1,0 +1,428 @@
+[
+ {
+  "title": "The telescope moved, the line did not",
+  "blurb": "A signal from a star is there only when the telescope points at it. These rules find the line somewhere it should not be.",
+  "rules": [
+   {
+    "id": "D1",
+    "name": "Seen off the star",
+    "state": "In use",
+    "short": "The line is still there when the telescope points away from the star.",
+    "pic": "off",
+    "cap": "in all six scans, on the star and off it",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, sky-only test signals",
+      "n": 37,
+      "of": 1395
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, leaks planted off the star",
+      "n": 1433,
+      "of": 1457
+     }
+    ],
+    "meters_note": "Tested together with D2, D3 and D4.",
+    "evidence": "The line is also there when the telescope points away from the star.",
+    "tested": "With D2 to D4: wrongly closed 37 of 1,395 sky-only test signals, 2.7%. Caught 1,433 of 1,457 leaks."
+   },
+   {
+    "id": "D17",
+    "name": "A line that wanders off the star",
+    "state": "In use",
+    "short": "The line's drift changes by itself. Followed step by step, it runs on into a scan off the star.",
+    "pic": "wander",
+    "cap": "a wandering line that reaches an off-star scan",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, lines planted on the star only",
+      "n": 0,
+      "of": 464
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, the same lines planted off the star too",
+      "n": 361,
+      "of": 464
+     }
+    ],
+    "evidence": "The drift of some transmitters changes by itself, and D1, which looks along a straight line, loses them. Here the line is followed from one time sample to the next, and it runs on into a scan pointed away from the star. The same walk from 120 random places says how likely an unrelated line is; it must be under 5%.",
+    "tested": "Wrongly closed 0 of 464 wandering lines planted only toward the star. Caught 361 of the same 464 planted off the star too (78%). A first test failed: it caught 224 of 400, and we had asked for 70%. Of those, 130 were lines no survey search would have listed; the second test left such lines out."
+   },
+   {
+    "id": "D7",
+    "name": "The same half hour",
+    "state": "In use",
+    "short": "The same line shows toward other stars, a degree or more away, within 30 minutes.",
+    "pic": "stars",
+    "cap": "other stars, the same half hour",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, pretend events",
+      "n": 0,
+      "of": 92
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, added tones",
+      "n": 78,
+      "of": 92
+     }
+    ],
+    "evidence": "The line is there toward other stars, a degree or more away, within 30 minutes.",
+    "tested": "Wrongly closed 0 of 92 pretend events. Caught 78 of 92 added tones."
+   },
+   {
+    "id": "D3",
+    "name": "Other stars, in the survey's tables",
+    "state": "In use",
+    "short": "The survey's own list has the same frequency and drift toward two or more other stars.",
+    "pic": "starsdots",
+    "cap": "other stars, in the survey's list",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, sky-only test signals",
+      "n": 37,
+      "of": 1395
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, leaks planted off the star",
+      "n": 1433,
+      "of": 1457
+     }
+    ],
+    "meters_note": "Tested together with D1, D2 and D4.",
+    "evidence": "The same frequency and drift toward two or more other stars.",
+    "tested": "As D1. It can hardly fire on the first 771 signals, because of how they were chosen."
+   },
+   {
+    "id": "D9",
+    "name": "The days around",
+    "state": "In use",
+    "short": "Over the days around, this telescope frequency keeps turning up toward other stars.",
+    "pic": "days",
+    "cap": "other stars, day after day",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, pretend events",
+      "n": 1,
+      "of": 760
+     }
+    ],
+    "evidence": "The line sits at this telescope frequency toward other stars over days, more than other frequencies do.",
+    "tested": "Wrongly closed 1 of 760 pretend events. It closes 1 event on the survey's own follow-up list."
+   },
+   {
+    "id": "D5",
+    "name": "Another day",
+    "state": "In use",
+    "short": "The line is back at the same telescope frequency when the star is observed again.",
+    "pic": "sameday",
+    "cap": "another day, the same place",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, pretend events",
+      "n": 0,
+      "of": 52
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, added tones",
+      "n": 24,
+      "of": 32
+     }
+    ],
+    "evidence": "The line is back at the same telescope frequency when the star was observed again.",
+    "tested": "Wrongly closed 0 of 52 pretend events. Caught 24 of 32 added tones."
+   }
+  ]
+ },
+ {
+  "title": "A flash, not a steady tone",
+  "blurb": "The survey looked for steady tones. A flash of a few seconds is not one. These closures do not say where the flash came from.",
+  "rules": [
+   {
+    "id": "D4",
+    "name": "A burst, not a tone",
+    "state": "In use",
+    "short": "Take out its strongest 18 seconds and nothing is left of the line.",
+    "pic": "flash",
+    "cap": "one reading of 18 seconds, in one scan",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, sky-only test signals",
+      "n": 37,
+      "of": 1395
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, leaks planted off the star",
+      "n": 1433,
+      "of": 1457
+     }
+    ],
+    "meters_note": "Tested together with D1, D2 and D3.",
+    "evidence": "Nothing is left of the line without its strongest 18 seconds.",
+    "tested": "As D1. A burst is not shown to be local; it is shown not to be a steady tone."
+   },
+   {
+    "id": "D21",
+    "name": "A burst on two readings",
+    "state": "In use",
+    "short": "The same, for a flash that fell across two readings, in one scan of six.",
+    "pic": "flash2",
+    "cap": "two readings side by side, 37 seconds at most",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Steady tones read as a burst",
+      "n": 0,
+      "of": 616
+     },
+     {
+      "kind": "caught",
+      "label": "Two-reading bursts recognised, at S/N 50",
+      "n": 286,
+      "of": 616
+     }
+    ],
+    "evidence": "The survey's data give one reading every 18 seconds, 16 in a scan. D4 closes a line whose power is in one reading. A burst shorter than that still falls across two readings more often than on one, and then D4 leaves it open: with one reading taken out, the other keeps the line above its surroundings. This rule takes both out. In the scan the line was found in, nine tenths or more of its power must be in two readings side by side, each clear of the noise. Without them the line must be no higher than the places around it, and its other readings must be at noise. The line must be at S/N 20 or more, and it must be in none of the other five scans, all of them read.",
+    "tested": "Steady tones were added to real scans at 616 places, at S/N 10 to 200: none was read as a burst. Of 4,243 stored test signals, all steady tones, none meets the rule. It errs the other way: of tones on for two readings only, it recognises 9% at S/N 20, 46% at S/N 50 and 75% at S/N 200. A closure says the line was there for at most 37 seconds in half an hour of looking. It does not say what sent it."
+   }
+  ]
+ },
+ {
+  "title": "One line of a family",
+  "blurb": "Clocks and transmitters lay many lines at once. A line that belongs to such a family shares its source.",
+  "rules": [
+   {
+    "id": "D2",
+    "name": "A comb at a round rate",
+    "state": "In use",
+    "short": "Companion lines sit a round number of hertz apart: the mark of a clock.",
+    "pic": "comb",
+    "cap": "evenly spaced, a round number of hertz",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, sky-only test signals",
+      "n": 37,
+      "of": 1395
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, leaks planted off the star",
+      "n": 1433,
+      "of": 1457
+     }
+    ],
+    "meters_note": "Tested together with D1, D3 and D4.",
+    "evidence": "Companion lines spaced by a round number of hertz: a clock.",
+    "tested": "As D1."
+   },
+   {
+    "id": "D6",
+    "name": "Harmonics of one clock",
+    "state": "In use",
+    "short": "Lines at whole multiples of one clock rate, all off by the same fraction.",
+    "pic": "harmonics",
+    "cap": "whole multiples of one rate",
+    "meters": [],
+    "evidence": "Lines at whole multiples of one clock rate, all off by the same fraction.",
+    "tested": "Against the same lines with their frequencies shuffled."
+   },
+   {
+    "id": "D14",
+    "name": "A tooth of a fine comb",
+    "state": "In use",
+    "short": "The line is one tooth of evenly spaced lines, and off the star its place falls on the comb too.",
+    "pic": "finecomb",
+    "cap": "one tooth of a comb, 200 to 1,000 Hz apart",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, planted inside a real comb",
+      "n": 42,
+      "of": 1440
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, cases known to be local",
+      "n": 45,
+      "of": 470
+     }
+    ],
+    "evidence": "Some transmitters lay evenly spaced lines, 200 to 1,000 hertz apart in the cases closed so far, across the whole window of a case. The line is one of them, and away from the star, in at least half of the scans that hold the comb, the place it should be at falls on the comb too. Combs too dense to tell a tooth from a chance hit do not count.",
+    "tested": "Wrongly closed 1 of 1,440 signals planted inside a real comb when told where they are, and 42 (2.9%) when the search has to find them first and can pick a brighter line of the comb. Of 2,215 planted anywhere on the sky, 2, one signal filed under two cases. Caught 45 of the 470 cases other rules had shown to be local."
+   },
+   {
+    "id": "D18",
+    "name": "One tooth of a close comb",
+    "state": "In use",
+    "short": "Teeth 100 Hz apart or closer. The line is a tooth like the others, on the star and off it.",
+    "pic": "closecomb",
+    "cap": "a tooth no brighter than its neighbours",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, a quarter of a tooth or brighter",
+      "n": 0,
+      "of": 320
+     },
+     {
+      "kind": "wrong",
+      "label": "Closed, tones fainter than a quarter of a tooth",
+      "n": 22,
+      "of": 320
+     }
+    ],
+    "evidence": "Some equipment makes a row of evenly spaced lines, like the teeth of a comb. When the teeth are 100 Hz apart or closer, D14 has too few places to count. Here the comb must stand in all three scans on the star and in at least two off it, the line must sit on a tooth, and beside the other teeth it may be at most 1.15 times as bright on the star as off it, and stand out by at most 0.15 of a middle tooth more. Both are asked twice: at the place the line's drift predicts, and along the tooth itself, followed from scan to scan, because a comb does not always drift as the line was listed to.",
+    "tested": "Tones planted only toward the star on the combs of open signals: wrongly closed 0 of 320 at a quarter of a tooth's brightness, and at half, one, two and four teeth. Of 320 tones of our usual test strength, 22 were closed, each fainter than a quarter of a tooth: the rule says the line found is a tooth like the others, not that nothing fainter hides under it. 0 of 2,215 test signals away from combs. A first version failed and was changed before any open signal was read. Two Desk hand-ins changed it since. On 30 December one showed that the rule measured beside the tooth where the comb leaves the line's drift; it now follows the tooth. On 31 December another showed that the ratio alone is too loose for a line that is a much brighter tooth than the rest: on made-up combs with one tooth five times the others, the rule closed a planted tone of half a middle tooth (6 of 6). So the rule now limits the difference too, and was tested on bright teeth: a place on the comb of an open signal was made a tooth 2, 5 or 10 times the middle one, then a tone was planted on the star only. None was closed: 0 of 144 at each strength from a quarter of a tooth to four, on each of the three kinds of tooth. To be read beside it: only 12 open signals hold such a comb, and on these real combs the ratio alone closed no tone of half a tooth or more either, and 7 of 144 of a quarter on the tenfold tooth. One closure did not meet the changed rule, <a href=\"/s/s3r102/\">s3r102</a>, a tooth five times the others, and is open again."
+   },
+   {
+    "id": "D20",
+    "name": "A tooth of a comb in the survey's own list",
+    "state": "In use",
+    "short": "The survey's own list shows 20 or more lines at whole multiples of 500 Hz from this one.",
+    "pic": "listcomb",
+    "cap": "detections 500 Hz apart, in the survey's list",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Places between teeth that match by chance",
+      "pct": 1.6,
+      "text": "1.6% on average, 8.5% in the worst scan"
+     },
+     {
+      "kind": "caught",
+      "label": "Of the comb's own lines, recognised",
+      "pct": 74,
+      "text": "74%"
+     }
+    ],
+    "evidence": "Some transmitters send lines evenly spaced in frequency, a comb. The survey listed every line it detected in each scan, and that list shows the comb even when our own measurement looks at one line of it. In the scan the line was found in, at least 20 other listed lines within 100 kHz must stand at whole multiples of 500 Hz from it, to within 4 Hz, at its drift, and one of them must be at least as bright. Where the list is crowded it asks for more: 5 times what lines spread evenly would give. It is not used in the bands of the navigation codes, which are D19's.",
+    "tested": "A line from the sky would have to land on the comb by chance. We asked every place between two teeth, in every stretch of 200 kHz of every scan of the survey. 99,866 stretches hold such a comb, in 6,346 of 13,284 scans. On average 1.6% of places meet the rule there; 8.5% in the worst. Drift and brightness were counted as met, so the true share is lower. Of the comb's own lines the rule recognises 74%. It reads the survey's tables of detections, not a measurement of ours, and it names no transmitter."
+   },
+   {
+    "id": "D8",
+    "name": "An explained companion",
+    "state": "In use",
+    "short": "A line that rises and falls with this one, more closely than the places around, is already explained.",
+    "pic": "companion",
+    "cap": "two lines that brighten and fade together",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Empty places that pass",
+      "n": 0,
+      "of": 400
+     },
+     {
+      "kind": "caught",
+      "label": "Planted sidebands seen",
+      "n": 130,
+      "of": 135
+     }
+    ],
+    "evidence": "A line that rises and falls with the event, more closely than the places around it do, is itself explained.",
+    "tested": "It inherits the rule that closed the companion. On 31 December a Desk hand-in showed where the comparison failed: when flashes light the whole window in a few time samples, every place rises and falls with every other. One closure rested on such a scan, <a href=\"/e/q00064/\">q00064</a>, and is open again. The comparison was mended the same day: each time sample is first set to its own noise level, and a line counts only if it follows the event more closely than 95% of the other places around it. Tested: 0 of 400 empty places pass, and of the sidebands planted beside test signals it sees 130 of the 135 it saw before. Of 27 lines that counted as companions, 19 still do. The other two closures stand: at most 3% of other places follow as closely."
+   }
+  ]
+ },
+ {
+  "title": "A satellite's signal",
+  "blurb": "Navigation satellites send signals whose shape is published.",
+  "rules": [
+   {
+    "id": "D19",
+    "name": "A line of a navigation satellite's code",
+    "state": "In use",
+    "short": "GPS and GLONASS codes repeat a thousand times a second, laying lines 1 kHz apart. This is one of them.",
+    "pic": "code",
+    "cap": "a comb 1 kHz apart that comes and goes",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Places between teeth that match by chance",
+      "pct": 1.6,
+      "text": "1.2% to 1.6% on average, 4.6% in the worst scan"
+     }
+    ],
+    "evidence": "GPS and GLONASS satellites send coded signals. The code repeats a thousand times a second, and that makes a comb of lines at whole kilohertz from one another, all shifted together as the satellite moves. The comb comes and goes with where the telescope points, so it can be there on the star and missing off it. We read it around 1381.05 MHz (GPS L3), 1575.42 MHz (GPS L1) and in the 14 channels of GLONASS near 1602 MHz. In the scan the line was found in, at least 100 other lines must share its place on that comb to within 5 Hz, at its drift, and one of them must be at least as bright.",
+    "tested": "A line from the sky would have to land on the comb by chance. We asked every place between two teeth, in every scan of the survey that holds the comb. On average 1.6% of places meet the rule at GPS L3 (1,147 scans), 1.5% at GPS L1 (6,427) and 1.2% in the GLONASS channels (4,136); 3.6%, 4.6% and 4.3% in the worst scan. Drift and brightness were counted as met, so the true shares are lower. Around 1176.45 MHz (GPS L5, Galileo E5a) the share was 2.7%, over the 2% we had set, and the rule is not used there. It reads the survey's tables of detections, not a measurement of ours, and it names the band, not the satellite."
+   },
+   {
+    "id": "D10",
+    "name": "A satellite's own Doppler",
+    "state": "In use",
+    "short": "A working navigation satellite, predicted from its orbit, sits at the line's frequency and drift in every scan.",
+    "pic": "doppler",
+    "cap": "the line follows the satellite's predicted curve",
+    "meters": [
+     {
+      "kind": "wrong",
+      "label": "Wrongly closed, pretend sky signals",
+      "n": 0,
+      "of": 1996
+     },
+     {
+      "kind": "caught",
+      "label": "Caught, satellite lines",
+      "n": 46,
+      "of": 516
+     }
+    ],
+    "evidence": "A navigation satellite still working, with a carrier from its system's published documents, is predicted from its orbit at the line's frequency and drift in every scan on the star where the line was measured. Pretend lines that start where the line starts but move as a line from the sky would match so rarely that the 95% bound of their share is under 5%, and the line's offset from the predicted curve stays within three channels from scan to scan. A line of a spreading code's comb needs two scans. GLONASS and carriers from the <a href=\"https://db.satnogs.org\">SatNOGS database</a> (CC BY-SA) only flag.",
+    "tested": "Wrongly closed 0 of 1,996 pretend sky signals: 0 of 448 inside a navigation code's comb, and 0 of 516 planted on a satellite's own line in the first scan (0 of 76 seen in two scans or more). Caught 46 of 516 satellite lines, 46 of the 76 seen in two scans or more; one scan never closes."
+   }
+  ]
+ },
+ {
+  "title": "Flags",
+  "blurb": "These never close a case. They put it in front of a person.",
+  "rules": [
+   {
+    "id": "D12",
+    "name": "Ground-like drift",
+    "state": "Flag",
+    "short": "The line does not drift, though a source on the sky would. A transmitter on the ground does that.",
+    "pic": "nodrift",
+    "cap": "straight down, where the sky's line would slant",
+    "meters": [],
+    "evidence": "The line does not drift, while a source at rest on the sky would drift clearly at that star and time. A transmitter on the ground does that. A line that drifts like neither says nothing.",
+    "tested": "Flags only. It never closes a case."
+   },
+   {
+    "id": "D13",
+    "name": "A comb toward other stars",
+    "state": "Flag",
+    "short": "Toward other stars within 30 minutes, lines within 30 kHz share this one's drift.",
+    "pic": "othercomb",
+    "cap": "many lines with one drift, toward other stars",
+    "meters": [],
+    "evidence": "Toward other stars observed within 30 minutes, lines within 30 kHz of this one share its drift: a satellite or a wideband transmitter laying many lines at once.",
+    "tested": "Flags only. It never closes a case: about 1% of all drifts would match such a comb by chance."
+   },
+   {
+    "id": "R1",
+    "name": "Back where the sky would put it",
+    "state": "Flag",
+    "short": "On another day the line is back where the Earth's motion would move it, on the star only.",
+    "pic": "back",
+    "cap": "another day, moved to the predicted place",
+    "meters": [],
+    "evidence": "The mirror of D5. On another day the line is back at the frequency the Earth's motion moved it to, on the star and not away from it, where an unrelated line that close is unlikely. A signal from the star would do this; most local ones would not. It never closes a case and is never a claim about the source: it puts the case in front of a person.",
+    "tested": "Flags only. Not measured on test signals yet. A match on a day with no scans away from the star is reported and not counted."
+   }
+  ]
+ }
+]

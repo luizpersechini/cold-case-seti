@@ -2233,3 +2233,90 @@ def test_d21_leaves_steady_tones_and_single_samples_alone():
         assert bursts.burst(rec) and not bursts.decide(rec)
         rec = {**_burst_rec(_burst_cut(seed, burst=40.0)), "others_read": 4}
         assert not bursts.decide(rec)
+
+
+def _rules_cases():
+    """A few closed and open cases over two sets, as the site's files hold them."""
+    mk = lambda i, rule, kind, s=None, status="closed": {  # noqa: E731
+        "id": i,
+        "status": status,
+        "rule": rule,
+        "kind": kind,
+        **({"set": s} if s else {}),
+    }
+    return [
+        mk("q1", "D1", "local"),
+        mk("q2", "D4", "burst"),
+        mk("q3", "D4", "none"),  # a burst elsewhere in the scan: not found again
+        mk("q4", None, "none"),
+        mk("q5", None, "no_data"),
+        mk("q6", None, None, status="open"),
+        mk("t1", "D1", "local", "third"),
+        mk("t2", "D21", "burst", "third"),
+    ]
+
+
+def test_rules_page_has_a_card_for_every_rule():
+    """Every rule of rules.json, and the two flags it leaves out, has a card
+    with a drawing that exists and a sentence of twenty words at most."""
+    import json
+
+    from coldcase import rulespage, site
+
+    cards = [r for g in rulespage.load() for r in g["rules"]]
+    ids = [r["id"] for r in cards]
+    assert len(ids) == len(set(ids))
+    assert {r["id"] for r in site.RULES} | {"D12", "D13"} == set(ids)
+    for r in cards:
+        assert r["pic"] in rulespage.PICS, r["id"]
+        assert len(r["short"].split()) <= 20, r["id"]
+        assert r["evidence"] and r["tested"] and r["cap"], r["id"]
+        assert rulespage.picture(r["pic"], r["cap"]).startswith("<svg"), r["id"]
+        for m in r["meters"]:
+            assert m["kind"] in ("wrong", "caught") and ("of" in m or "pct" in m)
+    names = {r["id"]: r["name"] for r in json.loads((site.TPL / "rules.json").read_text())}
+    assert names["D21"] == next(r["name"] for r in cards if r["id"] == "D21")
+
+
+def test_rules_page_counts_follow_the_site_totals():
+    """A closure is counted under the rule its page names, by set; a case
+    with no tone at the catalogued place is counted as not found again even
+    when its page names D4, and one without data is not counted."""
+    from coldcase import rulespage
+
+    every = _rules_cases()
+    n = rulespage.counts(every)
+    assert n["D1"] == {"first": 1, "third": 1}
+    assert n["D4"] == {"first": 1} and n["D21"] == {"third": 1}
+    assert n["none"] == {"first": 2}
+    assert sum(sum(v.values()) for v in n.values()) == 6
+    assert rulespage.by_set(n["D1"]) == "first 1 · third 1"
+    assert rulespage.example(every, "D1")["id"] == "q1"
+    assert rulespage.example(every, "D4")["id"] == "q2"
+    assert rulespage.example(every, "D7") is None
+    assert rulespage.left_out(every).startswith("2 of the 6 were closed")
+    assert "In 1 of them" in rulespage.left_out(every)
+
+
+def test_rules_page_squares_never_hide_an_error():
+    """Of a hundred squares none is filled at zero and at least one above
+    zero, however small the share."""
+    from coldcase import rulespage
+
+    filled = lambda pct: rulespage.waffle(pct, "wrong").count('class="f"')  # noqa: E731
+    assert [filled(x) for x in (0, 0.07, 2.7, 46.4, 100)] == [0, 1, 3, 46, 100]
+    assert "1 of 760 · 0.1%" in rulespage.meter(
+        {"kind": "wrong", "label": "x", "n": 1, "of": 760}
+    )
+    assert "0 of 464<" in rulespage.meter({"kind": "wrong", "label": "x", "n": 0, "of": 464})
+
+
+def test_rules_page_body_fills_the_template():
+    from coldcase import rulespage, site
+
+    text = (site.TPL / "rules.html").read_text()
+    body = rulespage.body(text, _rules_cases(), lambda c: f"/x/{c['id']}/")
+    assert "<!--RULES" not in body
+    for r in (r for g in rulespage.load() for r in g["rules"]):
+        assert f'<article class="rule' in body and f'id="{r["id"]}"' in body
+    assert 'href="/x/q1/"' in body and "A real case: q2" in body

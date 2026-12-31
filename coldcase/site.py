@@ -4056,7 +4056,12 @@ def build():
         ("about", "About"),
     ):
         body = fill((TPL / f"{name}.html").read_text()).replace("<!--STRIP-->", full)
-        write(f"{name}/index.html", page(f"{title} · Cold Case", name, body))
+        shell = "legacy"
+        if name == "rules":  # its cards are written from the cases of every set
+            from . import rulespage
+
+            body, shell = rulespage.body(body, every, href), "new"
+        write(f"{name}/index.html", page(f"{title} · Cold Case", name, body, shell=shell))
     build_open(d, by)
     build_closed(d, by)
     build_suspects()

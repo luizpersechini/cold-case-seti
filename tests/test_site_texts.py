@@ -27,11 +27,26 @@ def test_rules_page_counts_are_the_ledgers():
         if r["closed"] is None:
             continue
         assert r["closed"] == want.get(r["id"], n(rule=r["id"])), r["id"]
+    # /rules/ counts its cards from the cases themselves (coldcase/rulespage.py):
+    # the page's own counts are the published totals, set by set
+    from coldcase import rulespage
+
     page = (site.TPL / "rules.html").read_text()
-    for key in ("{{d7_closed}}", "{{d7_sets}}", "{{none_d4}}", "{{burst_d4}}"):
-        assert key in page, key
+    for mark in ("<!--RULES-SUMMARY-->", "<!--RULES-->", "<!--RULES-LEFT-OUT-->"):
+        assert mark in page, mark
+    sets = {name: data(name) for name in site.SETS}
+    every = data("ledger")["cases"] + [c for d in sets.values() for c in d["cases"]]
+    got = rulespage.counts(every)
+    assert got["D1"]["first"] == n(rule="D1")
+    assert got["D4"]["first"] == want["D4"]
+    t = data("ledger")["totals"]
+    total = t["closed"] + sum(d["totals"]["closed"] for d in sets.values())
+    assert sum(sum(v.values()) for v in got.values()) == total
+    none = t["none"] + sum(d["totals"]["none"] for d in sets.values())
+    assert sum(got["none"].values()) == none
     # the flags the pages cite are explained there, and are not closing rules
-    assert "D12\n" in page and "D13\n" in page
+    ids = {r["id"] for g in rulespage.load() for r in g["rules"]}
+    assert {"D12", "D13"} <= ids
     assert not {"D12", "D13"} & {r["id"] for r in site.CLOSING}
 
 
