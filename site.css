@@ -667,3 +667,70 @@ dl.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
 .mstrip { display: block; fill: var(--ink); }
 .satband { display: block; width: 100%; height: 90px; fill: var(--ink); border-bottom: 1px solid var(--ink); margin-top: 20px; }
 .satends { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 16px; }
+
+
+/* Rules page: one card per rule, written by coldcase/rulespage.py */
+.rules-head { padding: 56px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.rules-head p { max-width: 720px; }
+.rules-count, .rule-sum, .rule-group { margin-top: 72px; }
+.rules-count .bar { margin-top: 20px; }
+.rule-blurb { max-width: 62ch; margin-top: 8px; color: var(--sub); }
+.rules-out .rule-blurb { color: var(--ink); }
+.rule-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 16px; font-size: 14px; color: var(--sub); }
+.rule-key span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.rule-key .sw { width: 12px; height: 12px; }
+.rulebars { list-style: none; display: grid; gap: 7px; margin-top: 24px; }
+.rulebars li { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr) 52px; gap: 16px; align-items: center; font-size: 15px; }
+.rb-name b { font: 500 14px var(--mono); }
+.rb-name a { display: grid; grid-template-columns: 44px minmax(0, 1fr); text-decoration: none; }
+.rb-name a:hover { text-decoration: underline; }
+.rb-bar { display: block; height: 14px; }
+.rb-bar span { display: block; height: 100%; min-width: 3px; }
+.rb-n { text-align: right; font-weight: 600; }
+.rule-howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 72px; padding: 24px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); font-size: 15px; line-height: 1.5; }
+.rule-howto p { margin-top: 12px; }
+.rule-howto .rule-big { margin-top: 0; }
+.rule-howto .rp { width: 150px; }
+.rule-howto .waffle + .waffle { margin-top: 8px; }
+.rule { display: grid; grid-template-columns: 190px minmax(0, 1fr) 250px; gap: 32px; align-items: start; padding: 28px 0; border-top: 1px solid var(--hair); scroll-margin-top: 16px; }
+.rule-blurb + .rule { margin-top: 24px; border-top: 2px solid var(--ink); }
+.rp { display: block; width: 190px; max-width: 100%; height: auto; }
+.rule-pic figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+.rp-on { fill: var(--ink); }
+.rp-off { fill: #4d4a63; }
+.rp-sig { fill: var(--signal); }
+.rp-sig-l { stroke: var(--signal); }
+.rp-lab { font: 10px var(--mono); fill: var(--sub); }
+.rp-dash { stroke: var(--on-dark-sub); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.rule-id { display: flex; align-items: baseline; gap: 12px; font: 500 14px var(--mono); }
+.rule-id span { font: 600 12px var(--sans); color: var(--teal); }
+.rule-flag .rule-id span { color: var(--amber); }
+.rule h3 { margin-top: 4px; }
+.rule-short { max-width: 46ch; margin-top: 8px; }
+.rule details { margin-top: 14px; font-size: 15px; line-height: 1.55; }
+.rule summary { cursor: pointer; font-weight: 500; color: var(--sub); }
+.rule details p { max-width: 64ch; margin-top: 10px; }
+.rule-ex { margin-top: 10px; font-size: 15px; }
+.rule-lab { font-size: 13px; line-height: 1.4; color: var(--sub); }
+.rule-big { font: 500 34px/1.15 var(--serif); }
+.rule-bar { height: 6px; margin-top: 8px; background: var(--tint); }
+.rule-bar span { display: block; height: 100%; min-width: 2px; }
+.rule-sets { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--sub); }
+.meter { margin-top: 18px; }
+.meter-val { font-size: 15px; font-weight: 600; }
+.waffle { display: grid; grid-template-columns: repeat(25, 6px); gap: 1.5px; margin-top: 6px; }
+.waffle i { width: 6px; height: 6px; background: var(--tint); }
+.waffle-wrong i.f { background: var(--amber-mark); }
+.waffle-caught i.f { background: var(--teal); }
+@media (max-width: 900px) {
+  .rule { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; }
+  .rule-num { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 24px; }
+  .rule-num .meter { margin-top: 0; }
+  .rule-num > .rule-sets { grid-column: 1 / -1; }
+  .rulebars li { grid-template-columns: minmax(0, 1fr) 80px 44px; gap: 10px; }
+  .rule-howto { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 560px) {
+  .rule { grid-template-columns: minmax(0, 1fr); }
+  .rule-num { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
