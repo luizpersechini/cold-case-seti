@@ -1221,6 +1221,17 @@
    "handed_in": "2026-12-31",
    "accepted": "2026-12-31",
    "note": "Confirmed: from 61 Hz below the prediction at +0.06 Hz/s, row 2 holds the line at S/N 25 (16 at the predicted place), and row 1, on the star, 18 where the page prints 2.4. The closure stands. You are right that the count at the predicted place sits near its limit and that the count along the tooth is the firmer reason; printing both is noted as a change to make."
+  },
+  {
+   "pr": 278,
+   "unit": "refute-52",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-31",
+   "accepted": "2026-12-31",
+   "note": "Confirmed: at the predicted place the line reads S/N 57, 64 and 55 in rows 2, 3 and 4, an ordinary tooth (in row 4, 15 of 46 control windows are as strong or stronger). The closure stands."
   }
  ]
 }
