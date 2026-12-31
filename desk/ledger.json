@@ -1186,6 +1186,17 @@
    "handed_in": "2026-12-30",
    "accepted": "2026-12-31",
    "note": "Accepted. The closure stands and your limit is right. We repeated your test with our own code: on a tooth five times the others the rule closed 6 of 6 made-up combs with a star-only tone of a quarter and of half a middle tooth, and none at three quarters; on an ordinary tooth it closed none from a quarter up. This tooth is 4.8 to 5.3 times the middle one in all six scans; the other nine lines D18 has closed are 0.9 to 1.4. So the tested limit printed for the rule does not cover s3r102: a tone of up to about three quarters of a middle tooth could hide on it."
+  },
+  {
+   "pr": 275,
+   "unit": "scout-84",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-31",
+   "note": "Accepted. In our spectra the comb is in all six scans at 100.0 Hz, and the line's tooth, followed, is 1.09 to 1.14 times the others on the star and off it. It leaves the predicted place by 35 Hz by the last scan (you read +28). D18 is not met as written: at the predicted place the on-star side comes out 1.54 times the off-star one, over the limit of 1.15, because the comb has moved off that place. The quote is the one read for scout-99."
   }
  ]
 }
