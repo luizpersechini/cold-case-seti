@@ -257,13 +257,15 @@ def measure(bundle, con=None):
 def apply(ids, say=print, rule=None):
     """Close the named open cases that the rule closes now. By hand, as D17
     and D18 are, until the blind search ends and the rule can enter triage.
-    `rule` is the module of another rule read from the hit table (hitcomb,
-    D20), with its own measure, closure, NAME, RULE and LABEL."""
+    `rule` is the module of another rule (hitcomb, D20; bursts, D21), with
+    its own measure, closure, NAME, RULE and LABEL, and VERDICT where the
+    closure is not "rfi_probable"."""
     import time
 
     from . import ledger, runner, wander
 
     rule = rule or sys.modules[__name__]
+    verdict = getattr(rule, "VERDICT", "rfi_probable")
     tables = wander.published(only_open=True)
     for cid in ids:
         path = ROOT / "cases" / "evidence" / cid / "evidence.json"
@@ -281,19 +283,20 @@ def apply(ids, say=print, rule=None):
                     "case_id": cid,
                     "role": "triage",
                     "agent": "code",
-                    "verdict": "rfi_probable",
+                    "verdict": verdict,
                     "confidence": 1.0,
                     "rationale": text,
                     "evidence_refs": [text],
                 },
             )
-            runner.set_status(runner.queue_db(), cid, "closed", "rfi_probable")
-            runner.log(f"{cid} closed: rfi_probable ({rule.LABEL})")
+            runner.set_status(runner.queue_db(), cid, "closed", verdict)
+            runner.log(f"{cid} closed: {verdict} ({rule.LABEL})")
         else:
             led.execute(
                 f"update {wander.TABLE[tables[cid]]} set status='closed', "
-                "verdict='rfi_probable', why=?, updated=? where case_id=?",
+                "verdict=?, why=?, updated=? where case_id=?",
                 (
+                    verdict,
                     json.dumps([text]),
                     time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()),
                     cid,

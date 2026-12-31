@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "totals": {
   "drawn": 92,
   "pool": 108,
   "done": 92,
   "examined": 92,
-  "open": 16,
-  "closed": 76,
+  "open": 15,
+  "closed": 77,
   "local": 17,
-  "burst": 46,
+  "burst": 47,
   "none": 13,
   "no_data": 0,
   "unread": 0,
@@ -3390,42 +3390,13 @@
    "others_1khz": 0,
    "others_10khz": 3,
    "set": "missed",
-   "status": "open",
-   "flags": [
-    "77% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 49.44 against 16.27)",
-    "the track keeps 23% of its S/N without its strongest time sample (S/N 213.61 on the whole scan, 49.44 without it); steady test signals kept 74% or more"
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 7 and 8 of 16); without them the track is no higher than its control windows (S/N 213.61 on the whole scan, 2.15 without them, against 19.47), and it is in none of the other 5 scans: a burst of 37 seconds at most"
    ],
-   "rfi_signs": [],
-   "members": [],
-   "readers": [],
-   "detail": {
-    "allocation": [
-     {
-      "lo": 2496.0,
-      "hi": 2690.0,
-      "kind": "terrestrial",
-      "service": "Broadband radio / educational broadband"
-     }
-    ],
-    "share_of_full_snr": 0.23,
-    "controls": [
-     46,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_29/holding/spliced_blc0001020304050607_guppi_57835_13584_HIP48833_0046.gpuspec.0000.h5",
-     "scan": 3,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 2500.468992,
-     "catalogue_drift": 0.086098,
-     "ra_deg": 149.42106,
-     "dec_deg": 41.055632,
-     "header_dec_deg": 41.0553,
-     "hit_snr": 47.46
-    }
-   },
+   "rule": "D21",
    "repeat": null,
    "session": null,
    "satellites": null,

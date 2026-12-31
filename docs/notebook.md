@@ -3309,3 +3309,82 @@ samples, not one, and be tried on the test signals like D4 was; it would
 touch coldcase/investigate.py and triage.py, or live in its own module like
 D17 to D20. The list of the 127 is in
 cases/d8_2026-12-31/open_few_samples_ids.json.
+
+## D21: a burst on two samples (31 December)
+
+The count above said D4 misses a burst that falls on two time samples: it
+takes out the strongest one, and the other keeps the track above its
+controls. Rule D21 is written for that case alone, in its own module
+(`coldcase/bursts.py`), so that none of the files the blind search and the
+slice helpers depend on is touched. It closes nothing by itself: like D17
+to D20 it is applied by hand, to cases named one by one.
+
+The rule, on the scan the line was found in:
+
+1. the track's S/N on the whole scan is 20 or more, and above its control
+   windows;
+2. with every time sample set to its own noise level (as the mended D8
+   does), nine tenths or more of the power above noise along the track is
+   in two samples side by side, and each of the two stands at 3 or more.
+   One sample alone is D4's case, not this one;
+3. with the two samples taken out, the track is no higher than its control
+   windows measured the same way, and the middle one of the other fourteen
+   samples is at noise (1.5 or less);
+4. the other five scans of the cadence were all read, and in none does the
+   track stand above its controls.
+
+Two samples only, not up to four: with two, the miss in D4 is one of
+sampling (a burst shorter than a sample that straddles two); three or four
+samples are a minute of signal, and that is a different claim.
+
+Tests, all from cutouts in the cache:
+
+- Steady tones added in memory, at 616 places far from the line in the
+  scans of 154 open signals (`python -m coldcase.bursts planted`): read as
+  a burst in 0 of 616 places at S/N 10, 20, 30, 50 and 200, and in 0 of 616
+  with nothing added. The bar was 1% at the floor.
+- Tones on for two samples side by side, same places: read as a burst in
+  13 of 616 at S/N 10, 58 at 20, 146 at 30, 286 at 50 and 464 at 200. The
+  rule is cautious: it misses most weak bursts and a quarter of very
+  strong ones. Why it misses those was not looked into.
+- The stored test signals (`signals`): 4,243, of which 4,155 could be
+  measured and 2,144 are at S/N 20 or more. None meets conditions 1 to 3.
+- Unit tests: a burst on two samples is closed; a steady tone, a steady
+  tone with a burst on top, one sample alone, a weak burst, a line seen in
+  another scan and a cadence with a scan not read are not.
+
+Dry run on the 307 open signals (`python -m coldcase.bursts`, which writes
+nothing): 90 have nine tenths of the power in two samples side by side, 47
+of them meet conditions 1 to 3, and 41 meet the rule: 30 of the first set,
+10 of the third, 1 of the fourth. The six others are seen in another scan
+(ms011, q00375, q00753, s4a048, s4a079, s4a289). By band, 22 of the 41 are
+between 2.2 and 2.5 GHz. In eleven of them the control windows stay high
+with the two samples out (10 to 130), which means other emission stands in
+the window in other samples; the track itself is at noise there. q00122 and
+q00124 are not among the 41: their S/N is 17 and 18, under the floor.
+
+Nothing is closed. The list is in `cases/d21_2026-12-31/open.log`, the
+records in `open.json` beside it. The rule is not on the rules page yet: it
+goes there with its count when cases are closed by it.
+
+Applied the same day, on Luiz's word ("Fecha os 41"): the 41 are closed
+with `python -m coldcase.bursts apply`, which measures each again before it
+closes. 30 are of the first set, 10 of the third, 1 of the fourth (list in
+`cases/d21_2026-12-31/closed_ids.txt`; the ledger as it was before is
+beside it). The first set goes from 169 open signals in 128 events to 139
+in 100; over the four sets 1,281 of 1,549 are closed and 266 open.
+
+One error of mine on the way, mended before any export was kept. The
+shared `apply` of D17 to D20 writes the verdict `rfi_probable`, which the
+site counts as "shown to be local". A burst is not shown to be local: D4
+closures carry `not_a_tone`. The 41 rows were corrected in the ledger, a
+line in the runner log says so, and a rule module can now name its own
+verdict (`VERDICT` in `coldcase/bursts.py`, read by `gpscode.apply`). The
+site counts the 41 with the bursts: 392 in the first set.
+
+The Desk's rule units were written again from the ledger: rule-01, which
+asks helpers for a rule for signals that are mostly one burst, lists 72
+signals where it listed 109 (37 of the 41 were on its list), rule-02 lists
+29 and rule-03 lists 15. The titles of their GitHub issues still give the
+old counts. The rule is on the rules page as D21 and in the home page's
+list of changes.

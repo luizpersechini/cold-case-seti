@@ -2181,3 +2181,55 @@ def test_d18_limits_the_difference_on_a_bright_tooth():
     assert not teeth.decide(half)
     # an ordinary tooth: the ratio already refuses it
     assert not teeth.decide(teeth.measure_cuts(*cuts(0.5, 1.0)), surplus_max=None)
+
+
+def _burst_cut(seed, steady=0.0, burst=0.0, at=(6, 7)):
+    """A made-up cutout of 16 samples with, at channel 700, a steady tone
+    and a tone that is on in the samples `at` only; each given as the S/N it
+    would have on the whole scan."""
+    rng = np.random.default_rng(seed)
+    nt, nf = 16, 1400
+    data = rng.gamma(64.0, 1.0 / 64.0, (nt, nf))
+    sigma = 0.125
+    data[:, 700] += steady * sigma / np.sqrt(nt)
+    data[list(at), 700] += burst * sigma * np.sqrt(nt) / len(at)
+    return {"data": data, "tsamp": 18.25, "foff": -2.79e-6, "fch1": 1500.0}
+
+
+def _burst_rec(cu, up=()):
+    from coldcase import bursts
+
+    rec = bursts.read_scan(cu, cu["fch1"] + 700 * cu["foff"], 0.0)
+    rows = [{"pos": 0, "track": {}}] + [
+        {"pos": p, "track": {"snr": 3.0}, "track_exceeds_all_controls": p in up}
+        for p in range(1, 6)
+    ]
+    return {**rec, **bursts.others(rows, 0)}
+
+
+def test_a_burst_on_two_samples_side_by_side_is_closed_by_d21():
+    """D4 takes one sample out; a burst that fell on two keeps the track
+    above its controls with one of them gone. D21 takes both out."""
+    from coldcase import bursts
+
+    for seed in range(5):
+        rec = _burst_rec(_burst_cut(seed, burst=40.0))
+        assert rec["first_sample"] == 7 and rec["share"] >= 0.9
+        assert bursts.closure(rec).startswith("D21: in the scan it was found in")
+
+
+def test_d21_leaves_steady_tones_and_single_samples_alone():
+    """A steady tone is no burst, with or without a burst on top of it; one
+    sample alone is D4's case; a line seen in another scan of the cadence,
+    or a cadence with a scan not read, stays open."""
+    from coldcase import bursts
+
+    for seed in range(5):
+        assert not bursts.burst(_burst_rec(_burst_cut(seed, steady=40.0)))
+        assert not bursts.burst(_burst_rec(_burst_cut(seed, steady=40.0, burst=400.0)))
+        assert not bursts.burst(_burst_rec(_burst_cut(seed, burst=40.0, at=(6,))))
+        assert not bursts.burst(_burst_rec(_burst_cut(seed, burst=12.0)))  # too weak
+        rec = _burst_rec(_burst_cut(seed, burst=40.0), up=(2,))
+        assert bursts.burst(rec) and not bursts.decide(rec)
+        rec = {**_burst_rec(_burst_cut(seed, burst=40.0)), "others_read": 4}
+        assert not bursts.decide(rec)

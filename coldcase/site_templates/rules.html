@@ -731,6 +731,58 @@
           font-weight: 500;
         "
       >
+        D21
+      </div>
+      <div>
+        <strong>A burst on two readings.</strong> The survey's data give
+        one reading every 18 seconds, 16 in a scan. D4 closes a line whose
+        power is in one reading. A burst shorter than that still falls
+        across two readings more often than on one, and then D4 leaves it
+        open: with one reading taken out, the other keeps the line above
+        its surroundings. This rule takes both out. In the scan the line
+        was found in, nine tenths or more of its power must be in two
+        readings side by side, each clear of the noise. Without them the
+        line must be no higher than the places around it, and its other
+        readings must be at noise. The line must be at S/N 20 or more, and
+        it must be in none of the other five scans, all of them read.
+      </div>
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          text-align: right;
+        "
+      >
+        30
+      </div>
+      <div style="color: #5a5f6b">
+        Steady tones were added to real scans at 616 places, at S/N 10 to
+        200: none was read as a burst. Of 4,243 stored test signals, all
+        steady tones, none meets the rule. It errs the other way: of tones
+        on for two readings only, it recognises 9% at S/N 20, 46% at S/N
+        50 and 75% at S/N 200. A closure says the line was there for at
+        most 37 seconds in half an hour of looking. It does not say what
+        sent it. It also closes 10 in the
+        <a href="/third/">third</a> set and 1 in the
+        <a href="/missed/">fourth</a>.
+      </div>
+      <div style="color: #0f6e6a; font-weight: 600">In use</div>
+    </div>
+    <div
+      style="
+        display: grid;
+        grid-template-columns: 50px 1.6fr 110px 1.4fr 90px;
+        gap: 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid #c6cac7;
+        align-items: baseline;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-weight: 500;
+        "
+      >
         D12
       </div>
       <div>

@@ -1,4 +1,4 @@
-# rule-03: Propose a closing rule: 16 open signals whose drift is shared by lines toward other stars
+# rule-03: Propose a closing rule: 15 open signals whose drift is shared by lines toward other stars
 
 Kind: rule. Status: open. Issue: #263.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -9,7 +9,6 @@ Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/
 The comb check (D13) looks toward the other stars observed within 30 minutes, in the same band, for lines within 30 kHz of this one that share its drift to 0.02 Hz/s. A satellite downlink with several carriers looks like this. D13 flags and closes nothing: as it stands it flags 4 of 1,386 test signals, and 43 of 5,840 times (0.7%) when an event closed as local is moved to another day.
 
 - q00167 (first set, HIP34414, 1630.736 MHz, https://coldcaseseti.org/e/q00167/): 1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-1.8176 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 4.8% of drifts match as many; not enough to close a case
-- q00192 (first set, HIP41307, 2751.366 MHz, https://coldcaseseti.org/e/q00192/): 1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.0478 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 0.8% of drifts match as many; not enough to close a case
 - q00766 (first set, HIP93805, 1974.317 MHz, https://coldcaseseti.org/e/q00766/): 11 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (+0.0887 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case
 - s3r020 (second set, HIP71395, 1575.664 MHz, https://coldcaseseti.org/s/s3r020/): 11 lines toward 2 other stars within 30 kHz and 30 min share the line's drift (-0.5616 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 1.4% of drifts match as many; not enough to close a case
 - s3r050 (second set, HIP114570, 1575.183 MHz, https://coldcaseseti.org/s/s3r050/): 1 lines toward 1 other stars within 30 kHz and 30 min share the line's drift (-0.4828 Hz/s, to 0.02 Hz/s): it may be one tooth of a comb of interference; 5.2% of drifts match as many; not enough to close a case

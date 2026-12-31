@@ -1,4 +1,4 @@
-# rule-02: Propose a closing rule: 30 open signals with a line off the star that D1 does not count
+# rule-02: Propose a closing rule: 29 open signals with a line off the star that D1 does not count
 
 Kind: rule. Status: open. Issue: #262.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -8,7 +8,6 @@ Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/
 
 Rule D1 closes a line that is there off the star too: at the place its drift predicts in an off-star scan, when an unrelated line that close is unlikely (a chance under 0.05). In each signal below a line is at the predicted place off the star, but the band is crowded there: control windows hold lines as strong, or several lines share the drift. The chance of an unrelated line is then too high, and D1 leaves them open.
 
-- q00192 (first set, HIP41307, 2751.366 MHz, https://coldcaseseti.org/e/q00192/): a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 215.1 at +17.3 Hz, where 1 of 46 control windows hold one as strong); chance of an unrelated line that close 0.070
 - q00575 (first set, HIP44984, 2244.147 MHz, https://coldcaseseti.org/e/q00575/): a line of S/N 8 or more at the predicted place in 2 of 3 OFF scans (scan 3: S/N 30.9 at -39.5 Hz, where 22 of 46 control windows hold one as strong); chance of an unrelated line that close 0.274
 - q00634 (first set, Hip109388, 1530.513 MHz, https://coldcaseseti.org/e/q00634/): a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 55 more such lines in one of them put the chance of an unrelated line at 1.00
 - q00749 (first set, HIP10644, 1929.075 MHz, https://coldcaseseti.org/e/q00749/): a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 9.0 at -15.7 Hz, where 9 of 46 control windows hold one as strong); chance of an unrelated line that close 0.320
@@ -22,6 +21,7 @@ Rule D1 closes a line that is there off the star too: at the place its drift pre
 - s3r078 (second set, HIP43790, 1547.085 MHz, https://coldcaseseti.org/s/s3r078/): a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 54 more such lines in one of them put the chance of an unrelated line at 1.00
 - s3r080 (second set, HIP75718, 2181.173 MHz, https://coldcaseseti.org/s/s3r080/): a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 89 more such lines in one of them put the chance of an unrelated line at 1.00
 - s3r092 (second set, HIP21402, 1380.501 MHz, https://coldcaseseti.org/s/s3r092/): a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 6 more such lines in one of them put the chance of an unrelated line at 0.77
+- s3r102 (second set, Hip31167, 1548.663 MHz, https://coldcaseseti.org/s/s3r102/): a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 165.7 at -40.1 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.074
 - s3r109 (second set, HIP12530, 1181.179 MHz, https://coldcaseseti.org/s/s3r109/): a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 9 more such lines in one of them put the chance of an unrelated line at 1.00
 - s3r110 (second set, HIP12530, 1685.287 MHz, https://coldcaseseti.org/s/s3r110/): a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 101 more such lines in one of them put the chance of an unrelated line at 1.00
 - s3r136 (second set, HIP60759, 1681.425 MHz, https://coldcaseseti.org/s/s3r136/): a line at the signal's drift within 300 Hz of the predicted place in 3 of 3 OFF scans, but up to 13 more such lines in one of them put the chance of an unrelated line at 0.83
@@ -35,7 +35,6 @@ Rule D1 closes a line that is there off the star too: at the place its drift pre
 - s4a340 (third set, HIP19255, 1926.896 MHz, https://coldcaseseti.org/t/s4a340/): a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 20.0 at +11.5 Hz, where 17 of 46 control windows hold one as strong); chance of an unrelated line that close 0.434
 - s4a342 (third set, HIP101027, 1925.269 MHz, https://coldcaseseti.org/t/s4a342/): a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 5: S/N 8.0 at -4.8 Hz, where 26 of 46 control windows hold one as strong); chance of an unrelated line that close 0.061
 - s4a345 (third set, HIP113421, 1722.044 MHz, https://coldcaseseti.org/t/s4a345/): a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 90.1 at -13.1 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.087
-- s4a359 (third set, HIP48477, 2609.526 MHz, https://coldcaseseti.org/t/s4a359/): a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 43.1 at +329.0 Hz, where 2 of 21 control windows hold one as strong); chance of an unrelated line that close 0.391
 - s4a392 (third set, HIP77655, 1927.323 MHz, https://coldcaseseti.org/t/s4a392/): a line at the signal's drift within 300 Hz of the predicted place in 1 of 3 OFF scans, but up to 18 more such lines in one of them put the chance of an unrelated line at 1.00
 - s4a395 (third set, HIP25623, 1450.424 MHz, https://coldcaseseti.org/t/s4a395/): a line at the signal's drift within 300 Hz of the predicted place in 2 of 3 OFF scans, but up to 8 more such lines in one of them put the chance of an unrelated line at 1.00
 
