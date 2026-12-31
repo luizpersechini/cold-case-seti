@@ -110,14 +110,13 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 42 free
+scout, 41 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
   scout-24  issue #38  2191.557 MHz toward HIP21421 (drifts like a ground source)
   scout-27  issue #41  2706.533 MHz toward HIP77660 (drifts like a ground source)
   scout-28  issue #44  1989.830 MHz toward HIP32851 (comb of lines toward other stars)
-  scout-29  issue #45  2751.366 MHz toward HIP41307 (comb of lines toward other stars)
   scout-59  issue #166  1635.924 MHz toward HIP105769 (open event)
   scout-60  issue #167  1699.856 MHz toward Hip75761 (open event)
   scout-61  issue #168  1630.736 MHz toward HIP34414 (open event)
@@ -182,7 +181,7 @@ Counted when this file was built.
   they broke: 5. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 42 scout, 3 refute, 0 read, 3 rule.
+- Take a unit nobody has touched: 41 scout, 3 refute, 0 read, 3 rule.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED

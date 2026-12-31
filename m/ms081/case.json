@@ -79,6 +79,14 @@
    }
   ],
   "share_of_full_snr": 0.71,
+  "satellite": {
+   "name": "COSMOS 1798",
+   "separation_deg": 7.816,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.795,
+   "geo_belt_deg": 86.74
+  },
   "controls": [
    23,
    46
@@ -99,6 +107,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload COSMOS 1798 at 7.816 deg, -39 s from the peak; a pass this close in 80% of other times that night",
  "sat_doppler": null
 }

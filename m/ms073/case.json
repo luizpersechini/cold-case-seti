@@ -84,6 +84,14 @@
    }
   ],
   "share_of_full_snr": 1.01,
+  "satellite": {
+   "name": "NOAA 19",
+   "separation_deg": 1.589,
+   "seconds_from_peak": 37.0,
+   "in_window": true,
+   "share_this_close": 0.22,
+   "geo_belt_deg": 31.09
+  },
   "controls": [
    14,
    46
@@ -104,6 +112,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload NOAA 19 at 1.589 deg, +37 s from the peak; a pass this close in 22% of other times that night",
  "sat_doppler": null
 }

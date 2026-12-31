@@ -84,6 +84,14 @@
    }
   ],
   "share_of_full_snr": 0.58,
+  "satellite": {
+   "name": "GONETS-D1M 1",
+   "separation_deg": 4.41,
+   "seconds_from_peak": -33.0,
+   "in_window": true,
+   "share_this_close": 0.755,
+   "geo_belt_deg": 60.82
+  },
   "controls": [
    40,
    46
@@ -104,6 +112,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload GONETS-D1M 1 at 4.41 deg, -33 s from the peak; a pass this close in 76% of other times that night",
  "sat_doppler": null
 }

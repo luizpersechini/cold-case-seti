@@ -74,6 +74,14 @@
  "readers": [],
  "detail": {
   "share_of_full_snr": 0.94,
+  "satellite": {
+   "name": "MERIDIAN 3",
+   "separation_deg": 1.04,
+   "seconds_from_peak": 7.0,
+   "in_window": true,
+   "share_this_close": 0.105,
+   "geo_belt_deg": 64.93
+  },
   "controls": [
    46,
    46
@@ -93,6 +101,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload MERIDIAN 3 at 1.04 deg, +7 s from the peak; a pass this close in 10% of other times that night",
  "sat_doppler": null
 }

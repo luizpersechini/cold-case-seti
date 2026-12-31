@@ -82,6 +82,14 @@
    }
   ],
   "share_of_full_snr": 0.06,
+  "satellite": {
+   "name": "COSMOS 1596",
+   "separation_deg": 5.132,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.305,
+   "geo_belt_deg": 36.92
+  },
   "controls": [
    36,
    46
@@ -102,6 +110,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload COSMOS 1596 at 5.132 deg, -39 s from the peak; a pass this close in 30% of other times that night",
  "sat_doppler": null
 }

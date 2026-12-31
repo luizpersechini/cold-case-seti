@@ -84,6 +84,14 @@
    }
   ],
   "share_of_full_snr": 1.91,
+  "satellite": {
+   "name": "XINYAN 1 (XY-1)",
+   "separation_deg": 0.595,
+   "seconds_from_peak": 21.0,
+   "in_window": true,
+   "share_this_close": 0.08,
+   "geo_belt_deg": 26.62
+  },
   "controls": [
    18,
    46
@@ -104,6 +112,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload XINYAN 1 (XY-1) at 0.595 deg, +21 s from the peak; a pass this close in 8% of other times that night",
  "sat_doppler": null
 }

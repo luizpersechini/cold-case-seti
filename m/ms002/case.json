@@ -84,6 +84,14 @@
    }
   ],
   "share_of_full_snr": 1.62,
+  "satellite": {
+   "name": "NAVSTAR 1 (OPS 5111)",
+   "separation_deg": 3.467,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.525,
+   "geo_belt_deg": 33.85
+  },
   "controls": [
    14,
    46
@@ -104,6 +112,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload NAVSTAR 1 (OPS 5111) at 3.467 deg, -39 s from the peak; a pass this close in 52% of other times that night",
  "sat_doppler": null
 }

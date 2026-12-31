@@ -85,6 +85,14 @@
    }
   ],
   "share_of_full_snr": 0.84,
+  "satellite": {
+   "name": "COSMOS 1707",
+   "separation_deg": 3.832,
+   "seconds_from_peak": -39.0,
+   "in_window": true,
+   "share_this_close": 0.405,
+   "geo_belt_deg": 86.39
+  },
   "controls": [
    11,
    46
@@ -105,6 +113,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload COSMOS 1707 at 3.832 deg, -39 s from the peak; a pass this close in 40% of other times that night",
  "sat_doppler": null
 }

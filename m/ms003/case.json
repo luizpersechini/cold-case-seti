@@ -86,6 +86,14 @@
    }
   ],
   "share_of_full_snr": 0.02,
+  "satellite": {
+   "name": "MOLNIYA 1-71",
+   "separation_deg": 2.851,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.555,
+   "geo_belt_deg": 73.96
+  },
   "controls": [
    13,
    46
@@ -106,6 +114,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload MOLNIYA 1-71 at 2.851 deg, +39 s from the peak; a pass this close in 56% of other times that night",
  "sat_doppler": null
 }

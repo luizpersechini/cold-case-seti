@@ -84,6 +84,14 @@
    }
   ],
   "share_of_full_snr": 0.91,
+  "satellite": {
+   "name": "POSAT 1",
+   "separation_deg": 0.922,
+   "seconds_from_peak": -7.0,
+   "in_window": true,
+   "share_this_close": 0.14,
+   "geo_belt_deg": 31.08
+  },
   "controls": [
    15,
    46
@@ -104,6 +112,6 @@
  },
  "repeat": null,
  "session": null,
- "satellites": null,
+ "satellites": "closest payload POSAT 1 at 0.922 deg, -7 s from the peak; a pass this close in 14% of other times that night",
  "sat_doppler": null
 }
