@@ -25,6 +25,8 @@ def klass(status, verdict, refs):
     if verdict == "not_a_tone":
         if t.startswith("D8"):
             return "not a steady tone", "D8: companion is a burst"
+        if t.startswith("D21"):
+            return "not a steady tone", "D21: a burst on two adjacent samples"
         if "no tone at the catalogue position" in t:
             return "not reproduced", "no line; a strong burst in the cutout"
         if "nothing is left of the track" in t:

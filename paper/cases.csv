@@ -62,7 +62,7 @@ near-miss,q00060,HIP49973,1637.591448,-0.5740,57927.82097,38.6,not explained,,
 near-miss,q00061,HIP49973,1637.586922,-0.4783,57927.82097,36.4,not a steady tone,D4: nothing left without the strongest sample,D4: 66% of the track's power is in one time sample
 near-miss,q00062,HIP49973,1637.555076,-0.4879,57927.82097,35.6,not reproduced,no line at the catalogue position,
 near-miss,q00063,HIP49973,1637.566439,-0.5549,57927.82097,28.9,not explained,,
-near-miss,q00064,HIP49973,1637.561927,-0.5357,57927.82097,26.8,not a steady tone,D8: companion is a burst,"D8: its companion at 1637.580088 MHz, which rises and falls with it, is itself closed: D4: 62% of the track's power is in one time sample"
+near-miss,q00064,HIP49973,1637.561927,-0.5357,57927.82097,26.8,not explained,,
 near-miss,q00065,GJ860B,1156.125330,0.5813,57535.50391,42.7,not a steady tone,D4: nothing left without the strongest sample,"D4: nothing is left of the track without its strongest time sample (S/N 6.24 on the whole scan, 2.95 without it, against 3.97 in its control windows): a flash"
 near-miss,q00066,GJ860B,1156.108257,1.6159,57535.50391,40.9,not a steady tone,D4: nothing left without the strongest sample,D4: 61% of the track's power is in one time sample
 near-miss,q00067,GJ860B,1156.119664,-1.6258,57535.50391,40.7,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 201 noise units at t = 251.8 s
@@ -132,7 +132,7 @@ near-miss,q00130,HIP117779,1647.377764,0.9758,58452.81322,49.1,not a steady tone
 near-miss,q00131,HIP103256,2495.065350,0.9184,57697.00752,399.6,not explained,,
 near-miss,q00132,HIP103256,2495.056929,2.6786,57697.00752,143.8,not explained,,
 near-miss,q00133,HIP103256,2495.054059,3.6066,57697.00752,59.3,not explained,,
-near-miss,q00134,HIP103256,2494.586514,2.4682,57697.00752,25.6,not explained,,
+near-miss,q00134,HIP103256,2494.586514,2.4682,57697.00752,25.6,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 12 and 13 of 16); without them the track is no higher than its control windows (S/N 35.41 on the whole scan, 2.02 without them, against 22.32), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00135,HIP66704,2248.102779,-2.8317,57823.37560,282.4,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00136,HIP66704,2248.096048,3.1378,57823.37560,112.1,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 3477 noise units at t = 273.8 s
 near-miss,q00137,HIP66704,2247.775902,-0.5549,57823.37560,34.5,not a steady tone,D4: nothing left without the strongest sample,D4: 96% of the track's power is in one time sample
@@ -172,7 +172,7 @@ near-miss,q00170,HIP34414,1630.726435,-3.5396,57887.03288,27.7,not reproduced,no
 near-miss,q00171,HIP103256,2495.826382,2.4012,57697.00752,1582.0,not a steady tone,D4: half or more of the power in one sample,D4: 53% of the track's power is in one time sample
 near-miss,q00172,HIP103256,2497.992701,1.6454,57697.00752,63.0,not a steady tone,D4: half or more of the power in one sample,D4: 53% of the track's power is in one time sample
 near-miss,q00173,HIP103256,2495.325775,-3.7022,57697.00752,29.0,shown to be local,D1,D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 5: S/N 30.3 at +955 Hz); chance of an unrelated line 0.030
-near-miss,q00174,HIP14862,2489.248298,-0.0861,57681.35213,1235.9,not explained,,
+near-miss,q00174,HIP14862,2489.248298,-0.0861,57681.35213,1235.9,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 11 and 12 of 16); without them the track is no higher than its control windows (S/N 1417.58 on the whole scan, 1.03 without them, against 56.77), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00175,HIP14862,2488.551463,2.3821,57681.35213,54.0,not a steady tone,D4: half or more of the power in one sample,D4: 55% of the track's power is in one time sample
 near-miss,q00176,HIP14862,2488.547375,-0.0191,57681.35213,40.9,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 331 noise units at t = 54.8 s
 near-miss,q00177,HIP21421,2038.438076,-0.0096,57792.05390,606.3,not explained,,
@@ -190,8 +190,8 @@ near-miss,q00188,HIP77655,2266.858784,3.8936,57868.27074,34.4,not a steady tone,
 near-miss,q00189,HIP12706,1644.783039,0.3449,57472.86484,192.2,shown to be local,D1,D1: stacked OFF 42.4 above control maximum 29.9
 near-miss,q00190,HIP12706,1644.785287,0.3449,57472.86484,173.5,shown to be local,D1,D1: OFF scan margin over controls scan 5: +8.4
 near-miss,q00191,HIP12706,1644.769664,0.0985,57472.86484,140.8,shown to be local,D1,D1: OFF scan margin over controls scan 5: +3.3
-near-miss,q00192,HIP41307,2751.366087,0.0191,57838.09981,192.1,not explained,,
-near-miss,q00193,HIP41307,2751.391596,-0.0478,57838.09981,53.0,not explained,,
+near-miss,q00192,HIP41307,2751.366087,0.0191,57838.09981,192.1,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 98% of the track's power is in two time samples side by side (samples 7 and 8 of 16); without them the track is no higher than its control windows (S/N 289.28 on the whole scan, 3.7 without them, against 4.09), and it is in none of the other 5 scans: a burst of 37 seconds at most"
+near-miss,q00193,HIP41307,2751.391596,-0.0478,57838.09981,53.0,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 94% of the track's power is in two time samples side by side (samples 7 and 8 of 16); without them the track is no higher than its control windows (S/N 98.44 on the whole scan, 2.35 without them, against 3.93), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00194,HIP41307,2751.399492,-3.1378,57838.09981,27.1,not explained,,
 near-miss,q00195,HIP7918,2200.130240,-0.2487,57884.67971,162.3,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00196,HIP7918,2201.824935,0.7940,57884.67971,28.4,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
@@ -205,7 +205,7 @@ near-miss,q00203,HIP40693,2207.431290,-2.7647,57835.11429,104.6,not a steady ton
 near-miss,q00204,HIP39826,1140.507476,2.8475,57456.04631,144.7,not reproduced,no line at the catalogue position,
 near-miss,q00205,HIP39826,1140.501394,-1.2218,57456.03860,34.4,not reproduced,no line at the catalogue position,
 near-miss,q00206,HIP39826,1140.487868,3.7047,57456.03860,28.1,not reproduced,no line at the catalogue position,
-near-miss,q00207,Gj244,2289.548801,-1.6359,57627.54826,136.4,not explained,,
+near-miss,q00207,Gj244,2289.548801,-1.6359,57627.54826,136.4,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 12 and 13 of 16); without them the track is no higher than its control windows (S/N 63.57 on the whole scan, 2.08 without them, against 3.39), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00208,Gj244,2289.614683,-3.4057,57627.54826,40.1,not a steady tone,D4: nothing left without the strongest sample,D4: 87% of the track's power is in one time sample
 near-miss,q00209,Gj244,2289.483648,-3.5683,57627.54826,38.8,not a steady tone,D4: nothing left without the strongest sample,D4: 83% of the track's power is in one time sample
 near-miss,q00210,HIP44897,2225.521057,-3.8840,57660.67134,103.6,not explained,,
@@ -223,9 +223,9 @@ near-miss,q00221,HIP21932,2266.327574,-2.0281,57803.99376,43.0,not reproduced,no
 near-miss,q00222,HIP77655,1696.675477,-2.6882,57749.53059,79.2,not a steady tone,D4: half or more of the power in one sample,D4: 99% of the track's power is in one time sample
 near-miss,q00223,HIP77655,1696.669137,-1.5498,57749.53059,46.9,not explained,,
 near-miss,q00224,HIP77655,1696.671749,-2.0951,57749.53059,31.8,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 411 noise units at t = 0.0 s
-near-miss,q00225,GJ280,1655.883116,-0.9557,57447.12630,78.0,shown to be local,D6,"D6: 2 lines of one scan (q00373, q00225) sit at 62, 69 x 24 MHz, each -70.62 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0089"
-near-miss,q00226,GJ280,1655.882552,-0.7094,57447.13387,65.0,shown to be local,D6,"D6: 3 lines of one scan (q00238, q00374, q00226) sit at 59, 62, 69 x 24 MHz, each -70.97 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0089"
-near-miss,q00227,GJ280,1655.883870,-1.4977,57447.11873,50.9,shown to be local,D6,"D6: 2 lines of one scan (q00239, q00227) sit at 59, 69 x 24 MHz, each -70.21 ppm from nominal (spread 0.00 ppm): harmonics of one oscillator; chance of an unrelated match 0.0085"
+near-miss,q00225,GJ280,1655.883116,-0.9557,57447.12630,78.0,shown to be local,D6,"D6: 2 lines (q00373, q00225) sit at 62, 69 x 24 MHz, each -70.67 ppm from nominal in scan 3 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.010 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0089"
+near-miss,q00226,GJ280,1655.882552,-0.7094,57447.13387,65.0,shown to be local,D6,"D6: 3 lines (q00238, q00374, q00226) sit at 59, 62, 69 x 24 MHz, each -70.98 ppm from nominal in scan 5 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.020 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0089"
+near-miss,q00227,GJ280,1655.883870,-1.4977,57447.11873,50.9,shown to be local,D6,"D6: 2 lines (q00239, q00227) sit at 59, 69 x 24 MHz, each -70.24 ppm from nominal in scan 1 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.007 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0085"
 near-miss,q00228,HIP22498,1647.845148,-1.5498,57927.71720,58.6,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00229,HIP22498,1646.247691,-1.8176,57927.71720,53.4,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00230,HIP22498,1646.242271,-0.9375,57927.71720,29.2,not a steady tone,D4: nothing left without the strongest sample,D4: 96% of the track's power is in one time sample
@@ -236,8 +236,8 @@ near-miss,q00234,Hip21482,1699.102345,-3.4822,57613.60390,52.6,not a steady tone
 near-miss,q00235,Hip21482,1698.875257,0.6505,57613.60390,42.9,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00236,Hip21482,1699.106066,-2.7360,57613.60390,37.2,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00237,GJ280,1415.900057,-0.8277,57447.12630,45.0,shown to be local,D1,"D1: OFF scan margin over controls scan 1: +108.2, scan 3: +45.8"
-near-miss,q00238,GJ280,1415.899584,-0.6897,57447.13387,32.5,shown to be local,D6,"D6: 3 lines of one scan (q00238, q00374, q00226) sit at 59, 62, 69 x 24 MHz, each -70.97 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0089"
-near-miss,q00239,GJ280,1415.900698,-1.2513,57447.11873,28.4,shown to be local,D6,"D6: 2 lines of one scan (q00239, q00227) sit at 59, 69 x 24 MHz, each -70.21 ppm from nominal (spread 0.00 ppm): harmonics of one oscillator; chance of an unrelated match 0.0085"
+near-miss,q00238,GJ280,1415.899584,-0.6897,57447.13387,32.5,shown to be local,D6,"D6: 3 lines (q00238, q00374, q00226) sit at 59, 62, 69 x 24 MHz, each -70.98 ppm from nominal in scan 5 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.020 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0089"
+near-miss,q00239,GJ280,1415.900698,-1.2513,57447.11873,28.4,shown to be local,D6,"D6: 2 lines (q00239, q00227) sit at 59, 69 x 24 MHz, each -70.24 ppm from nominal in scan 1 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.007 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0085"
 near-miss,q00240,HIP14445,1885.650633,0.0287,57992.45839,42.0,shown to be local,D1,D1: stacked OFF 399.3 above control maximum 329.2
 near-miss,q00241,HIP14445,1885.650111,0.0287,57992.45068,29.1,shown to be local,D1,D1: stacked OFF 404.6 above control maximum 401.7
 near-miss,q00242,HIP14445,1885.650589,0.0287,57992.44291,27.5,shown to be local,D1,D1: stacked OFF 399.7 above control maximum 329.8
@@ -290,7 +290,7 @@ near-miss,q00288,HIP96895,2214.083755,-2.4873,57858.49067,64.1,not a steady tone
 near-miss,q00289,HIP88771,2274.326337,3.8457,57790.69163,126.9,not a steady tone,D4: half or more of the power in one sample,D4: 97% of the track's power is in one time sample
 near-miss,q00290,HIP88771,2274.261260,-2.2481,57790.69163,40.1,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00291,HIP105932,1703.560410,-1.9115,57521.56590,116.0,not explained,,
-near-miss,q00292,HIP105932,1703.295019,-3.5175,57521.56590,27.9,not explained,,
+near-miss,q00292,HIP105932,1703.295019,-3.5175,57521.56590,27.9,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 6 and 7 of 16); without them the track is no higher than its control windows (S/N 27.68 on the whole scan, 2.74 without them, against 5.55), and it is in none of the other 5 scans: a burst of 36 seconds at most"
 near-miss,q00293,HIP51248,1701.033804,-3.2219,57536.04084,115.7,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00294,HIP51248,1701.047831,2.7589,57536.04084,35.6,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00295,HIP82003,2789.071869,-0.3157,57860.33403,112.3,not explained,,
@@ -337,7 +337,7 @@ near-miss,q00335,HIP116727,2266.734437,-2.1046,57826.68106,55.6,not reproduced,n
 near-miss,q00336,HIP116727,2266.726602,1.5880,57826.68106,47.3,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 589 noise units at t = 73.0 s
 near-miss,q00337,HIP76603,2264.876102,1.1480,58013.99447,55.5,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00338,HIP76603,2264.857161,1.5402,58013.99447,26.9,not a steady tone,D4: nothing left without the strongest sample,D4: 89% of the track's power is in one time sample
-near-miss,q00339,HIP87579,1655.829032,0.6503,57450.67191,54.4,shown to be local,D6,"D6: 2 lines of one scan (q00380, q00339) sit at 59, 69 x 24 MHz, each -103.18 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0085"
+near-miss,q00339,HIP87579,1655.829032,0.6503,57450.67191,54.4,shown to be local,D6,"D6: 2 lines (q00380, q00339) sit at 59, 69 x 24 MHz, each -103.20 ppm from nominal in scan 3 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.012 at most), and they wander together by 1.11 ppm over the 4 scans both reach: harmonics of one oscillator; chance of an unrelated match 0.0085"
 near-miss,q00340,HIP87579,1655.829993,1.9016,57450.67950,52.2,shown to be local,D1,D1: stacked OFF 293.8 above control maximum 13.3
 near-miss,q00341,HIP110951,2228.399980,-3.8362,57722.97146,54.2,not explained,,
 near-miss,q00342,HIP110951,2227.466577,1.2628,57722.97146,36.0,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
@@ -351,7 +351,7 @@ near-miss,q00349,HIP49841,2270.143007,-3.8936,57718.54381,51.1,not a steady tone
 near-miss,q00350,HIP49841,2270.139373,-2.0185,57718.54381,49.3,not explained,,
 near-miss,q00351,HIP57494,2266.747001,-3.8840,57838.13236,51.0,not a steady tone,D4: half or more of the power in one sample,D4: 61% of the track's power is in one time sample
 near-miss,q00352,HIP57494,2267.454764,-0.2870,57838.12465,29.4,not a steady tone,D4: nothing left without the strongest sample,D4: 96% of the track's power is in one time sample
-near-miss,q00353,HIP99427,2244.874317,-2.2673,57885.37247,51.0,not explained,,
+near-miss,q00353,HIP99427,2244.874317,-2.2673,57885.37247,51.0,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 6 and 7 of 16); without them the track is no higher than its control windows (S/N 24.54 on the whole scan, 2.29 without them, against 3.18), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00354,HIP99427,2246.183593,-3.5109,57885.37247,29.3,not a steady tone,D4: half or more of the power in one sample,D4: 98% of the track's power is in one time sample
 near-miss,q00355,HIP18280,2495.042042,-0.8801,57699.35731,50.4,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 370 noise units at t = 273.8 s
 near-miss,q00356,HIP18280,2495.045926,2.4203,57699.35731,45.5,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 151 noise units at t = 273.8 s
@@ -365,20 +365,20 @@ near-miss,q00363,Hip75722,1697.702472,2.0951,57657.85156,43.6,not a steady tone,
 near-miss,q00364,Hip75722,1697.112816,-3.7692,57657.85156,31.1,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 274 noise units at t = 91.3 s
 near-miss,q00365,HIP71395,1158.223526,-1.1922,57511.28542,43.0,not a steady tone,D4: half or more of the power in one sample,D4: 98% of the track's power is in one time sample
 near-miss,q00366,HIP71395,1156.507136,2.4041,57511.28542,26.0,not a steady tone,D4: nothing left without the strongest sample,D4: 93% of the track's power is in one time sample
-near-miss,q00367,HIP112918,2252.343863,1.5785,57760.98242,42.9,not explained,,
+near-miss,q00367,HIP112918,2252.343863,1.5785,57760.98242,42.9,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 90% of the track's power is in two time samples side by side (samples 3 and 4 of 16); without them the track is no higher than its control windows (S/N 30.5 on the whole scan, 2.69 without them, against 5.59), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00368,HIP112918,2252.596485,0.8706,57760.98242,28.6,not a steady tone,D4: nothing left without the strongest sample,D4: 69% of the track's power is in one time sample
 near-miss,q00369,HIP49841,2262.155794,-1.4254,57718.54381,42.0,not explained,,
 near-miss,q00370,HIP49841,2262.152299,-1.9516,57718.54381,39.5,not explained,,
 near-miss,q00371,GJ702B,2256.248948,3.0039,57689.95184,41.8,not a steady tone,D4: half or more of the power in one sample,D4: 96% of the track's power is in one time sample
 near-miss,q00372,GJ702B,2256.219402,-3.6257,57689.95184,41.1,not a steady tone,D4: half or more of the power in one sample,D4: 53% of the track's power is in one time sample
-near-miss,q00373,GJ280,1487.894978,-0.8769,57447.12630,40.4,shown to be local,D6,"D6: 2 lines of one scan (q00373, q00225) sit at 62, 69 x 24 MHz, each -70.62 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0089"
-near-miss,q00374,GJ280,1487.894482,-0.7488,57447.13387,26.3,shown to be local,D6,"D6: 3 lines of one scan (q00238, q00374, q00226) sit at 59, 62, 69 x 24 MHz, each -70.97 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0089"
+near-miss,q00373,GJ280,1487.894978,-0.8769,57447.12630,40.4,shown to be local,D6,"D6: 2 lines (q00373, q00225) sit at 62, 69 x 24 MHz, each -70.67 ppm from nominal in scan 3 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.010 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0089"
+near-miss,q00374,GJ280,1487.894482,-0.7488,57447.13387,26.3,shown to be local,D6,"D6: 3 lines (q00238, q00374, q00226) sit at 59, 62, 69 x 24 MHz, each -70.98 ppm from nominal in scan 5 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.020 at most), and they wander together by 1.34 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0089"
 near-miss,q00375,HIP98819,1627.141781,-0.4688,57676.98873,39.1,not explained,,
 near-miss,q00376,HIP98819,1627.181972,-0.5262,57676.98873,27.7,not a steady tone,D4: nothing left without the strongest sample,D4: 71% of the track's power is in one time sample
 near-miss,q00377,HIP17420,2280.992702,0.1148,57699.25860,38.5,shown to be local,D2,"D2: this line is on the comb of one scan that 8 lines closed earlier belong to (q00012, q00013, q00014, q00015, q00016, q00017, q00018, q00019): teeth 131.068 kHz apart (2^17 Hz), a human clock rate. It sits 4 teeth below its lowest line, -50 Hz off the grid (the comb's own lines are within 36 Hz, and 120 Hz counts as on a tooth). Chance of an unrelated line that close 0.0037"
 near-miss,q00378,HIP17420,2280.861629,0.1339,57699.25860,28.1,shown to be local,D2,"D2: this line is on the comb of one scan that 8 lines closed earlier belong to (q00012, q00013, q00014, q00015, q00016, q00017, q00018, q00019): teeth 131.068 kHz apart (2^17 Hz), a human clock rate. It sits 5 teeth below its lowest line, -49 Hz off the grid (the comb's own lines are within 36 Hz, and 120 Hz counts as on a tooth). Chance of an unrelated line that close 0.0037"
 near-miss,q00379,HIP87579,1415.853274,0.8079,57450.66431,38.4,shown to be local,D1,D1: OFF scan margin over controls scan 1: +55.7
-near-miss,q00380,HIP87579,1415.853808,0.5715,57450.67191,29.6,shown to be local,D6,"D6: 2 lines of one scan (q00380, q00339) sit at 59, 69 x 24 MHz, each -103.18 ppm from nominal (spread 0.01 ppm): harmonics of one oscillator; chance of an unrelated match 0.0085"
+near-miss,q00380,HIP87579,1415.853808,0.5715,57450.67191,29.6,shown to be local,D6,"D6: 2 lines (q00380, q00339) sit at 59, 69 x 24 MHz, each -103.20 ppm from nominal in scan 3 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.012 at most), and they wander together by 1.11 ppm over the 4 scans both reach: harmonics of one oscillator; chance of an unrelated match 0.0085"
 near-miss,q00381,HIP13081,2284.995924,-3.0804,57838.86429,38.2,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00382,HIP13081,2284.998084,2.1525,57838.86429,34.6,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00383,HIP75101,2490.580224,1.5019,57753.74690,37.7,not explained,,
@@ -393,13 +393,13 @@ near-miss,q00391,HIP22715,2230.520884,0.5644,57824.95628,35.3,not a steady tone,
 near-miss,q00392,HIP22715,2230.524954,1.1862,57824.95628,26.3,not a steady tone,D4: half or more of the power in one sample,D4: 97% of the track's power is in one time sample
 near-miss,q00393,HIP6706,2248.616274,3.1187,57899.67200,34.5,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00394,HIP6706,2248.559992,3.1474,57899.67200,27.5,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 116 noise units at t = 255.6 s
-near-miss,q00395,HIP49841,2272.801719,-2.0568,57718.54381,34.5,not explained,,
+near-miss,q00395,HIP49841,2272.801719,-2.0568,57718.54381,34.5,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 5 and 6 of 16); without them the track is no higher than its control windows (S/N 20.85 on the whole scan, 2.65 without them, against 3.74), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00396,HIP49841,2272.805226,-1.2819,57718.54381,28.8,not explained,,
 near-miss,q00397,HIP42940,2255.562863,-2.8412,57846.95721,34.2,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00398,HIP42940,2256.586140,0.4401,57846.95721,34.1,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00399,HIP70956,1531.851031,-0.0197,57511.23642,34.1,shown to be local,D1,"D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 10.2 at +0.1 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.014"
 near-miss,q00400,HIP70956,1531.867979,-0.0099,57511.23642,27.0,shown to be local,D1,"D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 5: S/N 10.2 at +0.1 Hz, where 6 of 46 control windows hold one as strong); chance of an unrelated line that close 0.014"
-near-miss,q00401,HIP112935,2208.535083,-3.7979,57761.00699,34.1,not explained,,
+near-miss,q00401,HIP112935,2208.535083,-3.7979,57761.00699,34.1,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 99% of the track's power is in two time samples side by side (samples 6 and 7 of 16); without them the track is no higher than its control windows (S/N 24.06 on the whole scan, 2.04 without them, against 2.9), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00402,HIP112935,2208.533066,1.0906,57761.00699,28.4,not a steady tone,D4: nothing left without the strongest sample,D4: 95% of the track's power is in one time sample
 near-miss,q00403,HIP101955,2212.910294,2.4586,57693.93032,34.0,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00404,HIP101955,2212.827277,-0.9471,57693.93032,28.5,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 145 noise units at t = 255.6 s
@@ -414,7 +414,7 @@ near-miss,q00412,HIP42172,1344.361913,-3.0995,57872.95220,31.1,not reproduced,no
 near-miss,q00413,HIP46843,1896.473948,-0.2200,57678.62500,31.7,shown to be local,D1,"D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 9.2 at +0.9 Hz, where 3 of 46 control windows hold one as strong); chance of an unrelated line that close 0.015"
 near-miss,q00414,HIP46843,1896.475107,-1.3967,57678.61661,26.0,shown to be local,D1,D1: stacked OFF 36.2 above control maximum 16.8
 near-miss,q00415,GJ166,1487.985484,-0.5025,57454.98493,31.1,shown to be local,D1,D1: OFF scan margin over controls scan 1: +81.9
-near-miss,q00416,GJ166,1487.985740,-0.1971,57454.97736,28.7,not explained,,
+near-miss,q00416,GJ166,1487.985740,-0.1971,57454.97736,28.7,shown to be local,D17,"D17: followed from one time sample to the next, the line runs on into 3 off-star scans (scan 2 of the six: S/N about 411, -103 Hz from the straight prediction); chance of an unrelated line 0.025"
 near-miss,q00417,HIP44001,2228.303268,2.8030,57701.51223,31.1,not explained,,
 near-miss,q00418,HIP44001,2228.306121,-2.5925,57701.51223,25.7,not a steady tone,D4: half or more of the power in one sample,D4: 94% of the track's power is in one time sample
 near-miss,q00419,HIP86340,1641.741310,-0.5740,57710.84381,30.2,not explained,,
@@ -436,7 +436,7 @@ near-miss,q00434,HIP92311,1344.390468,-3.3100,57660.06760,26.1,not a steady tone
 near-miss,q00435,Hip45688,1646.527422,-0.3922,57642.73597,3748.2,not explained,,
 near-miss,q00436,HIP49127,1342.888861,0.0296,57464.18242,1586.7,not explained,,
 near-miss,q00437,HIP75809,1137.196774,0.8132,58064.76737,1106.5,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
-near-miss,q00438,HIP19719,1489.358169,1.0543,57454.93117,1065.2,not explained,,
+near-miss,q00438,HIP19719,1489.358169,1.0543,57454.93117,1065.2,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 15 and 16 of 16); without them the track is no higher than its control windows (S/N 1396.58 on the whole scan, 91.26 without them, against 110.16), and it is in none of the other 5 scans: a burst of 36 seconds at most"
 near-miss,q00439,HIP99452,1646.898141,-1.7220,58210.55840,1033.8,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 174 noise units at t = 255.6 s
 near-miss,q00440,HIP1086,1708.425581,-1.7124,57803.85353,985.3,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00441,HIP42333,1538.603567,-0.8079,57498.03360,710.3,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
@@ -445,10 +445,10 @@ near-miss,q00443,HIP104521,1155.279476,-0.1339,58210.43373,488.7,not explained,,
 near-miss,q00444,HIP40035,2495.868090,-1.6550,57835.07538,405.2,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00445,HIP91608,2446.346722,-0.8992,57825.64380,387.6,not explained,,
 near-miss,q00446,HIP73470,1873.755809,-2.2194,57689.78904,271.8,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
-near-miss,q00447,HIP14862,2495.849147,-0.0478,57681.35213,234.8,not explained,,
+near-miss,q00447,HIP14862,2495.849147,-0.0478,57681.35213,234.8,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 11 and 12 of 16); without them the track is no higher than its control windows (S/N 337.2 on the whole scan, 1.38 without them, against 52.54), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00448,HIP58576,2451.984262,-3.3291,57692.68800,230.1,not explained,,
 near-miss,q00449,HIP104521,1588.509102,0.6888,58210.43373,208.2,not explained,,
-near-miss,q00450,HIP14862,2492.178010,-0.2200,57681.35213,191.6,not explained,,
+near-miss,q00450,HIP14862,2492.178010,-0.2200,57681.35213,191.6,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 11 and 12 of 16); without them the track is no higher than its control windows (S/N 670.55 on the whole scan, 1.32 without them, against 47.25), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00451,HIP12097,2243.265080,-3.6161,57817.83197,183.7,not a steady tone,D4: half or more of the power in one sample,D4: 99% of the track's power is in one time sample
 near-miss,q00452,HIP8362,2501.383764,-0.3922,57884.72711,174.2,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00453,HIP37826,2416.381267,-0.7845,57824.01060,162.7,shown to be local,D1,D1: stacked OFF 13.1 above control maximum 11.8
@@ -464,13 +464,13 @@ near-miss,q00462,HIP18512,2492.124579,3.6544,57699.36524,126.5,not explained,,
 near-miss,q00463,HIP27918,1645.991190,-0.9557,57470.03687,121.8,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00464,HIP86776,1708.424633,-2.8125,57710.86810,119.1,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00465,HIP9724,1659.020995,0.1913,57928.59740,118.7,not explained,,
-near-miss,q00466,HIP91699,2491.834710,-2.6786,57826.52731,118.6,not explained,,
+near-miss,q00466,HIP91699,2491.834710,-2.6786,57826.52731,118.6,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 99% of the track's power is in two time samples side by side (samples 5 and 6 of 16); without them the track is no higher than its control windows (S/N 444.59 on the whole scan, 3.39 without them, against 5.14), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00467,HIP53767,2248.841619,-3.2909,57756.35054,117.1,not a steady tone,D4: half or more of the power in one sample,D4: 52% of the track's power is in one time sample
 near-miss,q00468,HIP75312,2295.658624,3.8840,57812.47363,116.3,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00469,HIP36627,1646.100712,3.3894,57543.92041,114.3,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00470,HIP103256,2489.225440,1.4158,57697.00752,113.6,not a steady tone,D4: half or more of the power in one sample,D4: 58% of the track's power is in one time sample
-near-miss,q00471,HIP100064,1891.251540,-2.4731,57529.38579,112.4,not explained,,
-near-miss,q00472,HIP59496,1489.680699,-2.2662,57548.97104,111.2,not explained,,
+near-miss,q00471,HIP100064,1891.251540,-2.4731,57529.38579,112.4,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 98% of the track's power is in two time samples side by side (samples 10 and 11 of 16); without them the track is no higher than its control windows (S/N 233.49 on the whole scan, 3.31 without them, against 46.69), and it is in none of the other 5 scans: a burst of 36 seconds at most"
+near-miss,q00472,HIP59496,1489.680699,-2.2662,57548.97104,111.2,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 1 and 2 of 16); without them the track is no higher than its control windows (S/N 477.44 on the whole scan, 0.7 without them, against 128.77), and it is in none of the other 5 scans: a burst of 36 seconds at most"
 near-miss,q00473,HIP75312,2289.119119,0.8706,57812.48184,110.5,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00474,HIP77660,2093.418039,0.4114,57902.06940,110.0,shown to be local,D1,D1: stacked OFF 31.6 above control maximum 29.8
 near-miss,q00475,HIP73457,1843.197853,-3.1333,57477.38926,109.5,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
@@ -493,7 +493,7 @@ near-miss,q00491,HIP116819,2271.214701,-0.5644,57867.57355,82.8,not explained,,
 near-miss,q00492,HIP40693,2491.801537,-0.0574,57835.11429,82.7,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00493,HIP108782,2213.243845,-0.5262,58223.69059,82.2,not reproduced,no line at the catalogue position,
 near-miss,q00494,HIP91973,2256.262595,1.4158,57895.47280,80.4,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 215 noise units at t = 200.8 s
-near-miss,q00495,HIP75761,2282.561934,-0.7175,58008.77145,79.0,not explained,,
+near-miss,q00495,HIP75761,2282.561934,-0.7175,58008.77145,79.0,shown to be local,D17,"D17: followed from one time sample to the next, the line runs on into 1 off-star scan (scan 4 of the six: S/N about 72, -648 Hz from the straight prediction); chance of an unrelated line 0.008"
 near-miss,q00496,HIP46509,2277.000444,-2.1812,57671.60716,78.7,shown to be local,D1,D1: stacked OFF 271.9 above control maximum 12.0
 near-miss,q00497,HIP74537,2263.631015,-2.2673,57738.65159,78.3,not reproduced,no line at the catalogue position,
 near-miss,q00498,HIP89348,1655.807930,3.4893,57445.59439,77.1,shown to be local,D1,D1: stacked OFF 610.3 above control maximum 13.5
@@ -503,12 +503,12 @@ near-miss,q00501,Hip81919,1699.653855,-0.6314,57619.04894,74.0,not reproduced,no
 near-miss,q00502,HIP65420,1821.583448,-0.0765,57809.35950,73.3,shown to be local,D1,D1: stacked OFF 26.7 above control maximum 10.4
 near-miss,q00503,HIP60965,2286.402153,1.5115,57701.68264,71.7,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 432 noise units at t = 273.8 s
 near-miss,q00504,HIP103800,2148.741485,-3.8553,57691.02581,71.5,not explained,,
-near-miss,q00505,HIP40774,2270.213863,-3.1474,57837.97078,71.0,not explained,,
+near-miss,q00505,HIP40774,2270.213863,-3.1474,57837.97078,71.0,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 8 and 9 of 16); without them the track is no higher than its control windows (S/N 22.67 on the whole scan, 1.66 without them, against 2.51), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00506,HIP40774,2204.887097,-3.0708,57837.97078,70.8,not a steady tone,D4: half or more of the power in one sample,D4: 53% of the track's power is in one time sample
 near-miss,q00507,HIP40774,2264.888856,-2.3438,57837.97078,70.3,not explained,,
 near-miss,q00508,HIP27288,2501.371324,-1.3106,57834.97853,70.1,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00509,HIP12097,2266.319559,-2.8030,57998.52742,69.7,not explained,,
-near-miss,q00510,HIP37766,1655.878287,-0.5222,57447.17936,69.5,shown to be local,D6,"D6: 2 lines of one scan (q00510, q00673) sit at 69, 77 x 24 MHz, each -73.60 ppm from nominal (spread 0.10 ppm): harmonics of one oscillator; chance of an unrelated match 0.0111"
+near-miss,q00510,HIP37766,1655.878287,-0.5222,57447.17936,69.5,shown to be local,D6,"D6: 2 lines (q00510, q00673) sit at 69, 77 x 24 MHz, each -73.54 ppm from nominal in scan 5 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.017 at most), and they wander together by 1.50 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0111"
 near-miss,q00511,HIP15919,2261.489190,0.7079,57661.46275,68.2,not explained,,
 near-miss,q00512,HIP73457,1456.896750,-0.2069,57477.38926,66.8,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00513,Hip55718,1350.091908,-0.1244,57626.74119,66.4,not explained,,
@@ -522,9 +522,9 @@ near-miss,q00520,HIP87579,1650.800488,1.0543,57450.67191,62.3,not reproduced,no 
 near-miss,q00521,HIP104139,2431.356739,-0.8514,57669.13146,61.5,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00522,HIP12843,2272.465999,-1.0045,57838.80541,61.4,shown to be local,D1,D1: stacked OFF 13.0 above control maximum 11.9
 near-miss,q00523,HIP50341,2289.087763,-1.1767,57726.46825,60.4,not explained,,
-near-miss,q00524,HIP42080,2500.180560,-0.3827,57817.12972,59.7,not explained,,
+near-miss,q00524,HIP42080,2500.180560,-0.3827,57817.12972,59.7,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 99% of the track's power is in two time samples side by side (samples 1 and 2 of 16); without them the track is no higher than its control windows (S/N 302.61 on the whole scan, 3.18 without them, against 21.2), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00525,HIP60910,2413.866048,-3.7596,57701.65025,58.5,not a steady tone,D4: half or more of the power in one sample,D4: 63% of the track's power is in one time sample
-near-miss,q00526,HIP49841,2264.814648,-2.0281,57718.54381,57.6,not explained,,
+near-miss,q00526,HIP49841,2264.814648,-2.0281,57718.54381,57.6,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 5 and 6 of 16); without them the track is no higher than its control windows (S/N 22.0 on the whole scan, 2.42 without them, against 3.05), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00527,HIP12158,2202.404431,-3.4439,57817.89616,57.1,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00528,Hip14729,2416.840188,2.8508,57635.46079,57.0,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00529,HIP2422,1645.886574,-0.2956,57401.92736,56.5,no public data,,
@@ -574,11 +574,11 @@ near-miss,q00572,HIP106106,2207.581770,1.2532,57697.10562,43.3,not a steady tone
 near-miss,q00573,HIP11090,2450.980870,-0.4688,57813.90147,43.0,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
 near-miss,q00574,HIP46580,2248.992328,-2.3534,57671.64707,42.7,shown to be local,D1,D1: stacked OFF 54.8 above control maximum 13.4
 near-miss,q00575,HIP44984,2244.146839,3.3961,57660.72770,42.4,not explained,,
-near-miss,q00576,HIP86620,1640.961583,-1.5272,57405.81705,42.2,not explained,,
+near-miss,q00576,HIP86620,1640.961583,-1.5272,57405.81705,42.2,shown to be local,D17,"D17: followed from one time sample to the next, the line runs on into 1 off-star scan (scan 2 of the six: S/N about 278, -352 Hz from the straight prediction); chance of an unrelated line 0.008"
 near-miss,q00577,HIP37349,2275.401255,-0.3540,57810.12811,41.6,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00578,HIP98792,1374.850532,-3.2335,57972.17853,41.5,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00579,HIP75722,1833.507493,-0.0191,58008.74828,41.4,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
-near-miss,q00580,HIP99427,2250.197636,-2.5925,57885.37247,41.1,not explained,,
+near-miss,q00580,HIP99427,2250.197636,-2.5925,57885.37247,41.1,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 6 and 7 of 16); without them the track is no higher than its control windows (S/N 21.93 on the whole scan, 2.16 without them, against 2.61), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00581,HIP7918,2229.392124,3.8553,57884.67971,40.9,not explained,,
 near-miss,q00582,HIP90979,2204.600710,-3.7309,57825.52889,40.8,not a steady tone,D4: half or more of the power in one sample,D4: 93% of the track's power is in one time sample
 near-miss,q00583,HIP916,1351.439974,-0.1182,57482.88380,40.8,shown to be local,D1,D1: stacked OFF 250.6 above control maximum 41.7
@@ -596,8 +596,8 @@ near-miss,q00594,HIP83591,1594.026649,-0.5518,57509.33748,38.3,shown to be local
 near-miss,q00595,Gj412b,2289.653142,-0.1722,57656.68748,38.3,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00596,HIP55705,2266.844178,-1.0523,57810.26576,38.2,not a steady tone,D4: nothing left without the strongest sample,D4: 96% of the track's power is in one time sample
 near-miss,q00597,HIP108782,2187.396626,0.0096,58223.68297,38.1,shown to be local,D1,"D1: a line of S/N 8 or more at the predicted place in 1 of 3 OFF scans (scan 1: S/N 64.8 at +3.7 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.031"
-near-miss,q00598,Hip103039,1153.650960,-1.9229,57580.27785,38.0,not explained,,
-near-miss,q00599,HIP11783,2491.804507,-1.2819,57817.81534,37.6,not explained,,
+near-miss,q00598,Hip103039,1153.650960,-1.9229,57580.27785,38.0,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 96% of the track's power is in two time samples side by side (samples 4 and 5 of 16); without them the track is no higher than its control windows (S/N 100.05 on the whole scan, 3.55 without them, against 4.57), and it is in none of the other 5 scans: a burst of 37 seconds at most"
+near-miss,q00599,HIP11783,2491.804507,-1.2819,57817.81534,37.6,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 98% of the track's power is in two time samples side by side (samples 8 and 9 of 16); without them the track is no higher than its control windows (S/N 156.85 on the whole scan, 3.43 without them, against 3.91), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00600,GJ380,1155.757831,-3.1825,57535.96528,37.6,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00601,HIP76603,2272.862365,3.8553,58013.99447,37.5,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00602,HIP26505,2505.409412,0.8419,57764.25397,37.4,not a steady tone,D4: nothing left without the strongest sample,D4: 87% of the track's power is in one time sample
@@ -611,8 +611,8 @@ near-miss,q00609,Hip115331,1700.104572,2.5064,57622.35792,36.4,not explained,,
 near-miss,q00610,HIP2,1356.606186,1.5115,57573.60031,36.4,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00611,Hip56199,1701.104941,0.9949,57626.80763,36.2,not a steady tone,D4: nothing left without the strongest sample,D4: 95% of the track's power is in one time sample
 near-miss,q00612,HIP46509,1107.998779,-3.4726,57677.60066,36.1,not reproduced,no line at the catalogue position,
-near-miss,q00613,HIP47701,1895.627121,0.1244,57695.58598,36.1,shown to be local,D7,"D7: the same line toward other stars in 2 of 4 scans within half an hour (e.g. HIP47741, +24 min: +12.4 over controls at -67 Hz); chance of unrelated lines 0.001"
-near-miss,q00614,HIP86282,2500.372299,0.0383,57901.33098,36.0,not explained,,
+near-miss,q00613,HIP47701,1895.627121,0.1244,57695.58598,36.1,not explained,,
+near-miss,q00614,HIP86282,2500.372299,0.0383,57901.33098,36.0,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 98% of the track's power is in two time samples side by side (samples 8 and 9 of 16); without them the track is no higher than its control windows (S/N 190.58 on the whole scan, 2.95 without them, against 5.5), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00615,HIP41211,2416.997776,1.0523,57838.06803,36.0,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00616,HIP71075,2244.853512,-2.5734,57849.38059,36.0,not a steady tone,D4: half or more of the power in one sample,D4: 100% of the track's power is in one time sample
 near-miss,q00617,HIP26624,2149.315273,-3.8936,57869.89801,35.8,shown to be local,D1,D1: stacked OFF 167.8 above control maximum 23.6
@@ -622,7 +622,7 @@ near-miss,q00620,HIP7918,2482.135790,-3.7214,57884.68747,35.6,not a steady tone,
 near-miss,q00621,HIP10416,2266.859226,0.4114,57669.26073,35.3,not a steady tone,D4: half or more of the power in one sample,D4: 81% of the track's power is in one time sample
 near-miss,q00622,HIP70956,2264.202490,-1.4828,57849.34699,35.3,not explained,,
 near-miss,q00623,HIP60965,2252.781038,-2.0281,57701.67479,35.2,not a steady tone,D4: nothing left without the strongest sample,D4: 66% of the track's power is in one time sample
-near-miss,q00624,HIP24786,2227.485885,-3.5109,57817.94461,35.2,not explained,,
+near-miss,q00624,HIP24786,2227.485885,-3.5109,57817.94461,35.2,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 2 and 3 of 16); without them the track is no higher than its control windows (S/N 22.84 on the whole scan, 2.62 without them, against 2.8), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00625,HIP40671,1700.264116,-2.5543,57677.52459,35.0,not explained,,
 near-miss,q00626,HIP21556,1708.058443,3.1924,57543.77774,34.9,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 211 noise units at t = 251.8 s
 near-miss,q00627,HIP1242,1696.644285,-3.8649,57573.56166,34.7,not explained,,
@@ -643,7 +643,7 @@ near-miss,q00641,HIP80093,2227.996161,-0.8419,57715.84036,33.2,shown to be local
 near-miss,q00642,Hip104139,1698.232650,2.2194,57580.35025,33.2,not a steady tone,D4: half or more of the power in one sample,D4: 99% of the track's power is in one time sample
 near-miss,q00643,HIP18324,2208.388942,-0.1913,57707.28081,33.2,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
 near-miss,q00644,HIP59280,2229.305179,-3.8840,57660.76925,33.0,not reproduced,no line at the catalogue position,
-near-miss,q00645,HIP59496,1492.610386,-2.2465,57548.97104,33.0,not explained,,
+near-miss,q00645,HIP59496,1492.610386,-2.2465,57548.97104,33.0,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 1 and 2 of 16); without them the track is no higher than its control windows (S/N 214.8 on the whole scan, 1.78 without them, against 43.75), and it is in none of the other 5 scans: a burst of 36 seconds at most"
 near-miss,q00646,HIP26624,2172.709023,-2.5543,57869.89801,32.8,not a steady tone,D4: nothing left without the strongest sample,D4: 55% of the track's power is in one time sample
 near-miss,q00647,HIP20641,2254.395519,3.2430,57727.30248,32.6,not a steady tone,D4: half or more of the power in one sample,D4: 82% of the track's power is in one time sample
 near-miss,q00648,HIP12530,2229.504416,-2.7934,58016.46600,32.6,not a steady tone,D4: half or more of the power in one sample,D4: 61% of the track's power is in one time sample
@@ -652,18 +652,18 @@ near-miss,q00650,Hip62956,1125.337439,-0.1722,57642.78642,32.3,shown to be local
 near-miss,q00651,HIP42172,1374.903442,3.7022,57872.95220,32.2,not a steady tone,D4: half or more of the power in one sample,D4: 99% of the track's power is in one time sample
 near-miss,q00652,HIP27435,1708.452944,-2.1677,57543.85164,32.1,not a steady tone,D4: nothing left without the strongest sample,D4: 82% of the track's power is in one time sample
 near-miss,q00653,HIP52469,2256.582020,1.5880,57869.95782,31.8,not a steady tone,D4: nothing left without the strongest sample,D4: 100% of the track's power is in one time sample
-near-miss,q00654,HIP8051,2412.010655,-3.1569,57899.77726,31.8,not explained,,
+near-miss,q00654,HIP8051,2412.010655,-3.1569,57899.77726,31.8,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 99% of the track's power is in two time samples side by side (samples 5 and 6 of 16); without them the track is no higher than its control windows (S/N 109.19 on the whole scan, 3.76 without them, against 7.55), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00655,HIP117795,2497.652251,-0.4401,57838.73586,31.8,not explained,,
 near-miss,q00656,HIP60994,2201.003426,-3.6544,57701.69043,31.7,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 117 noise units at t = 273.8 s
 near-miss,q00657,HIP63742,2202.447853,2.0090,58174.31440,31.6,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 117 noise units at t = 164.3 s
 near-miss,q00658,HIP88601,1655.869594,2.9559,57446.66240,31.4,shown to be local,D1,D1: stacked OFF 147.4 above control maximum 13.2
 near-miss,q00659,HIP54872,1890.059132,-3.6358,57517.13748,31.3,not a steady tone,D4: half or more of the power in one sample,D4: 64% of the track's power is in one time sample
 near-miss,q00660,Hip17420,1617.290366,-2.1812,57585.61097,31.1,shown to be local,D1,D1: a line at the candidate's drift within 1000 Hz of the predicted place in 1 of 3 OFF scans (scan 1: S/N 10.2 at +786 Hz); chance of an unrelated line 0.030
-near-miss,q00661,HIP87108,1415.847079,-0.0690,57450.61852,31.0,shown to be local,D6,"D6: 3 lines of one scan (q00661 companion 1391.8497 MHz, q00661, q00661 companion 1487.8393 MHz) sit at 58, 59, 62 x 24 MHz, each -108.00 ppm from nominal (spread 0.00 ppm): harmonics of one oscillator; chance of an unrelated match 0.0136"
+near-miss,q00661,HIP87108,1415.847079,-0.0690,57450.61852,31.0,shown to be local,D6,"D6: 3 lines (q00661 companion 1391.8497 MHz, q00661, q00661 companion 1487.8393 MHz) sit at 58, 59, 62 x 24 MHz, each -107.92 ppm from nominal in scan 1 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.005 at most), and they wander together by 0.38 ppm over that scan: harmonics of one oscillator; chance of an unrelated match 0.0136"
 near-miss,q00662,HIP12447,2276.489132,-0.4209,58016.42713,30.9,shown to be local,D1,D1: stacked OFF 21.8 above control maximum 10.6
 near-miss,q00663,HIP80331,2494.235089,-3.0326,57697.78890,30.9,not a steady tone,D4: nothing left without the strongest sample,D4: 60% of the track's power is in one time sample
-near-miss,q00664,HIP27207,2495.518735,0.0574,57835.01227,30.9,not explained,,
-near-miss,q00665,HIP51248,1695.063300,-2.7194,57536.04084,30.9,not explained,,
+near-miss,q00664,HIP27207,2495.518735,0.0574,57835.01227,30.9,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 3 and 4 of 16); without them the track is no higher than its control windows (S/N 252.7 on the whole scan, 1.6 without them, against 10.45), and it is in none of the other 5 scans: a burst of 37 seconds at most"
+near-miss,q00665,HIP51248,1695.063300,-2.7194,57536.04084,30.9,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 12 and 13 of 16); without them the track is no higher than its control windows (S/N 25.78 on the whole scan, 2.86 without them, against 4.24), and it is in none of the other 5 scans: a burst of 36 seconds at most"
 near-miss,q00666,HIP80093,2234.327920,-0.2870,57715.84036,30.8,shown to be local,D1,D1: stacked OFF 87.6 above control maximum 11.4
 near-miss,q00667,HIP83591,1606.205405,1.8228,57509.33748,30.8,not explained,,
 near-miss,q00668,HIP47701,2500.481652,3.3004,57695.56920,30.5,not a steady tone,D4: nothing left without the strongest sample,D4: 89% of the track's power is in one time sample
@@ -671,9 +671,9 @@ near-miss,q00669,Hip42940,1697.086728,-2.8412,57598.85286,30.4,not a steady tone
 near-miss,q00670,HIP92283,1626.340239,2.8699,57660.05117,30.2,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00671,HIP36357,2051.616731,-0.1052,57807.06872,30.2,not explained,,
 near-miss,q00672,HIP6706,2438.515312,0.1818,57899.66388,30.1,not a steady tone,D4: nothing left without the strongest sample,D4: 99% of the track's power is in one time sample
-near-miss,q00673,HIP37766,1847.864181,-0.5813,57447.17936,30.0,shown to be local,D6,"D6: 2 lines of one scan (q00510, q00673) sit at 69, 77 x 24 MHz, each -73.60 ppm from nominal (spread 0.10 ppm): harmonics of one oscillator; chance of an unrelated match 0.0111"
+near-miss,q00673,HIP37766,1847.864181,-0.5813,57447.17936,30.0,shown to be local,D6,"D6: 2 lines (q00510, q00673) sit at 69, 77 x 24 MHz, each -73.54 ppm from nominal in scan 5 of the six. Compared at the same instants they typically agree within 0.001 ppm (0.017 at most), and they wander together by 1.50 ppm over the six scans: harmonics of one oscillator; chance of an unrelated match 0.0111"
 near-miss,q00674,HIP25486,2149.100064,-3.3196,57817.97594,29.7,shown to be local,D1,D1: stacked OFF 56.5 above control maximum 18.0
-near-miss,q00675,HIP99452,1378.020316,1.6263,58210.40204,29.7,not explained,,
+near-miss,q00675,HIP99452,1378.020316,1.6263,58210.40204,29.7,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 95% of the track's power is in two time samples side by side (samples 5 and 6 of 16); without them the track is no higher than its control windows (S/N 60.25 on the whole scan, 3.83 without them, against 4.42), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00676,HIP38956,2416.018507,-0.5644,57817.06219,29.6,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00677,HIP25578,1642.323872,-2.0987,57477.96285,29.6,not explained,,
 near-miss,q00678,HIP58576,2215.480962,-2.7743,57692.67221,29.6,not explained,,
@@ -686,7 +686,7 @@ near-miss,q00684,HIP32851,1989.829515,0.0191,57722.38747,29.0,shown to be local,
 near-miss,q00685,HIP79672,1607.049053,0.0197,57444.52860,29.0,shown to be local,D1,D1: stacked OFF 58.4 above control maximum 11.3
 near-miss,q00686,HIP21556,1617.433854,-3.1924,57543.77774,29.0,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00687,HIP117712,1156.471934,3.5779,57752.85988,28.9,not a steady tone,D4: nothing left without the strongest sample,D4: 88% of the track's power is in one time sample
-near-miss,q00688,HIP24874,2173.233960,2.6882,57817.96802,28.8,not explained,,
+near-miss,q00688,HIP24874,2173.233960,2.6882,57817.96802,28.8,shown to be local,D17,"D17: followed from one time sample to the next, the line runs on into 2 off-star scans (scan 4 of the six: S/N about 252, +1076 Hz from the straight prediction); chance of an unrelated line 0.017"
 near-miss,q00689,HIP100064,2186.149106,-0.1339,58223.53876,28.8,shown to be local,D1,"D1: a line of S/N 8 or more at the predicted place in 3 of 3 OFF scans (scan 1: S/N 134.9 at -6.1 Hz, where 2 of 46 control windows hold one as strong); chance of an unrelated line that close 0.013"
 near-miss,q00690,HIP58576,2274.317125,-2.8317,57692.68010,28.8,not a steady tone,D4: half or more of the power in one sample,D4: 53% of the track's power is in one time sample
 near-miss,q00691,HIP42172,1640.618213,2.8030,57872.96812,28.7,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 2367 noise units at t = 164.3 s
@@ -704,7 +704,7 @@ near-miss,q00702,Hip42438,1705.139281,-0.4783,57598.82083,27.8,not a steady tone
 near-miss,q00703,HIP10723,2172.544385,-3.8840,57723.13764,27.8,shown to be local,D1,D1: OFF scan margin over controls scan 3: +1.8
 near-miss,q00704,HIP100064,1342.282239,-2.4238,57529.38579,27.8,not a steady tone,D4: nothing left without the strongest sample,D4: 97% of the track's power is in one time sample
 near-miss,q00705,HIP76375,2254.303901,1.5075,57714.76009,27.8,not reproduced,no line; a strong burst in the cutout,D4: no tone at the catalogue position; the scan holds a burst of 126 noise units at t = 36.0 s
-near-miss,q00706,HIP103800,2612.090441,0.0383,57691.02581,27.6,not explained,,
+near-miss,q00706,HIP103800,2612.090441,0.0383,57691.02581,27.6,shown to be local,D20,"D20: in the scan it was found in, the line is one tooth of a comb of 31 lines at multiples of 500 Hz from one another between 2611.992 and 2612.103 MHz, of the 31 lines the survey's table holds within 100 kHz of it; the brightest of the other teeth is 125.2 times as bright as it"
 near-miss,q00707,HIP15919,2258.417228,0.0765,57661.46275,27.5,shown to be local,D2,"D2: a tooth of a comb of stronger lines: 3 lines at least 10 times stronger, of the same drift, sit at whole multiples of 2.048031 MHz (2.048 MHz (2^11 kHz)) from it in its scan (strongest S/N 55742), and are there off the star too"
 near-miss,q00708,HIP90979,2173.377542,3.3770,57825.52097,27.5,not explained,,
 near-miss,q00709,Hip75761,1699.856197,-3.7309,57598.05711,27.4,not explained,,
@@ -731,7 +731,7 @@ near-miss,q00729,HIP12706,2248.864690,-2.6308,57824.84271,26.3,not reproduced,no
 near-miss,q00730,HIP50485,2412.999361,0.7175,57927.91406,26.3,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00731,HIP59608,1700.897924,3.8722,57454.37356,26.3,not explained,,
 near-miss,q00732,HIP37349,2272.467399,-0.6410,57810.12811,26.3,not a steady tone,D4: half or more of the power in one sample,D4: 58% of the track's power is in one time sample
-near-miss,q00733,HIP114622,1345.805425,1.0045,57803.82799,26.2,not explained,,
+near-miss,q00733,HIP114622,1345.805425,1.0045,57803.82799,26.2,not a steady tone,D21: a burst on two adjacent samples,"D21: in the scan it was found in, 95% of the track's power is in two time samples side by side (samples 10 and 11 of 16); without them the track is no higher than its control windows (S/N 77.22 on the whole scan, 3.33 without them, against 3.82), and it is in none of the other 5 scans: a burst of 37 seconds at most"
 near-miss,q00734,HIP19859,2216.989716,-0.5453,57722.29558,26.2,shown to be local,D1,D1: stacked OFF 48.7 above control maximum 11.7
 near-miss,q00735,HIP75722,2214.909529,-3.7596,58008.74828,26.1,not a steady tone,D4: nothing left without the strongest sample,D4: 98% of the track's power is in one time sample
 near-miss,q00736,Hip42438,1629.801067,-0.2105,57598.83631,26.1,shown to be local,D1,D1: stacked OFF 1023.0 above control maximum 11.6
