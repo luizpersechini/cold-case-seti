@@ -1254,6 +1254,17 @@
    "handed_in": "2026-12-31",
    "accepted": "2026-12-31",
    "note": "Confirmed: both lines sit on a comb of 499.9 Hz that stands in all six scans and leaves the prediction, by 7 to 45 Hz for q00767 and 11 to 77 Hz for q00766 (you read 8 to 46 and about 75). The closure of q00767 stands, and its companion does follow it (0.61, where 4% of other places reach 0.5). D18 does not close q00766 as it is: in the scan it was found in it is eight times its neighbours on the comb. The link between the two is new to us."
+  },
+  {
+   "pr": 281,
+   "unit": "scout-100",
+   "kind": "scout",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-31",
+   "accepted": "2026-12-31",
+   "note": "Accepted as an honest negative. We ran your test on the telescope data: over 9.8 kHz the six scans give steps of 38.157 to 38.175 Hz (mean 38.167), so 10 MHz / 2^18 = 38.147 Hz is below every one of them. Your 38.168 agrees with ours."
   }
  ]
 }
