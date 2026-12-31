@@ -145,8 +145,17 @@ def _companions(cid):
     found = [x for x in leads if x.get("outcome") == "companion"]
     if not leads:
         return "no leads in the hit tables"
+    # a lead that follows the event in the scan it was found in, whose other
+    # scans were never read (companions.again): said, not counted as found
+    half = sum(x.get("why") == "the other scans are not in the cache" for x in leads)
+    half = (
+        f"; {half} of them follow{'s' if half == 1 else ''} it in the scan it was "
+        f"found in and {'was' if half == 1 else 'were'} not read in the other five"
+        if half
+        else ""
+    )
     if not found:
-        return f"{len(leads)} lead(s) measured; none rises and falls with it"
+        return f"{len(leads)} lead(s) measured; none rises and falls with it{half}"
     members = {m["freq_mhz"]: m for m in d.get("members", [])}
     parts = []
     for x in found:
@@ -161,8 +170,10 @@ def _companions(cid):
         parts.append(
             f"{x['freq_mhz']:.6f} MHz (r = {x['correlation_with_event']}{tail})"
         )
-    return f"{len(found)} of {len(leads)} lead(s) rise and fall with it: " + "; ".join(
-        parts
+    return (
+        f"{len(found)} of {len(leads)} lead(s) rise and fall with it: "
+        + "; ".join(parts)
+        + half
     )
 
 

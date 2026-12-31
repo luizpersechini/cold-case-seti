@@ -149,6 +149,51 @@ def test_companion_outcome(there, want, corr, expected):
     assert companions.outcome(there, want, corr) == expected
 
 
+def _two_lines(seed, same, flash):
+    """A made-up cutout of 16 samples with a line at channel 150 and one at
+    channel 400, each switching on and off, together or each by itself, and
+    with or without three samples in which every channel is lifted at once."""
+    rng = np.random.default_rng(seed)
+    nt, nf = 16, 600
+    data = rng.gamma(64.0, 1.0 / 64.0, (nt, nf))
+    on_a = rng.random(nt) < 0.5
+    on_b = on_a if same else rng.random(nt) < 0.5
+    data[:, 150] += 2.0 * on_a
+    data[:, 400] += 2.0 * on_b
+    if flash:
+        data[[1, 9, 11]] *= np.array([3.0, 2.0, 6.0])[:, None]
+    return {"data": data, "tsamp": 18.25, "foff": -2.79e-6}
+
+
+def _followed(cu):
+    ev = {0: companions._profile(cu, 150, 0.0)}
+    lead = companions._profile(cu, 400, 0.0)
+    corr = float(np.corrcoef(ev[0], lead)[0, 1])
+    rest = companions._others([cu], [0], {0: (400, 0.0)}, ev)
+    return corr, float(np.mean(rest >= corr)), len(rest)
+
+
+def test_a_flash_across_the_window_makes_no_companion():
+    """refute-53: flashes that lift every channel made any two places rise
+    and fall together. With each sample set to its own noise level, two
+    lines that switch by themselves do not follow one another, flash or no
+    flash; two that switch together do, and few other places do as well."""
+    for seed in range(5):
+        for flash in (False, True):
+            corr, share, n = _followed(_two_lines(seed, same=False, flash=flash))
+            assert n > 150
+            assert companions.outcome({0}, {0}, corr, share) != "companion"
+            corr, share, _ = _followed(_two_lines(seed, same=True, flash=flash))
+            assert corr > 0.8 and share <= companions.SHARE_MAX
+            assert companions.outcome({0}, {0}, corr, share) == "companion"
+
+
+def test_a_companion_must_follow_better_than_other_places():
+    assert companions.outcome({0}, {0}, 0.9, 0.01) == "companion"
+    assert companions.outcome({0}, {0}, 0.9, 0.2) != "companion"
+    assert companions.outcome({0}, {0}, 0.9) == "companion"
+
+
 def _bundle(f0=1600.0):
     return {
         "seed": {"freq_mhz": f0, "seed_pos": 0},

@@ -13,7 +13,10 @@ something about both. This module looks for such lines in two steps.
   measure   for the strongest MAX_LEADS leads of an event, in the raw data
             of the six scans: is there a line that stands above its control
             windows in the event's scans and not in the others, and does it
-            follow the event sample by sample?
+            follow the event sample by sample, more closely than the other
+            places of its own cutouts do? Each time sample is first set to
+            its own noise level: a flash that lifts every channel at once
+            made any two places rise and fall together (refute-53).
 
 The result is a flag: it feeds the dossier and the rank and closes nothing.
 The hit table alone is not enough: three hits that looked like companions
@@ -26,6 +29,9 @@ usage: python -m coldcase.companions leads              every open event
                                                         companion (cached data)
        python -m coldcase.companions inject             rule D8 on injected
                                                         sidebands (cached data)
+       python -m coldcase.companions again [--apply] [CASE_ID ...]
+           the stored leads judged again from cached data; without --apply
+           it only says what would change
        python -m coldcase.companions members [--no-session] [CASE_ID ...]
            each companion as a case of its own (off-star, burst and, unless
            --no-session, same-half-hour and other-day tests)
@@ -45,6 +51,12 @@ MAX_LEADS = 5
 NEAR_MHZ = 0.010  # closer than this to the event is its own cutout, not a lead
 HALF_KHZ = 5.0
 CORR_MIN = 0.5  # sample-by-sample correlation with the event to count
+# of the other places in the lead's own cutouts, the most that may follow the
+# event as closely as the lead does (refute-53: a flash across the whole
+# window makes every place rise and fall with every other)
+SHARE_MAX = 0.05
+OTHERS_STEP = 3  # channels between the other places tried
+OTHERS_CLEAR = 10  # channels about the lead's own track that are not "other"
 
 
 def _tol_hz(dt, drift):
@@ -133,18 +145,62 @@ def leads(cid, hits):
     }
 
 
-def _profile(cu, chan, drift):
+def _level(cu):
+    """The cutout with each time sample set to its own noise level: its
+    middle taken off and its spread made one. A flash that lifts every
+    channel of one sample at once is gone; a line is not."""
     flat = dd.flatten(cu["data"])
-    med = float(np.median(flat))
-    mad = 1.4826 * float(np.median(np.abs(flat - med)))
-    nt, nf = flat.shape
-    t = np.arange(nt) * cu["tsamp"]
-    ks = np.clip(
-        int(chan) + np.rint(drift * t / (cu["foff"] * 1e6)).astype(int), 1, nf - 2
+    med = np.median(flat, axis=1, keepdims=True)
+    mad = 1.4826 * np.median(np.abs(flat - med), axis=1, keepdims=True)
+    return (flat - med) / np.where(mad > 0, mad, 1.0)
+
+
+def _shifts(cu, drift, nt):
+    return np.rint(drift * np.arange(nt) * cu["tsamp"] / (cu["foff"] * 1e6)).astype(int)
+
+
+def _profiles(cu, chans, drift):
+    """Sample by sample, the strongest of three channels along tracks of one
+    drift that start at the channels `chans`: an array (tracks, samples)."""
+    z = _level(cu)
+    nt, nf = z.shape
+    top = np.maximum(np.maximum(z[:, :-2], z[:, 1:-1]), z[:, 2:])
+    ks = np.asarray(chans, dtype=int)[:, None] + _shifts(cu, drift, nt)[None, :]
+    return top[np.arange(nt)[None, :], np.clip(ks, 1, nf - 2) - 1]
+
+
+def _profile(cu, chan, drift):
+    return _profiles(cu, [int(chan)], drift)[0]
+
+
+def _others(cuts, both, tracks, ev_prof):
+    """How closely the other places of the lead's own cutouts follow the
+    event: the correlations, one for each place, of tracks of the lead's
+    drift that start OTHERS_STEP channels apart across the cutouts, the
+    lead's own track left out. tracks: {scan index: (channel, drift)}."""
+    if not both:
+        return np.array([])
+    lo, hi = -(10**9), 10**9
+    for i in both:
+        chan, drift = tracks[i]
+        nt, nf = cuts[i]["data"].shape
+        sh = _shifts(cuts[i], drift, nt)
+        lo = max(lo, 1 - int(sh.min()) - int(chan))
+        hi = min(hi, nf - 2 - int(sh.max()) - int(chan))
+    off = np.array(
+        [o for o in range(lo, hi + 1, OTHERS_STEP) if abs(o) > OTHERS_CLEAR], dtype=int
     )
-    return np.array(
-        [(flat[i, k - 1 : k + 2].max() - med) / mad for i, k in enumerate(ks)]
+    if not len(off):
+        return np.array([])
+    z = np.concatenate(
+        [_profiles(cuts[i], int(tracks[i][0]) + off, tracks[i][1]) for i in both], axis=1
     )
+    a = np.concatenate([ev_prof[i] for i in both])
+    a = a - a.mean()
+    z = z - z.mean(axis=1, keepdims=True)
+    den = np.sqrt((a**2).sum() * (z**2).sum(axis=1))
+    ok = den > 0
+    return (z[ok] @ a) / den[ok]
 
 
 def _event_profiles(b, ev_cuts):
@@ -164,7 +220,7 @@ def judge(rows_ev, cuts, ref, lead, ev_prof, want):
     windows there, and how closely it follows the event sample by sample.
     want: the positions of the scans in which the event stands out."""
     c0 = cuts[ref]
-    scans, prof = [], {}
+    scans, prof, tracks = [], {}, {}
     for i, (s, c) in enumerate(zip(rows_ev, cuts)):
         if "error" in c:
             continue
@@ -183,33 +239,46 @@ def judge(rows_ev, cuts, ref, lead, ev_prof, want):
             }
         )
         prof[i] = _profile(c, tr["chan"], tr["drift"])
+        tracks[i] = (tr["chan"], tr["drift"])
     there = {x["pos"] for x in scans if x["stands_out"]}
     both = [i for i in ev_prof if i in prof and rows_ev[i]["pos"] in want]
-    corr = None
+    corr = share = None
+    tried = 0
     if both:
         a = np.concatenate([ev_prof[i] for i in both])
         z = np.concatenate([prof[i] for i in both])
         if a.std() > 0 and z.std() > 0:
             corr = round(float(np.corrcoef(a, z)[0, 1]), 2)
+            rest = _others(cuts, both, tracks, ev_prof)
+            tried = len(rest)
+            if tried:
+                share = round(float(np.mean(rest >= corr)), 3)
     return {
         **lead,
         "scans": scans,
         "stands_out_in": sorted(there),
         "correlation_with_event": corr,
-        "outcome": outcome(there, want, corr),
+        "others_following": share,
+        "others_tried": tried,
+        "outcome": outcome(there, want, corr, share),
     }
 
 
-def outcome(there, want, corr):
+def outcome(there, want, corr, share=None):
     """A companion stands above its controls in one or more of the scans in
     which the event does, in none of the others, and follows the event sample
-    by sample. A weaker companion need not reach its margin in every one of
-    the event's scans."""
+    by sample, more closely than all but SHARE_MAX of the other places of its
+    own cutouts do (share: how many of them follow the event at least as
+    closely). A weaker companion need not reach its margin in every one of
+    the event's scans. A measurement made before the other places were tried
+    has no share and is judged as it was."""
     if not there:
         return "no distinct line"
     if not set(there) <= set(want):
         return "a line, in other scans than the event"
     if corr is None or corr < CORR_MIN:
+        return "a line in the same scans, not following the event"
+    if share is not None and share > SHARE_MAX:
         return "a line in the same scans, not following the event"
     return "companion"
 
@@ -223,13 +292,118 @@ def rejudge(say=print):
         for x in d["leads"]:
             if "scans" not in x:
                 continue
-            new = outcome(set(x["stands_out_in"]), want, x["correlation_with_event"])
+            new = outcome(
+                set(x["stands_out_in"]),
+                want,
+                x["correlation_with_event"],
+                x.get("others_following"),
+            )
             if new != x["outcome"]:
                 say(f"{p.stem} {x['freq_mhz']:.6f}: {x['outcome']} -> {new}")
                 x["outcome"] = new
                 n += 1
         p.write_text(json.dumps(d, indent=1))
     say(f"{n} outcomes changed")
+
+
+def again(ids=None, apply=False, say=print):
+    """Judge the stored leads again, as the rule stands now, from the cutouts
+    already in the cache, and say which outcomes change. Nothing is
+    downloaded. Without apply nothing is written: an outcome that changes can
+    open or close a case, and that is not decided here."""
+    from . import runner
+
+    con = runner.queue_db()
+    known = OUT / "leads.json"
+    known = json.loads(known.read_text()) if known.exists() else {}
+    rows = []
+    for p in sorted(OUT.glob("*.json")):
+        cid = p.stem
+        d = json.loads(p.read_text())
+        if p.name == "leads.json" or "leads" not in d or (ids and cid not in ids):
+            continue
+        try:
+            b = _bundle(cid)
+        except FileNotFoundError:
+            say(f"{cid}: no stored evidence")
+            continue
+        case = runner._case_from_queue(con, cid) if cid.startswith("q") else b["case"]
+        got = investigate._cached_cuts(case, b)
+        if got is None:
+            say(f"{cid}: its own cutouts are not in the cache")
+            continue
+        rows_ev = b["scans"]
+        ref = next(i for i, s in enumerate(rows_ev) if s["pos"] == b["seed"]["seed_pos"])
+        ev_prof = _event_profiles(b, got[1])
+        ev = known.get(cid, {}).get("event", {})
+        want = set(ev.get("scans_with_the_line", _pattern(b)))
+        for n, x in enumerate(d["leads"]):
+            if "scans" not in x:
+                continue
+            cuts = [
+                dict(remote.read_cutout(s["url"], x["freq_mhz"], HALF_KHZ))
+                if "url" in s
+                and remote._cache_path(s["url"], x["freq_mhz"], HALF_KHZ).exists()
+                else {"error": "not read"}
+                for s in rows_ev
+            ]
+            if "error" in cuts[ref]:
+                say(f"{cid} {x['freq_mhz']:.6f}: its cutout is not in the cache")
+                continue
+            lead = {k: x[k] for k in ("freq_mhz", "drift", "snr") if k in x}
+            whole = all("error" not in c for c in cuts)
+            if whole and "measured_in" not in x:
+                # measured in all six scans before: judged in all six again
+                r = judge(rows_ev, cuts, ref, lead, ev_prof, want)
+            else:
+                own = [
+                    c if i == ref else {"error": "not read"} for i, c in enumerate(cuts)
+                ]
+                r = judge(
+                    rows_ev,
+                    own,
+                    ref,
+                    lead,
+                    {ref: ev_prof[ref]} if ref in ev_prof else {},
+                    {rows_ev[ref]["pos"]},
+                )
+                if r["outcome"] != "companion":
+                    r["measured_in"] = "the event's own scan only"
+                elif whole:
+                    r = judge(rows_ev, cuts, ref, lead, ev_prof, want)
+                else:
+                    r["outcome"] = "not measured"
+                    r["why"] = "the other scans are not in the cache"
+            rows.append(
+                {
+                    "case": cid,
+                    "freq_mhz": x["freq_mhz"],
+                    "was": x["outcome"],
+                    "was_correlation": x.get("correlation_with_event"),
+                    "now": r["outcome"],
+                    "correlation": r.get("correlation_with_event"),
+                    "others_following": r.get("others_following"),
+                    "others_tried": r.get("others_tried"),
+                }
+            )
+            if r["outcome"] != x["outcome"]:
+                say(
+                    f"{cid} {x['freq_mhz']:.6f}: {x['outcome']} "
+                    f"({x.get('correlation_with_event')}) -> {r['outcome']} "
+                    f"({r.get('correlation_with_event')}, others {r.get('others_following')})"
+                )
+            if apply:
+                d["leads"][n] = r
+        if apply:
+            p.write_text(json.dumps(d, indent=1))
+    was = sum(r["was"] == "companion" for r in rows)
+    now = sum(r["now"] == "companion" for r in rows)
+    say(
+        f"{len(rows)} leads judged again: {was} were companions, {now} are; "
+        f"{sum(r['was'] != r['now'] for r in rows)} outcomes change"
+        + ("" if apply else " (nothing written)")
+    )
+    return rows
 
 
 def measure(cid, found, con):
@@ -359,6 +533,7 @@ def injection_test(max_cases=80, sep_khz=2.0, say=print):
         "and recovered=1 and masked=0 order by case_id"
     ).fetchall()
     res = {"plain": [0, 0], "sidebands": [0, 0]}
+    seen = {"plain": [0, 0], "sidebands": [0, 0]}  # leads judged companions
     done = 0
     for cid, drift, inj in rows:
         if done >= max_cases:
@@ -402,11 +577,16 @@ def injection_test(max_cases=80, sep_khz=2.0, say=print):
             text, _ = triage.companion_rule(b, comp)
             res[kind][0] += 1
             res[kind][1] += bool(text)
+            seen[kind][0] += len(comp["leads"])
+            seen[kind][1] += sum(x["outcome"] == "companion" for x in comp["leads"])
     say(
         f"injection test on {done} sky-only controls: D8 closes {res['plain'][1]} of "
         f"{res['plain'][0]} with nothing beside them, and {res['sidebands'][1]} of "
-        f"{res['sidebands'][0]} with two sidebands {sep_khz} kHz away"
+        f"{res['sidebands'][0]} with two sidebands {sep_khz} kHz away; places judged "
+        f"companions: {seen['plain'][1]} of {seen['plain'][0]} with nothing there, "
+        f"{seen['sidebands'][1]} of {seen['sidebands'][0]} sidebands"
     )
+    res["seen"] = seen
     return res
 
 
@@ -502,6 +682,7 @@ def main():
         "null",
         "inject",
         "rejudge",
+        "again",
         "members",
     ):
         print(__doc__)
@@ -515,6 +696,9 @@ def main():
         return
     if args[0] == "rejudge":
         rejudge()
+        return
+    if args[0] == "again":
+        again([a for a in args[1:] if not a.startswith("--")], "--apply" in args)
         return
     if args[0] == "members":
         sess = "--no-session" not in args

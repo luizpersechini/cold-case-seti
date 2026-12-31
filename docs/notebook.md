@@ -3176,3 +3176,136 @@ does not close q00766: in the scan it was found in it is eight times its
 neighbours on the comb. And the comb of s3r102 has a step of 38.157 to
 38.175 Hz in our six scans, mean 38.167 (scout-100, pull request 281), so a
 10 MHz clock divided by 2^18, 38.147 Hz, is below every one of them.
+
+## D8 compares with the flashes taken out (31 December)
+
+After refute-53 the companion measure (coldcase/companions.py) changed in two
+ways, Luiz's go the same day. Each time sample of a cutout is first set to
+its own noise level (its middle taken off, its spread made one), so a flash
+that lifts every channel at once no longer makes two places rise together.
+And a lead counts as a companion only if it follows the event at 0.5 or more
+and more closely than 95% of the other places of its own cutouts do (tracks
+of the lead's drift every three channels, about 1,100 of them; SHARE_MAX
+0.05, Luiz's choice over 0.01). The levelling alone was not enough: in the
+scan of q00064, 14% of other places still reach 0.5. The record of a lead now
+keeps the share of other places that follow as closely and how many were
+tried. `triage.py` is untouched; it reads the stored outcome.
+
+The 177 stored leads judged again from cutouts in the cache, all of them
+there (`python -m coldcase.companions again`, which writes nothing without
+--apply; the list is in cases/d8_2026-12-31/again.json): 27 were companions,
+19 are. Those that go: all five of q00083 (13 to 24% of other places follow
+as closely), one of q00419 (0.81 before, -0.38 now), one of q00625 (0.34) and
+the second of q00064 (0.58, 8% of places). Two leads that did not follow now
+do in the event's own scan (q00419 at 1557.666061 MHz, q00717 at
+1285.828691); their other five scans were never downloaded, so they would
+stand as not measured. All five cases are open, so no case would open or
+close by these. The closures of q00767 (0.58 and 0.51; 1% and 3% of places)
+and s3r236 (0.77 to 0.92; under 1%) stand.
+
+What does not come out as hoped: the companion that closed q00064, q00059 at
+1637.580088 MHz, is still a companion by the new measure (0.75, and 0.6% of
+other places follow as closely). So the rule as mended would close q00064
+again, through q00059's own closure by D4. That closure is the weak link now:
+q00059's strongest sample is the flash (the middle of its window is 8.5 noise
+units up in it), and with the samples levelled its track is like any other
+place (282 of 1,162 as strong), while q00064's own track keeps a thin line.
+Nothing was applied; q00064 stays open by hand.
+
+D4 counted the same day, read-only (cases/d8_2026-12-31/d4_flash_count.py):
+of the 673 closures by D4 in the four sets (442, 176 and 55 in the first,
+third and fourth), in 431 the strongest sample of the track is one that lifts
+its whole window by 1.5 noise units or more. That is what D4 says of them, a
+flash and not a tone, but it means the rule read the flash and not the track.
+With every sample levelled, 354 of the 431 still hold half or more of the
+track's power in one sample. Of the other 77, the track is stronger than 99%
+of the other places of its scan in 6: q00247 (13.2 noise units on average, no
+other place of 2,413 as strong), q00123, q00125, q00126, s4a065 and s4a226;
+than 95% in 16. Those six may hold a line under the flash; none was measured
+further or reopened. One closure not on a flash, ms039, also keeps its
+strength with the samples levelled (share 0.49, the rule's limit is 0.5).
+Mending D4 means measuring the share on levelled samples, in
+coldcase/investigate.py and triage.py, which are not edited while the blind
+search runs.
+
+The rule's two tests, run with the measure as it was and as it is, on the
+same cached data (logs in cases/d8_2026-12-31/). Places with nothing
+catalogued, 0.4 to 3.6 kHz from a lead: 0 of 400 pass as companions, before
+and after. Test signals with two sidebands added at 0.6 of their strength
+(`injection_test`, which now also counts the sidebands it sees; it used to
+count closures only, and D8 has closed nothing by sidebands since they became
+a flag): 70 of 160 sidebands seen before and 69 after at 2 kHz, 65 and 61 at
+3 kHz, and 0 of 160 places with nothing there either way. The bar was to keep
+nine in ten: kept 130 of 135. Two unit tests on made-up cutouts: two lines
+that switch by themselves are no companions with or without flashes, and two
+that switch together are.
+
+Applied the same day, on Luiz's word ("Aplica"): `companions again --apply`
+wrote the new outcomes into the 46 stored records (the records as they were
+are in cases/d8_2026-12-31/companions_before_apply/). No field was lost; each
+lead gained the two new numbers. No case changed status: the rules read from
+the new records give the same open or closed as before for every case with a
+record, q00064 aside, which they would close and which stays open by hand.
+Six pages change their line on companions: q00083 (five companions to none,
+and its carrier-and-sidebands flag goes), q00419 and q00625 (one to none),
+q00717 and q00419 (one lead each follows in the scan it was found in and was
+not read in the other five; coldcase/dossier.py now says so), q00122 and
+q00167 (same companions, new figures). The rules page, the errors page and
+q00064's note say what was mended and why q00064 stays open.
+
+## The six D4 closures looked at, and what they showed about the open ones (31 December)
+
+The six D4 closures that keep a strong track with the samples levelled
+(cases/d8_2026-12-31/d4_six.py, read-only) are not steady lines under a
+flash. Each is up in a few samples of one scan and at noise in the other
+five scans: q00247 (2461.84 MHz, in the 2.4 GHz band of Wi-Fi) in 6 of 16
+samples, q00123, q00125 and q00126 in 3 or 4, s4a065 in 3, s4a226 in 2.
+"Burst" is still the right word for them; what is off is the printed reason,
+which says nothing is left without the strongest sample. No closure by D4 was
+found that hides a tone.
+
+q00123, q00125 and q00126 sit in one scan of HIP105769 within 14 kHz of two
+open signals, q00122 and q00124 (1635.92 to 1635.94 MHz, in the band where
+satellite phones transmit). All five are up only between samples 6 and 13 of
+that scan, about two minutes. The open two are up in samples 7, 9, 10 and 12
+and follow each other at 0.99; the closed three are up in two to four of the
+same samples. The only thing that separates open from closed is whether one
+sample held more or less than half of the power (0.49 and 0.53 against 0.45
+to 0.63; q00124 at 0.53 stayed open because its track still stood above its
+controls without that sample). They look like one transmitter that came on
+for two minutes. Nothing was closed or reopened.
+
+That raised the wider count (open_bursts.py, same folder): for each of the
+307 open signals, the track in its seed scan with the samples levelled. In
+127 of them nine tenths of the power above noise is in four samples or fewer
+and the middle sample is at noise: 84 of the 169 open in the first set, 30 of
+101 in the third, 13 of 16 in the fourth, none of the 21 in the second (whose
+signals were chosen for lasting). 94 are up in one or two samples, 82 of them
+in two samples next to each other. By strength: 79 have S/N 20 or more, 33
+between 10 and 20, 15 under 10. By band: 44 at 2.2 to 2.3 GHz, 35 at 2.4 to
+2.5 GHz, 17 at 1.6 to 1.7 GHz, 31 elsewhere.
+
+Why D4 did not close them: it takes out one sample, the strongest. A burst
+about one sample long (18 seconds) falls across two samples nearly every
+time. When the split is uneven D4 closes it; when it is close to even, the
+half that is left still stands above the controls and the signal stays open.
+Of the 82, 51 have 50 to 60% of their power in the stronger sample, which
+is what that selection would leave.
+
+Two checks, both read-only. A line whose drift the track missed would walk
+out of the three channels followed and look like a burst: within 110 Hz of
+the track, 3 of the 127 are up in eight samples or more (s4a273, s4a375,
+ms067, which walk) and 116 in four or fewer (open_bursts_wide.py; that test
+is blunt for weak signals). Steady tones added in memory at 616 places far
+from the tracks and read the same way (open_bursts_null.py): read as a burst
+in 0 of 616 at S/N 50 and 200, 1 at S/N 20, 9 at S/N 10, 19 at S/N 6; with
+nothing added, 71 of the 616 places already hold such a burst, which says how
+full of them these scans are. A tone on for two samples only is read as a
+burst in 345 of 616 at S/N 50 and 128 at S/N 20: the reading misses weak
+bursts, it does not make them up.
+
+This is a count, not a rule. A rule would take out the strongest run of
+samples, not one, and be tried on the test signals like D4 was; it would
+touch coldcase/investigate.py and triage.py, or live in its own module like
+D17 to D20. The list of the 127 is in
+cases/d8_2026-12-31/open_few_samples_ids.json.

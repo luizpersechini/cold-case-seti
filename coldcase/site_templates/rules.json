@@ -53,10 +53,10 @@
  {
   "id": "D8",
   "name": "An explained companion",
-  "plain": "A line that rises and falls with the event is itself explained.",
+  "plain": "A line that rises and falls with the event, more closely than the places around it do, is itself explained.",
   "closed": 1,
   "closed_note": "1 more in the second set",
-  "tested": "inherits the companion's rule. Where flashes light the whole window in a few time samples, every place rises and falls with every other, and the comparison says nothing; one closure that rested on such a scan was reopened on 31 December 2026"
+  "tested": "inherits the companion's rule. Since 31 December 2026 each time sample is set to its own noise level and the line must follow the event more closely than 95% of the other places around it: 0 of 400 empty places pass, and 130 of 135 planted sidebands are still seen. One closure that rested on flashes across the whole window was reopened that day"
  },
  {
   "id": "D9",
