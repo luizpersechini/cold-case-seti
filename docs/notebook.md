@@ -3038,3 +3038,37 @@ rule was not changed: the page of s3r102 and the rules page now say what the
 limit is for a bright tooth. A repair would limit the difference of the
 contrasts as well as their ratio; not built.
 
+
+## Scan tables of followed lines (31 December)
+
+Three Desk hand-ins (refute-47, 48, 49, @ivolunu-rgb) read the same gap from
+the pages: the scan table prints the straight track, so it shows nothing in
+scans where the plot shows the line. The page already said "followed step by
+step it is here" under a scan the walk of coldcase/wander.py had measured, but
+three filters hid it: a scan whose own chance was 0.05 or more, a scan whose
+straight track was above its controls, and every scan the walk never reached.
+Changed in coldcase/site.py only; the rule and the ledger are untouched.
+
+- A scan the walk measured is shown whatever its chance. Where the chance is
+  0.05 or more the note says that an unrelated line could be met there and
+  that the closure does not rest on that scan (q00688 row 6: the reason counts
+  two off-star scans, the page marked one).
+- A scan above its controls is shown when the straight track has under a tenth
+  of the followed strength, and the note says the number holds only the edge
+  of the line (s3r220 row 5: 5.1 printed, 470 followed). A third, the limit
+  for scans not above their controls, was tried first and was wrong here: it
+  put "the number misses it" on 100 scans where the straight track has the
+  line, because a followed line reads three to four times a straight track's
+  on the same line (two measures, as the hand-ins said).
+- A scan the walk did not reach, and that is not above its controls, says so:
+  the number is for the straight path only and the picture may show the line.
+- Under a D17 reason the page now says what the printed chance is: a count
+  over 120 random starts for each scan entered, never under 1 in 120 for a
+  step, so the value means "that small or smaller" when it is at that floor.
+  All five D17 closures are at the floor.
+
+Count, from an export to a temporary folder set beside the published files:
+35 pages change (29 closed by D1, 2 by D6, 4 by D17), with 14 new "followed"
+notes (13 of them the edge kind, 1 with its chance said) and 59 "not followed"
+notes. Nothing else in the data files differs. The 82 cases with a stored walk
+that closes are all closed cases, so no open page shows any of this.

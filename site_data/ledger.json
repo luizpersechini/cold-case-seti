@@ -28776,7 +28776,8 @@
      "source": "HIP87579_OFF",
      "snr": 5.1,
      "ctrl": 108.9,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,
@@ -28792,7 +28793,12 @@
      "source": "HIP87579_OFF",
      "snr": 53.9,
      "ctrl": 40.3,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 566,
+      "off": 175,
+      "edge": true
+     }
     },
     {
      "n": 5,
@@ -28852,7 +28858,8 @@
      "source": "HIP87579",
      "snr": 3.7,
      "ctrl": 4.7,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 2,
@@ -32318,7 +32325,8 @@
      "source": "HIP87579_OFF",
      "snr": 2.3,
      "ctrl": 98.4,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,
@@ -32334,7 +32342,12 @@
      "source": "HIP87579_OFF",
      "snr": 31.5,
      "ctrl": 24.5,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 348,
+      "off": 166,
+      "edge": true
+     }
     },
     {
      "n": 5,
@@ -35105,7 +35118,8 @@
      "source": "HIP46843",
      "snr": 2.8,
      "ctrl": 35.9,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 2,
@@ -35113,7 +35127,8 @@
      "source": "HIP45686",
      "snr": 9.2,
      "ctrl": 31.1,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,
@@ -36646,7 +36661,12 @@
      "source": "HIP88601",
      "snr": 8.2,
      "ctrl": 4.9,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 338,
+      "off": 490,
+      "edge": true
+     }
     },
     {
      "n": 2,
@@ -36678,7 +36698,12 @@
      "source": "HIP88601",
      "snr": 20.6,
      "ctrl": 5.3,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 277,
+      "off": -323,
+      "edge": true
+     }
     },
     {
      "n": 6,
@@ -42361,7 +42386,12 @@
      "source": "HIP105152",
      "snr": 12.2,
      "ctrl": 5.1,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 137,
+      "off": -404,
+      "edge": true
+     }
     },
     {
      "n": 3,
@@ -42883,7 +42913,8 @@
      "source": "HIP75761",
      "snr": 3.7,
      "ctrl": 4.5,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 2,
@@ -42891,7 +42922,8 @@
      "source": "HIP75014",
      "snr": 3.0,
      "ctrl": 4.7,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,
@@ -42931,7 +42963,8 @@
      "source": "HIP75168",
      "snr": 4.0,
      "ctrl": 4.4,
-     "above": false
+     "above": false,
+     "unfollowed": true
     }
    ],
    "off_summed": [
@@ -48041,7 +48074,8 @@
      "source": "Hip61841",
      "snr": 3.8,
      "ctrl": 4.5,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 5,
@@ -48049,7 +48083,8 @@
      "source": "Hip62956",
      "snr": 3.5,
      "ctrl": 4.5,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 6,
@@ -48057,7 +48092,8 @@
      "source": "Hip61911",
      "snr": 3.9,
      "ctrl": 4.4,
-     "above": false
+     "above": false,
+     "unfollowed": true
     }
    ],
    "off_summed": [
@@ -50271,7 +50307,8 @@
      "source": "HIP86620",
      "snr": 3.6,
      "ctrl": 40.1,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 4,
@@ -50279,7 +50316,8 @@
      "source": "HIP86620_OFF",
      "snr": 4.0,
      "ctrl": 4.8,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 5,
@@ -50287,7 +50325,8 @@
      "source": "HIP86620",
      "snr": 3.9,
      "ctrl": 4.7,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 6,
@@ -54012,7 +54051,8 @@
      "source": "HIP26624",
      "snr": 4.2,
      "ctrl": 4.6,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 2,
@@ -54020,7 +54060,8 @@
      "source": "HIP25365",
      "snr": 3.9,
      "ctrl": 4.4,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,
@@ -54028,7 +54069,8 @@
      "source": "HIP26624",
      "snr": 3.5,
      "ctrl": 5.3,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 4,
@@ -54052,7 +54094,8 @@
      "source": "HIP25394",
      "snr": 3.2,
      "ctrl": 10.8,
-     "above": false
+     "above": false,
+     "unfollowed": true
     }
    ],
    "off_summed": [
@@ -55557,7 +55600,12 @@
      "source": "HIP112190",
      "snr": 6.1,
      "ctrl": 4.5,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 188,
+      "off": 600,
+      "edge": true
+     }
     },
     {
      "n": 4,
@@ -55565,7 +55613,8 @@
      "source": "HIP111446",
      "snr": 3.2,
      "ctrl": 4.8,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 5,
@@ -55573,7 +55622,8 @@
      "source": "HIP112190",
      "snr": 4.0,
      "ctrl": 4.6,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 6,
@@ -55581,7 +55631,8 @@
      "source": "HIP111454",
      "snr": 3.9,
      "ctrl": 5.1,
-     "above": false
+     "above": false,
+     "unfollowed": true
     }
    ],
    "off_summed": null,
@@ -56986,7 +57037,8 @@
      "source": "Hip61841",
      "snr": 3.9,
      "ctrl": 4.4,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 5,
@@ -56994,7 +57046,8 @@
      "source": "Hip62956",
      "snr": 3.4,
      "ctrl": 4.0,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 6,
@@ -57002,7 +57055,8 @@
      "source": "Hip61911",
      "snr": 2.7,
      "ctrl": 4.5,
-     "above": false
+     "above": false,
+     "unfollowed": true
     }
    ],
    "off_summed": [
@@ -57734,7 +57788,12 @@
      "source": "HIP88601_OFF",
      "snr": 36.2,
      "ctrl": 5.3,
-     "above": true
+     "above": true,
+     "followed": {
+      "snr": 514,
+      "off": 278,
+      "edge": true
+     }
     },
     {
      "n": 5,
@@ -60551,7 +60610,8 @@
      "source": "HIP24874",
      "snr": 4.2,
      "ctrl": 6.0,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 2,
@@ -60559,7 +60619,8 @@
      "source": "HIP23716",
      "snr": 3.8,
      "ctrl": 32.4,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,
@@ -60567,7 +60628,8 @@
      "source": "HIP24874",
      "snr": 4.1,
      "ctrl": 11.0,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 4,
@@ -60595,7 +60657,12 @@
      "source": "HIP23777",
      "snr": 9.1,
      "ctrl": 27.7,
-     "above": false
+     "above": false,
+     "followed": {
+      "snr": 149,
+      "off": -712,
+      "chance": 0.05
+     }
     }
    ],
    "off_summed": [
@@ -62459,7 +62526,8 @@
      "source": "Gj280",
      "snr": 3.9,
      "ctrl": 4.7,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 2,
@@ -62467,7 +62535,8 @@
      "source": "Hip36005",
      "snr": 3.8,
      "ctrl": 5.2,
-     "above": false
+     "above": false,
+     "unfollowed": true
     },
     {
      "n": 3,

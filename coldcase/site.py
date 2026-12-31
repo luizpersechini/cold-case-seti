@@ -211,24 +211,56 @@ def _stem(name):
     return name.rsplit("/", 1)[-1].split(".gpuspec")[0]
 
 
-def _followed(cid):
-    """{scan position: (S/N, Hz from the straight prediction)} of the scans the
-    line was followed into sample by sample (coldcase/wander.py), for a case
-    where an unrelated line is unlikely, taking all its scans together."""
+def _walk(cid):
+    """The stored record of coldcase/wander.py for a case it closes, or {}."""
     p = EV / cid / "wander.json"
     rec = json.loads(p.read_text()) if p.exists() else {}
-    if not rec.get("closes"):
-        return {}
+    return rec if rec.get("closes") else {}
+
+
+def _followed(cid):
+    """{scan position: (S/N, Hz from the straight prediction, chance)} of the
+    scans the line was followed into sample by sample (coldcase/wander.py),
+    for a case where an unrelated line is unlikely, taking all its scans
+    together. The chance is the walk's own, added up from the seed scan to
+    this one: a scan where it is not small is shown and said to be so."""
     return {
-        r["pos"]: (r["snr"], r["offset_from_prediction_hz"])
-        for r in rec["scans"]
-        if r["chance"] < 0.05
+        r["pos"]: (r["snr"], r["offset_from_prediction_hz"], r["chance"])
+        for r in _walk(cid).get("scans", [])
     }
+
+
+# the least wander.py can print after 1 to 5 steps: it counts at least one of
+# its STARTS random places as a hit (max(found, 1)), so a step is never under
+# 1 in 120
+_D17_FLOORS = {round(1 - (1 - 1 / 120) ** j, 4) for j in range(1, 6)}
+
+
+def _d17_chance_note(cid):
+    """One line under a D17 reason on what its printed chance is (Desk
+    hand-ins refute-45 to 49, 31 December 2026)."""
+    rec = _walk(cid)
+    offs = [r["chance"] for r in rec.get("scans", []) if r["role"] == "OFF"]
+    if not offs:
+        return ""
+    said = (
+        "The chance printed for D17 is a count, not a measurement: the same walk "
+        "is tried from 120 random places for each scan it enters, and the share "
+        "that meet a line as good is the chance of that step."
+    )
+    if min(offs) in _D17_FLOORS:
+        said += (
+            " One in 120 for a step is the least it can show. Here no more than one "
+            f"random place met a line at each step, so {rec['chance']:.3f} "
+            "means that small or smaller."
+        )
+    return said
 
 
 def _scans(b, cid=None):
     out = []
     followed = _followed(cid) if cid else {}
+    seed = (b.get("seed") or {}).get("seed_pos")
     for s in b["scans"]:
         row = {"n": s["pos"] + 1, "role": s["role"], "source": s.get("source") or "?"}
         if "error" in s:
@@ -242,9 +274,23 @@ def _scans(b, cid=None):
             above = snr is not None and mx is not None and snr > mx
         row.update(snr=snr, ctrl=mx, above=bool(above))
         # the line is there, but not where a straight one would be
+        # (also where the straight track is above its controls with under a
+        # tenth of the followed strength: it then holds only the edge of a
+        # line that is mostly elsewhere. The two numbers are not one measure,
+        # a followed line reads three to four times a straight track's on the
+        # same line, so a third is not enough to say that of a track that has
+        # the line)
         far = followed.get(s["pos"])
-        if far and not above and snr is not None and snr < far[0] / 3:
+        if far and snr is not None and snr < far[0] / (10 if above else 3):
             row["followed"] = {"snr": round(far[0]), "off": round(far[1])}
+            if above:
+                row["followed"]["edge"] = True
+            if far[2] >= 0.05:
+                row["followed"]["chance"] = round(far[2], 2)
+        elif followed and not far and not above and snr is not None and s["pos"] != seed:
+            # the walk stopped before this scan: its number is the straight
+            # track's only, and the strip may show the line elsewhere
+            row["unfollowed"] = True
         out.append(row)
     return out
 
@@ -1595,12 +1641,26 @@ def _followed_note(s):
     """What a page says of a scan whose line is away from its predicted place."""
     far = s.get("followed")
     if not far:
+        if s.get("unfollowed"):
+            return (
+                "The line was not followed as far as this scan, so the number is for "
+                "the straight path we predict and nothing else. The picture may still "
+                "show the line, away from that path."
+            )
         return ""
-    return (
+    said = (
         "The line has left the straight path we predict, so the number for this scan "
-        f"misses it. Followed step by step it is here, about {abs(far['off']):,} Hz away, "
+        f"{'holds only the edge of it' if far.get('edge') else 'misses it'}. "
+        f"Followed step by step it is here, about {abs(far['off']):,} Hz away, "
         f"at about {far['snr']:,} times the noise."
     )
+    if far.get("chance"):
+        said += (
+            " By the rule's own count a line that has nothing to do with ours could "
+            f"be met here by chance (about {far['chance']:.2f}), so the closure does "
+            "not rest on this scan."
+        )
+    return said
 
 
 CONTROLS_MAX = 46  # control positions per scan; fewer where the band is crowded
@@ -1857,7 +1917,13 @@ def case_page(c, by, cases, has_plot):
             )
             + "".join(f"<div>{esc(w)}</div>" for w in c["why"])
             + '<div class="sub small">These lines are written by the rule\'s code, '
-            "not by a person.</div></div></section>"
+            "not by a person."
+            + (
+                f" {esc(_d17_chance_note(c['id']))}"
+                if any(w.startswith("D17:") for w in c["why"])
+                else ""
+            )
+            + "</div></div></section>"
         )
     h.append(_plot(c, has_plot))
     if c["scans"]:
@@ -2207,18 +2273,21 @@ def _scantab(c):
             pic = '<p class="small sub">This scan could not be read.</p>'
         elif pic_path.exists():
             gone = s.get("followed")
+            lost = s.get("unfollowed")
             alt = (
                 _hit_alt(c["id"], n, where, way)
                 if up
                 else f"Scan {n}, {where}: the line, away from its predicted place."
                 if gone
+                else f"Scan {n}, {where}: nothing at the predicted place."
+                if lost
                 else f"Scan {n}, {where}: noise only."
             )
             rev = ' class="reveal"' if up else ""
             pic = f'<img{rev} src="/plots/{c["id"]}/scan{n}.webp" alt="{esc(alt)}">'
             if up and not line_seen(c["id"], n):
                 pic += f'<p class="faint-note">{FAINT}</p>'
-            if gone:
+            if gone or lost:
                 pic += f'<p class="faint-note">{_followed_note(s)}</p>'
         else:
             pic = '<p class="small sub">No strip for this scan.</p>'

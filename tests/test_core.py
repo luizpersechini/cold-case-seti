@@ -2030,3 +2030,67 @@ def test_the_missed_set_is_a_set_of_the_site():
     led = json.loads((site.DATA / "ledger.json").read_text())["totals"]
     h = site.home_totals(led, site.SETS)
     assert h["missed_open"] == t["open"] and h["all_sets"] == 4
+
+
+def test_a_followed_line_is_shown_in_every_scan_the_walk_measured(tmp_path, monkeypatch):
+    """The scan table of a case the walk closes (D17) shows the followed line
+    in every scan the walk reached, says so when an unrelated line is not
+    unlikely there, and says of a scan it did not reach that its number is the
+    straight track's only (Desk hand-ins refute-45 to 49)."""
+    import json
+
+    from coldcase import site
+
+    monkeypatch.setattr(site, "EV", tmp_path)
+    (tmp_path / "x1").mkdir()
+    walk = {
+        "closes": True,
+        "chance": 0.0166,
+        "off_scans_reached": 2,
+        "scans": [
+            {"pos": 1, "role": "OFF", "snr": 250.0, "offset_from_prediction_hz": -400.0, "chance": 0.0083},
+            {"pos": 2, "role": "ON", "snr": 470.0, "offset_from_prediction_hz": -114.0, "chance": 0.0166},
+            {"pos": 3, "role": "OFF", "snr": 149.0, "offset_from_prediction_hz": -712.0, "chance": 0.1},
+            {"pos": 4, "role": "ON", "snr": 700.0, "offset_from_prediction_hz": 30.0, "chance": 0.11},
+        ],
+    }
+    (tmp_path / "x1" / "wander.json").write_text(json.dumps(walk))
+
+    def scan(pos, snr, ctrl):
+        return {
+            "pos": pos,
+            "role": "ON" if pos % 2 == 0 else "OFF",
+            "source": "S",
+            "track": {"snr": snr},
+            "control_windows": {"max_snr": ctrl},
+        }
+
+    b = {
+        "seed": {"seed_pos": 0},
+        "scans": [scan(0, 100.0, 4.0), scan(1, 3.0, 4.0), scan(2, 5.1, 4.7)]
+        + [scan(3, 3.9, 4.2), scan(4, 200.0, 4.4), scan(5, 3.1, 4.0)],
+    }
+    rows = site._scans(b, "x1")
+    assert "followed" not in rows[0] and "unfollowed" not in rows[0]  # the seed scan
+    assert rows[1]["followed"] == {"snr": 250, "off": -400}
+    # above its controls with under a tenth of the line: shown too
+    assert rows[2]["above"] and rows[2]["followed"] == {"snr": 470, "off": -114, "edge": True}
+    assert "holds only the edge of it" in site._followed_note(rows[2])
+    # a straight track that has the line gets no note, though the followed
+    # number, another measure, is over three times its own
+    assert rows[4]["above"] and "followed" not in rows[4] and "unfollowed" not in rows[4]
+    # an unrelated line is not unlikely here: shown, and said
+    assert rows[3]["followed"]["chance"] == 0.1
+    assert "does not rest on this scan" in site._followed_note(rows[3])
+    assert "does not rest" not in site._followed_note(rows[1])
+    # the walk stopped before row 6
+    assert rows[5]["unfollowed"]
+    assert "not followed as far as this scan" in site._followed_note(rows[5])
+    # the printed chance is at its floor (two steps of 1 in 120)
+    assert "that small or smaller" in site._d17_chance_note("x1")
+    walk["scans"][0]["chance"], walk["scans"][2]["chance"] = 0.025, 0.2
+    (tmp_path / "x1" / "wander.json").write_text(json.dumps(walk))
+    note = site._d17_chance_note("x1")
+    assert "a count, not a measurement" in note and "smaller" not in note
+    # a case with no walk that closes is as before
+    assert all("followed" not in r and "unfollowed" not in r for r in site._scans(b, "x2"))
