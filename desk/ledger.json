@@ -1210,6 +1210,17 @@
    "handed_in": "2026-12-31",
    "accepted": "2026-12-31",
    "note": "Confirmed in the telescope data: measured where you pointed (row 2, 13 Hz below the prediction) the line is there at S/N 146, and followed along its tooth it is on the 500 Hz comb in all six scans, as we found on 30 December. The closure stands."
+  },
+  {
+   "pr": 277,
+   "unit": "refute-51",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-31",
+   "accepted": "2026-12-31",
+   "note": "Confirmed: from 61 Hz below the prediction at +0.06 Hz/s, row 2 holds the line at S/N 25 (16 at the predicted place), and row 1, on the star, 18 where the page prints 2.4. The closure stands. You are right that the count at the predicted place sits near its limit and that the count along the tooth is the firmer reason; printing both is noted as a change to make."
   }
  ]
 }
