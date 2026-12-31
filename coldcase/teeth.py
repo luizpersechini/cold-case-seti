@@ -35,6 +35,17 @@ closed (0 of 320 each at a half, one, two and four teeth) and 2 of 320 at a
 quarter. A closure says the line found is a tooth like the others; it does
 not say nothing fainter hides under it.
 
+That limit is counted in middle teeth, and a ratio alone does not keep it on
+a tooth brighter than the rest: on a tooth five times the middle one, 1.15
+times leaves room for three quarters of a middle tooth (refute-40, 31
+December 2026: s3r102, a tooth 4.8 to 5.3 times the others; on made-up combs
+the rule closed a star-only tone of half a middle tooth on such a tooth six
+times of six). So 3 is asked of the difference too: the line may stand out on
+the star by at most SURPLUS_MAX of a middle tooth more than off it, at the
+predicted place and along the tooth. SURPLUS_MAX is what the ratio allows a
+tooth as bright as the middle one, EXCESS_MAX - 1; it was not fitted, the
+closures' own numbers were already known when it was written.
+
 The comb does not have to move as the line was listed to. Where it does not,
 the place the line's drift predicts in another scan is off the tooth, and 3
 asked there alone compares a gap with gaps (refute-42 and refute-43, 30
@@ -74,6 +85,9 @@ FLOOR = 1.5  # noise units: fainter teeth than this are no comb to compare with
 KIN_MIN = 8  # other places of the comb needed to say it is regular
 # fixed by tools/d18_rule.py dev
 HEIGHT, EXCESS_MAX, LOOSE_MAX, TOOTH_MIN = 0.4, 1.15, 0.05, 0.5
+# middle teeth: the most the line may stand out on the star beyond what it
+# does off it. Not fitted: what EXCESS_MAX allows an ordinary tooth
+SURPLUS_MAX = round(EXCESS_MAX - 1, 2)
 DRIFT_MAX = 0.2  # Hz/s: how far from the line's drift the comb's own is looked for
 FOLLOW = 0.25  # of a step: a tooth farther than this from where it should be is lost
 
@@ -186,7 +200,9 @@ def follow(scans, cuts, seed_pos, f0_mhz, drift, step_hz, at, usable):
                 continue
             a, b = fits[prev], fits[n]
             # where the last tooth would be at the start of this scan (Hz)
-            hz = a["fp"] * 1e6 + a["own"] + 0.5 * (a["d"] + b["d"]) * (b["dt"] - a["dt"])
+            hz = (
+                a["fp"] * 1e6 + a["own"] + 0.5 * (a["d"] + b["d"]) * (b["dt"] - a["dt"])
+            )
             want = hz - b["fp"] * 1e6
             b["own"] = _tooth(b["phase"], step_hz, want)
             if abs(b["own"] - want) > FOLLOW * step_hz:
@@ -293,6 +309,17 @@ def excess(rec, height=HEIGHT):
     return max(s["contrast"] for s in on) / max(b, 1e-3)
 
 
+def surplus(rec, height=HEIGHT):
+    """As excess, the difference and not the ratio: middle teeth by which the
+    line stands out more on the star than off it. None without both."""
+    on, off = sides(rec, height)
+    if not on or not off:
+        return None
+    return max(s["contrast"] for s in on) - float(
+        np.median([s["contrast"] for s in off])
+    )
+
+
 def own_sides(rec, height=HEIGHT, off_min=OFF_MIN):
     """(the tooth's contrasts on the star, off it), followed along the comb,
     or None where it could not be followed in every on-star scan and in
@@ -319,6 +346,14 @@ def own_excess(rec, height=HEIGHT, off_min=OFF_MIN):
     if got is None:
         return None
     return max(got[0]) / max(float(np.median(got[1])), 1e-3)
+
+
+def own_surplus(rec, height=HEIGHT, off_min=OFF_MIN):
+    """As surplus, for the line's own tooth followed from scan to scan."""
+    got = own_sides(rec, height, off_min)
+    if got is None:
+        return None
+    return max(got[0]) - float(np.median(got[1]))
 
 
 def loose(rec, height=HEIGHT, excess_max=EXCESS_MAX):
@@ -348,8 +383,10 @@ def decide(
     loose_max=LOOSE_MAX,
     tooth=TOOTH_MIN,
     off_min=OFF_MIN,
+    surplus_max=SURPLUS_MAX,
 ):
-    """Does the record meet the rule?"""
+    """Does the record meet the rule? surplus_max=None asks the ratio only,
+    as the rule did until 31 December 2026."""
     if not rec or not rec.get("step_hz"):
         return False
     on, off = sides(rec, height)
@@ -365,6 +402,11 @@ def decide(
         return False
     own = own_excess(rec, height, off_min)
     if own is None or own > excess_max:
+        return False
+    if surplus_max is not None and (
+        surplus(rec, height) > surplus_max
+        or own_surplus(rec, height, off_min) > surplus_max
+    ):
         return False
     share, n = loose(rec, height, excess_max)
     return n >= KIN_MIN and share <= loose_max
@@ -480,12 +522,53 @@ def reword(ids, say=print):
         say(f"{cid}: {text}")
 
 
+def reopen(ids, say=print):
+    """Open again the named cases that D18 closed and that no longer meet the
+    rule, measured again from the cutouts. One that still meets it is left
+    closed. By hand, on Luiz's word for each case."""
+    import time
+
+    from . import ledger
+
+    led = ledger.connect()
+    for cid in ids:
+        table = "missed" if cid.startswith("ms") else "s3_pilot"
+        row = led.execute(
+            f"select why from {table} where case_id=? and status='closed'", (cid,)
+        ).fetchone()
+        if not row or not json.loads(row[0] or "[]")[0].startswith("D18:"):
+            say(f"{cid}: not a D18 closure of a set apart from the 771")
+            continue
+        path = ROOT / "cases" / "evidence" / cid / "evidence.json"
+        rec = measure(json.loads(path.read_text()))
+        if rec is None:
+            say(f"{cid}: no seed, or a cutout is missing; left closed")
+            continue
+        if closure(rec):
+            say(f"{cid}: still meets D18, left closed")
+            continue
+        (path.parent / NAME).write_text(json.dumps(rec, indent=1))
+        led.execute(
+            f"update {table} set status='open', verdict='unresolved', why='[]', "
+            "updated=? where case_id=?",
+            (time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime()), cid),
+        )
+        led.commit()
+        say(
+            f"{cid}: open again; surplus {surplus(rec, HEIGHT):+.2f} at the predicted "
+            f"place, {own_surplus(rec, HEIGHT, OFF_MIN):+.2f} along the tooth, "
+            f"limit {SURPLUS_MAX}"
+        )
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["apply"]:
         return apply(a[1:])
     if a[:1] == ["reword"]:
         return reword(a[1:])
+    if a[:1] == ["reopen"]:
+        return reopen(a[1:])
     for cid in a:
         path = ROOT / "cases" / "evidence" / cid / "evidence.json"
         rec = measure(json.loads(path.read_text()))

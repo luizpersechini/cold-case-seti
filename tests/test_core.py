@@ -2094,3 +2094,45 @@ def test_a_followed_line_is_shown_in_every_scan_the_walk_measured(tmp_path, monk
     assert "a count, not a measurement" in note and "smaller" not in note
     # a case with no walk that closes is as before
     assert all("followed" not in r and "unfollowed" not in r for r in site._scans(b, "x2"))
+
+
+def test_d18_limits_the_difference_on_a_bright_tooth():
+    """On a tooth five times the others the ratio alone lets a star-only tone
+    of half a middle tooth through; the limit on the difference does not, and
+    a bright tooth with no tone is still closed (refute-40, s3r102)."""
+    from coldcase import teeth
+
+    def cuts(star, bright, seed=0, step=38.2):
+        rng = np.random.default_rng(seed)
+        ch, nf, nt, tsamp = 2.7939677, 4096, 16, 18.254
+        hz = (np.arange(nf) - nf // 2) * ch
+        places = [p for p in np.arange(-150, 151) * step if abs(p) < 5600]
+        scans, out = [], []
+        for pos in range(6):
+            on = pos % 2 == 0
+            data = 1 + 0.05 * rng.standard_normal((nt, nf))
+            for place in places:
+                data[:, np.argmin(np.abs(hz - place))] += bright if place == 0 else 1.0
+            if on and star:
+                data[:, nf // 2] += star
+            scans.append({"pos": pos, "role": "ON" if on else "OFF"})
+            out.append(
+                {
+                    "data": data,
+                    "fch1": 1400.0 - nf // 2 * ch * 1e-6,
+                    "foff": ch * 1e-6,
+                    "tsamp": tsamp,
+                    "tstart": 57000.0 + pos * 340 / 86400,
+                }
+            )
+        return scans, out, 0, 1400.0, 0.0
+
+    assert teeth.SURPLUS_MAX == 0.15
+    bare = teeth.measure_cuts(*cuts(0.0, 5.0))
+    assert teeth.decide(bare) and abs(teeth.surplus(bare)) < 0.1
+    half = teeth.measure_cuts(*cuts(0.5, 5.0))
+    assert teeth.decide(half, surplus_max=None)  # the ratio alone: 5.5 / 5 = 1.1
+    assert teeth.surplus(half) > 0.3 and teeth.own_surplus(half) > 0.3
+    assert not teeth.decide(half)
+    # an ordinary tooth: the ratio already refuses it
+    assert not teeth.decide(teeth.measure_cuts(*cuts(0.5, 1.0)), surplus_max=None)

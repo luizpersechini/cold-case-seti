@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,549 discarded signals examined: 504 shown to be local, 567 bursts, 171 not found again, 305 still open."></a>
+  <a href="https://coldcaseseti.org"><img src="docs/img/banner.png" width="820" alt="Cold Case: a second look at the signals a search for extraterrestrial technology threw away. 1,549 discarded signals examined: 503 shown to be local, 567 bursts, 171 not found again, 306 still open."></a>
 </p>
 
 <p align="center">
@@ -26,11 +26,11 @@ time, like cold cases. Each is measured again in the raw files, and closed
 only when a written rule explains it. Every case has a public page with the
 plot and the reason.
 
-| 1,549                                     | 1,242                           | 305                                       | 4                                                                                       |
+| 1,549                                     | 1,241                           | 306                                       | 5                                                                                       |
 | :---------------------------------------- | :------------------------------ | :---------------------------------------- | :-------------------------------------------------------------------------------------- |
-| discarded signals examined, in four sets  | explained, each by a named rule | still open: not explained by these checks | of these pass our stricter written test; we read all four as most likely local        |
+| discarded signals examined, in four sets  | explained, each by a named rule | still open: not explained by these checks | of these pass our stricter written test; we read all five as most likely local        |
 
-<sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 30 December 2026. The site always has the current ones.</sub>
+<sub>Counts as on [coldcaseseti.org](https://coldcaseseti.org) on 31 December 2026. The site always has the current ones.</sub>
 
 ## Three ways in
 
@@ -98,12 +98,12 @@ five other lines exactly where harmonics of one oscillator would sit.
   again.
 - None of the 771 passes our stricter written test: a line 1.5 above its
   strongest control in all three on-star scans and in no off-star scan,
-  which the way they were picked largely rules out. Thirteen other signals
-  do pass it: four in the [second set](https://coldcaseseti.org/second/),
+  which the way they were picked largely rules out. Fourteen other signals
+  do pass it: five in the [second set](https://coldcaseseti.org/second/),
   and nine among the survey's own follow-up list, another search's signals
   and a small extra draw. They stay open and listed; none is put forward as
-  a transmitter. Three of the four of the second set show a line at the
-  predicted place off the star, and we read all four as most likely local.
+  a transmitter. Four of the five of the second set show a line at the
+  predicted place off the star, and we read all five as most likely local.
 - Of the 771, the hardest one to explain is toward HIP36357 at
   2051.617 MHz; its frequency times 240/221 lands on 2228.00007 MHz, a lead
   toward a spacecraft uplink.

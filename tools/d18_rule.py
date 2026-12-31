@@ -23,11 +23,18 @@ right closures: the power.
          counts, with OPEN_TIMES times as many places in each window. The
          open events' own records are not kept or printed
 
+  strong the same windows of open events, with the place made a bright
+         tooth first: a line STRONG times the middle tooth of each scan is
+         added there in all six scans, on the star and off it, as a local
+         line would be (s3r102 is such a tooth, about five times the others;
+         refute-40). Then the tones are planted on the star only, as above.
+         Asked: no tone of half a middle tooth or more is closed
+
 Tones fainter than the teeth are scored too and reported, not asked to pass:
 no check of six scans can tell a star's tone from the tooth it hides under.
 The tone's place and drift are given, not searched for.
 
-usage: python tools/d18_rule.py dev|test|open
+usage: python tools/d18_rule.py dev|test|open|strong
 """
 
 import itertools
@@ -54,6 +61,7 @@ EV = ROOT / "cases" / "evidence"
 HOSTS = 4  # places of the comb tried in each window
 OPEN_TIMES = 4  # times as many in the windows of open events
 RHOS = (0.25, 0.5, 1.0, 2.0, 4.0)
+STRONG = (2, 5, 10)  # times the middle tooth: the bright teeth of `strong`
 ASKED = ("tone x1", "tone x2", "tone x4", "tone S/N bright", "sky")
 WRONG_MAX = 0.005
 LOOSE = 0.2  # height at which a window counts as holding a comb at all
@@ -72,7 +80,7 @@ def items(which):
         json.loads((ROOT / "site_data" / f"{n}.json").read_text())["cases"]
         for n in ("ledger", "second", "third")
     ]
-    if which == "open":
+    if which in ("open", "strong"):
         led = sqlite3.connect(
             f"file:{ROOT / 'cases' / 'ledger.sqlite'}?mode=ro", uri=True
         )
@@ -81,8 +89,8 @@ def items(which):
             for r in led.execute("select case_id from missed where status = 'open'")
         ]
         return [
-            ("open", c["id"]) for s in sets for c in s if c.get("status") == "open"
-        ] + [("open", i) for i in ms]
+            (which, c["id"]) for s in sets for c in s if c.get("status") == "open"
+        ] + [(which, i) for i in ms]
     out = [j for j in null_items("dev") if j[0] == "sky"]
     seen = set()
     for s in sets:
@@ -96,11 +104,21 @@ def items(which):
 
 def plant(scans, cuts, i, fn, drift, amp):
     """Add a tone to the on-star scans: amp noise units of the time average
-    (the units of teeth.contrast), at fn at the start of scan i."""
+    (the units of teeth.contrast), at fn at the start of scan i. With amp a
+    dict {scan position: units}, a local line: added to each scan named, on
+    the star or off it."""
     t0 = cuts[i]["tstart"]
     for s, c in zip(scans, cuts):
-        if s["role"] != "ON" or "error" in c:
+        if "error" in c:
             continue
+        if isinstance(amp, dict):
+            a = amp.get(s["pos"])
+            if not a:
+                continue
+        elif s["role"] != "ON":
+            continue
+        else:
+            a = amp
         data = c["data"]
         bp = np.clip(dd.bandpass(data.mean(axis=0), 257), 1e-30, None)
         flat = data / bp
@@ -112,7 +130,7 @@ def plant(scans, cuts, i, fn, drift, amp):
         for r in range(data.shape[0]):
             k = i0 + int(round(drift * (r + 0.5) * c["tsamp"] / foff))
             if 0 <= k < data.shape[1]:
-                data[r, k] += amp * mad * bp[k]
+                data[r, k] += a * mad * bp[k]
 
 
 def hosts(cut, f0, drift, step_hz, rng, most=HOSTS):
@@ -145,7 +163,8 @@ def one(job):
         scans, cuts, _ = got
         pos, f0, d = seed["seed_pos"], seed["freq_mhz"], seed["drift"]
         r = teeth.measure_cuts(scans, cuts, pos, f0, d)
-        out = [] if kind == "open" else [("sky" if kind == "sky" else "event", cid, r)]
+        hidden = kind in ("open", "strong")
+        out = [] if hidden else [("sky" if kind == "sky" else "event", cid, r)]
         if kind == "sky" or not r["step_hz"]:
             return out
         if len(teeth.sides(r, LOOSE)[1]) < teeth.OFF_MIN:
@@ -160,12 +179,27 @@ def one(job):
                 if x is not None:
                     c["data"] = x.copy()
 
-        most = HOSTS * (OPEN_TIMES if kind == "open" else 1)
+        most = HOSTS * (OPEN_TIMES if hidden else 1)
         for fn in hosts(cuts[i], f0, d, r["step_hz"], rng, most):
             bare = teeth.measure_cuts(scans, cuts, pos, fn, d)
             # the middle tooth of the event's own scan, about this place
             bright = next((s["teeth"] for s in bare["scans"] if s["pos"] == pos), None)
             if bright is None:
+                continue
+            if kind == "strong":
+                # the middle tooth of each scan that holds a comb about here
+                mid = {s["pos"]: s["teeth"] for s in bare["scans"] if s.get("teeth")}
+                for k in STRONG:
+                    local = {p_: (k - 1) * t for p_, t in mid.items()}
+                    for rho in (0, *RHOS):
+                        fresh()
+                        plant(scans, cuts, i, fn, d, local)
+                        if rho:
+                            plant(scans, cuts, i, fn, d, rho * bright)
+                        got = teeth.measure_cuts(scans, cuts, pos, fn, d)
+                        name = f"x{k} tone x{rho:g}" if rho else f"x{k} tooth"
+                        out.append((name, cid, got))
+                fresh()
                 continue
             out.append(("tooth", cid, bare))
             for rho in RHOS:
@@ -214,11 +248,13 @@ def pick(rows):
 def table(rows, **g):
     kinds = ["event", "tooth"] + [f"tone x{r:g}" for r in RHOS]
     kinds += ["tone S/N faint", "tone S/N bright", "sky"]
+    for k in STRONG:
+        kinds += [f"x{k} tooth"] + [f"x{k} tone x{r:g}" for r in RHOS]
     for k in kinds:
         c, n = rate(rows, k, **g)
         if n:
             wins = len({cid for kk, cid, _ in rows if kk == k})
-            print(f"  {k:10} closed {wilson(c, n)}  in {wins} windows or signals")
+            print(f"  {k:16} closed {wilson(c, n)}  in {wins} windows or signals")
 
 
 def main():
@@ -247,6 +283,9 @@ def main():
             table(rows, **g)
     print("with the limits written in teeth.py:")
     table(rows)
+    if which == "strong":
+        print("with the ratio alone, as the rule was until 31 December 2026:")
+        table(rows, surplus_max=None)
 
 
 if __name__ == "__main__":

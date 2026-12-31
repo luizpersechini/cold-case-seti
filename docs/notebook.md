@@ -3072,3 +3072,70 @@ Count, from an export to a temporary folder set beside the published files:
 notes (13 of them the edge kind, 1 with its chance said) and 59 "not followed"
 notes. Nothing else in the data files differs. The 82 cases with a stored walk
 that closes are all closed cases, so no open page shows any of this.
+
+## D18 also limits the difference (31 December)
+
+After refute-40 the rule asks one thing more (coldcase/teeth.py): the line may
+stand out on the star by at most 0.15 of a middle tooth more than off it, at
+the predicted place and along the followed tooth. 0.15 is what the ratio of
+1.15 allows a tooth as bright as the middle one; it was not fitted, the
+closures' numbers were already known. `decide(rec, surplus_max=None)` is the
+rule as it was.
+
+The ten closures measured again from the cutouts (same numbers as stored):
+nine still meet the rule, with a surplus of +0.13 or less; s3r102 does not
+(+0.27 at the predicted place and along the tooth). Nothing was reopened by
+this step.
+
+The records of the tests of 30 December scored again, ratio alone against
+ratio and difference: events closed as local that the rule catches 32 and 18
+of 487; bare places of local combs 108 and 101 of 621; bare places of the
+combs of open signals 143 and 143 of 320; tones of half a middle tooth wrongly
+closed in local windows 6 and 0 of 621, of a quarter 17 and 4; of a quarter on
+open combs 2 and 0 of 320. No planted sky signal was closed by either (0 of
+1,110 and 0 of 1,105).
+
+New test, run once (`tools/d18_rule.py strong`, 265 open signals, 12 windows
+that hold a comb, 144 places): the place is first made a bright tooth, a line
+2, 5 or 10 times the middle tooth of each scan added in all six scans, then
+tones are planted on the star only. With the difference asked: 0 of 144 closed
+at every strength of tone (a quarter, a half, one, two and four middle teeth)
+on each of the three kinds of tooth. The bar was no closure at half a tooth or
+more: met, 0 of 1,728.
+
+What the same run says of the rule as it was, which must be said beside it:
+with the ratio alone it also closed no tone of half a tooth or more (0 of
+1,728), and of a quarter only on the tenfold tooth, 7 of 144. So on the combs
+of open signals the weakness refute-40 showed on made-up, perfectly even combs
+did not appear at half a tooth: real teeth change from scan to scan, and a
+tone of half the middle tooth of one scan is more than half in another. The
+arithmetic for a comb as even as s3r102's own stands all the same (its tooth
+is 4.84 to 5.31 times the middle one in all six scans). The cost of asking the
+difference is in the bright teeth with nothing planted: closed 14, 16 and 16
+of 144 by the ratio alone, 11, 4 and 2 with the difference. Twelve windows are
+few; the earlier open test had 25, and comb signals closed since then left the
+list.
+One caution on that cost: the test adds its bright line with the drift the
+line was listed at, not the comb's own, so where the comb drifts by itself the
+added line leaves the followed tooth, and the tooth's surplus then comes from
+the test's own making (up to +0.77 along the tooth among the places the ratio
+closed, against +0.15 at most at the predicted place). The count on real
+events, 32 against 18, has no such fault.
+
+Luiz, the same day: keep the repair and reopen s3r102. Done with
+`python -m coldcase.teeth reopen ID...` (new; it measures the named D18
+closures again and opens only those that no longer meet the rule): s3r102 is
+open again (surplus +0.27 at the predicted place and along the tooth), the
+other nine were left closed. Ledger before:
+`cases/d18_2026-12-31/ledger_before_reopen.sqlite`; the stored record as it
+was, `cases/d18_2026-12-31/s3r102_teeth_before.json`. The reasons of the nine
+were not reworded: each prints the tooth's brightness on the star and off it,
+and the difference the rule now limits is the one between those two numbers.
+Counts: second set 266 closed and 21 open; all four sets 1,241 closed and 306
+open; five open signals meet the stricter written test again, s3r102 among
+them. The numbers on the rules page are those of the repaired rule, scored
+from the stored records of 30 December: on the combs of open signals 0 of 320
+at a quarter, a half, one, two and four middle teeth, and 22 of 320 tones of
+the usual test strength (25 by the ratio alone). The page of s3r102, the rules
+page, the errors page and the home page say what happened. Not remade: the
+Desk units, where scout-100 and scout-06 still describe s3r102 as it was.
