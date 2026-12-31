@@ -3139,3 +3139,40 @@ at a quarter, a half, one, two and four middle teeth, and 22 of 320 tones of
 the usual test strength (25 by the ratio alone). The page of s3r102, the rules
 page, the errors page and the home page say what happened. Not remade: the
 Desk units, where scout-100 and scout-06 still describe s3r102 as it was.
+
+## q00064 reopened by hand: D8's comparison is void in its scan (31 December)
+
+A Desk hand-in (refute-53, pull request 279, @ivolunu-rgb) disputed the
+closure of q00064 (HIP49973, 1637.561927 MHz), closed on 23 November by D8:
+its companion at 1637.580088 MHz, q00059, rises and falls with it and is a
+burst by D4. Read from the plot, the hand-in said short flashes light the
+whole width of the scan, so any two places rise together. Measured in the
+cutouts (`cases/d8_2026-12-31/check_corr.py`, read-only): in the seed scan
+(row 5, on the star) the middle of all channels rises by 4.8, 1.9 and 12.6
+noise units in samples 1, 9 and 11, and of 1,151 other places at the event's
+drift every one follows the event at 0.5 or more (CORR_MIN), the middle one
+at 0.96. With each sample set to its own middle and spread, 14% of places
+reach 0.5, and the line stays: 3 or more in ten of the sixteen samples, 3.6
+on average along the track, where 9 of the 1,151 places do as well. The same
+flashes are in rows 2, 3, 4 and 6, on the star and off it.
+
+With Luiz's ok the case is open again, by hand as q00613 was: a triage
+verdict that says so, and queue status open_member of q00060, the open event
+of the same scan (`runner.make_families` puts q00060, q00063 and q00064 in
+one family). Ledger before: `cases/d8_2026-12-31/ledger_before_q00064.sqlite`.
+D8 is not changed: `triage.decide_case("q00064")` still returns the closure,
+so a recheck would close it again; do not apply that until the rule compares
+the lines with the flashes taken out. That needs a spec, and
+coldcase/triage.py is not edited while the blind search runs. The other two
+closures by D8 measured the same way: q00767, 3.8% of other places reach 0.5
+(companion at 0.61); s3r236, 4.7% (companions at 0.74 to 0.93). They stand.
+Counts: 600 of the 771 closed, 169 signals open in 128 events; all four sets
+1,240 closed and 307 open.
+
+Seen through the same hand-ins: q00766 (open) and q00767 (closed by D8) sit
+on one comb of 499.9 Hz that stands in all six scans and leaves the predicted
+place, by 11 to 77 Hz and by 7 to 45 Hz (refute-54, pull request 280). D18
+does not close q00766: in the scan it was found in it is eight times its
+neighbours on the comb. And the comb of s3r102 has a step of 38.157 to
+38.175 Hz in our six scans, mean 38.167 (scout-100, pull request 281), so a
+10 MHz clock divided by 2^18, 38.147 Hz, is below every one of them.

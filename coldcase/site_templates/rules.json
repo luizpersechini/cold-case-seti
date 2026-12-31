@@ -54,8 +54,9 @@
   "id": "D8",
   "name": "An explained companion",
   "plain": "A line that rises and falls with the event is itself explained.",
-  "closed": 2,
-  "tested": "inherits the companion's rule"
+  "closed": 1,
+  "closed_note": "1 more in the second set",
+  "tested": "inherits the companion's rule. Where flashes light the whole window in a few time samples, every place rises and falls with every other, and the comparison says nothing; one closure that rested on such a scan was reopened on 31 December 2026"
  },
  {
   "id": "D9",

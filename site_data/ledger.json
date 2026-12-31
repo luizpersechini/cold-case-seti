@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "totals": {
   "examined": 771,
   "open_events": 128,
-  "open_signals": 168,
-  "closed": 601,
+  "open_signals": 169,
+  "closed": 600,
   "no_data": 2,
   "local": 125,
-  "burst": 363,
+  "burst": 362,
   "none": 113
  },
  "open_order": [
@@ -4967,6 +4967,7 @@
    ],
    "rfi_signs": [],
    "members": [
+    "q00064",
     "q00063"
    ],
    "detail": {
@@ -5339,16 +5340,54 @@
    ],
    "others_1khz": 0,
    "others_10khz": 2,
-   "status": "closed",
-   "kind": "burst",
-   "verdict": "not_a_tone",
-   "why": [
-    "D8: its companion at 1637.580088 MHz, which rises and falls with it, is itself closed: D4: 62% of the track's power is in one time sample"
-   ],
-   "rule": "D8",
-   "repeat": "absent in 1 other observation (1 with on-star scans only)",
-   "session": "absent toward other stars in 5 scans within 30 minutes",
-   "satellites": "closest payload COSMOS 2481 at 1.08 deg, +15 s from the peak; a pass this close in 12% of other times that night"
+   "status": "member",
+   "parent": "q00060",
+   "detail": {
+    "allocation": [
+     {
+      "lo": 1626.5,
+      "hi": 1660.5,
+      "kind": "sat_up",
+      "service": "Mobile satellite uplink"
+     }
+    ],
+    "share_of_full_snr": 1.16,
+    "satellite": {
+     "name": "COSMOS 2481",
+     "separation_deg": 1.08,
+     "seconds_from_peak": 15.0,
+     "in_window": true,
+     "share_this_close": 0.125,
+     "geo_belt_deg": 12.71
+    },
+    "controls": [
+     32,
+     46
+    ],
+    "repeat": {
+     "outcome": "absent",
+     "days_counted": 1,
+     "days_matched": 0
+    },
+    "session": {
+     "outcome": "absent",
+     "scans_counted": 5,
+     "scans_matched": 0
+    },
+    "source": {
+     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_70932_HIP49973_0030.gpuspec.0000.h5",
+     "scan": 5,
+     "chan_hz": 2.794,
+     "tsamp_s": 18.254,
+     "n_time": 16,
+     "catalogue_freq_mhz": 1637.561927,
+     "catalogue_drift": 0.535723,
+     "ra_deg": 153.033966,
+     "dec_deg": -18.617795,
+     "header_dec_deg": -18.6178,
+     "hit_snr": 26.82
+    }
+   }
   },
   {
    "id": "q00065",
