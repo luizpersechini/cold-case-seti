@@ -1232,6 +1232,17 @@
    "handed_in": "2026-12-31",
    "accepted": "2026-12-31",
    "note": "Confirmed: at the predicted place the line reads S/N 57, 64 and 55 in rows 2, 3 and 4, an ordinary tooth (in row 4, 15 of 46 control windows are as strong or stronger). The closure stands."
+  },
+  {
+   "pr": 279,
+   "unit": "refute-53",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-31",
+   "accepted": "2026-12-31",
+   "note": "Confirmed in the telescope data, and you are right. In row 5 three samples light the whole window (the middle of all channels rises by 5, 2 and 13 noise units), and every one of 1,151 other places we tried follows the event at 0.5 or more (middle 0.96): \"rises and falls with it\" says nothing in this scan. With each sample set to its own noise level the thin line stays (3.6 on average along the track; 9 of 1,151 places as strong). The reason does not carry the closure. The other two closures by D8 do not have this fault (4% and 5% of places reach 0.5)."
   }
  ]
 }
