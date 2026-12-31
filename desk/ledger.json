@@ -1243,6 +1243,17 @@
    "handed_in": "2026-12-31",
    "accepted": "2026-12-31",
    "note": "Confirmed in the telescope data, and you are right. In row 5 three samples light the whole window (the middle of all channels rises by 5, 2 and 13 noise units), and every one of 1,151 other places we tried follows the event at 0.5 or more (middle 0.96): \"rises and falls with it\" says nothing in this scan. With each sample set to its own noise level the thin line stays (3.6 on average along the track; 9 of 1,151 places as strong). The reason does not carry the closure. The other two closures by D8 do not have this fault (4% and 5% of places reach 0.5)."
+  },
+  {
+   "pr": 280,
+   "unit": "refute-54",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-31",
+   "accepted": "2026-12-31",
+   "note": "Confirmed: both lines sit on a comb of 499.9 Hz that stands in all six scans and leaves the prediction, by 7 to 45 Hz for q00767 and 11 to 77 Hz for q00766 (you read 8 to 46 and about 75). The closure of q00767 stands, and its companion does follow it (0.61, where 4% of other places reach 0.5). D18 does not close q00766 as it is: in the scan it was found in it is eight times its neighbours on the comb. The link between the two is new to us."
   }
  ]
 }
