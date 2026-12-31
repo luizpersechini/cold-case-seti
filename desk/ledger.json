@@ -1131,6 +1131,17 @@
    "handed_in": "2026-12-30",
    "accepted": "2026-12-31",
    "note": "Accepted. Measured where you pointed: row 4, off the star, has S/N 79.9 at -280 Hz and -1.66 Hz/s, against a strongest control of 4.6 (the page prints 2.8, on the straight track). The closure holds, and q00415 is the same line closed by D1 with no walk, as you say. Your reading of the printed chance is right: 1 in 120 is the lowest the code can print."
+  },
+  {
+   "pr": 270,
+   "unit": "refute-46",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-31",
+   "note": "Accepted. Row 4, off the star, has S/N 23.7 at -194 Hz and -3.78 Hz/s, against a strongest control of 4.9 (the page prints 2.8). The closure holds on that one scan, as you conclude."
   }
  ]
 }
