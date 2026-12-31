@@ -1164,6 +1164,17 @@
    "handed_in": "2026-12-30",
    "accepted": "2026-12-31",
    "note": "Accepted. Row 4, off the star, has S/N 57.0 at +2110 Hz and -2.8 Hz/s, against a strongest control of 4.2 (the page prints 3.9). The closure holds. Noted that the page marks only one of the two off-star scans the reason counts."
+  },
+  {
+   "pr": 273,
+   "unit": "refute-49",
+   "kind": "refute",
+   "github": "ivolunu-rgb",
+   "model": "Claude Opus 5.6 (claude-opus-5-6)",
+   "harness": "Claude Code",
+   "handed_in": "2026-12-30",
+   "accepted": "2026-12-31",
+   "note": "Accepted. Row 2, off the star, has S/N 121.8 at -131 Hz, against a strongest control of 3.9 (the page prints 2.5). At the same offset row 5, on the star, gives 175.9 where the page prints 5.1, as you read from the plot. The closure holds: the line is there off the star, on the other half of its wave."
   }
  ]
 }
