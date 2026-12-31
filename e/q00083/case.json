@@ -68,10 +68,8 @@
  "session": "absent toward other stars in 5 scans within 30 minutes",
  "satellites": "closest payload MOLNIYA 1-71 at 3.295 deg, -39 s from the peak; a pass this close in 64% of other times that night",
  "probe": null,
- "companions": "5 of 5 lead(s) rise and fall with it: 1644.825035 MHz (r = 0.93, itself open); 1644.819436 MHz (r = 0.93, itself open); 1644.822797 MHz (r = 0.89, itself open); 1644.816069 MHz (r = 0.87, itself open); 1644.827273 MHz (r = 0.92, itself open)",
- "flags": [
-  "with two lines that rise and fall with it, it forms three lines spaced equally to within 10 Hz (11.204 and 11.198 kHz apart): a carrier and its sidebands"
- ],
+ "companions": "5 lead(s) measured; none rises and falls with it",
+ "flags": [],
  "rfi_signs": [],
  "members": [
   "q00086",

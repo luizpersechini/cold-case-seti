@@ -68,10 +68,8 @@
  "session": "no other star observed within 30 minutes",
  "satellites": "closest payload TRANSIT 5B-2 at 3.504 deg, -1 s from the peak; a pass this close in 55% of other times that night",
  "probe": null,
- "companions": "1 of 5 lead(s) rise and fall with it: 1641.801051 MHz (r = 0.81, itself open)",
- "flags": [
-  "1 line(s) elsewhere in the band rise and fall with it: 1641.801051 MHz (r = 0.81)"
- ],
+ "companions": "5 lead(s) measured; none rises and falls with it; 1 of them follows it in the scan it was found in and was not read in the other five",
+ "flags": [],
  "rfi_signs": [],
  "members": [],
  "detail": {

@@ -68,7 +68,7 @@
  "session": "absent toward other stars in 5 scans within 30 minutes",
  "satellites": "closest payload YAOGAN-22 at 1.025 deg, +11 s from the peak; a pass this close in 28% of other times that night",
  "probe": null,
- "companions": "5 lead(s) measured; none rises and falls with it",
+ "companions": "5 lead(s) measured; none rises and falls with it; 1 of them follows it in the scan it was found in and was not read in the other five",
  "flags": [],
  "rfi_signs": [],
  "members": [],
