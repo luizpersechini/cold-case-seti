@@ -3019,3 +3019,22 @@ open. The commands that close by hand (`teeth`, `wander`, `gpscode` and with it
 `hitcomb`) write to the table of the set a case belongs to (`wander.TABLE`);
 until now they wrote to `s3_pilot` whatever the case. Ledger before:
 `cases/d18_2026-12-30/ledger_before_ms.sqlite`.
+
+## How much D18 leaves on a bright tooth (31 December)
+
+A Desk hand-in (refute-40, pull request 274, @ivolunu-rgb) tried to break the
+closure of s3r102 and found that it holds, but that the rule's tested limit
+does not apply to it. D18 compares the line with the middle tooth of its comb
+and allows 1.15 times more on the star than off it. s3r102 is a tooth 4.8 to
+5.3 times the middle one in all six scans (cases/evidence/s3r102/teeth.json),
+so the same ratio leaves room for a star-only tone of about 0.15 x 5 = three
+quarters of a middle tooth. Repeated with coldcase/teeth.py on made-up combs
+of 38.2 Hz, six noise draws each: on an ordinary tooth the rule closed 6 of 6
+with no tone and 0 of 6 with a tone of 0.25, 0.5, 0.75, 1 and 1.5 middle
+teeth; on a tooth five times the others it closed 6 of 6 with no tone, with
+0.25 and with 0.5, and 0 of 6 from 0.75 up. The other nine lines D18 has
+closed are 0.94 to 1.38 times the middle tooth. Nothing was reopened and the
+rule was not changed: the page of s3r102 and the rules page now say what the
+limit is for a bright tooth. A repair would limit the difference of the
+contrasts as well as their ratio; not built.
+
