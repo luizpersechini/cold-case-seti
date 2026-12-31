@@ -1,0 +1,114 @@
+{
+ "id": "q00064",
+ "star": "HIP49973",
+ "freq": 1637.561928,
+ "drift": -0.5262,
+ "found_again": true,
+ "mjd": 57927.820972222224,
+ "band": "L",
+ "strongest": 6.8,
+ "scans": [
+  {
+   "n": 1,
+   "role": "ON",
+   "source": "HIP49973",
+   "snr": 3.2,
+   "ctrl": 5.0,
+   "above": false
+  },
+  {
+   "n": 2,
+   "role": "OFF",
+   "source": "HIP49258",
+   "snr": 3.8,
+   "ctrl": 6.4,
+   "above": false
+  },
+  {
+   "n": 3,
+   "role": "ON",
+   "source": "HIP49973",
+   "snr": 2.5,
+   "ctrl": 5.6,
+   "above": false
+  },
+  {
+   "n": 4,
+   "role": "OFF",
+   "source": "HIP49444",
+   "snr": 3.9,
+   "ctrl": 6.3,
+   "above": false
+  },
+  {
+   "n": 5,
+   "role": "ON",
+   "source": "HIP49973",
+   "snr": 6.8,
+   "ctrl": 6.7,
+   "above": true
+  },
+  {
+   "n": 6,
+   "role": "OFF",
+   "source": "HIP49512",
+   "snr": 3.2,
+   "ctrl": 4.4,
+   "above": false
+  }
+ ],
+ "off_summed": [
+  11.0,
+  14.7
+ ],
+ "others_1khz": 0,
+ "others_10khz": 2,
+ "status": "member",
+ "parent": "q00060",
+ "detail": {
+  "allocation": [
+   {
+    "lo": 1626.5,
+    "hi": 1660.5,
+    "kind": "sat_up",
+    "service": "Mobile satellite uplink"
+   }
+  ],
+  "share_of_full_snr": 1.16,
+  "satellite": {
+   "name": "COSMOS 2481",
+   "separation_deg": 1.08,
+   "seconds_from_peak": 15.0,
+   "in_window": true,
+   "share_this_close": 0.125,
+   "geo_belt_deg": 12.71
+  },
+  "controls": [
+   32,
+   46
+  ],
+  "repeat": {
+   "outcome": "absent",
+   "days_counted": 1,
+   "days_matched": 0
+  },
+  "session": {
+   "outcome": "absent",
+   "scans_counted": 5,
+   "scans_matched": 0
+  },
+  "source": {
+   "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_85/holding/spliced_blc1011121314151617_guppi_57927_70932_HIP49973_0030.gpuspec.0000.h5",
+   "scan": 5,
+   "chan_hz": 2.794,
+   "tsamp_s": 18.254,
+   "n_time": 16,
+   "catalogue_freq_mhz": 1637.561927,
+   "catalogue_drift": 0.535723,
+   "ra_deg": 153.033966,
+   "dec_deg": -18.617795,
+   "header_dec_deg": -18.6178,
+   "hit_snr": 26.82
+  }
+ }
+}

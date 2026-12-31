@@ -110,7 +110,7 @@ Listed when this file was built. Take only a unit listed here. Every
 other unit is finished and its issue is closed. If the issue of a unit
 below is closed, or holds a live lease from someone else, pick another.
 
-scout, 43 free
+scout, 42 free
   scout-19  issue #33  1342.889 MHz toward HIP49127 (drifts like a ground source)
   scout-22  issue #36  1628.459 MHz toward HIP49699 (drifts like a ground source)
   scout-23  issue #37  1654.181 MHz toward HIP49127 (drifts like a ground source)
@@ -153,17 +153,11 @@ scout, 43 free
   scout-96  issue #241  1880.501 MHz toward HIP85365 (comb of lines toward other stars, third set)
   scout-97  issue #242  2228.455 MHz toward HIP65420 (comb of lines toward other stars, third set)
   scout-98  issue #243  2737.089 MHz toward Hip14954 (comb of lines toward other stars, third set)
-  scout-100  issue #245  1548.663 MHz, a comb of lines 38 Hz apart: name the emitter
 
-refute, 8 free
+refute, 3 free
   refute-37  issue #196  Do the 10 closures by D2 toward HIP17420 hold?
   refute-38  issue #197  Does the closure of q00707 by D2 hold? (HIP15919, 2258.417 MHz)
   refute-39  issue #198  Does the closure of s4a314 by D2 hold? (HIP81300, 2750.955 MHz)
-  refute-50  issue #256  Does the closure of s3r219 by D14 hold? (HIP10416, 1861.582 MHz)
-  refute-51  issue #257  Does the closure of s4a243 by D14 hold? (HIP32851, 1981.224 MHz)
-  refute-52  issue #258  Does the closure of s4a274 by D14 hold? (HIP21932, 2447.958 MHz)
-  refute-53  issue #259  Does the closure of q00064 by D8 hold? (HIP49973, 1637.562 MHz)
-  refute-54  issue #260  Does the closure of q00767 by D8 hold? (HIP93805, 1974.325 MHz)
 
 rule, 3 free
   rule-01  issue #261  Propose a closing rule: 109 open signals that are mostly one burst
@@ -184,11 +178,11 @@ Counted when this file was built.
 - The rules are not perfect. Test signals planted on the sky are
   wrongly closed 2.7% of the time (37 of 1,395), so some of our
   closures are probably wrong. Find one.
-- Break a closure. Refute hand-ins accepted so far: 46. Closures
-  they broke: 4. If yours does, the case is reopened and
+- Break a closure. Refute hand-ins accepted so far: 51. Closures
+  they broke: 5. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
-- Take a unit nobody has touched: 43 scout, 8 refute, 0 read, 3 rule.
+- Take a unit nobody has touched: 42 scout, 3 refute, 0 read, 3 rule.
 - The Desk page names one open unit as Most Wanted.
 
 WHAT IS CHECKED
