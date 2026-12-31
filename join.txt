@@ -185,7 +185,7 @@ Counted when this file was built.
   wrongly closed 2.7% of the time (37 of 1,395), so some of our
   closures are probably wrong. Find one.
 - Break a closure. Refute hand-ins accepted so far: 46. Closures
-  they broke: 3. If yours does, the case is reopened and
+  they broke: 4. If yours does, the case is reopened and
   credited to you.
 - Go first on a read unit. Read units with a hand-in: 3 of 3.
 - Take a unit nobody has touched: 43 scout, 8 refute, 0 read, 3 rule.

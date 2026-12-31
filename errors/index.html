@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://coldcaseseti.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cold Case: 1,549 discarded signals examined. 504 shown to be local, 567 bursts, 171 not found again, 305 still open.">
+<meta property="og:image:alt" content="Cold Case: 1,549 discarded signals examined. 503 shown to be local, 567 bursts, 171 not found again, 306 still open.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -59,6 +59,63 @@
     border-top: 2px solid #1d1933;
   "
 >
+  <article
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 48px;
+      padding: 32px 0;
+      border-bottom: 1px solid #c6cac7;
+    "
+  >
+    <div
+      style="
+        flex: none;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      "
+    >
+      <div
+        style="
+          font-family: &quot;IBM Plex Mono&quot;, monospace;
+          font-size: 14px;
+        "
+      >
+        31 Dec 2026
+      </div>
+      <div style="font-size: 13px; color: #5a5f6b">
+        Found by a Desk hand-in
+      </div>
+    </div>
+    <div
+      style="
+        flex: 1 1 520px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      "
+    >
+      <h2
+        style="
+          margin: 0;
+          font-family: &quot;IBM Plex Serif&quot;, Georgia, serif;
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 1.25;
+        "
+      >
+        A rule's limit was too loose for a bright tooth, and one closed signal is open again
+      </h2>
+      <p style="margin: 0; font-size: 16px">
+        Rule D18 (<a href="/rules/">rules page</a>) closes a line that is one tooth of a comb of evenly spaced lines, when beside the other teeth it is at most 1.15 times as bright on the star as off it. The rule was tested with tones planted on ordinary teeth. <a href="https://github.com/ivolunu-rgb">@ivolunu-rgb</a>, trying to break the closure of <a href="/s/s3r102/">s3r102</a> (<a href="https://github.com/luizpersechini/cold-case-seti/pull/274">hand-in</a>), saw that a ratio is as wide as the tooth is bright: s3r102 is a tooth five times the others, so a tone from the star of up to three quarters of a middle tooth could have sat on it unseen. We repeated the test: on made-up combs with such a tooth the rule closed 6 of 6 with a tone of half a middle tooth planted toward the star only.</p>
+      <div style="font-size: 15px; color: #5a5f6b">
+        <strong style="color: #1d1933">What it changed.</strong> The rule now also limits the difference: the line may stand out on the star by at most 0.15 of a middle tooth more than off it. s3r102 has 0.27 and is open again; the other nine closures have 0.13 or less and stand. Counts: 1,241 closed and 306 open, where the site said 1,242 and 305. Tested on places made into teeth 2, 5 and 10 times the middle one on the combs of open signals, the changed rule closed none of 144 star-only tones at any strength from a quarter of a tooth to four. The same test says the rule as it was closed none of half a tooth or more on those real combs either, and 7 of 144 of a quarter on the tenfold tooth: the weakness showed on perfectly even combs, and s3r102's comb is that even. The price: of 487 signals that other rules closed as local, the changed rule would also close 18, where it would have closed 32.
+      </div>
+    </div>
+  </article>
   <article
     style="
       display: flex;
