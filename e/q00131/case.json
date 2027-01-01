@@ -63,8 +63,23 @@
  ],
  "others_1khz": 0,
  "others_10khz": 4,
- "status": "member",
- "parent": "q00134",
+ "status": "open",
+ "repeat": "not checked",
+ "session": "not checked",
+ "satellites": "closest payload OPS 8314 (2) at 6.349 deg, +39 s from the peak; a pass this close in 54% of other times that night",
+ "probe": null,
+ "companions": "not measured",
+ "flags": [
+  "58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.52 against 15.56)",
+  "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+ ],
+ "rfi_signs": [
+  "satellite band"
+ ],
+ "members": [
+  "q00133",
+  "q00132"
+ ],
  "detail": {
   "allocation": [
    {
@@ -75,6 +90,14 @@
    }
   ],
   "share_of_full_snr": 1.76,
+  "satellite": {
+   "name": "OPS 8314 (2)",
+   "separation_deg": 6.349,
+   "seconds_from_peak": 39.0,
+   "in_window": false,
+   "share_this_close": 0.54,
+   "geo_belt_deg": 19.28
+  },
   "controls": [
    21,
    46
@@ -92,5 +115,6 @@
    "header_dec_deg": 13.1783,
    "hit_snr": 399.58
   }
- }
+ },
+ "readers": []
 }
