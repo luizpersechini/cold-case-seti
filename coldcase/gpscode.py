@@ -291,6 +291,12 @@ def apply(ids, say=print, rule=None):
             )
             runner.set_status(runner.queue_db(), cid, "closed", verdict)
             runner.log(f"{cid} closed: {verdict} ({rule.LABEL})")
+            left = members_left(cid)
+            if left:
+                say(
+                    f"{cid}: {len(left)} other line(s) of its event stay open, "
+                    f"{', '.join(left)}; close them by name with `with {cid} ID...`"
+                )
         else:
             led.execute(
                 f"update {wander.TABLE[tables[cid]]} set status='closed', "
@@ -306,10 +312,66 @@ def apply(ids, say=print, rule=None):
         say(f"{cid}: closed, {text}")
 
 
+def members_left(rep):
+    """The open lines of the event whose strongest line is `rep`."""
+    from . import runner
+
+    return [
+        r[0]
+        for r in runner.queue_db().execute(
+            "select case_id from queue where status='open_member' and note=? "
+            "order by case_id",
+            (rep,),
+        )
+    ]
+
+
+def close_with(rep, ids, say=print):
+    """Close the named lines of an event along with its strongest line, `rep`,
+    which the code has closed already. Each takes that line's verdict and its
+    reasons, and the text says whose they are, as the other rules write it.
+    By name only: a line of the same event can differ from the strongest one
+    in the very measure that closed it."""
+    from . import ledger, runner
+
+    led = ledger.connect()
+    con = runner.queue_db()
+    st = con.execute("select status from queue where case_id=?", (rep,)).fetchone()
+    r = led.execute(
+        "select verdict, evidence_refs, rationale from verdicts where case_id=? "
+        "and agent='code' order by created desc limit 1",
+        (rep,),
+    ).fetchone()
+    if not st or st[0] != "closed" or not r:
+        return say(f"{rep}: not closed by code")
+    left = members_left(rep)
+    for cid in ids:
+        if cid not in left:
+            say(f"{cid}: not an open line of the event of {rep}")
+            continue
+        ledger.add_verdict(
+            led,
+            {
+                "case_id": cid,
+                "role": "triage",
+                "agent": "code",
+                "verdict": r[0],
+                "confidence": 1.0,
+                "rationale": f"{r[2]}; this line belongs to the event of {rep}",
+                "evidence_refs": json.loads(r[1] or "[]"),
+            },
+        )
+        runner.set_status(con, cid, "closed", r[0])
+        runner.log(f"{cid} closed with {rep}, the strongest line of its event")
+        say(f"{cid}: closed with {rep}")
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["apply"]:
         return apply(a[1:])
+    if a[:1] == ["with"]:
+        return close_with(a[1], a[2:])
     for cid in a:
         path = ROOT / "cases" / "evidence" / cid / "evidence.json"
         rec = measure(json.loads(path.read_text()))

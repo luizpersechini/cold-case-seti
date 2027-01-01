@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "totals": {
   "examined": 771,
-  "open_events": 100,
-  "open_signals": 139,
-  "closed": 630,
+  "open_events": 101,
+  "open_signals": 137,
+  "closed": 632,
   "no_data": 2,
   "local": 125,
-  "burst": 392,
+  "burst": 394,
   "none": 113
  },
  "open_order": [
@@ -110,7 +110,8 @@
   "q00273",
   "q00341",
   "q00009",
-  "q00302"
+  "q00302",
+  "q00131"
  ],
  "cases": [
   {
@@ -7050,7 +7051,7 @@
      "label": "Reader 2, checking the first",
      "says": "low",
      "open": true,
-     "text": "I applied D1-D4 to the numbers myself. D1: OFF margins are -1.7, -2.5 and -1.3 (scans[1,3,5].track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -3.5, and every OFF strongest_in_cutout is empty. D1 does not apply. D2: clock_probes.done is false, so n_matching_one_oscillator does not exist; no comb evidence. D3: lookalikes_1khz.strongest_other is empty (other_targets 0). The 10 kHz hits, 3 targets with no similar-drift match, are not eligible. D4: scans[0].track_time_profile.largest_single_sample_share is 0.28, below 0.5. In track_without_strongest_sample, snr is 84.62 against control_max_snr 43.39, and share_of_full_snr is 0.89, so the track survives removal of its strongest sample. D4 does not apply. No qualifying direct-evidence item exists, so closing the case would be an error, and unresolved is correct. The first verdict's numbers are right. One point it understates: the context is more suspicious than 0.6. The first ON scan shows bright speckle across the full 5 kHz width from about 125 to 275 s (waterfall, panel 1), and strongest_in_cutout holds five other lines at snr 38-56 sharing the drift -0.0861. These lie at offsets of about ±1.1 and ±2.2 kHz, an evenly spaced comb-like pattern. Together with family (5 lines across 31.4 kHz present only in ON scan 0), the Inmarsat uplink allocation, and detection in only 1 of 3 ON scans (seed.on_scans_with_a_hit 1; scans[2,4] below controls), this reads as a local transmitter that is active only during the first ON scan. Low priority is appropriate. None of this is direct evidence under D1-D4, so the case stays open."
+     "text": "I applied D1-D4 to the numbers myself. D1: OFF margins are -1.7, -2.5 and -1.3 (scans[1,3,5].track_vs_controls.margin_over_control_max), no OFF scan has track_exceeds_all_controls true, off_scans_stacked.margin_over_control_max is -3.5, and every OFF strongest_in_cutout is empty. D1 does not apply. D2: clock_probes.done is false, so n_matching_one_oscillator does not exist; no comb evidence. D3: lookalikes_1khz.strongest_other is empty (other_targets 0). The 10 kHz hits, 3 targets with no similar-drift match, are not eligible. D4: scans[0].track_time_profile.largest_single_sample_share is 0.28, below 0.5. In track_without_strongest_sample, snr is 84.62 against control_max_snr 43.39, and share_of_full_snr is 0.89, so the track survives removal of its strongest sample. D4 does not apply. No qualifying direct-evidence item exists, so closing the case would be an error, and unresolved is correct. The first verdict's numbers are right. One point it understates: the context is more suspicious than 0.6. The first ON scan shows bright speckle across the full 5 kHz width from about 125 to 275 s (waterfall, panel 1), and strongest_in_cutout holds five other lines at snr 38-56 sharing the drift -0.0861. These lie at offsets of about \u00b11.1 and \u00b12.2 kHz, an evenly spaced comb-like pattern. Together with family (5 lines across 31.4 kHz present only in ON scan 0), the Inmarsat uplink allocation, and detection in only 1 of 3 ON scans (seed.on_scans_with_a_hit 1; scans[2,4] below controls), this reads as a local transmitter that is active only during the first ON scan. Low priority is appropriate. None of this is direct evidence under D1-D4, so the case stays open."
     }
    ]
   },
@@ -9716,7 +9717,7 @@
      "label": "Reader 1",
      "says": "a burst",
      "open": false,
-     "text": "The seed hit in scans[4] (SNR 7.6 at the predicted position) has 80% of its track power in a single time sample (track_time_profile.largest_single_sample_share = 0.8, against an even share of 0.06). That sample is at 36.5 s, the same time as the strongest sample in the cutout (brightest_sample_in_cutout = 102.6 noise units). The waterfall shows that sample as a saturated horizontal stripe across the whole 5 kHz band in the ON panel at t≈30-55 s. A real drifting tone would be spread across many time samples, so D4 applies. The catalogue drift (+3.05 Hz/s) also has the opposite sign to the measured drift (-2.96 Hz/s), which fits a fit to a burst rather than a real slanted track. The stripe also produces the 4 other blind detections in scans[4].strongest_in_cutout and the huge SNRs in same_drift_twins, all of which are likely broadband burst artefacts and not tones. The remaining track_without_strongest_sample numbers (share 1.69, SNR 12.8 vs controls 10.7) are inflated by the burst's residual wings and do not rescue the track. None of the other ON scans exceeds its controls (margins -0.7, -0.5), so no steady tone is seen in the data. Context (the 2200-2290 MHz space-research downlink band, and a separate drifting feature in OFF pointing 2 at about -2 kHz offset) is consistent with local human-made activity but is not used for closing the case."
+     "text": "The seed hit in scans[4] (SNR 7.6 at the predicted position) has 80% of its track power in a single time sample (track_time_profile.largest_single_sample_share = 0.8, against an even share of 0.06). That sample is at 36.5 s, the same time as the strongest sample in the cutout (brightest_sample_in_cutout = 102.6 noise units). The waterfall shows that sample as a saturated horizontal stripe across the whole 5 kHz band in the ON panel at t\u224830-55 s. A real drifting tone would be spread across many time samples, so D4 applies. The catalogue drift (+3.05 Hz/s) also has the opposite sign to the measured drift (-2.96 Hz/s), which fits a fit to a burst rather than a real slanted track. The stripe also produces the 4 other blind detections in scans[4].strongest_in_cutout and the huge SNRs in same_drift_twins, all of which are likely broadband burst artefacts and not tones. The remaining track_without_strongest_sample numbers (share 1.69, SNR 12.8 vs controls 10.7) are inflated by the burst's residual wings and do not rescue the track. None of the other ON scans exceeds its controls (margins -0.7, -0.5), so no steady tone is seen in the data. Context (the 2200-2290 MHz space-research downlink band, and a separate drifting feature in OFF pointing 2 at about -2 kHz offset) is consistent with local human-made activity but is not used for closing the case."
     },
     {
      "label": "Reader 2, checking the first",
@@ -11084,8 +11085,23 @@
    ],
    "others_1khz": 0,
    "others_10khz": 4,
-   "status": "member",
-   "parent": "q00134",
+   "status": "open",
+   "repeat": "not checked",
+   "session": "not checked",
+   "satellites": "closest payload OPS 8314 (2) at 6.349 deg, +39 s from the peak; a pass this close in 54% of other times that night",
+   "probe": null,
+   "companions": "not measured",
+   "flags": [
+    "58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.52 against 15.56)",
+    "in a satellite downlink band (Mobile satellite downlink, 2483.5 to 2500 MHz); listed apart, not closed: the band says satellites transmit here, not that this line is one"
+   ],
+   "rfi_signs": [
+    "satellite band"
+   ],
+   "members": [
+    "q00133",
+    "q00132"
+   ],
    "detail": {
     "allocation": [
      {
@@ -11096,6 +11112,14 @@
      }
     ],
     "share_of_full_snr": 1.76,
+    "satellite": {
+     "name": "OPS 8314 (2)",
+     "separation_deg": 6.349,
+     "seconds_from_peak": 39.0,
+     "in_window": false,
+     "share_this_close": 0.54,
+     "geo_belt_deg": 19.28
+    },
     "controls": [
      21,
      46
@@ -11113,7 +11137,8 @@
      "header_dec_deg": 13.1783,
      "hit_snr": 399.58
     }
-   }
+   },
+   "readers": []
   },
   {
    "id": "q00132",
@@ -11181,7 +11206,7 @@
    "others_1khz": 0,
    "others_10khz": 4,
    "status": "member",
-   "parent": "q00134",
+   "parent": "q00131",
    "detail": {
     "allocation": [
      {
@@ -11277,7 +11302,7 @@
    "others_1khz": 1,
    "others_10khz": 5,
    "status": "member",
-   "parent": "q00134",
+   "parent": "q00131",
    "detail": {
     "allocation": [
      {
@@ -16451,36 +16476,17 @@
    ],
    "others_1khz": 1,
    "others_10khz": 5,
-   "status": "member",
-   "parent": "q00192",
-   "detail": {
-    "allocation": [
-     {
-      "lo": 2700.0,
-      "hi": 2900.0,
-      "kind": "radar",
-      "service": "Aeronautical radionavigation and weather radar"
-     }
-    ],
-    "share_of_full_snr": 0.59,
-    "controls": [
-     21,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT17A_999_31/holding/spliced_blc0001020304050607_guppi_57838_08624_HIP41307_0034.gpuspec.0000.h5",
-     "scan": 3,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 2751.399492,
-     "catalogue_drift": 3.137809,
-     "ra_deg": 126.415133,
-     "dec_deg": -3.906427,
-     "header_dec_deg": -2.7714,
-     "hit_snr": 27.1
-    }
-   }
+   "closed_with": "q00192",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D21: in the scan it was found in, 98% of the track's power is in two time samples side by side (samples 7 and 8 of 16); without them the track is no higher than its control windows (S/N 289.28 on the whole scan, 3.7 without them, against 4.09), and it is in none of the other 5 scans: a burst of 37 seconds at most"
+   ],
+   "rule": "D21",
+   "repeat": null,
+   "session": null,
+   "satellites": null
   },
   {
    "id": "q00195",
@@ -17747,13 +17753,13 @@
      "label": "Reader 1",
      "says": "a burst",
      "open": false,
-     "text": "The seed was recovered in scan 2 with SNR 10.8, but scans[2].track_time_profile.largest_single_sample_share is 0.56, above the 0.5 threshold, so more than half of the track's power sits in one 18 s time sample (at 91.3 s), where a steady tone would give about 0.06. scans[2].brightest_sample_in_cutout is 466 noise units, and the strongest_in_cutout entries are scattered over ±10 kHz with inconsistent drifts (0.37, -1.98, -1.24), which is typical of a burst smeared across channels. In the plot, the third panel (ON, seed scan) is dominated by a saturated yellow band across all frequencies near t≈75-110 s, with no diagonal track visible. The track_without_strongest_sample test is not satisfied as a D4 criterion, because the control maximum rises to 18.5 alongside the track, so I rely on the single-sample share and the visible burst. The seed drift sign (-3.86) also differs from the catalogue sign (+3.88), which fits a poorly defined drift. Other ON scans show nothing above controls (on_scans_with_a_hit = 1), and the band is a spacecraft downlink allocation, which is context only."
+     "text": "The seed was recovered in scan 2 with SNR 10.8, but scans[2].track_time_profile.largest_single_sample_share is 0.56, above the 0.5 threshold, so more than half of the track's power sits in one 18 s time sample (at 91.3 s), where a steady tone would give about 0.06. scans[2].brightest_sample_in_cutout is 466 noise units, and the strongest_in_cutout entries are scattered over \u00b110 kHz with inconsistent drifts (0.37, -1.98, -1.24), which is typical of a burst smeared across channels. In the plot, the third panel (ON, seed scan) is dominated by a saturated yellow band across all frequencies near t\u224875-110 s, with no diagonal track visible. The track_without_strongest_sample test is not satisfied as a D4 criterion, because the control maximum rises to 18.5 alongside the track, so I rely on the single-sample share and the visible burst. The seed drift sign (-3.86) also differs from the catalogue sign (+3.88), which fits a poorly defined drift. Other ON scans show nothing above controls (on_scans_with_a_hit = 1), and the band is a spacecraft downlink allocation, which is context only."
     },
     {
      "label": "Reader 2, checking the first",
      "says": "a burst",
      "open": false,
-     "text": "scans[2].track_time_profile.largest_single_sample_share is 0.56 against a 0.5 threshold, so D4 (first form) qualifies directly: more than half of the track's power sits in one 18 s sample, where a steady tone would give 0.06. scans[2].brightest_sample_in_cutout is 466.4 noise units, and the waterfall shows a saturated horizontal band across the whole panel. The first verdict's conclusion is correct. D1 and D3 do not apply: off_scans_stacked.margin_over_control_max is -1.6, every OFF scan has a negative margin, and only one other target (HIP10419) appears in lookalikes_1khz. D2 is not tested, because clock_probes is absent. The seed is not a clean tone on other counts either: seed.drift_sign_differs_from_catalogue is true, and track_without_strongest_sample shows control max rising from 5.66 to 18.48 once the sample is removed, which is what a burst contaminating the whole scan looks like. The bright strongest_in_cutout lines are scattered over about ±10 kHz with drifts of 0.37, -1.98 and -1.24, nothing like the seed drift of -3.86. The other ON scans (0 and 4) have margins of +0.1 and -1.3 and show no signal. The spacecraft-downlink allocation is context only."
+     "text": "scans[2].track_time_profile.largest_single_sample_share is 0.56 against a 0.5 threshold, so D4 (first form) qualifies directly: more than half of the track's power sits in one 18 s sample, where a steady tone would give 0.06. scans[2].brightest_sample_in_cutout is 466.4 noise units, and the waterfall shows a saturated horizontal band across the whole panel. The first verdict's conclusion is correct. D1 and D3 do not apply: off_scans_stacked.margin_over_control_max is -1.6, every OFF scan has a negative margin, and only one other target (HIP10419) appears in lookalikes_1khz. D2 is not tested, because clock_probes is absent. The seed is not a clean tone on other counts either: seed.drift_sign_differs_from_catalogue is true, and track_without_strongest_sample shows control max rising from 5.66 to 18.48 once the sample is removed, which is what a burst contaminating the whole scan looks like. The bright strongest_in_cutout lines are scattered over about \u00b110 kHz with drifts of 0.37, -1.98 and -1.24, nothing like the seed drift of -3.86. The other ON scans (0 and 4) have margins of +0.1 and -1.3 and show no signal. The spacecraft-downlink allocation is context only."
     }
    ]
   },
@@ -33233,36 +33239,17 @@
    ],
    "others_1khz": 0,
    "others_10khz": 0,
-   "status": "member",
-   "parent": "q00395",
-   "detail": {
-    "allocation": [
-     {
-      "lo": 2200.0,
-      "hi": 2290.0,
-      "kind": "sat_down",
-      "service": "Space operation / space research / Earth exploration downlink"
-     }
-    ],
-    "share_of_full_snr": 1.88,
-    "controls": [
-     19,
-     46
-    ],
-    "source": {
-     "url": "https://bldata.berkeley.edu/pipeline/AGBT16B_999_76/holding/spliced_blc0001020304050607_guppi_57718_46985_HIP49841_0031.gpuspec.0000.h5",
-     "scan": 5,
-     "chan_hz": 2.794,
-     "tsamp_s": 18.254,
-     "n_time": 16,
-     "catalogue_freq_mhz": 2272.805226,
-     "catalogue_drift": 1.28191,
-     "ra_deg": 152.647036,
-     "dec_deg": -12.354127,
-     "header_dec_deg": -12.3234,
-     "hit_snr": 28.82
-    }
-   }
+   "closed_with": "q00395",
+   "status": "closed",
+   "kind": "burst",
+   "verdict": "not_a_tone",
+   "why": [
+    "D21: in the scan it was found in, 100% of the track's power is in two time samples side by side (samples 5 and 6 of 16); without them the track is no higher than its control windows (S/N 20.85 on the whole scan, 2.65 without them, against 3.74), and it is in none of the other 5 scans: a burst of 37 seconds at most"
+   ],
+   "rule": "D21",
+   "repeat": null,
+   "session": null,
+   "satellites": null
   },
   {
    "id": "q00397",
@@ -43522,7 +43509,7 @@
      "label": "Reader 1",
      "says": "low",
      "open": true,
-     "text": "No D1-D4 criterion is met, so the case stays open. D1: all three OFF scans have track margins below zero (scans[1] -1.0, scans[3] -2.0, scans[5] -0.5), none exceeds its controls, no OFF scan lists any strongest_in_cutout entries, and off_scans_stacked.margin_over_control_max is -1.9. D2: no clock_probes are present. D3: lookalikes_1khz.strongest_other is empty, with 0 other targets within 1 kHz. D4: the seed scan's largest_single_sample_share is 0.38, below the 0.5 threshold, and track_without_strongest_sample has share_of_full_snr 0.73. The residual track (snr 4.75) is below the control max (5.17), though the share is above 0.70 so D4 does not apply. However, the candidate is weak. In the seed ON scan (scans[2]) the track margin over controls is only +0.2 (snr 6.5 vs control max 6.3, empirical p floor about 0.021). The other two ON scans (scans[0] -0.6, scans[4] -0.4) do not exceed their controls, and on_scans_with_a_hit is 1. The plot shows a broadband bright band near t≈55-70 s across the whole ON scan 3 panel, consistent with a broadband burst (brightest_sample 7.7 at 54.8 s, offset 421 Hz from the prediction), not a narrow tone. The measured drift (+0.727) has the opposite sign of the catalogue drift and is far from the expected barycentric drift (-0.17), and the signal sits in a 2200-2290 MHz spacecraft downlink allocation. This is suspicious context but not direct evidence. Priority is low given the marginal significance and single-scan appearance."
+     "text": "No D1-D4 criterion is met, so the case stays open. D1: all three OFF scans have track margins below zero (scans[1] -1.0, scans[3] -2.0, scans[5] -0.5), none exceeds its controls, no OFF scan lists any strongest_in_cutout entries, and off_scans_stacked.margin_over_control_max is -1.9. D2: no clock_probes are present. D3: lookalikes_1khz.strongest_other is empty, with 0 other targets within 1 kHz. D4: the seed scan's largest_single_sample_share is 0.38, below the 0.5 threshold, and track_without_strongest_sample has share_of_full_snr 0.73. The residual track (snr 4.75) is below the control max (5.17), though the share is above 0.70 so D4 does not apply. However, the candidate is weak. In the seed ON scan (scans[2]) the track margin over controls is only +0.2 (snr 6.5 vs control max 6.3, empirical p floor about 0.021). The other two ON scans (scans[0] -0.6, scans[4] -0.4) do not exceed their controls, and on_scans_with_a_hit is 1. The plot shows a broadband bright band near t\u224855-70 s across the whole ON scan 3 panel, consistent with a broadband burst (brightest_sample 7.7 at 54.8 s, offset 421 Hz from the prediction), not a narrow tone. The measured drift (+0.727) has the opposite sign of the catalogue drift and is far from the expected barycentric drift (-0.17), and the signal sits in a 2200-2290 MHz spacecraft downlink allocation. This is suspicious context but not direct evidence. Priority is low given the marginal significance and single-scan appearance."
     },
     {
      "label": "Reader 2, checking the first",

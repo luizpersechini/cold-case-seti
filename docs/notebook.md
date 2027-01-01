@@ -3483,3 +3483,53 @@ by side would be a change to a rule in use and needs Luiz's word, and each
 closure his ok; q00613 (opened again by hand on 25 December) and s4a280
 (on a channel of the GOES data collection system) are among the sixteen and
 need a look of their own first.
+
+## Lines left behind by D21's closures (31 December, evening)
+
+The open page printed "100 events, 139 signals", and Luiz asked whether the
+numbers match. The others do (16 rules, 7 not above their controls, 50 in a
+satellite band, 4 with two or more signs, all four inside the 50). The 139
+did not: the 100 open events hold 134 signals. The other five were lines of
+three events whose strongest line D21 had closed that morning: q00131, q00132
+and q00133 (event q00134), q00194 (q00192) and q00396 (q00395). Every older
+rule closes the lines of an event with its strongest one; `gpscode.apply`,
+which applies D19, D20 and D21, closed only the case it measured, and said
+nothing of the rest. The other three sets have no such line.
+
+I told Luiz the five were the same bursts as their events, and that was
+wrong for three. Each line read on its own, in the scan it was found in
+(`cases/d21_2026-12-31/open.json`; samples count from 0):
+
+| line | event | samples up, line | samples up, event | S/N | share in the two | apart |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: |
+| q00194 | q00192 | 7 and 8 | 7 and 8 | 53.0 | 87% | 33 kHz |
+| q00396 | q00395 | 4 and 5 | 5 and 6 | 9.2 | 98% | 3.5 kHz |
+| q00131 | q00134 | 10 and 11 | 12 and 13 | 13.3 | 100% | 479 kHz |
+| q00132 | q00134 | 5 and 6 | 12 and 13 | 8.6 | 100% | 470 kHz |
+| q00133 | q00134 | 4 and 5 | 12 and 13 | 8.4 | 100% | 468 kHz |
+
+q00194 rose in the very two readings of its event, and q00396 in two that
+share one with its event's. Those two are closed with their events, with
+the event's reason and the words "this line belongs to the event of", as
+the other rules write it (ledger before:
+`cases/d21_2026-12-31/ledger_before_members.sqlite`). The three lines of
+q00134's event are bursts of their own, at other moments of the same scan
+and half a megahertz from it, all under the rule's floor of S/N 20; q00131
+and q00133 are also up in one other scan each. No written rule explains
+them, so with these figures Luiz chose to keep them open as an event of
+their own: q00131, the strongest of the three, stands for it, and q00132
+and q00133 are its other lines, 8 and 11 kHz below it. That is what
+`runner.make_families` gives for the open lines of that scan now that
+q00134 is closed. It was set by hand in the queue (ledger before:
+`cases/d21_2026-12-31/ledger_before_q00131_event.sqlite`). The event has
+no reading by the AI readers, and the checks on another day and on other
+stars in the same half hour wait for the blind search to end; the
+satellite check ran and found nothing unusual (closest payload 6.3 degrees
+away, as close in 54% of other times that night). It lies in the mobile
+satellite downlink band, 2483.5 to 2500 MHz.
+
+`gpscode.apply` now says which lines of an event stay open after a closure,
+and `python -m coldcase.gpscode with EVENT LINE...` closes the named ones;
+it takes no line along by itself. Totals: 1,283 closed, 264 open; the first
+set 632 closed, 137 open signals in 101 events.
+

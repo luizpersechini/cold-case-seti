@@ -117,7 +117,7 @@
   "id": "D21",
   "name": "A burst on two readings",
   "plain": "In the scan it was found in, nine tenths or more of the line's power is in two readings side by side (18 seconds each); without them the line is no higher than the places around it, and it is in none of the other five scans. S/N 20 or more.",
-  "closed": 30,
+  "closed": 32,
   "closed_note": "11 more in the third and fourth sets",
   "tested": "steady tones added to real scans at 616 places, S/N 10 to 200: none read as a burst; none of 4,243 stored test signals meets the rule; of tones on for two readings only it recognises 9% at S/N 20, 46% at 50 and 75% at 200"
  },
