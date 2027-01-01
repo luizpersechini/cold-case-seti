@@ -7,6 +7,7 @@ value, with the hit table's sign.
 
 import csv
 import json
+import re
 from pathlib import Path
 
 from coldcase import ledger
@@ -45,11 +46,17 @@ def main():
         "select case_id, target, freq_mhz, drift, mjd, snr, status from queue order by case_id"
     ):
         v = led.execute(
-            "select verdict, evidence_refs from verdicts where case_id = ? and agent = 'code' "
-            "order by created desc limit 1",
+            "select verdict, evidence_refs, rationale from verdicts where case_id = ? "
+            "and agent = 'code' order by created desc limit 1",
             [cid],
         ).fetchone()
         verdict, refs = (v[0], json.loads(v[1]) if v[1] else []) if v else ("", [])
+        # closed with the strongest line of its event: the evidence is that
+        # line's, and the table says whose it is
+        m = re.search(r"this line belongs to the event of (\w+)", (v[2] or "") if v else "")
+        if m and refs:
+            refs = [f"{refs[0]} (measured on {m.group(1)}, the strongest line of this "
+                    "line's event, with which it was closed)"]
         st = "closed" if status == "closed" else "no_data" if status == "no_data" else "open"
         k, rule = klass(st, verdict, refs)
         # the hit files' drift sign is reversed (paper Section 2.2); the
