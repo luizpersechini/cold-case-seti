@@ -41,6 +41,7 @@ usage: python tools/ucla_witness.py fetch    download the four tables, check md5
 """
 
 import hashlib
+import http.client
 import json
 import random
 import sys
@@ -93,8 +94,8 @@ def piece(url, path, first, last):
                 assert r.status == 206, r.status
                 for block in iter(lambda: r.read(1 << 18), b""):
                     f.write(block)
-        except OSError as e:
-            print(f"{path.name}: {e}; resuming", flush=True)
+        except (OSError, http.client.HTTPException) as e:  # a cut connection is not an OSError
+            print(f"{path.name}: {e!r}; resuming", flush=True)
             time.sleep(5)
 
 
