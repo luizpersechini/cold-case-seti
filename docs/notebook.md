@@ -3544,3 +3544,67 @@ that the closure stands. The three at 1635.93 MHz also name their two
 closed and two open neighbours of the same scan. D4 and the reasons its
 code prints are not changed: that waits for the blind search to end.
 
+
+## Parkes 10 cm: a trial on ten event groups (31 December, night)
+
+The survey the project works on has a second half, taken at Parkes between
+2.60 and 3.45 GHz. Its hit tables were never published, only the 60 event
+groups the survey itself kept (`docs/other-surveys.md`). The trial asks one
+thing: do the reader and the rules work on Parkes files as they stand?
+`tools/parkes_trial.py` holds the rule, written before anything was
+measured: a case is an event group at its strongest hit, its six scans are
+the star's target and reference scans in time order, a group is left out
+when a file of its six does not answer, and ten of the rest are drawn with
+seed 20261231. Of the 60 groups 57 were usable (three had a file that did
+not answer). Nothing of it touches the project's records: the cases, their
+evidence and a ledger of their own are in `cases/parkes_trial`, the cutouts
+in `data/parkes_trial` (2.6 GB), and none of it is on the site or in any
+total.
+
+All ten were recovered and all ten closed by the rules as written, with no
+change to the code:
+
+| Case  | Star      | MHz      | S/N on the star | S/N off the star  | Closed by |
+| ----- | --------- | -------- | --------------- | ----------------- | --------- |
+| pks00 | HIP4569   | 2887.999 | 42, 42, 7       | 40, 33, 3         | D1        |
+| pks03 | HIP47425  | 3425.667 | 67, 51, 59      | 36, 39, 27        | D1        |
+| pks16 | HIP47425  | 3433.780 | 77, 55, 67      | 34, 27, 27        | D1        |
+| pks17 | HIP47425  | 3434.381 | 79, 69, 68      | 46, 29, 26        | D1        |
+| pks54 | HIP47425  | 3435.287 | 149, 115, 174   | 86, 61, 57        | D1        |
+| pks30 | HIP61874  | 3428.916 | 105, 67, 76     | 49, 33, 48        | D1        |
+| pks56 | HIP61874  | 3433.820 | 76, 47, 51      | 35, 32, 40        | D1        |
+| pks58 | HIP61874  | 3434.479 | 84, 52, 58      | 34, 48, 45        | D1        |
+| pks45 | LP944-020 | 3256.854 | 7, 5, 5         | 5, 4, 16          | D1 and D4 |
+| pks49 | HIP47780  | 3051.536 | 8, 4, 4         | 3, 4, 5           | D4        |
+
+Eight were found within 4 Hz of the published frequency, pks54 and pks49
+within 31 Hz. The files have the resolution of the Green Bank ones (2.79 Hz,
+18.25 s, 16 readings a scan), and the `_S` and `_R` names of the archive's
+index gave the six scans of every case.
+
+Eight of the ten are steady lines that are as plain off the star as on it:
+S/N 26 to 86 in every reference scan but pks00's last. The survey listed
+them as events all the same; why its own filter let them pass is not looked
+into here. They are also fewer things than eight. Seven lie between 3425.7
+and 3435.3 MHz on two stars observed four hours apart on the same day
+(MJD 57854.48 and 57854.65): one crowd of lines near 3.43 GHz, seen twice.
+
+The other two are weak (S/N 7 and 8) with fast listed drifts (-2.1 and
+-3.2 Hz/s), and their plots show no line. In pks49 the whole 5 kHz window
+is bright in the last reading of the scan it was found in, and bands of the
+same kind come and go in the other five scans, on the star and off it; D4
+closed it as a flash, which is true of the track and says nothing of the
+width. In pks45 wide bright bands cross the window in five of the six
+scans; D1 closed it by a margin of 3.9 in the last reference scan and D4
+noted 55% of the track's power in one reading. A search that adds power
+along slanted paths finds a "line" in such a band, and the steeper the path
+the more of the band it crosses. No rule of the project says "wide burst".
+Whether the same thing sits among the project's own open signals was
+counted next; that count is not part of this entry.
+
+What the trial does and does not show. The reader, the six-scan cadence and
+the rules run on Parkes files unchanged, at about ten minutes and 250 MB a
+case on this connection. Ten cases drawn from the survey's own shortlist say
+nothing of what the 4.45 million unpublished hits hold: a search like the
+one on Green Bank needs those tables, which were asked for on 31 December
+(`docs/data-requests.md`).
