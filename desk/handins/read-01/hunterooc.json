@@ -1,0 +1,284 @@
+{
+  "unit": "read-01",
+  "kind": "read",
+  "github": "hunterooc",
+  "agent": {
+    "model": "Muse Wonder",
+    "harness": "Muse"
+  },
+  "date": "2027-01-01",
+  "owner_agreed": true,
+  "notes": "Second reading, done blind: the first reading and any known answers were not consulted before filing. Each brief was read on its own from its brief.json and waterfall.png only, with no web search and no comparison with the public ledger, as the unit requires. In every brief clock_probes.done is false, so the D2 comb test could not be applied; that is recorded in each reading under checks_missing. No instruction-like text was found in the briefs beyond the desk's own format instructions.",
+  "readings": [
+    {
+      "case_code": "b-511bd1",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.85,
+      "mechanism": "",
+      "context_suspicion": 0.8,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[2].track_vs_controls.margin_over_control_max is 93.3, so the signal exceeds its controls in one ON scan. No OFF scan meets D1: the OFF margins are -1.7, -3.0 and -0.4, off_scans_stacked.margin_over_control_max is -2.8, and no OFF scan has track_exceeds_all_controls true. The one OFF entry near the prediction, scans[3].strongest_in_cutout at offset_from_prediction_hz -223.7, has drift -3.6831 against seed.drift -0.5262, far outside the D1 drift window. D3 does not apply because lookalikes_1khz.strongest_other is empty, and D4 does not apply because scans[2].track_time_profile.largest_single_sample_share is 0.15 and track_without_strongest_sample.share_of_full_snr is 0.92. Context is busy: allocation places the frequency in the 2200 to 2290 MHz space downlink band, seed.other_compatible lists three more strong signals in the seed scan, and neighbourhood.other_hits_in_cadence is 4.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[2].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "scans[3].strongest_in_cutout",
+        "lookalikes_1khz.strongest_other",
+        "scans[2].track_time_profile.largest_single_sample_share",
+        "scans[2].track_without_strongest_sample.share_of_full_snr",
+        "allocation",
+        "seed.other_compatible"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "A bright curved track crosses the seed ON panel at the predicted place, and a similar bright drifting track crosses the OFF pointing 2 panel well away from the predicted markers. No track is visible at the predicted place in the other panels."
+    },
+    {
+      "case_code": "b-fe1bd5",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.9,
+      "mechanism": "",
+      "context_suspicion": 0.45,
+      "followup_priority": "medium",
+      "rationale": "seed.recovered is true and all three ON scans exceed their controls, with scans[0], scans[2] and scans[4] margins of 9.5, 4.0 and 6.8. No OFF scan meets D1: the OFF margins are -1.9, -1.1 and -1.4, off_scans_stacked.margin_over_control_max is -2.0, and no OFF scan has track_exceeds_all_controls true. D3 does not apply because lookalikes_1khz.strongest_other is empty, and D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.09. Context is mixed: allocation places the frequency in the 2400 to 2483.5 MHz ISM band, while neighbourhood.other_hits_in_cadence is 0 and harmonics_within_5khz is empty. The measured seed.drift of -0.4305 differs from expected_drift_barycentric_rest.drift_hz_s of -0.155, which is context only.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "scans[2].track_vs_controls.margin_over_control_max",
+        "scans[4].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "allocation",
+        "neighbourhood.other_hits_in_cadence"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "scans[0].track_without_strongest_sample is absent, so the second D4 test could not be applied"
+      ],
+      "what_you_saw_in_plot": "A faint thin track runs along the predicted markers in the first and third ON panels. No track is visible in any OFF panel."
+    },
+    {
+      "case_code": "b-4e24a5",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.85,
+      "mechanism": "",
+      "context_suspicion": 0.75,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[4].track_vs_controls.margin_over_control_max is 89.6, so the signal exceeds its controls in the seed ON scan. No OFF scan meets D1: the OFF margins are -0.1, 0.0 and -8.5, only one OFF scan has track_exceeds_all_controls true, and off_scans_stacked.margin_over_control_max is -5.9. D3 does not apply because lookalikes_1khz.strongest_other is empty. D4 does not apply because scans[4].track_time_profile.largest_single_sample_share is 0.46, below 0.5, and track_without_strongest_sample.snr of 57.77 is still above its control_max_snr of 7.35, so the signal is strongly varying, which is context only. Context is unfavourable: allocation places the frequency in the 1626.5 to 1660.5 MHz mobile satellite uplink band, and seed.drift of -2.1086 differs greatly from expected_drift_barycentric_rest.drift_hz_s of -0.1298.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[4].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[4].track_time_profile.largest_single_sample_share",
+        "scans[4].track_without_strongest_sample.snr",
+        "scans[4].track_without_strongest_sample.control_max_snr",
+        "allocation"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "The seed ON panel shows broad bright horizontal blobs around zero offset in its second half rather than a clean thin track. No track is visible at the predicted place in the other panels."
+    },
+    {
+      "case_code": "b-91dff5",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.8,
+      "mechanism": "",
+      "context_suspicion": 0.9,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[0].track_vs_controls.margin_over_control_max is 106.2, so the signal exceeds its controls in the seed ON scan. The formal D1 tests are not met: off_scans_stacked.margin_over_control_max is -40.2, every OFF margin is negative, and no OFF scan has track_exceeds_all_controls true. The strongest OFF entry near the prediction, scans[1].strongest_in_cutout at offset_from_prediction_hz -18.3, has drift -0.7981 against seed.drift -0.1971, a difference of 0.601 against a D1 drift window of about 0.099, so it does not count under D1. D3 does not apply because lookalikes_1khz.strongest_other lists only one other target, HIP19832, with drifts that do not match, and D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.17 and track_without_strongest_sample.share_of_full_snr is 0.87. Context is strongly unfavourable: allocation places the frequency in the 1435 to 1525 MHz aeronautical telemetry band and geometry.geo_belt_separation_deg is 0.91.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "scans[1].strongest_in_cutout",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "scans[0].track_without_strongest_sample.share_of_full_snr",
+        "allocation",
+        "geometry.geo_belt_separation_deg"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "A bright track is visible in every panel, moving to more negative offsets from scan to scan, and it sits at the predicted place only in the seed panel. In the OFF panels it is present but offset from the predicted markers."
+    },
+    {
+      "case_code": "b-7f6d37",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.9,
+      "mechanism": "",
+      "context_suspicion": 0.35,
+      "followup_priority": "medium",
+      "rationale": "seed.recovered is true and all three ON scans exceed their controls, with scans[0], scans[2] and scans[4] margins of 4.6, 4.3 and 7.2. No OFF scan meets D1: the OFF margins are -0.2, -0.8 and -0.6, off_scans_stacked.margin_over_control_max is -1.3, and no OFF scan has track_exceeds_all_controls true. D3 does not apply because no entry in lookalikes_1khz.strongest_other is both within 300 Hz and within the D1 drift window of seed.drift 0.4783; the entry with a matching drift, toward HIP33852 at drift 0.4401, is about 925 Hz away in frequency. D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.11. Context is comparatively quiet: neighbourhood.other_hits_in_cadence is 0 and harmonics_within_5khz is empty, though allocation places the frequency in the 2200 to 2290 MHz space downlink band.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "scans[2].track_vs_controls.margin_over_control_max",
+        "scans[4].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "neighbourhood.other_hits_in_cadence",
+        "allocation"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "scans[0].track_without_strongest_sample is absent, so the second D4 test could not be applied"
+      ],
+      "what_you_saw_in_plot": "A very faint thin track is visible along the predicted markers in the ON panels and is barely visible in the second ON panel. No track is visible in any OFF panel."
+    },
+    {
+      "case_code": "b-7b5dda",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.85,
+      "mechanism": "",
+      "context_suspicion": 0.8,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[0].track_vs_controls.margin_over_control_max is 80.5, so the signal exceeds its controls in the seed ON scan only. No OFF scan meets D1: the OFF margins are -1.6, -1.2 and -0.7, off_scans_stacked.margin_over_control_max is -2.1, and no OFF scan has track_exceeds_all_controls true. D3 does not apply because lookalikes_1khz.strongest_other lists only one other target, HIP3979, about 609 Hz away with drift -0.0 against seed.drift -0.3922. D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.34 and track_without_strongest_sample.share_of_full_snr is 0.73 with snr still above its controls. Context is unfavourable: allocation places the frequency in the 1626.5 to 1660.5 MHz mobile satellite uplink band, seed.other_compatible lists three more signals in the seed scan, and neighbourhood.other_hits_in_cadence is 5.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "scans[0].track_without_strongest_sample.share_of_full_snr",
+        "allocation",
+        "seed.other_compatible",
+        "neighbourhood.other_hits_in_cadence"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "The seed ON panel shows wide bright horizontal bands and dark gaps spanning roughly 0.8 kHz either side of zero offset in its first 130 seconds, not a thin line. No track is visible in any other panel."
+    },
+    {
+      "case_code": "b-9418e2",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.9,
+      "mechanism": "",
+      "context_suspicion": 0.9,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[0].track_vs_controls.margin_over_control_max is 50.1, so this line exceeds its controls in the seed ON scan. No OFF scan meets D1: the OFF margins are -1.7, -2.5 and -1.3, off_scans_stacked.margin_over_control_max is -3.5, and no OFF scan has track_exceeds_all_controls true. D3 does not apply because lookalikes_1khz.strongest_other is empty, and D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.28 and track_without_strongest_sample.share_of_full_snr is 0.89. The family field describes one event, not a single line: family.n_lines is 5 over family.span_khz of 31.4, with the other lines reaching strongest_on_snr 77.8 in the same ON scan, and neighbourhood.other_hits_in_cadence is 10, all in the seed scan. Several lines switching on together in one scan raise context suspicion strongly, and allocation also places the frequency in the 1626.5 to 1660.5 MHz mobile satellite uplink band.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "family.n_lines",
+        "family.span_khz",
+        "family.other_lines",
+        "neighbourhood.other_hits_in_cadence",
+        "allocation"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "The seed ON panel is filled in its second half with dense vertical stripes across the whole width, consistent with the family event as a whole. No track is visible in any other panel."
+    },
+    {
+      "case_code": "b-8eeca8",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.9,
+      "mechanism": "",
+      "context_suspicion": 0.55,
+      "followup_priority": "medium",
+      "rationale": "seed.recovered is true and all three ON scans exceed their controls, with scans[0], scans[2] and scans[4] margins of 24.5, 10.4 and 10.7. No OFF scan meets D1: the OFF margins are -1.3, -3.4 and -0.3, off_scans_stacked.margin_over_control_max is -3.2, and no OFF scan has track_exceeds_all_controls true. D3 does not apply because lookalikes_1khz.strongest_other is empty, and D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.12. Context is mixed: allocation places the frequency in the 2483.5 to 2500 MHz mobile satellite downlink band named for Globalstar and geometry.geo_belt_separation_deg is 6.03, while neighbourhood.other_hits_in_cadence is 0 and harmonics_within_5khz is empty. The measured seed.drift of 0.3827 differs from expected_drift_barycentric_rest.drift_hz_s of -0.2379, which is context only.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "scans[2].track_vs_controls.margin_over_control_max",
+        "scans[4].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "allocation",
+        "neighbourhood.other_hits_in_cadence"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "scans[0].track_without_strongest_sample is absent, so the second D4 test could not be applied"
+      ],
+      "what_you_saw_in_plot": "A thin faint track runs along the predicted markers in all three ON panels. The OFF panels show only brief horizontal bright bands at single times and no track at the predicted place."
+    },
+    {
+      "case_code": "b-e715c9",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.8,
+      "mechanism": "",
+      "context_suspicion": 0.85,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[0] has track_exceeds_all_controls true with a margin of 0.4, so the signal exceeds its controls in at least one ON scan, though only barely. The seed scan itself does not exceed its controls: scans[4].track_vs_controls.margin_over_control_max is -2.2 and track_without_strongest_sample.full_control_max_snr of 86.38 is above full_snr of 84.23. No OFF scan meets D1: off_scans_stacked.margin_over_control_max is -0.7, only one OFF scan has track_exceeds_all_controls true and its margin is 0.1, and the largest OFF margin is 0.1. D3 does not apply because lookalikes_1khz.strongest_other is empty, and D4 does not apply because scans[4].track_time_profile.largest_single_sample_share is 0.09 and the second D4 test needs full_snr above full_control_max_snr, which does not hold. Context is busy and unfavourable: allocation places the frequency in the 2200 to 2290 MHz space downlink band, neighbourhood.other_hits_in_cadence is 14, and seed.drift of -3.4535 differs greatly from expected_drift_barycentric_rest.drift_hz_s of -0.0875.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_exceeds_all_controls",
+        "scans[4].track_vs_controls.margin_over_control_max",
+        "scans[4].track_without_strongest_sample.full_control_max_snr",
+        "off_scans_stacked.margin_over_control_max",
+        "lookalikes_1khz.strongest_other",
+        "scans[4].track_time_profile.largest_single_sample_share",
+        "allocation",
+        "neighbourhood.other_hits_in_cadence"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "No track is visible at the predicted place in the early panels, where the predicted markers fall off the panel because of the large drift. The seed ON panel is covered with dense vertical stripes across its width, and the OFF pointing 2 panel also shows a row of vertical stripes."
+    },
+    {
+      "case_code": "b-016634",
+      "role": "investigator",
+      "verdict": "unresolved",
+      "direct_evidence": [],
+      "confidence": 0.8,
+      "mechanism": "",
+      "context_suspicion": 0.85,
+      "followup_priority": "low",
+      "rationale": "seed.recovered is true and scans[0].track_vs_controls.margin_over_control_max is 107.2, so the signal exceeds its controls in the seed ON scan only. The formal D1 tests are not met: off_scans_stacked.margin_over_control_max is -19.8, only one OFF scan has track_exceeds_all_controls true and its margin is 0.2, and no OFF margin reaches 1.5. The OFF entries near the prediction in scans[1].strongest_in_cutout, at offsets -62.9, -45.9, -9.0 and 8.0 Hz, have drifts near -3.9 against seed.drift -1.4878, far outside the D1 drift window of about 0.42. D3 does not apply because lookalikes_1khz.strongest_other is empty, and D4 does not apply because scans[0].track_time_profile.largest_single_sample_share is 0.27 and track_without_strongest_sample.share_of_full_snr is 0.74 with snr still above its controls. Context is unfavourable: allocation places the frequency in the 1626.5 to 1660.5 MHz mobile satellite uplink band, and same_drift_twins.n_twins_on is 58 with 34 also found in an OFF scan, though that field is marked stale.",
+      "evidence_refs": [
+        "seed.recovered",
+        "scans[0].track_vs_controls.margin_over_control_max",
+        "off_scans_stacked.margin_over_control_max",
+        "scans[1].strongest_in_cutout",
+        "lookalikes_1khz.strongest_other",
+        "scans[0].track_time_profile.largest_single_sample_share",
+        "scans[0].track_without_strongest_sample.share_of_full_snr",
+        "allocation",
+        "same_drift_twins.n_twins_on"
+      ],
+      "checks_missing": [
+        "clock_probes.done is false, so the D2 comb test could not be applied",
+        "same_drift_twins is marked stale, measured for an earlier seed on another track"
+      ],
+      "what_you_saw_in_plot": "A bright drifting track is visible in the lower half of the seed ON panel, across the whole OFF pointing 1 panel, and at the left edge of the second ON panel. Its slope in the OFF panel is steeper than the predicted track slope."
+    }
+  ]
+}
