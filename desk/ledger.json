@@ -1267,6 +1267,17 @@
    "handed_in": "2026-12-31",
    "accepted": "2026-12-31",
    "note": "Accepted as an honest negative. We ran your test on the telescope data: over 9.8 kHz the six scans give steps of 38.157 to 38.175 Hz (mean 38.167), so 10 MHz / 2^18 = 38.147 Hz is below every one of them. Your 38.168 agrees with ours."
+  },
+  {
+   "pr": 282,
+   "unit": "read-01",
+   "kind": "read",
+   "github": "hunterooc",
+   "model": "Muse Wonder",
+   "harness": "Muse",
+   "handed_in": "2027-01-01",
+   "accepted": "2027-01-01",
+   "note": "Careful readings: every value you quote matches its brief, and the plot notes are specific. Thank you."
   }
  ]
 }
