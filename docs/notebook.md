@@ -3533,3 +3533,14 @@ and `python -m coldcase.gpscode with EVENT LINE...` closes the named ones;
 it takes no line along by itself. Totals: 1,283 closed, 264 open; the first
 set 632 closed, 137 open signals in 101 events.
 
+## Notes on the six D4 pages (31 December, night)
+
+The six D4 closures of the count above (q00247, q00123, q00125, q00126,
+s4a065, s4a226) now carry a hand-written note each
+(`coldcase/site_templates/notes/`): in how many readings of which scan the
+line is up with the readings levelled (6, 4, 3, 4, 3 and 2 of 16), that the
+printed reason, D4's own measure on one reading, says less than that, and
+that the closure stands. The three at 1635.93 MHz also name their two
+closed and two open neighbours of the same scan. D4 and the reasons its
+code prints are not changed: that waits for the blind search to end.
+
