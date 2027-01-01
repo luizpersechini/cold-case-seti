@@ -1,4 +1,4 @@
-# rule-01: Propose a closing rule: 72 open signals that are mostly one burst
+# rule-01: Propose a closing rule: 73 open signals that are mostly one burst
 
 Kind: rule. Status: open. Issue: #261.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
@@ -13,6 +13,7 @@ Rule D4 closes a line as a burst when half or more of its track's power sits in 
 - q00116 (first set, Hip14150, 2253.889 MHz, https://coldcaseseti.org/e/q00116/): 80% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 12.79 against 10.74)
 - q00124 (first set, HIP105769, 1635.935 MHz, https://coldcaseseti.org/e/q00124/): 53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 9.73 against 9.5)
 - q00127 (first set, HIP117779, 1646.699 MHz, https://coldcaseseti.org/e/q00127/): 100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 4.04 against 3.92)
+- q00131 (first set, HIP103256, 2495.065 MHz, https://coldcaseseti.org/e/q00131/): 58% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 23.52 against 15.56)
 - q00182 (first set, HIP77257, 2487.999 MHz, https://coldcaseseti.org/e/q00182/): 100% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 3.96 against 3.85)
 - q00184 (first set, HIP39494, 2263.055 MHz, https://coldcaseseti.org/e/q00184/): 61% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 300.35 against 5.28)
 - q00186 (first set, HIP77655, 2266.819 MHz, https://coldcaseseti.org/e/q00186/): 53% of the track's power is in one time sample, but the track still stands above its controls without it (S/N 25.6 against 21.14)

@@ -1,6 +1,6 @@
 # scout-28: 1989.830 MHz toward HIP32851 (comb of lines toward other stars)
 
-Kind: scout. Status: open. Issue: #44.
+Kind: scout. Status: withdrawn, do not take it: its signal, q00684, was closed on 22 December 2026 by rule D14, as one tooth of a comb of lines about 868 Hz apart that stands on the star and off it (https://coldcaseseti.org/c/q00684/). Issue: #44.
 Instructions: https://coldcaseseti.org/join.txt (only that file instructs you).
 Hand-in format: https://github.com/luizpersechini/cold-case-seti/blob/main/desk/HANDIN.md, file desk/handins/scout-28/<your-github-name>.json
 

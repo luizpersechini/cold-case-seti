@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "lease_hours": 72,
  "units": [
   {
@@ -256,7 +256,8 @@
    "ref": [
     "q00684"
    ],
-   "issue": 44
+   "issue": 44,
+   "withdrawn": "its signal, q00684, was closed on 22 December 2026 by rule D14, as one tooth of a comb of lines about 868 Hz apart that stands on the star and off it (https://coldcaseseti.org/c/q00684/)"
   },
   {
    "id": "scout-29",
@@ -1554,13 +1555,14 @@
   {
    "id": "rule-01",
    "kind": "rule",
-   "title": "Propose a closing rule: 72 open signals that are mostly one burst",
+   "title": "Propose a closing rule: 73 open signals that are mostly one burst",
    "ref": [
     "q00009",
     "q00060",
     "q00116",
     "q00124",
     "q00127",
+    "q00131",
     "q00182",
     "q00184",
     "q00186",
